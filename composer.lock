@@ -2545,16 +2545,16 @@
         },
         {
             "name": "nikic/php-parser",
-            "version": "v5.9.0",
+            "version": "v5.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nikic/PHP-Parser.git",
-                "reference": "9e33da9553fe7786f0962b35f4e4ecf01be89def"
+                "reference": "95d3450d7b8421795182fb4e310aa3c949423fa7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/9e33da9553fe7786f0962b35f4e4ecf01be89def",
-                "reference": "9e33da9553fe7786f0962b35f4e4ecf01be89def",
+                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/95d3450d7b8421795182fb4e310aa3c949423fa7",
+                "reference": "95d3450d7b8421795182fb4e310aa3c949423fa7",
                 "shasum": ""
             },
             "require": {
@@ -2596,10 +2596,10 @@
             ],
             "support": {
                 "issues": "https://github.com/nikic/PHP-Parser/issues",
-                "source": "https://github.com/nikic/PHP-Parser/tree/v5.9.0"
+                "source": "https://github.com/nikic/PHP-Parser/tree/v5.10.0"
             },
-            "time": "2026-09-13T18:51:52+00:00",
-            "published-time": "2026-09-13T18:53:16+00:00"
+            "time": "2026-11-28T17:47:43+00:00",
+            "published-time": "2026-11-28T17:48:41+00:00"
         },
         {
             "name": "pds/composer-script-names",
@@ -2808,16 +2808,16 @@
         },
         {
             "name": "phalcon/ide-stubs",
-            "version": "v5.23.0",
+            "version": "v5.24.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phalcon/ide-stubs.git",
-                "reference": "ab86f113ba8c3fb4f3b64c7583138d264975a556"
+                "reference": "fabc2ff668b0a260ce81fda3e9888da3c16aab31"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phalcon/ide-stubs/zipball/ab86f113ba8c3fb4f3b64c7583138d264975a556",
-                "reference": "ab86f113ba8c3fb4f3b64c7583138d264975a556",
+                "url": "https://api.github.com/repos/phalcon/ide-stubs/zipball/fabc2ff668b0a260ce81fda3e9888da3c16aab31",
+                "reference": "fabc2ff668b0a260ce81fda3e9888da3c16aab31",
                 "shasum": ""
             },
             "require": {
@@ -2873,8 +2873,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-10-16T00:16:57+00:00",
-            "published-time": "2026-10-16T00:17:46+00:00"
+            "time": "2026-11-28T18:01:22+00:00",
+            "published-time": "2026-11-28T18:01:45+00:00"
         },
         {
             "name": "phalcon/quill",
@@ -2947,16 +2947,16 @@
         },
         {
             "name": "phalcon/talon",
-            "version": "v1.0.4",
+            "version": "v1.0.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phalcon/talon.git",
-                "reference": "714766c29770c4f50719765d7f2076e4be1f95c7"
+                "reference": "1b2bd1639a35913c84dbf74282443d8b0bdfcfa7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phalcon/talon/zipball/714766c29770c4f50719765d7f2076e4be1f95c7",
-                "reference": "714766c29770c4f50719765d7f2076e4be1f95c7",
+                "url": "https://api.github.com/repos/phalcon/talon/zipball/1b2bd1639a35913c84dbf74282443d8b0bdfcfa7",
+                "reference": "1b2bd1639a35913c84dbf74282443d8b0bdfcfa7",
                 "shasum": ""
             },
             "require": {
@@ -2974,7 +2974,7 @@
                 "pds/composer-script-names": "^1",
                 "pds/skeleton": "^1",
                 "phalcon/code-quality": "^1.0",
-                "phalcon/phalcon": "^6.0@beta || ^6.0",
+                "phalcon/phalcon": "^6.0",
                 "phpstan/phpstan": "^2",
                 "phpunit/phpcov": "^9",
                 "phpunit/phpunit": "^10.5",
@@ -3010,7 +3010,7 @@
             ],
             "support": {
                 "issues": "https://github.com/phalcon/talon/issues",
-                "source": "https://github.com/phalcon/talon/tree/v1.0.4"
+                "source": "https://github.com/phalcon/talon/tree/v1.0.5"
             },
             "funding": [
                 {
@@ -3022,8 +3022,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-09-09T02:58:32+00:00",
-            "published-time": "2026-09-09T03:01:08+00:00"
+            "time": "2026-11-28T22:31:48+00:00",
+            "published-time": "2026-11-28T22:33:06+00:00"
         },
         {
             "name": "phalcon/zephir",
