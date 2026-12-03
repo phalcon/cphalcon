@@ -87,7 +87,7 @@ These sponsors and backers support Phalcon and Zephir. To join them, become a sp
 <a href="https://github.com/elstin"><img src="https://avatars.githubusercontent.com/u/38716832?u=d219979f0233713ca897b1ea3dfaae57144d3a77&amp;v=4" alt="Akira Kato" title="Akira Kato" width="60" height="60"></a>
 <a href="https://github.com/alrieckert"><img src="https://avatars.githubusercontent.com/u/452786?v=4" alt="Anton Rieckert" title="Anton Rieckert" width="60" height="60"></a>
 <a href="https://opencollective.com/barry"><img src="https://images.opencollective.com/barry/avatar.png" alt="Barry Helfrich" title="Barry Helfrich" width="60" height="60"></a>
-<a href="https://bd.fyi"><img src="https://images.opencollective.com/borisdelev/7630f7b/avatar.png" alt="Boris Delev" title="Boris Delev" width="60" height="60"></a>
+<a href="https://github.com/borisdelev"><img src="https://avatars.githubusercontent.com/u/4441663?u=be604c39153e26326f2123c6e1bfe880d5ec0947&amp;v=4" alt="Boris Delev" title="Boris Delev" width="60" height="60"></a>
 <a href="https://github.com/fvromera"><img src="https://avatars.githubusercontent.com/u/32909196?u=a4a6d765c836be52ab247354399d0ed1a49224fa&amp;v=4" alt="Chess" title="Chess" width="60" height="60"></a>
 <a href="https://opencollective.com/guest-163314bf"><img src="https://images.opencollective.com/guest-163314bf/avatar.png" alt="D3" title="D3" width="60" height="60"></a>
 <a href="https://github.com/f-do"><img src="https://avatars.githubusercontent.com/u/4299065?u=66d3687ffd970119b19d39694a5ddf87294d0bd5&amp;v=4" alt="Florian" title="Florian" width="60" height="60"></a>
