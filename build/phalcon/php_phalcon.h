@@ -148,7 +148,7 @@ typedef struct _zephir_static_property_cache {
 
 
 #define PHP_PHALCON_NAME        "phalcon"
-#define PHP_PHALCON_VERSION     "5.24.1"
+#define PHP_PHALCON_VERSION     "5.24.2"
 #define PHP_PHALCON_EXTNAME     "phalcon"
 #define PHP_PHALCON_AUTHOR      "Phalcon Team and contributors"
 #define PHP_PHALCON_ZEPVERSION  "1.11.0-$Id$"

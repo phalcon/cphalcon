@@ -18,4 +18,4 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: phalcon/assets/.github/workflows/backers.yml@d0ee84a8931004e99d4bd34d292f083ce7e6e06f # master
+    uses: phalcon/assets/.github/workflows/backers.yml@341fd9339c0e546624b6febbdc1bbbcf41b720a3 # master
