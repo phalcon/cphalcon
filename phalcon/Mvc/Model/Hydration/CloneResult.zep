@@ -37,7 +37,8 @@ class CloneResult
      */
     public static function cloneResult(<ModelInterface> base, array data, int dirtyState = 0) -> <ModelInterface>
     {
-        var instance, key, privateProperties, reflectionProperty, value;
+        var instance, key, privateProperties, protectedProperties,
+            reflectionProperty, value;
 
         /**
          * Clone the base record
@@ -45,10 +46,12 @@ class CloneResult
         let instance = clone base;
 
         /**
-         * Declared private properties must be written via reflection during
-         * hydration - see Hydration\GetPrivateProperties
+         * Declared private and protected properties must be written via
+         * reflection during hydration - see Hydration\GetPrivateProperties
+         * and Hydration\GetProtectedProperties
          */
-        let privateProperties = GetPrivateProperties::getPrivateProperties(get_class(instance));
+        let privateProperties   = GetPrivateProperties::getPrivateProperties(get_class(instance)),
+            protectedProperties = GetProtectedProperties::getProtectedProperties(get_class(instance));
 
         /**
          * Mark the object as persistent
@@ -62,6 +65,9 @@ class CloneResult
 
             if unlikely isset privateProperties[key] {
                 let reflectionProperty = privateProperties[key];
+                reflectionProperty->setValue(instance, value);
+            } elseif isset protectedProperties[key] {
+                let reflectionProperty = protectedProperties[key];
                 reflectionProperty->setValue(instance, value);
             } else {
                 let instance->{key} = value;

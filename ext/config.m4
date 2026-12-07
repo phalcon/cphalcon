@@ -1142,6 +1142,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/mvc/model/hydration/cloneresult.zep.c
 	phalcon/mvc/model/hydration/cloneresultmaphydrate.zep.c
 	phalcon/mvc/model/hydration/getprivateproperties.zep.c
+	phalcon/mvc/model/hydration/getprotectedproperties.zep.c
 	phalcon/mvc/model/manager.zep.c
 	phalcon/mvc/model/metadata/apcu.zep.c
 	phalcon/mvc/model/metadata/exceptions/cannotobtaintablecolumns.zep.c

@@ -1137,6 +1137,7 @@
 #include "phalcon/mvc/model/hydration/cloneresult.zep.h"
 #include "phalcon/mvc/model/hydration/cloneresultmaphydrate.zep.h"
 #include "phalcon/mvc/model/hydration/getprivateproperties.zep.h"
+#include "phalcon/mvc/model/hydration/getprotectedproperties.zep.h"
 #include "phalcon/mvc/model/manager.zep.h"
 #include "phalcon/mvc/model/metadata/apcu.zep.h"
 #include "phalcon/mvc/model/metadata/exceptions/cannotobtaintablecolumns.zep.h"
