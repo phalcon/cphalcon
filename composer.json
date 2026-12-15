@@ -50,7 +50,7 @@
     "phalcon/code-quality": "^1.0",
     "phalcon/ide-stubs": "^5.13.0",
     "phalcon/quill": "^0.5.0",
-    "phalcon/talon": "^1.0.0",
+    "phalcon/talon": "^2.0.0",
     "phalcon/zephir": "^1.10.0",
     "phpbench/phpbench": "^1.4",
     "phpstan/phpstan": "^2.2",
