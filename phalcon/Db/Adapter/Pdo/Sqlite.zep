@@ -323,9 +323,10 @@ class Sqlite extends PdoAdapter
             } else {
                 /**
                  * Check if the column is default values
-                 * When field is empty default value is null
+                 * When field is empty default value is null. Do not use
+                 * empty(): it is true for the default "0".
                  */
-                if !empty(field[4]) && strcasecmp(field[4], "null") !== 0 {
+                if field[4] !== null && field[4] !== "" && strcasecmp(field[4], "null") !== 0 {
                     let definition["default"] = preg_replace(
                         "/(?:^')|(?:'$)/",
                         "",
