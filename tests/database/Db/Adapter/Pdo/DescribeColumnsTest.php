@@ -351,6 +351,45 @@ final class DescribeColumnsTest extends AbstractDatabaseTestCase
     }
 
     /**
+     * Tests Phalcon\Db\Adapter\Pdo :: describeColumns() - SQLite defaults
+     *
+     * @issue  https://github.com/phalcon/phalcon/issues/939
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-21
+     */
+    #[Group('sqlite')]
+    public function testDbAdapterPdoDescribeColumnsSqliteDefaults(): void
+    {
+        $db = new Sqlite(['dbname' => ':memory:']);
+        $db->execute(
+            "CREATE TABLE co_defaults (
+                field_id     INTEGER PRIMARY KEY,
+                field_zero   INTEGER NOT NULL DEFAULT 0,
+                field_quoted TEXT    NOT NULL DEFAULT '0',
+                field_one    INTEGER NOT NULL DEFAULT 1,
+                field_empty  TEXT    NOT NULL DEFAULT '',
+                field_null   INTEGER DEFAULT NULL,
+                field_none   INTEGER
+            )"
+        );
+
+        $columns  = $this->getColumnsByName($db, 'co_defaults');
+        $expected = [
+            'field_id'     => null,
+            'field_zero'   => '0',
+            'field_quoted' => '0',
+            'field_one'    => '1',
+            'field_empty'  => '',
+            'field_null'   => null,
+            'field_none'   => null,
+        ];
+
+        foreach ($expected as $name => $value) {
+            $this->assertSame($value, $columns[$name]->getDefault(), $name);
+        }
+    }
+
+    /**
      * Tests Phalcon\Db\Adapter\Pdo :: describeColumns() - SQLite float bind type
      *
      * @issue  https://github.com/phalcon/cphalcon/issues/17724
