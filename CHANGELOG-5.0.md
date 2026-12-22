@@ -15,6 +15,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 ### Fixed
 
 - `Phalcon\Db\Adapter\Pdo\Sqlite::describeColumns()` marking the columns of a composite primary key as auto-increment. [#940](https://github.com/phalcon/phalcon/issues/940) [[doc]](https://docs.phalcon.io/5.24/db-layer/)
+- `Phalcon\Support\Helper\Arr\Order::__invoke()` dropping items with an equal attribute value, or with floats that have the same integer part. [#17847](https://github.com/phalcon/cphalcon/issues/17847) [[doc]](https://docs.phalcon.io/5.24/support-helper/)
 - `Phalcon\Db\Adapter\Pdo\Sqlite::describeColumns()` dropping a column default of `0`. [#939](https://github.com/phalcon/phalcon/issues/939) [[doc]](https://docs.phalcon.io/5.24/db-layer/)
 - `Phalcon\Mvc\View\Engine\Volt\Compiler::compileFile()` writing partial compiled files when several processes compile at the same time. [#17839](https://github.com/phalcon/cphalcon/issues/17839) [[doc]](https://docs.phalcon.io/5.24/volt/)
 - `Phalcon\Mvc\Model::cloneResult()` failing for protected properties. [#17834](https://github.com/phalcon/cphalcon/issues/17834) [[doc]](https://docs.phalcon.io/5.24/db-models/)
@@ -24,6 +25,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 ### Upgrade Notes
 
+- `Phalcon\Support\Helper\Arr\Order::__invoke()` now returns all the items of the collection. Before, it kept only the last item for each attribute value. Code that used it to remove duplicates must now do that itself. [#17847](https://github.com/phalcon/cphalcon/issues/17847) [[doc]](https://docs.phalcon.io/5.24/support-helper/)
 
 ## [5.24.2](https://github.com/phalcon/cphalcon/releases/tag/v5.24.2) (2026-12-03)
 
