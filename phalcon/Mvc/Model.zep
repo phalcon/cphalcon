@@ -4986,7 +4986,7 @@ abstract class Model extends AbstractInjectionAware implements EntityInterface, 
         var automaticAttributes, attributeField, bindSkip, bindDataTypes,
             bindType, bindTypes, columnMap, dataType, dataTypes, defaultValues, field, fields,
             manager, nonPrimary, newSnapshot, rawValue, rawValues, success, primaryKeys, snapshot,
-            snapshotValue, uniqueKey, uniqueParams, value, values,
+            snapshotValue, uniqueKey, uniqueParams, updateColumn, value, values,
             updateValue;
         bool changed, useDynamicUpdate;
 
@@ -5018,23 +5018,13 @@ abstract class Model extends AbstractInjectionAware implements EntityInterface, 
 
         if likely useDynamicUpdate && typeof snapshot === "array" {
             for field in nonPrimary {
-                let changed = false;
-                if typeof columnMap === "array" {
-                    if unlikely !fetch attributeField, columnMap[field] {
-                        if unlikely !Settings::get("orm.ignore_unknown_columns") {
-                            throw new ColumnNotInTableMap(field, get_class(this));
-                        }
-                    }
-                } else {
-                    let attributeField = field;
-                }
-                if !array_key_exists(attributeField, automaticAttributes) {
-                    /**
-                     * Check a bind type for field to update
-                     */
-                    if unlikely !fetch bindType, bindDataTypes[field] {
-                        throw new BindTypeNotDefined(field, get_class(this));
-                    }
+                let updateColumn = this->getUpdateColumn(field, columnMap, automaticAttributes, bindDataTypes);
+
+                if updateColumn !== null {
+                    let attributeField = updateColumn[0],
+                        bindType       = updateColumn[1],
+                        changed        = false;
+
                     /**
                      * Get the field's value
                      * If a field isn't set there was no change
@@ -5138,26 +5128,11 @@ abstract class Model extends AbstractInjectionAware implements EntityInterface, 
              * in primary key attributes are ignored
              */
             for field in nonPrimary {
-                /**
-                 * Check if the model has a column map
-                 */
-                if typeof columnMap === "array" {
-                    if unlikely !fetch attributeField, columnMap[field] {
-                        if unlikely !Settings::get("orm.ignore_unknown_columns") {
-                            throw new ColumnNotInTableMap(field, get_class(this));
-                        }
-                    }
-                } else {
-                    let attributeField = field;
-                }
+                let updateColumn = this->getUpdateColumn(field, columnMap, automaticAttributes, bindDataTypes);
 
-                if !array_key_exists(attributeField, automaticAttributes) {
-                    /**
-                     * Check a bind type for field to update
-                     */
-                    if unlikely !fetch bindType, bindDataTypes[field] {
-                        throw new BindTypeNotDefined(field, get_class(this));
-                    }
+                if updateColumn !== null {
+                    let attributeField = updateColumn[0],
+                        bindType       = updateColumn[1];
 
                     /**
                      * Get the field's value
@@ -6707,5 +6682,40 @@ abstract class Model extends AbstractInjectionAware implements EntityInterface, 
 
         // If there is a message, it returns false otherwise true
         return !count(messages);
+    }
+
+    /**
+     * Returns the attribute name and the bind type of a column to update.
+     * Returns null when the column is an automatic attribute.
+     */
+    private function getUpdateColumn(string field, var columnMap, array automaticAttributes, array bindDataTypes) -> array | null
+    {
+        var attributeField, bindType;
+
+        /**
+         * Check if the model has a column map
+         */
+        if typeof columnMap === "array" {
+            if unlikely !fetch attributeField, columnMap[field] {
+                if unlikely !Settings::get("orm.ignore_unknown_columns") {
+                    throw new ColumnNotInTableMap(field, get_class(this));
+                }
+            }
+        } else {
+            let attributeField = field;
+        }
+
+        if array_key_exists(attributeField, automaticAttributes) {
+            return null;
+        }
+
+        /**
+         * Check a bind type for field to update
+         */
+        if unlikely !fetch bindType, bindDataTypes[field] {
+            throw new BindTypeNotDefined(field, get_class(this));
+        }
+
+        return [attributeField, bindType];
     }
 }
