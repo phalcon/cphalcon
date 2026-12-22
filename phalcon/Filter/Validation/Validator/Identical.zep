@@ -92,12 +92,12 @@ class Identical extends AbstractValidator
             let accepted = this->getOption("value");
         }
 
-        if accepted {
+        if accepted || is_numeric(accepted) {
             if typeof accepted == "array" {
                 let accepted = accepted[field];
             }
 
-            let valid = value == accepted;
+            let valid = value !== null && value == accepted;
         }
 
         if !valid {
