@@ -15,7 +15,9 @@ namespace Phalcon\Tests\Database\Mvc\Model\MetaData;
 
 use Phalcon\Mvc\Model\MetaData;
 use Phalcon\Tests\AbstractDatabaseTestCase;
+use Phalcon\Tests\Support\Migrations\OrdersProductsMigration;
 use Phalcon\Tests\Support\Models\Invoices;
+use Phalcon\Tests\Support\Models\OrdersProductsRelations;
 use Phalcon\Tests\Support\Traits\DiTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -96,5 +98,29 @@ final class GetIdentityFieldTest extends AbstractDatabaseTestCase
         $expected = 'inv_id';
         $actual   = $adapter->getIdentityField($model);
         $this->assertEquals($expected, $actual);
+    }
+
+    /**
+     * A composite primary key has no identity field. The pgsql schema has
+     * no `co_orders_x_products` table without a schema name.
+     *
+     * @issue  https://github.com/phalcon/phalcon/issues/940
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-22
+     */
+    #[Group('mysql')]
+    #[Group('sqlite')]
+    public function testMvcModelMetadataGetIdentityFieldCompositePrimaryKey(): void
+    {
+        new OrdersProductsMigration(self::getPdoConnection());
+
+        $model    = new OrdersProductsRelations();
+        $metadata = $model->getModelsMetaData();
+
+        $this->assertFalse($metadata->getIdentityField($model));
+        $this->assertSame(
+            ['oxp_ord_id', 'oxp_prd_id'],
+            $metadata->getPrimaryKeyAttributes($model)
+        );
     }
 }

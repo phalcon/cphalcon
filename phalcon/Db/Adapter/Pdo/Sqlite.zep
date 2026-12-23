@@ -93,6 +93,7 @@ class Sqlite extends PdoAdapter
     {
         var columns, columnType, fields, field, definition, oldColumn,
             sizePattern, matches, matchOne, matchTwo, columnName, hiddenFlag;
+        bool compositeKey;
 
         let oldColumn = null,
             sizePattern = "#\\(([0-9]+)(?:,\\s*([0-9]+))*\\)#";
@@ -106,6 +107,21 @@ class Sqlite extends PdoAdapter
             this->dialect->describeColumns(table, schema),
             Enum::FETCH_NUM
         );
+
+        /**
+         * field[5] is the position of the column in the primary key (1, 2,
+         * ...). A position above 1 means a composite primary key. SQLite
+         * does not generate the columns of a composite primary key.
+         */
+        let compositeKey = false;
+
+        for field in fields {
+            if field[5] > 1 {
+                let compositeKey = true;
+
+                break;
+            }
+        }
 
         for field in fields {
             /**
@@ -157,7 +173,7 @@ class Sqlite extends PdoAdapter
                     definition["isNumeric"] = true,
                     definition["bindType"] = Column::BIND_PARAM_INT;
 
-                if field[5] {
+                if !compositeKey && field[5] {
                     let definition["autoIncrement"] = true;
                 }
 
