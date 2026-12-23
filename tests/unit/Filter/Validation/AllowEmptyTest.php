@@ -14,11 +14,64 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Unit\Filter\Validation;
 
 use Phalcon\Filter\Validation;
+use Phalcon\Filter\Validation\AbstractCombinedFieldsValidator;
 use Phalcon\Filter\Validation\Validator\Alpha;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class AllowEmptyTest extends AbstractUnitTestCase
 {
+    /**
+     * @return array<string, array{array<int, string>, array<string, mixed>, mixed, int}>
+     */
+    public static function getExamplesCombinedFields(): array
+    {
+        return [
+            'first field empty' => [
+                ['a', 'b'],
+                ['a' => '', 'b' => 'x'],
+                true,
+                0,
+            ],
+            'second field empty' => [
+                ['a', 'b'],
+                ['a' => 'x', 'b' => ''],
+                true,
+                0,
+            ],
+            'all fields empty' => [
+                ['a', 'b'],
+                ['a' => '', 'b' => ''],
+                true,
+                0,
+            ],
+            'no field empty' => [
+                ['a', 'b'],
+                ['a' => 'x', 'b' => 'y'],
+                true,
+                1,
+            ],
+            'value list, one field null' => [
+                ['a', 'b'],
+                ['a' => 'x', 'b' => null],
+                [null],
+                0,
+            ],
+            'value list, one field empty string' => [
+                ['a', 'b'],
+                ['a' => 'x', 'b' => ''],
+                [null],
+                1,
+            ],
+            'no fields' => [
+                [],
+                ['a' => '', 'b' => ''],
+                true,
+                1,
+            ],
+        ];
+    }
+
     /**
      * Tests that allowEmpty as a value-list array (e.g. [null, '']) causes
      * the validator to skip validation when the submitted value is in the list,
@@ -45,6 +98,40 @@ final class AllowEmptyTest extends AbstractUnitTestCase
 
         // valid value → not in list → validator runs → passes
         $this->assertCount(0, $validation->validate(['name' => 'Acme']));
+    }
+
+    /**
+     * A combined fields validator with `allowEmpty` is skipped when one of
+     * its fields is empty. The order of the fields does not change the
+     * result.
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17832
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-23
+     */
+    #[DataProvider('getExamplesCombinedFields')]
+    public function testFilterValidationAllowEmptyCombinedFields(
+        array $fields,
+        array $data,
+        mixed $allowEmpty,
+        int $expected
+    ): void {
+        $validator = new class (['allowEmpty' => $allowEmpty]) extends AbstractCombinedFieldsValidator {
+            public int $calls = 0;
+
+            public function validate(Validation $validation, $field): bool
+            {
+                $this->calls++;
+
+                return true;
+            }
+        };
+
+        $validation = new Validation();
+        $validation->add($fields, $validator);
+        $validation->validate($data);
+
+        $this->assertSame($expected, $validator->calls);
     }
 
     /**
