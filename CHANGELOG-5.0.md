@@ -16,6 +16,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 ### Fixed
 
+- `Phalcon\Filter\Validation` checking `allowEmpty` only on the first field of a combined fields validator. [#17832](https://github.com/phalcon/cphalcon/issues/17832) [[doc]](https://docs.phalcon.io/5.24/filter-validation/)
 - `Phalcon\Cli\Dispatcher::callActionMethod()` failing for CLI options that the action cannot accept by name. [#17846](https://github.com/phalcon/cphalcon/issues/17846) [[doc]](https://docs.phalcon.io/5.24/application-cli/)
 - `Phalcon\Db\Adapter\Pdo\Sqlite::describeColumns()` marking the columns of a composite primary key as auto-increment. [#940](https://github.com/phalcon/phalcon/issues/940) [[doc]](https://docs.phalcon.io/5.24/db-layer/)
 - `Phalcon\Support\Helper\Arr\Order::__invoke()` dropping items with an equal attribute value, or with floats that have the same integer part. [#17847](https://github.com/phalcon/cphalcon/issues/17847) [[doc]](https://docs.phalcon.io/5.24/support-helper/)
@@ -28,6 +29,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 ### Upgrade Notes
 
+- A combined fields validator (for example `Uniqueness`) with `allowEmpty` is now skipped if any of its fields is empty. Before, only the first field decided. [#17832](https://github.com/phalcon/cphalcon/issues/17832) [[doc]](https://docs.phalcon.io/5.24/filter-validation/)
 - `Phalcon\Support\Helper\Arr\Order::__invoke()` now returns all the items of the collection. Before, it kept only the last item for each attribute value. Code that used it to remove duplicates must now do that itself. [#17847](https://github.com/phalcon/cphalcon/issues/17847) [[doc]](https://docs.phalcon.io/5.24/support-helper/)
 
 ## [5.24.2](https://github.com/phalcon/cphalcon/releases/tag/v5.24.2) (2026-12-03)
