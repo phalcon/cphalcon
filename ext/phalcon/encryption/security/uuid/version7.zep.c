@@ -163,7 +163,7 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version7, __construct)
 	ZVAL_STRING(&_17, "%08x-%04x-%04x-%04x-%s");
 	ZEPHIR_CALL_FUNCTION(&_18, "sprintf", NULL, 38, &_17, &timeHigh32, &timeLow16, &verRandA, &varRandB, &_13);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 745, &_18);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 747, &_18);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

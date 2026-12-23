@@ -189,7 +189,7 @@ PHP_METHOD(Phalcon_Http_Request_File, __construct)
 		return;
 	}
 	if (_0) {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 911, &name);
+		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 913, &name);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -202,7 +202,7 @@ PHP_METHOD(Phalcon_Http_Request_File, __construct)
 			ZVAL_LONG(&_3$$4, 4);
 			ZEPHIR_CALL_FUNCTION(&_4$$4, "pathinfo", NULL, 66, &name, &_3$$4);
 			zephir_check_call_status();
-			zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 912, &_4$$4);
+			zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 914, &_4$$4);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -213,7 +213,7 @@ PHP_METHOD(Phalcon_Http_Request_File, __construct)
 	ZVAL_STRING(&_6, "tmp_name");
 	ZEPHIR_CALL_METHOD_CACHED(&_5, this_ptr, "getArrVal", &_zephir_call_cache[0], &file, &_6);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 913, &_5);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 915, &_5);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -222,7 +222,7 @@ PHP_METHOD(Phalcon_Http_Request_File, __construct)
 	ZVAL_STRING(&_6, "size");
 	ZEPHIR_CALL_METHOD_CACHED(&_7, this_ptr, "getArrVal", &_zephir_call_cache[1], &file, &_6);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_3, 914, &_7);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_3, 916, &_7);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -231,7 +231,7 @@ PHP_METHOD(Phalcon_Http_Request_File, __construct)
 	ZVAL_STRING(&_6, "type");
 	ZEPHIR_CALL_METHOD_CACHED(&_8, this_ptr, "getArrVal", &_zephir_call_cache[2], &file, &_6);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_4, 915, &_8);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_4, 917, &_8);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -240,13 +240,13 @@ PHP_METHOD(Phalcon_Http_Request_File, __construct)
 	ZVAL_STRING(&_6, "error");
 	ZEPHIR_CALL_METHOD_CACHED(&_9, this_ptr, "getArrVal", &_zephir_call_cache[3], &file, &_6);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_5, 916, &_9);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_5, 918, &_9);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	if (!(ZEPHIR_IS_EMPTY(&key_zv))) {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_6, 917, &key_zv);
+		zephir_update_property_zval_cached(this_ptr, _zephir_prop_6, 919, &key_zv);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -318,7 +318,7 @@ PHP_METHOD(Phalcon_Http_Request_File, getRealType)
 		ZEPHIR_CALL_FUNCTION(&finfo, "finfo_open", NULL, 159, &_1$$3);
 		zephir_check_call_status();
 		if (!ZEPHIR_IS_FALSE_IDENTICAL(&finfo)) {
-			zephir_read_property_cached(&_2$$4, this_ptr, _zephir_prop_1, 913, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_2$$4, this_ptr, _zephir_prop_1, 915, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -326,7 +326,7 @@ PHP_METHOD(Phalcon_Http_Request_File, getRealType)
 			ZEPHIR_CALL_FUNCTION(&mime, "finfo_file", NULL, 160, &finfo, &_2$$4);
 			zephir_check_call_status();
 			if (!ZEPHIR_IS_FALSE_IDENTICAL(&mime)) {
-				zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 918, &mime);
+				zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 920, &mime);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -386,7 +386,7 @@ PHP_METHOD(Phalcon_Http_Request_File, isUploadedFile)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 
 	zephir_memory_observe(&name);
-	zephir_read_property_cached(&name, this_ptr, _zephir_prop_0, 913, PH_NOISY_CC);
+	zephir_read_property_cached(&name, this_ptr, _zephir_prop_0, 915, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -425,7 +425,7 @@ PHP_METHOD(Phalcon_Http_Request_File, moveTo)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 	zephir_memory_observe(&destination_zv);
 	ZVAL_STR_COPY(&destination_zv, destination);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 913, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 915, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

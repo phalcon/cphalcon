@@ -95,23 +95,23 @@ PHP_METHOD(Phalcon_ADR_Responder_Redirect, __construct)
 		external_param = ZEND_CALL_ARG(execute_data, 3);
 	}
 	ZVAL_STR(&url_zv, url);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 370, &url_zv);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 372, &url_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
 	ZVAL_UNDEF(&_0);
 	ZVAL_LONG(&_0, status);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 371, &_0);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 373, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
 	if (external) {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 372, &__$true);
+		zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 374, &__$true);
 		if (UNEXPECTED(EG(exception))) {
 			return;
 		}
 	} else {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 372, &__$false);
+		zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 374, &__$false);
 		if (UNEXPECTED(EG(exception))) {
 			return;
 		}

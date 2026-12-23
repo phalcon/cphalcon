@@ -12,6 +12,8 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 ### Added
 
+- `Phalcon\Storage\Adapter\Stream` options `dirChunkLength` and `dirDepth` to set the length of the folder names and the number of folder levels. [#17842](https://github.com/phalcon/cphalcon/issues/17842) [[doc]](https://docs.phalcon.io/5.24/storage/)
+
 ### Fixed
 
 - `Phalcon\Db\Adapter\Pdo\Sqlite::describeColumns()` marking the columns of a composite primary key as auto-increment. [#940](https://github.com/phalcon/phalcon/issues/940) [[doc]](https://docs.phalcon.io/5.24/db-layer/)

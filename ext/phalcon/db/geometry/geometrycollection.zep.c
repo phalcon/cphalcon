@@ -73,14 +73,14 @@ PHP_METHOD(Phalcon_Db_Geometry_GeometryCollection, __construct)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 	zephir_fetch_params(1, 1, 1, &geometries_param, &srid_param);
 	zephir_get_arrval(&geometries, geometries_param);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 638, &geometries);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 640, &geometries);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZVAL_UNDEF(&_0);
 	ZVAL_LONG(&_0, srid);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 639, &_0);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 641, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -129,7 +129,7 @@ PHP_METHOD(Phalcon_Db_Geometry_GeometryCollection, toWkt)
 
 	ZEPHIR_INIT_VAR(&parts);
 	array_init(&parts);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 638, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 640, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

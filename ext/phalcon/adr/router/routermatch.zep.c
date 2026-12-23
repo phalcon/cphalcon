@@ -142,22 +142,22 @@ PHP_METHOD(Phalcon_ADR_Router_RouterMatch, __construct)
 		zephir_memory_observe(&name_zv);
 	ZVAL_STR_COPY(&name_zv, name);
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 382, &action_zv);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 384, &action_zv);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 383, &attributes);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 385, &attributes);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 384, &middleware);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 386, &middleware);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_3, 385, &name_zv);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_3, 387, &name_zv);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

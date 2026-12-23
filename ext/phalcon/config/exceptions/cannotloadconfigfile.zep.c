@@ -61,7 +61,7 @@ PHP_METHOD(Phalcon_Config_Exceptions_CannotLoadConfigFile, __construct)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 	zephir_memory_observe(&fileName_zv);
 	ZVAL_STR_COPY(&fileName_zv, fileName);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 538, &fileName_zv);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 540, &fileName_zv);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

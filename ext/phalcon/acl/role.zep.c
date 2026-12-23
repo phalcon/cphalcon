@@ -83,12 +83,12 @@ PHP_METHOD(Phalcon_Acl_Role, __construct)
 		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_acl_exceptions_forbiddendelimiter_ce, "role", "phalcon/Acl/Role.zep", 31);
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 399, &name_zv);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 401, &name_zv);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 400, &description_zv);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 402, &description_zv);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

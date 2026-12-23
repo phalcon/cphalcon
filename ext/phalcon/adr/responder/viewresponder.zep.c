@@ -107,17 +107,17 @@ PHP_METHOD(Phalcon_ADR_Responder_ViewResponder, __construct)
 		zephir_memory_observe(&template_zv);
 	ZVAL_STR_COPY(&template_zv, template);
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 375, renderer);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 377, renderer);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 376, statusMapper);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 378, statusMapper);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 377, &template_zv);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 379, &template_zv);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -169,12 +169,12 @@ PHP_METHOD(Phalcon_ADR_Responder_ViewResponder, __invoke)
 	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 	zephir_fetch_params(1, 3, 0, &request, &response, &payload);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 375, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 377, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_1, 377, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_1, 379, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -183,7 +183,7 @@ PHP_METHOD(Phalcon_ADR_Responder_ViewResponder, __invoke)
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(&html, &_0, "render", &_zephir_call_cache[1], &_1, &_2);
 	zephir_check_call_status();
-	zephir_read_property_cached(&_4, this_ptr, _zephir_prop_2, 376, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_4, this_ptr, _zephir_prop_2, 378, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

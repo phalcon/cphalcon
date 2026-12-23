@@ -73,14 +73,14 @@ PHP_METHOD(Phalcon_Db_Geometry_Polygon, __construct)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 	zephir_fetch_params(1, 1, 1, &rings_param, &srid_param);
 	zephir_get_arrval(&rings, rings_param);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 651, &rings);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 653, &rings);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZVAL_UNDEF(&_0);
 	ZVAL_LONG(&_0, srid);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 652, &_0);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 654, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -162,7 +162,7 @@ PHP_METHOD(Phalcon_Db_Geometry_Polygon, ringsWkt)
 
 	ZEPHIR_INIT_VAR(&parts);
 	array_init(&parts);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 651, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 653, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

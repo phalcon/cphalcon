@@ -149,7 +149,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Url, validate)
 		RETURN_MM_BOOL(1);
 	}
 	zephir_memory_observe(&options);
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 784, PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 786, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

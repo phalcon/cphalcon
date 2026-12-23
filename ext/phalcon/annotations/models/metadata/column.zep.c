@@ -177,76 +177,76 @@ PHP_METHOD(Phalcon_Annotations_Models_MetaData_Column, __construct)
 		defaultValue = &defaultValue_sub;
 		defaultValue = &__$null;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 410, &column_zv);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 412, &column_zv);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 411, &type_zv);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 413, &type_zv);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZVAL_UNDEF(&_0);
 	ZVAL_LONG(&_0, length);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 412, &_0);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 414, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	if (nullable) {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_3, 413, &__$true);
+		zephir_update_property_zval_cached(this_ptr, _zephir_prop_3, 415, &__$true);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	} else {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_3, 413, &__$false);
+		zephir_update_property_zval_cached(this_ptr, _zephir_prop_3, 415, &__$false);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	}
 	if (skipOnInsert) {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_4, 414, &__$true);
+		zephir_update_property_zval_cached(this_ptr, _zephir_prop_4, 416, &__$true);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	} else {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_4, 414, &__$false);
+		zephir_update_property_zval_cached(this_ptr, _zephir_prop_4, 416, &__$false);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	}
 	if (skipOnUpdate) {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_5, 415, &__$true);
+		zephir_update_property_zval_cached(this_ptr, _zephir_prop_5, 417, &__$true);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	} else {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_5, 415, &__$false);
+		zephir_update_property_zval_cached(this_ptr, _zephir_prop_5, 417, &__$false);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	}
 	if (allowEmptyString) {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_6, 416, &__$true);
+		zephir_update_property_zval_cached(this_ptr, _zephir_prop_6, 418, &__$true);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	} else {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_6, 416, &__$false);
+		zephir_update_property_zval_cached(this_ptr, _zephir_prop_6, 418, &__$false);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_7, 417, defaultValue);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_7, 419, defaultValue);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

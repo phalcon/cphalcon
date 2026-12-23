@@ -133,7 +133,7 @@ PHP_METHOD(Phalcon_Annotations_Reflection, __construct)
 	} else {
 		zephir_get_arrval(&reflectionData, reflectionData_param);
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 419, &reflectionData);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 421, &reflectionData);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -170,14 +170,14 @@ PHP_METHOD(Phalcon_Annotations_Reflection, getClassAnnotations)
 	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 420, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 422, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	if (Z_TYPE_P(&_0) == IS_NULL) {
 		zephir_memory_observe(&reflectionClass);
-		zephir_read_property_cached(&_1$$3, this_ptr, _zephir_prop_1, 419, PH_READONLY);
+		zephir_read_property_cached(&_1$$3, this_ptr, _zephir_prop_1, 421, PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -194,7 +194,7 @@ PHP_METHOD(Phalcon_Annotations_Reflection, getClassAnnotations)
 			ZEPHIR_CALL_METHOD_CACHED(NULL, &_3$$4, "__construct", &_zephir_call_cache[0], &reflectionClass);
 			zephir_check_call_status();
 			zephir_constructor_finish(&_3$$4);
-			zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 420, &_3$$4);
+			zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 422, &_3$$4);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -238,7 +238,7 @@ PHP_METHOD(Phalcon_Annotations_Reflection, getConstantsAnnotations)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 
 	zephir_memory_observe(&reflectionConstants);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 419, PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 421, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -357,7 +357,7 @@ PHP_METHOD(Phalcon_Annotations_Reflection, getPropertiesAnnotations)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 
 	zephir_memory_observe(&reflectionProperties);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 419, PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 421, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -476,7 +476,7 @@ PHP_METHOD(Phalcon_Annotations_Reflection, getMethodsAnnotations)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 
 	zephir_memory_observe(&reflectionMethods);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 419, PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 421, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

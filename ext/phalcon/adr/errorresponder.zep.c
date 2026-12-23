@@ -130,24 +130,24 @@ PHP_METHOD(Phalcon_ADR_ErrorResponder, __construct)
 	} else {
 		zephir_get_arrval(&exceptionMap, exceptionMap_param);
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 353, chain);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 355, chain);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 354, logger);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 356, logger);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	if (debug) {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 355, &__$true);
+		zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 357, &__$true);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	} else {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 355, &__$false);
+		zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 357, &__$false);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -161,7 +161,7 @@ PHP_METHOD(Phalcon_ADR_ErrorResponder, __construct)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_3, 356, &_1);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_3, 358, &_1);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -214,7 +214,7 @@ PHP_METHOD(Phalcon_ADR_ErrorResponder, handle)
 	zephir_fetch_params(1, 3, 0, &request, &response, &exception);
 	ZEPHIR_CALL_METHOD_CACHED(&ref, this_ptr, "correlationId", &_zephir_call_cache[0], request);
 	zephir_check_call_status();
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 354, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 356, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -254,7 +254,7 @@ PHP_METHOD(Phalcon_ADR_ErrorResponder, handle)
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(&payload, &_8, "withResult", &_zephir_call_cache[9], &_9);
 	zephir_check_call_status();
-	zephir_read_property_cached(&_10, this_ptr, _zephir_prop_1, 353, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_10, this_ptr, _zephir_prop_1, 355, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -359,7 +359,7 @@ PHP_METHOD(Phalcon_ADR_ErrorResponder, details)
 	} else {
 		zephir_get_strval(&status, status_param);
 	}
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 355, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 357, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -474,7 +474,7 @@ PHP_METHOD(Phalcon_ADR_ErrorResponder, resolveStatus)
 	zephir_fetch_params(1, 1, 0, &exception);
 	ZEPHIR_INIT_VAR(&className);
 	zephir_get_class(&className, exception, 0);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 356, PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 358, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -485,7 +485,7 @@ PHP_METHOD(Phalcon_ADR_ErrorResponder, resolveStatus)
 		return;
 	}
 	if (_1) {
-		zephir_read_property_cached(&_2$$3, this_ptr, _zephir_prop_0, 356, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_2$$3, this_ptr, _zephir_prop_0, 358, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -520,7 +520,7 @@ PHP_METHOD(Phalcon_ADR_ErrorResponder, resolveStatus)
 	{
 		ZEPHIR_INIT_NVAR(&ancestor);
 		ZVAL_COPY(&ancestor, _11);
-		zephir_read_property_cached(&_12$$4, this_ptr, _zephir_prop_0, 356, PH_READONLY);
+		zephir_read_property_cached(&_12$$4, this_ptr, _zephir_prop_0, 358, PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -531,7 +531,7 @@ PHP_METHOD(Phalcon_ADR_ErrorResponder, resolveStatus)
 			return;
 		}
 		if (_13$$4) {
-			zephir_read_property_cached(&_14$$5, this_ptr, _zephir_prop_0, 356, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_14$$5, this_ptr, _zephir_prop_0, 358, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;

@@ -137,7 +137,7 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, getNode)
 	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 739, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 741, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -155,7 +155,7 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, getNode)
 		ZEPHIR_CALL_FUNCTION(&cached, "apcu_fetch", NULL, 87, &_3$$4);
 		zephir_check_call_status();
 		if (!ZEPHIR_IS_FALSE_IDENTICAL(&cached)) {
-			zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 739, &cached);
+			zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 741, &cached);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -388,7 +388,7 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, getNode)
 		ZEPHIR_CALL_METHOD_CACHED(&node, &_55$$20, "getNode", &_zephir_call_cache[11]);
 		zephir_check_call_status();
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 739, &node);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 741, &node);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -398,7 +398,7 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, getNode)
 	ZEPHIR_CALL_METHOD_CACHED(&_56, this_ptr, "phpFunctionExists", &_zephir_call_cache[12], &_2);
 	zephir_check_call_status();
 	if (zephir_is_true(&_56)) {
-		zephir_read_property_cached(&_57$$21, this_ptr, _zephir_prop_0, 739, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_57$$21, this_ptr, _zephir_prop_0, 741, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;

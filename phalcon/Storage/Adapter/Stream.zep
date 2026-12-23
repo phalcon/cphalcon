@@ -40,6 +40,8 @@ class Stream extends AbstractAdapter
     use DirSeparatorTrait;
     use FileTrait;
 
+    protected int dirChunkLength = 2;
+    protected int dirDepth = 0;
     protected string prefix = "ph-strm";
     protected string storageDir = "";
 
@@ -54,7 +56,7 @@ class Stream extends AbstractAdapter
         <SerializerFactory> factory,
         array options = []
     ) {
-        var storageDir;
+        var dirChunkLength, dirDepth, storageDir;
 
         /** @var string $storageDir */
         let storageDir = this->getArrVal(options, "storageDir", "");
@@ -64,10 +66,28 @@ class Stream extends AbstractAdapter
             );
         }
 
+        /** @var int $dirChunkLength */
+        let dirChunkLength = this->getArrVal(options, "dirChunkLength", 2, "int");
+        if dirChunkLength < 1 {
+            throw new InvalidConfiguration(
+                "The 'dirChunkLength' option must be greater than 0"
+            );
+        }
+
+        /** @var int $dirDepth */
+        let dirDepth = this->getArrVal(options, "dirDepth", 0, "int");
+        if dirDepth < 0 {
+            throw new InvalidConfiguration(
+                "The 'dirDepth' option must be 0 or greater"
+            );
+        }
+
         /**
          * Lets set some defaults and options here
          */
-        let this->storageDir = this->toDirSeparator(storageDir);
+        let this->dirChunkLength = dirChunkLength,
+            this->dirDepth       = dirDepth,
+            this->storageDir     = this->toDirSeparator(storageDir);
 
         parent::__construct(factory, options);
 
@@ -287,7 +307,12 @@ class Stream extends AbstractAdapter
         var dirFromFile, dirPrefix;
 
         let dirPrefix   = this->toDirSeparator(this->storageDir . this->prefix),
-            dirFromFile = this->toDirFromFile(this->getKeyWithoutPrefix(key), true);
+            dirFromFile = this->toDirFromFile(
+                this->getKeyWithoutPrefix(key),
+                true,
+                this->dirChunkLength,
+                this->dirDepth
+            );
 
         return this->toDirSeparator(dirPrefix . dirFromFile);
     }
