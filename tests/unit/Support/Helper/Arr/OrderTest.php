@@ -106,4 +106,90 @@ final class OrderTest extends AbstractUnitTestCase
         $actual = $object($collection, 'id');
         $this->assertEquals($expected, $actual);
     }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-22
+     */
+    public function testSupportHelperArrOrderEqualValues(): void
+    {
+        $object = new Order();
+        $paul   = ['name' => 'Paul', 'age' => 30];
+        $anna   = ['name' => 'Anna', 'age' => 25];
+        $john   = ['name' => 'John', 'age' => 30];
+
+        $expected = [$anna, $paul, $john];
+        $actual   = $object([$paul, $anna, $john], 'age');
+        $this->assertSame($expected, $actual);
+
+        $expected = [$paul, $john, $anna];
+        $actual   = $object([$paul, $anna, $john], 'age', $object::ORDER_DESC);
+        $this->assertSame($expected, $actual);
+
+        $paul = (object) $paul;
+        $anna = (object) $anna;
+        $john = (object) $john;
+
+        $expected = [$anna, $paul, $john];
+        $actual   = $object(['p' => $paul, 'a' => $anna, 'j' => $john], 'age');
+        $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-22
+     */
+    public function testSupportHelperArrOrderFlags(): void
+    {
+        $object = new Order();
+        $ten    = ['file' => 'img10'];
+        $two    = ['file' => 'img2'];
+
+        $expected = [$ten, $two];
+        $actual   = $object([$two, $ten], 'file');
+        $this->assertSame($expected, $actual);
+
+        $expected = [$two, $ten];
+        $actual   = $object([$ten, $two], 'file', $object::ORDER_ASC, SORT_NATURAL);
+        $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-22
+     */
+    public function testSupportHelperArrOrderFloatValues(): void
+    {
+        $object = new Order();
+        $first  = ['name' => 'first', 'price' => 1.9];
+        $second = ['name' => 'second', 'price' => 1.2];
+        $third  = ['name' => 'third', 'price' => 2.5];
+
+        $expected = [$second, $first, $third];
+        $actual   = $object([$first, $second, $third], 'price');
+        $this->assertSame($expected, $actual);
+
+        $expected = [$third, $first, $second];
+        $actual   = $object([$first, $second, $third], 'price', $object::ORDER_DESC);
+        $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-22
+     */
+    public function testSupportHelperArrOrderNullValues(): void
+    {
+        $object = new Order();
+        $zero   = ['score' => 0];
+        $minus  = ['score' => -5];
+        $null   = ['score' => null];
+
+        $expected = [$null, $minus, $zero];
+        $actual   = $object([$zero, $minus, $null], 'score');
+        $this->assertSame($expected, $actual);
+
+        $actual = $object([$null, $zero, $minus], 'score');
+        $this->assertSame($expected, $actual);
+    }
 }

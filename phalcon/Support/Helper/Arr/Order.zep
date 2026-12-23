@@ -13,7 +13,8 @@ namespace Phalcon\Support\Helper\Arr;
 /**
  * Sorts a collection of arrays or objects by an attribute of the object. It
  * supports ascending/descending sorts but also flags that are identical to
- * the ones used by `ksort` and `krsort`
+ * the ones used by `asort` and `arsort`. Items with an equal attribute stay in
+ * the order of the collection. A null attribute is sorted as an empty string
  */
 class Order
 {
@@ -37,64 +38,74 @@ class Order
         int order = self::ORDER_ASC,
         int flags = 0
     ) -> array {
-        var item, sorted;
+        var index, item;
+        array sorted, values;
 
-        let sorted = [];
-        for item in collection {
-            let sorted = this->checkObject(sorted, attribute, item),
-                sorted = this->checkNonObject(sorted, attribute, item);
+        let values = [];
+        for index, item in collection {
+            let values = this->checkObject(values, attribute, item, index),
+                values = this->checkNonObject(values, attribute, item, index);
         }
 
         if self::ORDER_ASC === order {
-            ksort(sorted, flags);
+            asort(values, flags);
         } else {
-            krsort(sorted, flags);
+            arsort(values, flags);
         }
 
-        return array_values(sorted);
+        let sorted = [];
+        for index in array_keys(values) {
+            let sorted[] = collection[index];
+        }
+
+        return sorted;
     }
 
     /**
-     * @param array<array-key, mixed> $sorted
+     * @param array<array-key, mixed> $values
      * @param string                  $attribute
      * @param mixed                   $item
+     * @param int|string              $index
      *
      * @return array<array-key, mixed>
      */
     private function checkNonObject(
-        array sorted,
+        array values,
         string attribute,
-        var item
+        var item,
+        var index
     ) -> array {
-        var key;
+        var value;
 
         if typeof item !== "object" {
-            let key         = item[attribute],
-                sorted[key] = item;
+            let value         = item[attribute],
+                values[index] = null === value ? "" : value;
         }
 
-        return sorted;
+        return values;
     }
 
     /**
-     * @param array<array-key, mixed> $sorted
+     * @param array<array-key, mixed> $values
      * @param string                  $attribute
      * @param mixed                   $item
+     * @param int|string              $index
      *
      * @return array<array-key, mixed>
      */
     private function checkObject(
-        array sorted,
+        array values,
         string attribute,
-        var item
+        var item,
+        var index
     ) -> array {
-        var key;
-        
+        var value;
+
         if typeof item === "object" {
-            let key         = item->{attribute},
-                sorted[key] = item;
+            let value         = item->{attribute},
+                values[index] = null === value ? "" : value;
         }
 
-        return sorted;
+        return values;
     }
 }
