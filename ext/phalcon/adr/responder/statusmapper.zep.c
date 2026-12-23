@@ -114,7 +114,7 @@ PHP_METHOD(Phalcon_ADR_Responder_StatusMapper, __construct)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 373, &_1);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 375, &_1);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -152,7 +152,7 @@ PHP_METHOD(Phalcon_ADR_Responder_StatusMapper, toHttpCode)
 	zephir_memory_observe(&status_zv);
 	ZVAL_STR_COPY(&status_zv, status);
 	ZEPHIR_INIT_VAR(&_0);
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 373, PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 375, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -163,7 +163,7 @@ PHP_METHOD(Phalcon_ADR_Responder_StatusMapper, toHttpCode)
 		return;
 	}
 	if (_2) {
-		zephir_read_property_cached(&_3, this_ptr, _zephir_prop_0, 373, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_3, this_ptr, _zephir_prop_0, 375, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;

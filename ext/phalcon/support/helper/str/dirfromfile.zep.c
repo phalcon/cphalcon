@@ -64,6 +64,8 @@ PHP_METHOD(Phalcon_Support_Helper_Str_DirFromFile, __invoke)
 /**
  * @param string $file
  * @param bool   $filesystemSafe
+ * @param int    $length         Number of characters in each folder name
+ * @param int    $depth          Maximum number of folder levels (0 = no limit)
  *
  * @return string
  */
@@ -71,32 +73,43 @@ PHP_METHOD(Phalcon_Support_Helper_Str_DirFromFile, toDirFromFile)
 {
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_2 = NULL;
-	zend_long ZEPHIR_LAST_CALL_STATUS;
+	zend_long length = 2, depth = 0, ZEPHIR_LAST_CALL_STATUS;
 	zend_bool filesystemSafe = 0, _3;
-	zval file_zv, *filesystemSafe_param = NULL, name, start, _0, _1, _9, _10, _4$$3, _5$$3, _6$$3, _7$$4, _8$$4;
+	zval file_zv, *filesystemSafe_param = NULL, *length_param = NULL, *depth_param = NULL, name, parts, start, _0, _1, _12, _4$$3, _5$$3, _6$$3, _7$$4, _8$$4, _9$$5, _10$$5, _11$$5;
 	zend_string *file = NULL;
 
 	ZVAL_UNDEF(&file_zv);
 	ZVAL_UNDEF(&name);
+	ZVAL_UNDEF(&parts);
 	ZVAL_UNDEF(&start);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
-	ZVAL_UNDEF(&_9);
-	ZVAL_UNDEF(&_10);
+	ZVAL_UNDEF(&_12);
 	ZVAL_UNDEF(&_4$$3);
 	ZVAL_UNDEF(&_5$$3);
 	ZVAL_UNDEF(&_6$$3);
 	ZVAL_UNDEF(&_7$$4);
 	ZVAL_UNDEF(&_8$$4);
-	ZEND_PARSE_PARAMETERS_START(1, 2)
+	ZVAL_UNDEF(&_9$$5);
+	ZVAL_UNDEF(&_10$$5);
+	ZVAL_UNDEF(&_11$$5);
+	ZEND_PARSE_PARAMETERS_START(1, 4)
 		Z_PARAM_STR(file)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_BOOL(filesystemSafe)
+		Z_PARAM_LONG(length)
+		Z_PARAM_LONG(depth)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		filesystemSafe_param = ZEND_CALL_ARG(execute_data, 2);
+	}
+	if (ZEND_NUM_ARGS() > 2) {
+		length_param = ZEND_CALL_ARG(execute_data, 3);
+	}
+	if (ZEND_NUM_ARGS() > 3) {
+		depth_param = ZEND_CALL_ARG(execute_data, 4);
 	}
 	zephir_memory_observe(&file_zv);
 	ZVAL_STR_COPY(&file_zv, file);
@@ -126,12 +139,19 @@ PHP_METHOD(Phalcon_Support_Helper_Str_DirFromFile, toDirFromFile)
 		ZEPHIR_CALL_FUNCTION(&start, "mb_substr", &_2, 96, &name, &_7$$4, &_8$$4);
 		zephir_check_call_status();
 	}
-	ZEPHIR_INIT_VAR(&_9);
-	ZVAL_LONG(&_0, 2);
-	ZEPHIR_CALL_FUNCTION(&_10, "mb_str_split", NULL, 97, &start, &_0);
+	ZVAL_LONG(&_0, length);
+	ZEPHIR_CALL_FUNCTION(&parts, "mb_str_split", NULL, 97, &start, &_0);
 	zephir_check_call_status();
-	zephir_fast_join_str(&_9, SL("/"), &_10);
-	ZEPHIR_CONCAT_VS(return_value, &_9, "/");
+	if (depth > 0) {
+		ZVAL_LONG(&_9$$5, 0);
+		ZVAL_LONG(&_10$$5, depth);
+		ZEPHIR_CALL_FUNCTION(&_11$$5, "array_slice", NULL, 83, &parts, &_9$$5, &_10$$5);
+		zephir_check_call_status();
+		ZEPHIR_CPY_WRT(&parts, &_11$$5);
+	}
+	ZEPHIR_INIT_VAR(&_12);
+	zephir_fast_join_str(&_12, SL("/"), &parts);
+	ZEPHIR_CONCAT_VS(return_value, &_12, "/");
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

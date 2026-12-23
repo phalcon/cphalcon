@@ -186,7 +186,7 @@ PHP_METHOD(Phalcon_Auth_Guard_UserRemember, __construct)
 		ZEPHIR_INIT_NVAR(&_6);
 		ZVAL_NULL(&_6);
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 477, &_6);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 479, &_6);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -214,7 +214,7 @@ PHP_METHOD(Phalcon_Auth_Guard_UserRemember, __construct)
 		ZEPHIR_INIT_NVAR(&_8);
 		ZVAL_STRING(&_8, "");
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 478, &_8);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 480, &_8);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -242,7 +242,7 @@ PHP_METHOD(Phalcon_Auth_Guard_UserRemember, __construct)
 		ZEPHIR_INIT_NVAR(&_12);
 		ZVAL_STRING(&_12, "");
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 479, &_12);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 481, &_12);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

@@ -242,7 +242,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, validate)
 	ZEPHIR_INIT_VAR(&_0);
 	object_init_ex(&_0, phalcon_filter_validation_validator_file_ce);
 	zephir_constructor_start(&_0);
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 782, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 784, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

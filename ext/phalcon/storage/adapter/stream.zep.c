@@ -53,6 +53,18 @@ ZEPHIR_INIT_CLASS(Phalcon_Storage_Adapter_Stream)
 
 	{
 		zval _zc0;
+		ZVAL_LONG(&_zc0, 2);
+		zephir_declare_typed_property(phalcon_storage_adapter_stream_ce, SL("dirChunkLength"), &_zc0, ZEND_ACC_PROTECTED, MAY_BE_LONG, NULL, 0);
+	}
+
+	{
+		zval _zc0;
+		ZVAL_LONG(&_zc0, 0);
+		zephir_declare_typed_property(phalcon_storage_adapter_stream_ce, SL("dirDepth"), &_zc0, ZEND_ACC_PROTECTED, MAY_BE_LONG, NULL, 0);
+	}
+
+	{
+		zval _zc0;
 		ZVAL_STRINGL(&_zc0, "ph-strm", sizeof("ph-strm") - 1);
 		zephir_declare_typed_property(phalcon_storage_adapter_stream_ce, SL("prefix"), &_zc0, ZEND_ACC_PROTECTED, MAY_BE_STRING, NULL, 0);
 	}
@@ -78,19 +90,30 @@ PHP_METHOD(Phalcon_Storage_Adapter_Stream, __construct)
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval options;
-	zval *factory, factory_sub, *options_param = NULL, storageDir, _0, _1, _2;
+	zval *factory, factory_sub, *options_param = NULL, dirChunkLength, dirDepth, storageDir, _0, _1, _2, _3;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&factory_sub);
+	ZVAL_UNDEF(&dirChunkLength);
+	ZVAL_UNDEF(&dirDepth);
 	ZVAL_UNDEF(&storageDir);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_2);
+	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&options);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[4];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[6];
 	static zend_string *_zephir_prop_0 = NULL;
+	static zend_string *_zephir_prop_1 = NULL;
+	static zend_string *_zephir_prop_2 = NULL;
 	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("storageDir", 10, 1);
+		_zephir_prop_0 = zend_string_init("dirChunkLength", 14, 1);
+	}
+	if (UNEXPECTED(!_zephir_prop_1)) {
+		_zephir_prop_1 = zend_string_init("dirDepth", 8, 1);
+	}
+	if (UNEXPECTED(!_zephir_prop_2)) {
+		_zephir_prop_2 = zend_string_init("storageDir", 10, 1);
 	}
 
 	ZEND_PARSE_PARAMETERS_START(1, 2)
@@ -114,19 +137,51 @@ PHP_METHOD(Phalcon_Storage_Adapter_Stream, __construct)
 	ZEPHIR_CALL_METHOD_CACHED(&storageDir, this_ptr, "getArrVal", &_zephir_call_cache[0], &options, &_0, &_1);
 	zephir_check_call_status();
 	if (ZEPHIR_IS_EMPTY(&storageDir)) {
-		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_storage_exceptions_invalidconfiguration_ce, "The 'storageDir' must be specified in the options", "phalcon/Storage/Adapter/Stream.zep", 64);
+		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_storage_exceptions_invalidconfiguration_ce, "The 'storageDir' must be specified in the options", "phalcon/Storage/Adapter/Stream.zep", 66);
 		return;
 	}
-	ZEPHIR_CALL_METHOD_CACHED(&_2, this_ptr, "toDirSeparator", &_zephir_call_cache[1], &storageDir);
+	ZEPHIR_INIT_NVAR(&_0);
+	ZVAL_STRING(&_0, "dirChunkLength");
+	ZVAL_LONG(&_2, 2);
+	ZEPHIR_INIT_NVAR(&_1);
+	ZVAL_STRING(&_1, "int");
+	ZEPHIR_CALL_METHOD_CACHED(&dirChunkLength, this_ptr, "getArrVal", &_zephir_call_cache[1], &options, &_0, &_2, &_1);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 334, &_2);
+	if (ZEPHIR_LT_LONG(&dirChunkLength, 1)) {
+		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_storage_exceptions_invalidconfiguration_ce, "The 'dirChunkLength' option must be greater than 0", "phalcon/Storage/Adapter/Stream.zep", 74);
+		return;
+	}
+	ZEPHIR_INIT_NVAR(&_0);
+	ZVAL_STRING(&_0, "dirDepth");
+	ZVAL_LONG(&_2, 0);
+	ZEPHIR_INIT_NVAR(&_1);
+	ZVAL_STRING(&_1, "int");
+	ZEPHIR_CALL_METHOD_CACHED(&dirDepth, this_ptr, "getArrVal", &_zephir_call_cache[2], &options, &_0, &_2, &_1);
+	zephir_check_call_status();
+	if (ZEPHIR_LT_LONG(&dirDepth, 0)) {
+		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_storage_exceptions_invalidconfiguration_ce, "The 'dirDepth' option must be 0 or greater", "phalcon/Storage/Adapter/Stream.zep", 82);
+		return;
+	}
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 334, &dirChunkLength);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_storage_adapter_stream_ce, getThis(), "__construct", &_zephir_call_cache[2], factory, &options);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 335, &dirDepth);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	ZEPHIR_CALL_METHOD_CACHED(&_3, this_ptr, "toDirSeparator", &_zephir_call_cache[3], &storageDir);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "initSerializer", &_zephir_call_cache[3]);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 336, &_3);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_storage_adapter_stream_ce, getThis(), "__construct", &_zephir_call_cache[4], factory, &options);
+	zephir_check_call_status();
+	ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "initSerializer", &_zephir_call_cache[5]);
 	zephir_check_call_status();
 	ZEPHIR_MM_RESTORE();
 }
@@ -175,7 +230,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Stream, clear)
 	} else {
 		_1 = &iterator;
 	}
-	zephir_is_iterable(_1, 0, "phalcon/Storage/Adapter/Stream.zep", 101);
+	zephir_is_iterable(_1, 0, "phalcon/Storage/Adapter/Stream.zep", 121);
 	if (Z_TYPE_P(_1) == IS_ARRAY) {
 		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_1), _3)
 		{
@@ -301,7 +356,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Stream, getKeys)
 	} else {
 		_1 = &iterator;
 	}
-	zephir_is_iterable(_1, 0, "phalcon/Storage/Adapter/Stream.zep", 130);
+	zephir_is_iterable(_1, 0, "phalcon/Storage/Adapter/Stream.zep", 150);
 	if (Z_TYPE_P(_1) == IS_ARRAY) {
 		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_1), _3)
 		{
@@ -310,7 +365,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Stream, getKeys)
 			ZEPHIR_CALL_METHOD_CACHED(&_4$$4, &file, "isFile", &_zephir_call_cache[3]);
 			zephir_check_call_status();
 			if (ZEPHIR_IS_TRUE_IDENTICAL(&_4$$4)) {
-				zephir_read_property_cached(&_5$$5, this_ptr, _zephir_prop_0, 335, PH_NOISY_CC | PH_READONLY);
+				zephir_read_property_cached(&_5$$5, this_ptr, _zephir_prop_0, 337, PH_NOISY_CC | PH_READONLY);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -323,7 +378,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Stream, getKeys)
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				zephir_array_append(&files, &_7$$5, PH_SEPARATE, "phalcon/Storage/Adapter/Stream.zep", 126);
+				zephir_array_append(&files, &_7$$5, PH_SEPARATE, "phalcon/Storage/Adapter/Stream.zep", 146);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -351,7 +406,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Stream, getKeys)
 				ZEPHIR_CALL_METHOD_CACHED(&_10$$6, &file, "isFile", &_zephir_call_cache[9]);
 				zephir_check_call_status();
 				if (ZEPHIR_IS_TRUE_IDENTICAL(&_10$$6)) {
-					zephir_read_property_cached(&_11$$7, this_ptr, _zephir_prop_0, 335, PH_NOISY_CC | PH_READONLY);
+					zephir_read_property_cached(&_11$$7, this_ptr, _zephir_prop_0, 337, PH_NOISY_CC | PH_READONLY);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -364,7 +419,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Stream, getKeys)
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					zephir_array_append(&files, &_13$$7, PH_SEPARATE, "phalcon/Storage/Adapter/Stream.zep", 126);
+					zephir_array_append(&files, &_13$$7, PH_SEPARATE, "phalcon/Storage/Adapter/Stream.zep", 146);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -730,7 +785,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Stream, getDir)
 {
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval key_zv, dirFromFile, dirPrefix, _0, _1, _2, _3, _4, _5;
+	zval key_zv, dirFromFile, dirPrefix, _0, _1, _2, _3, _4, _5, _6, _7;
 	zend_string *key = NULL;
 	zval *this_ptr = getThis();
 
@@ -743,14 +798,24 @@ PHP_METHOD(Phalcon_Storage_Adapter_Stream, getDir)
 	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&_4);
 	ZVAL_UNDEF(&_5);
+	ZVAL_UNDEF(&_6);
+	ZVAL_UNDEF(&_7);
 	ZEND_TLS zephir_method_cache _zephir_call_cache[4];
 	static zend_string *_zephir_prop_0 = NULL;
 	static zend_string *_zephir_prop_1 = NULL;
+	static zend_string *_zephir_prop_2 = NULL;
+	static zend_string *_zephir_prop_3 = NULL;
 	if (UNEXPECTED(!_zephir_prop_0)) {
 		_zephir_prop_0 = zend_string_init("storageDir", 10, 1);
 	}
 	if (UNEXPECTED(!_zephir_prop_1)) {
 		_zephir_prop_1 = zend_string_init("prefix", 6, 1);
+	}
+	if (UNEXPECTED(!_zephir_prop_2)) {
+		_zephir_prop_2 = zend_string_init("dirChunkLength", 14, 1);
+	}
+	if (UNEXPECTED(!_zephir_prop_3)) {
+		_zephir_prop_3 = zend_string_init("dirDepth", 8, 1);
 	}
 
 	ZEND_PARSE_PARAMETERS_START(0, 1)
@@ -767,12 +832,12 @@ PHP_METHOD(Phalcon_Storage_Adapter_Stream, getDir)
 		zephir_memory_observe(&key_zv);
 	ZVAL_STR_COPY(&key_zv, key);
 	}
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 334, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 336, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_1, 335, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_1, 337, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -787,16 +852,26 @@ PHP_METHOD(Phalcon_Storage_Adapter_Stream, getDir)
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(&_3, this_ptr, "getKeyWithoutPrefix", &_zephir_call_cache[1], &key_zv);
 	zephir_check_call_status();
-	ZVAL_BOOL(&_4, 1);
-	ZEPHIR_CALL_METHOD_CACHED(&dirFromFile, this_ptr, "toDirFromFile", &_zephir_call_cache[2], &_3, &_4);
-	zephir_check_call_status();
-	ZEPHIR_INIT_VAR(&_5);
-	ZEPHIR_CONCAT_VV(&_5, &dirPrefix, &dirFromFile);
+	zephir_read_property_cached(&_4, this_ptr, _zephir_prop_2, 334, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "toDirSeparator", &_zephir_call_cache[3], &_5);
+	zephir_read_property_cached(&_5, this_ptr, _zephir_prop_3, 335, PH_NOISY_CC | PH_READONLY);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	ZVAL_BOOL(&_6, 1);
+	ZEPHIR_CALL_METHOD_CACHED(&dirFromFile, this_ptr, "toDirFromFile", &_zephir_call_cache[2], &_3, &_6, &_4, &_5);
+	zephir_check_call_status();
+	ZEPHIR_INIT_VAR(&_7);
+	ZEPHIR_CONCAT_VV(&_7, &dirPrefix, &dirFromFile);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "toDirSeparator", &_zephir_call_cache[3], &_7);
 	zephir_check_call_status();
 	RETURN_MM();
 }
@@ -847,13 +922,13 @@ PHP_METHOD(Phalcon_Storage_Adapter_Stream, getFilepath)
 	ZVAL_STRING(&_1, "_");
 	ZEPHIR_INIT_VAR(&name);
 	zephir_fast_str_replace(&name, &_0, &_1, &plain);
-	_2 = zephir_memnstr_str(&plain, SL("/"), "phalcon/Storage/Adapter/Stream.zep", 315);
+	_2 = zephir_memnstr_str(&plain, SL("/"), "phalcon/Storage/Adapter/Stream.zep", 340);
 	if (!(_2)) {
-		_2 = zephir_memnstr_str(&plain, SL("\\"), "phalcon/Storage/Adapter/Stream.zep", 315);
+		_2 = zephir_memnstr_str(&plain, SL("\\"), "phalcon/Storage/Adapter/Stream.zep", 340);
 	}
 	_3 = _2;
 	if (!(_3)) {
-		_3 = zephir_memnstr_str(&plain, SL(":"), "phalcon/Storage/Adapter/Stream.zep", 315);
+		_3 = zephir_memnstr_str(&plain, SL(":"), "phalcon/Storage/Adapter/Stream.zep", 340);
 	}
 	if (_3) {
 		ZEPHIR_CALL_FUNCTION(&_4$$3, "sha1", NULL, 90, &plain);
@@ -1135,6 +1210,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Stream, storePayload)
 /**
  * @param string $file
  * @param bool   $filesystemSafe
+ * @param int    $length         Number of characters in each folder name
+ * @param int    $depth          Maximum number of folder levels (0 = no limit)
  *
  * @return string
  */
@@ -1142,32 +1219,43 @@ PHP_METHOD(Phalcon_Storage_Adapter_Stream, toDirFromFile)
 {
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_2 = NULL;
-	zend_long ZEPHIR_LAST_CALL_STATUS;
+	zend_long length = 2, depth = 0, ZEPHIR_LAST_CALL_STATUS;
 	zend_bool filesystemSafe = 0, _3;
-	zval file_zv, *filesystemSafe_param = NULL, name, start, _0, _1, _9, _10, _4$$3, _5$$3, _6$$3, _7$$4, _8$$4;
+	zval file_zv, *filesystemSafe_param = NULL, *length_param = NULL, *depth_param = NULL, name, parts, start, _0, _1, _12, _4$$3, _5$$3, _6$$3, _7$$4, _8$$4, _9$$5, _10$$5, _11$$5;
 	zend_string *file = NULL;
 
 	ZVAL_UNDEF(&file_zv);
 	ZVAL_UNDEF(&name);
+	ZVAL_UNDEF(&parts);
 	ZVAL_UNDEF(&start);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
-	ZVAL_UNDEF(&_9);
-	ZVAL_UNDEF(&_10);
+	ZVAL_UNDEF(&_12);
 	ZVAL_UNDEF(&_4$$3);
 	ZVAL_UNDEF(&_5$$3);
 	ZVAL_UNDEF(&_6$$3);
 	ZVAL_UNDEF(&_7$$4);
 	ZVAL_UNDEF(&_8$$4);
-	ZEND_PARSE_PARAMETERS_START(1, 2)
+	ZVAL_UNDEF(&_9$$5);
+	ZVAL_UNDEF(&_10$$5);
+	ZVAL_UNDEF(&_11$$5);
+	ZEND_PARSE_PARAMETERS_START(1, 4)
 		Z_PARAM_STR(file)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_BOOL(filesystemSafe)
+		Z_PARAM_LONG(length)
+		Z_PARAM_LONG(depth)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		filesystemSafe_param = ZEND_CALL_ARG(execute_data, 2);
+	}
+	if (ZEND_NUM_ARGS() > 2) {
+		length_param = ZEND_CALL_ARG(execute_data, 3);
+	}
+	if (ZEND_NUM_ARGS() > 3) {
+		depth_param = ZEND_CALL_ARG(execute_data, 4);
 	}
 	zephir_memory_observe(&file_zv);
 	ZVAL_STR_COPY(&file_zv, file);
@@ -1197,12 +1285,19 @@ PHP_METHOD(Phalcon_Storage_Adapter_Stream, toDirFromFile)
 		ZEPHIR_CALL_FUNCTION(&start, "mb_substr", &_2, 96, &name, &_7$$4, &_8$$4);
 		zephir_check_call_status();
 	}
-	ZEPHIR_INIT_VAR(&_9);
-	ZVAL_LONG(&_0, 2);
-	ZEPHIR_CALL_FUNCTION(&_10, "mb_str_split", NULL, 97, &start, &_0);
+	ZVAL_LONG(&_0, length);
+	ZEPHIR_CALL_FUNCTION(&parts, "mb_str_split", NULL, 97, &start, &_0);
 	zephir_check_call_status();
-	zephir_fast_join_str(&_9, SL("/"), &_10);
-	ZEPHIR_CONCAT_VS(return_value, &_9, "/");
+	if (depth > 0) {
+		ZVAL_LONG(&_9$$5, 0);
+		ZVAL_LONG(&_10$$5, depth);
+		ZEPHIR_CALL_FUNCTION(&_11$$5, "array_slice", NULL, 83, &parts, &_9$$5, &_10$$5);
+		zephir_check_call_status();
+		ZEPHIR_CPY_WRT(&parts, &_11$$5);
+	}
+	ZEPHIR_INIT_VAR(&_12);
+	zephir_fast_join_str(&_12, SL("/"), &parts);
+	ZEPHIR_CONCAT_VS(return_value, &_12, "/");
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

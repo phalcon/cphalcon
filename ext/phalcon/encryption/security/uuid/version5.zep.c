@@ -173,7 +173,7 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version5, __construct)
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(&_22, this_ptr, "format", &_zephir_call_cache[1], &_23);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 743, &_22);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 745, &_22);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

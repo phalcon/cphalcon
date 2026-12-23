@@ -84,13 +84,13 @@ PHP_METHOD(Phalcon_Html_Helper_Button, __construct)
 	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_html_helper_button_ce, getThis(), "__construct", &_zephir_call_cache[0], escaper, doctype);
 	zephir_check_call_status();
 	if (forceRaw) {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 848, &__$true);
+		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 850, &__$true);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	} else {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 848, &__$false);
+		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 850, &__$false);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -150,7 +150,7 @@ PHP_METHOD(Phalcon_Html_Helper_Button, __invoke)
 	_0 = raw;
 	if (!(_0)) {
 		zephir_memory_observe(&_1);
-		zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 848, PH_NOISY_CC);
+		zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 850, PH_NOISY_CC);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
