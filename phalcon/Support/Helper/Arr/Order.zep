@@ -65,7 +65,7 @@ class Order
      * @param array<array-key, mixed> $values
      * @param string                  $attribute
      * @param mixed                   $item
-     * @param array-key               $index
+     * @param int|string              $index
      *
      * @return array<array-key, mixed>
      */
@@ -89,7 +89,7 @@ class Order
      * @param array<array-key, mixed> $values
      * @param string                  $attribute
      * @param mixed                   $item
-     * @param array-key               $index
+     * @param int|string              $index
      *
      * @return array<array-key, mixed>
      */
