@@ -31,12 +31,19 @@ final class IncrementTest extends AbstractUnitTestCase
             ["file_", "file_1", "_"],
             ["file ", "file _1", "_"],
             ["file", "file-1", "-"],
+            ["my_file", "my_file_1", "_"],
+            ["my_file_1", "my_file_2", "_"],
+            ["my_file_", "my_file_1", "_"],
+            ["file_1_9", "file_1_10", "_"],
+            ["file_1_copy", "file_1_copy_1", "_"],
+            ["my--file--1", "my--file--2", "--"],
         ];
     }
 
     /**
      * @author       Phalcon Team <team@phalcon.io>
      * @since        2020-09-09
+     * @issue        https://github.com/phalcon/cphalcon/issues/17855
      */
     #[DataProvider('strProvider')]
     #[DataProvider('strProvider')]

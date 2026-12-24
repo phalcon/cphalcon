@@ -16,6 +16,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 ### Fixed
 
+- `Phalcon\Support\Helper\Str\Increment::__invoke()` and `Phalcon\Support\Helper\Str\Decrement::__invoke()` losing part of the text when it contains the separator. [#17855](https://github.com/phalcon/cphalcon/issues/17855) [[doc]](https://docs.phalcon.io/5.24/support-helper/)
 - `Phalcon\Filter\Validation\Validator\Identical` rejecting every value when the expected value is `0` or `"0"`. [#17849](https://github.com/phalcon/cphalcon/issues/17849) [[doc]](https://docs.phalcon.io/5.24/filter-validation/)
 - `Phalcon\Filter\Validation` checking `allowEmpty` only on the first field of a combined fields validator. [#17832](https://github.com/phalcon/cphalcon/issues/17832) [[doc]](https://docs.phalcon.io/5.24/filter-validation/)
 - `Phalcon\Cli\Dispatcher::callActionMethod()` failing for CLI options that the action cannot accept by name. [#17846](https://github.com/phalcon/cphalcon/issues/17846) [[doc]](https://docs.phalcon.io/5.24/application-cli/)
@@ -30,6 +31,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 ### Upgrade Notes
 
+- `Phalcon\Support\Helper\Str\Decrement::__invoke()` now returns a text without a number at the end unchanged. Before, `file` became `file_0`. [#17855](https://github.com/phalcon/cphalcon/issues/17855) [[doc]](https://docs.phalcon.io/5.24/support-helper/)
 - `Phalcon\Filter\Validation\Validator\Identical` without `allowEmpty` now always fails for a missing field (`null`). Before, the per-field form (`['accepted' => ['terms' => '']]`) accepted a missing field when the expected value was `null`, `""`, `false` or `0`. [#17849](https://github.com/phalcon/cphalcon/issues/17849) [[doc]](https://docs.phalcon.io/5.24/filter-validation/)
 - A combined fields validator (for example `Uniqueness`) with `allowEmpty` is now skipped if any of its fields is empty. Before, only the first field decided. [#17832](https://github.com/phalcon/cphalcon/issues/17832) [[doc]](https://docs.phalcon.io/5.24/filter-validation/)
 - `Phalcon\Support\Helper\Arr\Order::__invoke()` now returns all the items of the collection. Before, it kept only the last item for each attribute value. Code that used it to remove duplicates must now do that itself. [#17847](https://github.com/phalcon/cphalcon/issues/17847) [[doc]](https://docs.phalcon.io/5.24/support-helper/)
