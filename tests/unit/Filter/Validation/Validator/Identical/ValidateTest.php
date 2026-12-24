@@ -67,6 +67,7 @@ final class ValidateTest extends AbstractUnitTestCase
     }
 
     /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17849
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-12-22
      */
@@ -425,6 +426,7 @@ final class ValidateTest extends AbstractUnitTestCase
     }
 
     /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17849
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-12-22
      */
