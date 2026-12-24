@@ -67,6 +67,21 @@ final class ValidateTest extends AbstractUnitTestCase
     }
 
     /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-22
+     */
+    public function testFilterValidationValidatorIdenticalEmptyAccepted(): void
+    {
+        foreach ([null, false, ''] as $accepted) {
+            $validation = new Validation();
+            $validation->add('name', new Identical(['accepted' => $accepted]));
+
+            $messages = $validation->validate(['name' => '']);
+            $this->assertCount(1, $messages);
+        }
+    }
+
+    /**
      * @author Wojciech Ślawski <jurigag@gmail.com>
      * @since  2016-06-05
      */
@@ -407,5 +422,28 @@ final class ValidateTest extends AbstractUnitTestCase
         // without an "accepted" or "value" option the field can never match
         $emptyOptions = new Identical();
         $this->assertFalse($emptyOptions->validate($validation, 'terms'));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-22
+     */
+    public function testFilterValidationValidatorIdenticalZeroAccepted(): void
+    {
+        foreach (['accepted', 'value'] as $option) {
+            foreach (['0', 0, ['name' => 0]] as $accepted) {
+                $validation = new Validation();
+                $validation->add('name', new Identical([$option => $accepted]));
+
+                $messages = $validation->validate(['name' => '0']);
+                $this->assertCount(0, $messages);
+
+                $messages = $validation->validate(['name' => 'Peter']);
+                $this->assertCount(1, $messages);
+
+                $messages = $validation->validate([]);
+                $this->assertCount(1, $messages);
+            }
+        }
     }
 }
