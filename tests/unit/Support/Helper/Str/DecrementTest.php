@@ -42,9 +42,9 @@ final class DecrementTest extends AbstractUnitTestCase
     }
 
     /**
+     * @issue        https://github.com/phalcon/cphalcon/issues/17855
      * @author       Phalcon Team <team@phalcon.io>
      * @since        2020-09-09
-     * @issue        https://github.com/phalcon/cphalcon/issues/17855
      */
     #[DataProvider('getExamples')]
     #[DataProvider('getExamples')]
