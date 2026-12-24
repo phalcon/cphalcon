@@ -23,15 +23,19 @@ class Increment
         string text,
         string separator = "_"
     ) -> string {
-        var number, parts;
+        var last, number, parts;
 
         let parts  = explode(separator, text),
-            number = 1;
+            number = 1,
+            last   = end(parts);
 
-        if true === isset(parts[1]) {
-            let number = ((int) parts[1]) + 1;
+        // Only the last part can be the number
+        if count(parts) > 1 && ("" === last || ctype_digit(last)) {
+            array_pop(parts);
+
+            let number = ((int) last) + 1;
         }
 
-        return parts[0] . separator . number;
+        return implode(separator, parts) . separator . number;
     }
 }

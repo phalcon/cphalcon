@@ -30,12 +30,21 @@ final class DecrementTest extends AbstractUnitTestCase
             ['file_3', 'file_2', '_'],
             ['file _1', 'file ', '_'],
             ['file-1', 'file', '-'],
+            ['file', 'file', '_'],
+            ['file_', 'file', '_'],
+            ['my_file', 'my_file', '_'],
+            ['my_file_1', 'my_file', '_'],
+            ['my_file_2', 'my_file_1', '_'],
+            ['file_1_10', 'file_1_9', '_'],
+            ['file_2_copy', 'file_2_copy', '_'],
+            ['my--file--2', 'my--file--1', '--'],
         ];
     }
 
     /**
      * @author       Phalcon Team <team@phalcon.io>
      * @since        2020-09-09
+     * @issue        https://github.com/phalcon/cphalcon/issues/17855
      */
     #[DataProvider('getExamples')]
     #[DataProvider('getExamples')]
