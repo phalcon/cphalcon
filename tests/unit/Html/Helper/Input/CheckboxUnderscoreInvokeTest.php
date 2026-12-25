@@ -89,11 +89,11 @@ final class CheckboxUnderscoreInvokeTest extends AbstractUnitTestCase
                 [
                     "text" => "some text",
                 ],
-                '<hidden name="x_name" value="no">' .
+                '<input type="hidden" name="x_name" value="no">' .
                 '<label for="x_id"><input type="'
                 . $type
                 . '" id="x_id" name="x_name">some text</label>',
-                '<hidden name="x_name" value="no">' .
+                '<input type="hidden" name="x_name" value="no" />' .
                 '<label for="x_id"><input type="'
                 . $type
                 . '" id="x_id" name="x_name" />some text</label>',
@@ -109,12 +109,12 @@ final class CheckboxUnderscoreInvokeTest extends AbstractUnitTestCase
                 [
                     "text" => "some text",
                 ],
-                '<hidden name="x_name" value="no">' .
+                '<input type="hidden" name="x_name" value="no">' .
                 '<label for="x_id">' .
                 '<input type="'
                 . $type
                 . '" id="x_id" name="x_name" value="yes" checked="checked">some text</label>',
-                '<hidden name="x_name" value="no">' .
+                '<input type="hidden" name="x_name" value="no" />' .
                 '<label for="x_id">' .
                 '<input type="'
                 . $type
@@ -153,6 +153,74 @@ final class CheckboxUnderscoreInvokeTest extends AbstractUnitTestCase
                 . $type
                 . '" id="x_id" name="x_name" value="" checked="checked" />',
             ],
+            [
+                'x_name',
+                '1',
+                [
+                    'id'        => 'x_id',
+                    'unchecked' => '0',
+                ],
+                null,
+                '<input type="hidden" name="x_name" value="0">' .
+                '<input type="'
+                . $type
+                . '" id="x_id" name="x_name" value="1">',
+                '<input type="hidden" name="x_name" value="0" />' .
+                '<input type="'
+                . $type
+                . '" id="x_id" name="x_name" value="1" />',
+            ],
+            [
+                'x_name',
+                '1',
+                [
+                    'id'        => 'x_id',
+                    'unchecked' => 0,
+                ],
+                null,
+                '<input type="hidden" name="x_name" value="0">' .
+                '<input type="'
+                . $type
+                . '" id="x_id" name="x_name" value="1">',
+                '<input type="hidden" name="x_name" value="0" />' .
+                '<input type="'
+                . $type
+                . '" id="x_id" name="x_name" value="1" />',
+            ],
+            [
+                'x_name',
+                '1',
+                [
+                    'id'        => 'x_id',
+                    'unchecked' => '',
+                ],
+                null,
+                '<input type="'
+                . $type
+                . '" id="x_id" name="x_name" value="1">',
+                '<input type="'
+                . $type
+                . '" id="x_id" name="x_name" value="1" />',
+            ],
+            [
+                'x_name',
+                '1',
+                [
+                    'id'        => 'x_id',
+                    'unchecked' => '0',
+                    'disabled'  => 'disabled',
+                    'form'      => 'x_form',
+                ],
+                null,
+                '<input type="hidden" name="x_name" value="0" disabled="disabled" form="x_form">' .
+                '<input type="'
+                . $type
+                . '" id="x_id" name="x_name" value="1" disabled="disabled" form="x_form">',
+                '<input type="hidden" name="x_name" value="0" disabled="disabled" form="x_form" />' .
+                '<input type="'
+                . $type
+                . '" id="x_id" name="x_name" value="1" disabled="disabled" form="x_form" />',
+            ],
         ];
     }
 
@@ -169,6 +237,7 @@ final class CheckboxUnderscoreInvokeTest extends AbstractUnitTestCase
     /**
      * @author       Phalcon Team <team@phalcon.io>
      * @since        2020-09-09
+     * @issue        https://github.com/phalcon/cphalcon/issues/17857
      */
     #[DataProvider('getExamplesCheckbox')]
     public function testHtmlHelperInputCheckboxUnderscoreInvoke(
@@ -208,6 +277,7 @@ final class CheckboxUnderscoreInvokeTest extends AbstractUnitTestCase
     /**
      * @author       Phalcon Team <team@phalcon.io>
      * @since        2020-09-09
+     * @issue        https://github.com/phalcon/cphalcon/issues/17857
      */
     #[DataProvider('getExamplesRadio')]
     public function testHtmlHelperInputRadioUnderscoreInvoke(

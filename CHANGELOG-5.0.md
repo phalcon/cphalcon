@@ -18,10 +18,13 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - `Phalcon\Http\Request::getBestAccept()`, `getBestCharset()` and `getBestLanguage()` returning `null` for a header with no name. [#17864](https://github.com/phalcon/cphalcon/issues/17864) [[doc]](https://docs.phalcon.io/5.25/request/)
 - `Phalcon\Messages\Messages::appendMessages()` failing for an `IteratorAggregate` object. [#17863](https://github.com/phalcon/cphalcon/issues/17863) [[doc]](https://docs.phalcon.io/5.25/filter-validation/)
 - `Phalcon\Mvc\View\Engine\Volt::slice()` failing for an `IteratorAggregate` object. [#17863](https://github.com/phalcon/cphalcon/issues/17863) [[doc]](https://docs.phalcon.io/5.25/volt/)
+- `Phalcon\Html\Helper\Input\Checkbox` and `Phalcon\Html\Helper\Input\Radio` rendering the `unchecked` value in a `<hidden>` tag, which browsers do not send, and ignoring an `unchecked` value of `0`. [#17857](https://github.com/phalcon/cphalcon/issues/17857) [[doc]](https://docs.phalcon.io/5.24/html-tagfactory/)
 
 ### Removed
 
 ### Upgrade Notes
+
+- `Phalcon\Html\Helper\Input\Checkbox` and `Phalcon\Html\Helper\Input\Radio` with the `unchecked` attribute now render `<input type="hidden">`, so browsers send this value. In a radio group, set `unchecked` only on the first radio. [#17857](https://github.com/phalcon/cphalcon/issues/17857) [[doc]](https://docs.phalcon.io/5.24/html-tagfactory/)
 
 ## [5.25.0](https://github.com/phalcon/cphalcon/releases/tag/v5.25.0) (2026-12-25)
 
