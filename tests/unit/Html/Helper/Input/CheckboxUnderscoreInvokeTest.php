@@ -231,7 +231,43 @@ final class CheckboxUnderscoreInvokeTest extends AbstractUnitTestCase
 
     public static function getExamplesRadio(): array
     {
-        return self::getExamples('radio');
+        $examples = self::getExamples('radio');
+
+        /**
+         * A radio never renders the hidden input
+         */
+        foreach ($examples as $index => $example) {
+            $examples[$index][4] = preg_replace('/^<input type="hidden"[^>]*>/', '', $example[4]);
+            $examples[$index][5] = preg_replace('/^<input type="hidden"[^>]*>/', '', $example[5]);
+        }
+
+        return $examples;
+    }
+
+    /**
+     * @author       Phalcon Team <team@phalcon.io>
+     * @since        2026-12-25
+     * @issue        https://github.com/phalcon/cphalcon/issues/17857
+     */
+    public function testHtmlHelperInputCheckboxUncheckedArrayName(): void
+    {
+        $checkbox = new Checkbox(new Escaper());
+
+        foreach (['emails[]', 'users[][email]'] as $name) {
+            $expected = '<input type="checkbox" name="' . $name . '" value="1">';
+            $actual   = (string) $checkbox($name, '1', ['unchecked' => '0']);
+            $this->assertSame($expected, $actual);
+        }
+
+        $expected = '<input type="hidden" name="emails[1]" value="0">'
+            . '<input type="checkbox" name="emails[1]" value="1">';
+        $actual   = (string) $checkbox('emails[1]', '1', ['unchecked' => '0']);
+        $this->assertSame($expected, $actual);
+
+        /**
+         * The attributes are reset after a render
+         */
+        $this->assertSame('<input>', (string) $checkbox);
     }
 
     /**
@@ -271,6 +307,23 @@ final class CheckboxUnderscoreInvokeTest extends AbstractUnitTestCase
 
         $expected = $renderXhtml;
         $actual   = (string) $result;
+        $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author       Phalcon Team <team@phalcon.io>
+     * @since        2026-12-25
+     * @issue        https://github.com/phalcon/cphalcon/issues/17857
+     */
+    public function testHtmlHelperInputRadioUncheckedGroup(): void
+    {
+        $radio = new Radio(new Escaper());
+
+        $actual = (string) $radio('color', 'red', ['id' => 'red', 'checked' => 'red', 'unchecked' => 'none'])
+            . (string) $radio('color', 'blue', ['id' => 'blue', 'checked' => 'red', 'unchecked' => 'none']);
+
+        $expected = '<input type="radio" id="red" name="color" value="red" checked="checked">'
+            . '<input type="radio" id="blue" name="color" value="blue">';
         $this->assertSame($expected, $actual);
     }
 

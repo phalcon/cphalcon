@@ -16,7 +16,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 ### Upgrade Notes
 
-- `Phalcon\Html\Helper\Input\Checkbox` and `Phalcon\Html\Helper\Input\Radio` with the `unchecked` attribute now render `<input type="hidden">`, so browsers send this value. In a radio group, set `unchecked` only on the first radio. [#17857](https://github.com/phalcon/cphalcon/issues/17857) [[doc]](https://docs.phalcon.io/5.24/html-tagfactory/)
+- `Phalcon\Html\Helper\Input\Checkbox` with the `unchecked` attribute now renders `<input type="hidden">`, so browsers send this value. An array name (`emails[]`) renders no hidden input, because it would add an item to the array. `Phalcon\Html\Helper\Input\Radio` ignores `unchecked`, because the hidden input would replace the selected value of the group. [#17857](https://github.com/phalcon/cphalcon/issues/17857) [[doc]](https://docs.phalcon.io/5.24/html-tagfactory/)
 
 ## [5.25.0](https://github.com/phalcon/cphalcon/releases/tag/v5.25.0) (2026-12-25)
 
