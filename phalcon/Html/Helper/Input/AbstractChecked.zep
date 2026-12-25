@@ -167,31 +167,45 @@ abstract class AbstractChecked extends AbstractInput
     /**
      * Returns the markup for the optional hidden companion input that lets
      * a checkbox/radio submit a value when unchecked.
+     * It follows the `disabled` and `form` attributes of the checkbox/radio.
      */
     protected function processUnchecked() -> string
     {
-        var unchecked;
+        var hidden, unchecked;
         array attributes;
 
-        let attributes = this->attributes;
+        let attributes = this->attributes,
+            hidden     = "";
         if !fetch unchecked, attributes["unchecked"] {
             let unchecked = "";
         }
 
         unset attributes["unchecked"];
 
-        if !empty unchecked {
-            let unchecked = this->renderTag(
-                "hidden",
+        /**
+         * `0` and `"0"` are valid values for an unchecked input
+         */
+        if !empty unchecked || is_numeric(unchecked) {
+            let this->attributes = array_merge(
                 [
-                    "name"  : this->attributes["name"],
+                    "type"  : "hidden",
+                    "name"  : attributes["name"],
                     "value" : unchecked
-                ]
+                ],
+                array_intersect_key(
+                    attributes,
+                    [
+                        "disabled" : true,
+                        "form"     : true
+                    ]
+                )
             );
+
+            let hidden = parent::__toString();
         }
 
         let this->attributes = attributes;
 
-        return unchecked;
+        return hidden;
     }
 }
