@@ -118,7 +118,7 @@ PHP_METHOD(Phalcon_Container_ContainerFactory, newContainer)
 	zephir_constructor_finish(&_0);
 	ZEPHIR_CPY_WRT(&container, &_0);
 	ZEPHIR_INIT_NVAR(&_0);
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 549, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 551, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

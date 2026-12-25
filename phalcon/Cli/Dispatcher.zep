@@ -15,6 +15,7 @@ use Phalcon\Contracts\Cli\CliTypes;
 use Phalcon\Dispatcher\AbstractDispatcher as CliDispatcher;
 use Phalcon\Events\ManagerInterface;
 use Phalcon\Filter\FilterInterface;
+use ReflectionMethod;
 
 /**
  * Dispatching is the process of taking the command-line arguments, extracting
@@ -56,18 +57,67 @@ class Dispatcher extends CliDispatcher implements DispatcherInterface
      * The CLI options collected by the dispatcher are appended to the
      * positional `parameters` before the call, so a task action receives any
      * options as trailing arguments after its declared parameters.
+     *
+     * An option with an integer key goes after the parameters, by position.
+     * An option with a name goes to the parameter with the same name. The
+     * dispatcher removes each option that the action cannot accept by name.
      */
     public function callActionMethod(
         handler,
         string actionMethod,
         array params = []
     ) -> var {
-        var localParams;
+        var accepted, isAccepted, localOptions, localParams, name, option,
+            parameter, reflection;
+        bool isVariadic = false;
 
         // This is to make sure that the parameters are zero-indexed and
         // their order isn't overriden by any options when we merge the array.
-        let localParams = array_values(params);
-        let localParams = array_merge(localParams, this->options);
+        let localOptions = [],
+            localParams  = array_values(params);
+
+        // Since PHP 8, call_user_func_array() sends a string key as a named
+        // argument, and all positional arguments must come before the named
+        // arguments. Thus, put the options with an integer key after the
+        // parameters, and keep the options with a name for the end.
+        for name, option in this->options {
+            if typeof name === "string" {
+                let localOptions[name] = option;
+            } else {
+                let localParams[] = option;
+            }
+        }
+
+        // PHP stops with an error for a name that the action does not declare,
+        // or for a name that a positional argument fills. Remove these
+        // options. A variadic action accepts the unknown names, and an action
+        // that __call() handles accepts all names.
+        if !empty localOptions && method_exists(handler, actionMethod) {
+            let accepted   = [],
+                reflection = new ReflectionMethod(handler, actionMethod);
+
+            for parameter in reflection->getParameters() {
+                if parameter->isVariadic() {
+                    let isVariadic = true;
+
+                    continue;
+                }
+
+                let accepted[parameter->getName()] = parameter->getPosition() >= count(localParams);
+            }
+
+            for name in array_keys(localOptions) {
+                if !fetch isAccepted, accepted[name] {
+                    let isAccepted = isVariadic;
+                }
+
+                if !isAccepted {
+                    unset localOptions[name];
+                }
+            }
+        }
+
+        let localParams = array_merge(localParams, localOptions);
 
         return call_user_func_array(
             [handler, actionMethod],

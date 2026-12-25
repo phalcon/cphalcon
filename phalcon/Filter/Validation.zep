@@ -774,17 +774,18 @@ class Validation extends Injectable implements ValidationInterface
     protected function preChecking(var field, <ValidatorInterface> validator) -> bool
     {
         var singleField, allowEmpty, value;
-        array results = [];
 
         if typeof field == "array" {
+            /**
+             * Skip the validator if one of the fields is empty and allowed to
+             * be empty. A composite unique index works the same way: the
+             * database does not compare a row that has a NULL in one of the
+             * columns of the index
+             */
             for singleField in field {
-                let results[] = this->preChecking(singleField, validator);
-
-                if in_array(false, results) {
-                    return false;
+                if this->preChecking(singleField, validator) {
+                    return true;
                 }
-
-                return true;
             }
         } else {
             let allowEmpty = validator->getOption("allowEmpty", false);

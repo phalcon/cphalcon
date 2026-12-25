@@ -72,19 +72,19 @@ PHP_METHOD(Phalcon_Db_Geometry_Point, __construct)
 	zephir_fetch_params_without_memory_grow(2, 1, &x_param, &y_param, &srid_param);
 	ZVAL_UNDEF(&_0);
 	ZVAL_DOUBLE(&_0, x);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 648, &_0);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 650, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
 	ZVAL_UNDEF(&_0);
 	ZVAL_DOUBLE(&_0, y);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 649, &_0);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 651, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
 	ZVAL_UNDEF(&_0);
 	ZVAL_LONG(&_0, srid);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 650, &_0);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 652, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -145,11 +145,11 @@ PHP_METHOD(Phalcon_Db_Geometry_Point, coordsWkt)
 	if (UNEXPECTED(!_zephir_prop_1)) {
 		_zephir_prop_1 = zend_string_init("y", 1, 1);
 	}
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 648, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 650, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_1, 649, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_1, 651, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}

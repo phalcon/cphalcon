@@ -23,20 +23,25 @@ class Decrement
         string text,
         string separator = "_"
     ) -> string {
-        var number, parts;
+        var last, number, parts, result;
 
-        let number = 0,
-            parts  = explode(separator, text),
-            parts  = typeof parts !== "array" ? [] : parts;
+        let parts = explode(separator, text),
+            last  = end(parts);
 
-        if true === isset(parts[1]) {
-            let number = (int) parts[1],
-                number--;
-            if number <= 0 {
-                return parts[0];
-            }
+        // Only the last part can be the number
+        if count(parts) < 2 || ("" !== last && !ctype_digit(last)) {
+            return text;
         }
 
-        return parts[0] . separator . number;
+        array_pop(parts);
+
+        let number = ((int) last) - 1,
+            result = implode(separator, parts);
+
+        if number <= 0 {
+            return result;
+        }
+
+        return result . separator . number;
     }
 }

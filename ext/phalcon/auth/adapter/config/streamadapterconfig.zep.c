@@ -87,7 +87,7 @@ PHP_METHOD(Phalcon_Auth_Adapter_Config_StreamAdapterConfig, __construct)
 	ZVAL_STRING(&_2, " path");
 	ZEPHIR_CALL_CE_STATIC_CACHED(NULL, phalcon_auth_exceptions_configrequiresnonemptyvalue_ce, "assert", &_zephir_call_cache[0], &file_zv, &_0, &_1, &_2);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 452, &file_zv);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 454, &file_zv);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

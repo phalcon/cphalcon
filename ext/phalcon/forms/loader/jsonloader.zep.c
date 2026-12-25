@@ -68,7 +68,7 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, __construct)
 		Z_PARAM_STR(source)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&source_zv, source);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 817, &source_zv);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 819, &source_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -114,7 +114,7 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, load)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 
 	zephir_memory_observe(&json);
-	zephir_read_property_cached(&json, this_ptr, _zephir_prop_0, 817, PH_NOISY_CC);
+	zephir_read_property_cached(&json, this_ptr, _zephir_prop_0, 819, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

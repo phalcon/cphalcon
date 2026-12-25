@@ -36,8 +36,8 @@ class Dynamic
             throw new SyntaxError(text);
         }
 
-        let ldS = preg_quote(leftDelimiter),
-            rdS = preg_quote(rightDelimiter),
+        let ldS = preg_quote(leftDelimiter, "/"),
+            rdS = preg_quote(rightDelimiter, "/"),
             pattern = "/" . ldS . "([^" . ldS . rdS . "]+)" . rdS . "/",
             matches = [];
 
@@ -53,7 +53,7 @@ class Dynamic
 
                 let words = explode(separator, match[1]),
                     word  = words[array_rand(words)],
-                    sub   = preg_quote(match[0], separator),
+                    sub   = preg_quote(match[0], "/"),
                     text  = preg_replace("/" . sub . "/", word, text, 1);
             }
         }

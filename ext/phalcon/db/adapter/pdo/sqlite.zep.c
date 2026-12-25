@@ -139,7 +139,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, connect)
 		zephir_get_arrval(&descriptor, descriptor_param);
 	}
 	if (ZEPHIR_IS_EMPTY(&descriptor)) {
-		zephir_read_property_cached(&_0$$3, this_ptr, _zephir_prop_0, 614, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_0$$3, this_ptr, _zephir_prop_0, 616, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -202,11 +202,11 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, connect)
  */
 PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 {
-	zend_bool _56, _39$$3, _41$$3, _33$$24, _35$$24, _44$$34, _45$$34, _91$$36, _93$$36, _85$$57, _87$$57, _96$$67, _97$$67;
+	zend_bool compositeKey = 0, _8, _66, _47$$7, _49$$7, _20$$10, _41$$28, _43$$28, _53$$38, _55$$38, _102$$40, _104$$40, _75$$43, _96$$61, _98$$61, _108$$71, _110$$71;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zephir_fcall_cache_entry *_49 = NULL, *_54 = NULL;
+	zephir_fcall_cache_entry *_59 = NULL, *_64 = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS, hiddenFlag = 0;
-	zval table_zv, schema_zv, __$true, __$false, columns, columnType, fields, field, definition, oldColumn, sizePattern, matches, matchOne, matchTwo, columnName, _0, _1, _2, *_3, _4, *_5, _55, _6$$3, _37$$3, _38$$3, _7$$4, _8$$4, _9$$5, _10$$5, _11$$6, _12$$6, _13$$6, _14$$8, _15$$9, _16$$10, _17$$11, _18$$11, _19$$12, _20$$12, _21$$13, _22$$13, _23$$14, _24$$15, _25$$16, _26$$17, _27$$18, _28$$19, _29$$20, _30$$21, _31$$22, _32$$23, _34$$25, _36$$26, _40$$32, _42$$33, _43$$33, _46$$34, _47$$34, _48$$34, _50$$35, _51$$35, _52$$35, _53$$35, _57$$36, _58$$36, _89$$36, _90$$36, _59$$37, _60$$37, _61$$38, _62$$38, _63$$39, _64$$39, _65$$39, _66$$41, _67$$42, _68$$43, _69$$44, _70$$44, _71$$45, _72$$45, _73$$46, _74$$46, _75$$47, _76$$48, _77$$49, _78$$50, _79$$51, _80$$52, _81$$53, _82$$54, _83$$55, _84$$56, _86$$58, _88$$59, _92$$65, _94$$66, _95$$66, _98$$67, _99$$67, _100$$67, _101$$68, _102$$68, _103$$68, _104$$68;
+	zval table_zv, schema_zv, __$true, __$false, columns, columnType, fields, field, definition, oldColumn, sizePattern, matches, matchOne, matchTwo, columnName, _0, _1, _2, *_3, _4, *_5, _7, *_10, _11, *_12, _65, _6$$3, _9$$5, _13$$7, _45$$7, _46$$7, _14$$8, _15$$8, _16$$9, _17$$9, _18$$10, _19$$10, _21$$10, _22$$12, _23$$13, _24$$14, _25$$15, _26$$15, _27$$16, _28$$16, _29$$17, _30$$17, _31$$18, _32$$19, _33$$20, _34$$21, _35$$22, _36$$23, _37$$24, _38$$25, _39$$26, _40$$27, _42$$29, _44$$30, _48$$36, _50$$37, _51$$37, _52$$38, _54$$38, _56$$38, _57$$38, _58$$38, _60$$39, _61$$39, _62$$39, _63$$39, _67$$40, _68$$40, _100$$40, _101$$40, _69$$41, _70$$41, _71$$42, _72$$42, _73$$43, _74$$43, _76$$43, _77$$45, _78$$46, _79$$47, _80$$48, _81$$48, _82$$49, _83$$49, _84$$50, _85$$50, _86$$51, _87$$52, _88$$53, _89$$54, _90$$55, _91$$56, _92$$57, _93$$58, _94$$59, _95$$60, _97$$62, _99$$63, _103$$69, _105$$70, _106$$70, _107$$71, _109$$71, _111$$71, _112$$71, _113$$71, _114$$72, _115$$72, _116$$72, _117$$72;
 	zend_string *table = NULL, *schema = NULL;
 	zval *this_ptr = getThis();
 
@@ -229,91 +229,99 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_4);
-	ZVAL_UNDEF(&_55);
+	ZVAL_UNDEF(&_7);
+	ZVAL_UNDEF(&_11);
+	ZVAL_UNDEF(&_65);
 	ZVAL_UNDEF(&_6$$3);
-	ZVAL_UNDEF(&_37$$3);
-	ZVAL_UNDEF(&_38$$3);
-	ZVAL_UNDEF(&_7$$4);
-	ZVAL_UNDEF(&_8$$4);
 	ZVAL_UNDEF(&_9$$5);
-	ZVAL_UNDEF(&_10$$5);
-	ZVAL_UNDEF(&_11$$6);
-	ZVAL_UNDEF(&_12$$6);
-	ZVAL_UNDEF(&_13$$6);
+	ZVAL_UNDEF(&_13$$7);
+	ZVAL_UNDEF(&_45$$7);
+	ZVAL_UNDEF(&_46$$7);
 	ZVAL_UNDEF(&_14$$8);
-	ZVAL_UNDEF(&_15$$9);
-	ZVAL_UNDEF(&_16$$10);
-	ZVAL_UNDEF(&_17$$11);
-	ZVAL_UNDEF(&_18$$11);
-	ZVAL_UNDEF(&_19$$12);
-	ZVAL_UNDEF(&_20$$12);
-	ZVAL_UNDEF(&_21$$13);
-	ZVAL_UNDEF(&_22$$13);
-	ZVAL_UNDEF(&_23$$14);
-	ZVAL_UNDEF(&_24$$15);
-	ZVAL_UNDEF(&_25$$16);
-	ZVAL_UNDEF(&_26$$17);
-	ZVAL_UNDEF(&_27$$18);
-	ZVAL_UNDEF(&_28$$19);
-	ZVAL_UNDEF(&_29$$20);
-	ZVAL_UNDEF(&_30$$21);
-	ZVAL_UNDEF(&_31$$22);
-	ZVAL_UNDEF(&_32$$23);
-	ZVAL_UNDEF(&_34$$25);
-	ZVAL_UNDEF(&_36$$26);
-	ZVAL_UNDEF(&_40$$32);
-	ZVAL_UNDEF(&_42$$33);
-	ZVAL_UNDEF(&_43$$33);
-	ZVAL_UNDEF(&_46$$34);
-	ZVAL_UNDEF(&_47$$34);
-	ZVAL_UNDEF(&_48$$34);
-	ZVAL_UNDEF(&_50$$35);
-	ZVAL_UNDEF(&_51$$35);
-	ZVAL_UNDEF(&_52$$35);
-	ZVAL_UNDEF(&_53$$35);
-	ZVAL_UNDEF(&_57$$36);
-	ZVAL_UNDEF(&_58$$36);
-	ZVAL_UNDEF(&_89$$36);
-	ZVAL_UNDEF(&_90$$36);
-	ZVAL_UNDEF(&_59$$37);
-	ZVAL_UNDEF(&_60$$37);
-	ZVAL_UNDEF(&_61$$38);
-	ZVAL_UNDEF(&_62$$38);
+	ZVAL_UNDEF(&_15$$8);
+	ZVAL_UNDEF(&_16$$9);
+	ZVAL_UNDEF(&_17$$9);
+	ZVAL_UNDEF(&_18$$10);
+	ZVAL_UNDEF(&_19$$10);
+	ZVAL_UNDEF(&_21$$10);
+	ZVAL_UNDEF(&_22$$12);
+	ZVAL_UNDEF(&_23$$13);
+	ZVAL_UNDEF(&_24$$14);
+	ZVAL_UNDEF(&_25$$15);
+	ZVAL_UNDEF(&_26$$15);
+	ZVAL_UNDEF(&_27$$16);
+	ZVAL_UNDEF(&_28$$16);
+	ZVAL_UNDEF(&_29$$17);
+	ZVAL_UNDEF(&_30$$17);
+	ZVAL_UNDEF(&_31$$18);
+	ZVAL_UNDEF(&_32$$19);
+	ZVAL_UNDEF(&_33$$20);
+	ZVAL_UNDEF(&_34$$21);
+	ZVAL_UNDEF(&_35$$22);
+	ZVAL_UNDEF(&_36$$23);
+	ZVAL_UNDEF(&_37$$24);
+	ZVAL_UNDEF(&_38$$25);
+	ZVAL_UNDEF(&_39$$26);
+	ZVAL_UNDEF(&_40$$27);
+	ZVAL_UNDEF(&_42$$29);
+	ZVAL_UNDEF(&_44$$30);
+	ZVAL_UNDEF(&_48$$36);
+	ZVAL_UNDEF(&_50$$37);
+	ZVAL_UNDEF(&_51$$37);
+	ZVAL_UNDEF(&_52$$38);
+	ZVAL_UNDEF(&_54$$38);
+	ZVAL_UNDEF(&_56$$38);
+	ZVAL_UNDEF(&_57$$38);
+	ZVAL_UNDEF(&_58$$38);
+	ZVAL_UNDEF(&_60$$39);
+	ZVAL_UNDEF(&_61$$39);
+	ZVAL_UNDEF(&_62$$39);
 	ZVAL_UNDEF(&_63$$39);
-	ZVAL_UNDEF(&_64$$39);
-	ZVAL_UNDEF(&_65$$39);
-	ZVAL_UNDEF(&_66$$41);
-	ZVAL_UNDEF(&_67$$42);
-	ZVAL_UNDEF(&_68$$43);
-	ZVAL_UNDEF(&_69$$44);
-	ZVAL_UNDEF(&_70$$44);
-	ZVAL_UNDEF(&_71$$45);
-	ZVAL_UNDEF(&_72$$45);
-	ZVAL_UNDEF(&_73$$46);
-	ZVAL_UNDEF(&_74$$46);
-	ZVAL_UNDEF(&_75$$47);
-	ZVAL_UNDEF(&_76$$48);
-	ZVAL_UNDEF(&_77$$49);
-	ZVAL_UNDEF(&_78$$50);
-	ZVAL_UNDEF(&_79$$51);
-	ZVAL_UNDEF(&_80$$52);
-	ZVAL_UNDEF(&_81$$53);
-	ZVAL_UNDEF(&_82$$54);
-	ZVAL_UNDEF(&_83$$55);
-	ZVAL_UNDEF(&_84$$56);
-	ZVAL_UNDEF(&_86$$58);
-	ZVAL_UNDEF(&_88$$59);
-	ZVAL_UNDEF(&_92$$65);
-	ZVAL_UNDEF(&_94$$66);
-	ZVAL_UNDEF(&_95$$66);
-	ZVAL_UNDEF(&_98$$67);
-	ZVAL_UNDEF(&_99$$67);
-	ZVAL_UNDEF(&_100$$67);
-	ZVAL_UNDEF(&_101$$68);
-	ZVAL_UNDEF(&_102$$68);
-	ZVAL_UNDEF(&_103$$68);
-	ZVAL_UNDEF(&_104$$68);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[8];
+	ZVAL_UNDEF(&_67$$40);
+	ZVAL_UNDEF(&_68$$40);
+	ZVAL_UNDEF(&_100$$40);
+	ZVAL_UNDEF(&_101$$40);
+	ZVAL_UNDEF(&_69$$41);
+	ZVAL_UNDEF(&_70$$41);
+	ZVAL_UNDEF(&_71$$42);
+	ZVAL_UNDEF(&_72$$42);
+	ZVAL_UNDEF(&_73$$43);
+	ZVAL_UNDEF(&_74$$43);
+	ZVAL_UNDEF(&_76$$43);
+	ZVAL_UNDEF(&_77$$45);
+	ZVAL_UNDEF(&_78$$46);
+	ZVAL_UNDEF(&_79$$47);
+	ZVAL_UNDEF(&_80$$48);
+	ZVAL_UNDEF(&_81$$48);
+	ZVAL_UNDEF(&_82$$49);
+	ZVAL_UNDEF(&_83$$49);
+	ZVAL_UNDEF(&_84$$50);
+	ZVAL_UNDEF(&_85$$50);
+	ZVAL_UNDEF(&_86$$51);
+	ZVAL_UNDEF(&_87$$52);
+	ZVAL_UNDEF(&_88$$53);
+	ZVAL_UNDEF(&_89$$54);
+	ZVAL_UNDEF(&_90$$55);
+	ZVAL_UNDEF(&_91$$56);
+	ZVAL_UNDEF(&_92$$57);
+	ZVAL_UNDEF(&_93$$58);
+	ZVAL_UNDEF(&_94$$59);
+	ZVAL_UNDEF(&_95$$60);
+	ZVAL_UNDEF(&_97$$62);
+	ZVAL_UNDEF(&_99$$63);
+	ZVAL_UNDEF(&_103$$69);
+	ZVAL_UNDEF(&_105$$70);
+	ZVAL_UNDEF(&_106$$70);
+	ZVAL_UNDEF(&_107$$71);
+	ZVAL_UNDEF(&_109$$71);
+	ZVAL_UNDEF(&_111$$71);
+	ZVAL_UNDEF(&_112$$71);
+	ZVAL_UNDEF(&_113$$71);
+	ZVAL_UNDEF(&_114$$72);
+	ZVAL_UNDEF(&_115$$72);
+	ZVAL_UNDEF(&_116$$72);
+	ZVAL_UNDEF(&_117$$72);
+	ZEND_TLS zephir_method_cache _zephir_call_cache[12];
 	static zend_string *_zephir_prop_0 = NULL;
 	if (UNEXPECTED(!_zephir_prop_0)) {
 		_zephir_prop_0 = zend_string_init("dialect", 7, 1);
@@ -341,7 +349,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 	ZVAL_STRING(&sizePattern, "#\\(([0-9]+)(?:,\\s*([0-9]+))*\\)#");
 	ZEPHIR_INIT_VAR(&columns);
 	array_init(&columns);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 615, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 617, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -351,6 +359,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 	ZVAL_LONG(&_2, 3);
 	ZEPHIR_CALL_METHOD_CACHED(&fields, this_ptr, "fetchAll", &_zephir_call_cache[1], &_1, &_2);
 	zephir_check_call_status();
+	compositeKey = 0;
 	if (Z_TYPE_P(&fields) == IS_STRING) {
 		ZEPHIR_INIT_VAR(&_4);
 		zephir_string_to_char_array(&_4, &fields);
@@ -358,28 +367,82 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 	} else {
 		_3 = &fields;
 	}
-	zephir_is_iterable(_3, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 345);
+	zephir_is_iterable(_3, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 126);
 	if (Z_TYPE_P(_3) == IS_ARRAY) {
 		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_3), _5)
 		{
 			ZEPHIR_INIT_NVAR(&field);
 			ZVAL_COPY(&field, _5);
-			ZEPHIR_INIT_NVAR(&definition);
-			zephir_create_array(&definition, 1, 0);
-			add_assoc_long_ex(&definition, SL("bindType"), 2);
-			ZEPHIR_OBS_NVAR(&columnType);
-			zephir_array_fetch_long(&columnType, &field, 2, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 122);
+			ZEPHIR_OBS_NVAR(&_6$$3);
+			zephir_array_fetch_long(&_6$$3, &field, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 119);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			ZEPHIR_INIT_NVAR(&_6$$3);
-			zephir_fast_strtolower(&_6$$3, &columnType);
-			ZEPHIR_CPY_WRT(&columnType, &_6$$3);
-			if (zephir_memnstr_str(&columnType, SL("bigint"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 138)) {
-				ZEPHIR_INIT_NVAR(&_7$$4);
-				ZVAL_LONG(&_7$$4, 14);
-				zephir_array_update_string(&definition, SL("type"), &_7$$4, PH_COPY | PH_SEPARATE);
+			if (ZEPHIR_GT_LONG(&_6$$3, 1)) {
+				compositeKey = 1;
+				break;
+			}
+		} ZEND_HASH_FOREACH_END();
+	} else {
+		ZEPHIR_CALL_METHOD_CACHED(NULL, _3, "rewind", &_zephir_call_cache[2]);
+		zephir_check_call_status();
+		_8 = 1;
+		while (1) {
+			if (_8) {
+				_8 = 0;
+			} else {
+				ZEPHIR_CALL_METHOD_CACHED(NULL, _3, "next", &_zephir_call_cache[3]);
+				zephir_check_call_status();
+			}
+			ZEPHIR_CALL_METHOD_CACHED(&_7, _3, "valid", &_zephir_call_cache[4]);
+			zephir_check_call_status();
+			if (!zend_is_true(&_7)) {
+				break;
+			}
+			ZEPHIR_CALL_METHOD_CACHED(&field, _3, "current", &_zephir_call_cache[5]);
+			zephir_check_call_status();
+				ZEPHIR_OBS_NVAR(&_9$$5);
+				zephir_array_fetch_long(&_9$$5, &field, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 119);
+				if (UNEXPECTED(EG(exception))) {
+					ZEPHIR_MM_RESTORE();
+					return;
+				}
+				if (ZEPHIR_GT_LONG(&_9$$5, 1)) {
+					compositeKey = 1;
+					break;
+				}
+		}
+	}
+	if (Z_TYPE_P(&fields) == IS_STRING) {
+		ZEPHIR_INIT_VAR(&_11);
+		zephir_string_to_char_array(&_11, &fields);
+		_10 = &_11;
+	} else {
+		_10 = &fields;
+	}
+	zephir_is_iterable(_10, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 362);
+	if (Z_TYPE_P(_10) == IS_ARRAY) {
+		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_10), _12)
+		{
+			ZEPHIR_INIT_NVAR(&field);
+			ZVAL_COPY(&field, _12);
+			ZEPHIR_INIT_NVAR(&definition);
+			zephir_create_array(&definition, 1, 0);
+			add_assoc_long_ex(&definition, SL("bindType"), 2);
+			ZEPHIR_OBS_NVAR(&columnType);
+			zephir_array_fetch_long(&columnType, &field, 2, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 138);
+			if (UNEXPECTED(EG(exception))) {
+				ZEPHIR_MM_RESTORE();
+				return;
+			}
+			ZEPHIR_INIT_NVAR(&_13$$7);
+			zephir_fast_strtolower(&_13$$7, &columnType);
+			ZEPHIR_CPY_WRT(&columnType, &_13$$7);
+			if (zephir_memnstr_str(&columnType, SL("bigint"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 154)) {
+				ZEPHIR_INIT_NVAR(&_14$$8);
+				ZVAL_LONG(&_14$$8, 14);
+				zephir_array_update_string(&definition, SL("type"), &_14$$8, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -389,34 +452,34 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				ZEPHIR_INIT_NVAR(&_8$$4);
-				ZVAL_LONG(&_8$$4, 2);
-				zephir_array_update_string(&definition, SL("bindType"), &_8$$4, PH_COPY | PH_SEPARATE);
+				ZEPHIR_INIT_NVAR(&_15$$8);
+				ZVAL_LONG(&_15$$8, 2);
+				zephir_array_update_string(&definition, SL("bindType"), &_15$$8, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-			} else if (zephir_memnstr_str(&columnType, SL("tinyint(1)"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 145)) {
-				ZEPHIR_INIT_NVAR(&_9$$5);
-				ZVAL_LONG(&_9$$5, 8);
-				zephir_array_update_string(&definition, SL("type"), &_9$$5, PH_COPY | PH_SEPARATE);
+			} else if (zephir_memnstr_str(&columnType, SL("tinyint(1)"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 161)) {
+				ZEPHIR_INIT_NVAR(&_16$$9);
+				ZVAL_LONG(&_16$$9, 8);
+				zephir_array_update_string(&definition, SL("type"), &_16$$9, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				ZEPHIR_INIT_NVAR(&_10$$5);
-				ZVAL_LONG(&_10$$5, 5);
-				zephir_array_update_string(&definition, SL("bindType"), &_10$$5, PH_COPY | PH_SEPARATE);
+				ZEPHIR_INIT_NVAR(&_17$$9);
+				ZVAL_LONG(&_17$$9, 5);
+				zephir_array_update_string(&definition, SL("bindType"), &_17$$9, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
 				ZEPHIR_INIT_NVAR(&columnType);
 				ZVAL_STRING(&columnType, "boolean");
-			} else if (zephir_memnstr_str(&columnType, SL("int"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 152)) {
-				ZEPHIR_INIT_NVAR(&_11$$6);
-				ZVAL_LONG(&_11$$6, 0);
-				zephir_array_update_string(&definition, SL("type"), &_11$$6, PH_COPY | PH_SEPARATE);
+			} else if (zephir_memnstr_str(&columnType, SL("int"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 168)) {
+				ZEPHIR_INIT_NVAR(&_18$$10);
+				ZVAL_LONG(&_18$$10, 0);
+				zephir_array_update_string(&definition, SL("type"), &_18$$10, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -426,74 +489,58 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				ZEPHIR_INIT_NVAR(&_12$$6);
-				ZVAL_LONG(&_12$$6, 1);
-				zephir_array_update_string(&definition, SL("bindType"), &_12$$6, PH_COPY | PH_SEPARATE);
+				ZEPHIR_INIT_NVAR(&_19$$10);
+				ZVAL_LONG(&_19$$10, 1);
+				zephir_array_update_string(&definition, SL("bindType"), &_19$$10, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				ZEPHIR_OBS_NVAR(&_13$$6);
-				zephir_array_fetch_long(&_13$$6, &field, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 160);
-				if (UNEXPECTED(EG(exception))) {
-					ZEPHIR_MM_RESTORE();
-					return;
+				_20$$10 = !compositeKey;
+				if (_20$$10) {
+					ZEPHIR_OBS_NVAR(&_21$$10);
+					zephir_array_fetch_long(&_21$$10, &field, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 176);
+					if (UNEXPECTED(EG(exception))) {
+						ZEPHIR_MM_RESTORE();
+						return;
+					}
+					_20$$10 = zephir_is_true(&_21$$10);
 				}
-				if (zephir_is_true(&_13$$6)) {
+				if (_20$$10) {
 					zephir_array_update_string(&definition, SL("autoIncrement"), &__$true, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
 				}
-			} else if (zephir_memnstr_str(&columnType, SL("enum"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 167)) {
-				ZEPHIR_INIT_NVAR(&_14$$8);
-				ZVAL_LONG(&_14$$8, 5);
-				zephir_array_update_string(&definition, SL("type"), &_14$$8, PH_COPY | PH_SEPARATE);
+			} else if (zephir_memnstr_str(&columnType, SL("enum"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 183)) {
+				ZEPHIR_INIT_NVAR(&_22$$12);
+				ZVAL_LONG(&_22$$12, 5);
+				zephir_array_update_string(&definition, SL("type"), &_22$$12, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-			} else if (zephir_memnstr_str(&columnType, SL("datetime"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 176)) {
-				ZEPHIR_INIT_NVAR(&_15$$9);
-				ZVAL_LONG(&_15$$9, 4);
-				zephir_array_update_string(&definition, SL("type"), &_15$$9, PH_COPY | PH_SEPARATE);
+			} else if (zephir_memnstr_str(&columnType, SL("datetime"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 192)) {
+				ZEPHIR_INIT_NVAR(&_23$$13);
+				ZVAL_LONG(&_23$$13, 4);
+				zephir_array_update_string(&definition, SL("type"), &_23$$13, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-			} else if (zephir_memnstr_str(&columnType, SL("date"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 181)) {
-				ZEPHIR_INIT_NVAR(&_16$$10);
-				ZVAL_LONG(&_16$$10, 1);
-				zephir_array_update_string(&definition, SL("type"), &_16$$10, PH_COPY | PH_SEPARATE);
+			} else if (zephir_memnstr_str(&columnType, SL("date"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 197)) {
+				ZEPHIR_INIT_NVAR(&_24$$14);
+				ZVAL_LONG(&_24$$14, 1);
+				zephir_array_update_string(&definition, SL("type"), &_24$$14, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-			} else if (zephir_memnstr_str(&columnType, SL("decimal"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 190)) {
-				ZEPHIR_INIT_NVAR(&_17$$11);
-				ZVAL_LONG(&_17$$11, 3);
-				zephir_array_update_string(&definition, SL("type"), &_17$$11, PH_COPY | PH_SEPARATE);
-				if (UNEXPECTED(EG(exception))) {
-					ZEPHIR_MM_RESTORE();
-					return;
-				}
-				zephir_array_update_string(&definition, SL("isNumeric"), &__$true, PH_COPY | PH_SEPARATE);
-				if (UNEXPECTED(EG(exception))) {
-					ZEPHIR_MM_RESTORE();
-					return;
-				}
-				ZEPHIR_INIT_NVAR(&_18$$11);
-				ZVAL_LONG(&_18$$11, 32);
-				zephir_array_update_string(&definition, SL("bindType"), &_18$$11, PH_COPY | PH_SEPARATE);
-				if (UNEXPECTED(EG(exception))) {
-					ZEPHIR_MM_RESTORE();
-					return;
-				}
-			} else if (zephir_memnstr_str(&columnType, SL("float"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 197)) {
-				ZEPHIR_INIT_NVAR(&_19$$12);
-				ZVAL_LONG(&_19$$12, 7);
-				zephir_array_update_string(&definition, SL("type"), &_19$$12, PH_COPY | PH_SEPARATE);
+			} else if (zephir_memnstr_str(&columnType, SL("decimal"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 206)) {
+				ZEPHIR_INIT_NVAR(&_25$$15);
+				ZVAL_LONG(&_25$$15, 3);
+				zephir_array_update_string(&definition, SL("type"), &_25$$15, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -503,17 +550,17 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				ZEPHIR_INIT_NVAR(&_20$$12);
-				ZVAL_LONG(&_20$$12, 32);
-				zephir_array_update_string(&definition, SL("bindType"), &_20$$12, PH_COPY | PH_SEPARATE);
+				ZEPHIR_INIT_NVAR(&_26$$15);
+				ZVAL_LONG(&_26$$15, 32);
+				zephir_array_update_string(&definition, SL("bindType"), &_26$$15, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-			} else if (zephir_memnstr_str(&columnType, SL("real"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 204)) {
-				ZEPHIR_INIT_NVAR(&_21$$13);
-				ZVAL_LONG(&_21$$13, 7);
-				zephir_array_update_string(&definition, SL("type"), &_21$$13, PH_COPY | PH_SEPARATE);
+			} else if (zephir_memnstr_str(&columnType, SL("float"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 213)) {
+				ZEPHIR_INIT_NVAR(&_27$$16);
+				ZVAL_LONG(&_27$$16, 7);
+				zephir_array_update_string(&definition, SL("type"), &_27$$16, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -523,117 +570,137 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				ZEPHIR_INIT_NVAR(&_22$$13);
-				ZVAL_LONG(&_22$$13, 32);
-				zephir_array_update_string(&definition, SL("bindType"), &_22$$13, PH_COPY | PH_SEPARATE);
+				ZEPHIR_INIT_NVAR(&_28$$16);
+				ZVAL_LONG(&_28$$16, 32);
+				zephir_array_update_string(&definition, SL("bindType"), &_28$$16, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-			} else if (zephir_memnstr_str(&columnType, SL("timestamp"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 215)) {
-				ZEPHIR_INIT_NVAR(&_23$$14);
-				ZVAL_LONG(&_23$$14, 17);
-				zephir_array_update_string(&definition, SL("type"), &_23$$14, PH_COPY | PH_SEPARATE);
+			} else if (zephir_memnstr_str(&columnType, SL("real"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 220)) {
+				ZEPHIR_INIT_NVAR(&_29$$17);
+				ZVAL_LONG(&_29$$17, 7);
+				zephir_array_update_string(&definition, SL("type"), &_29$$17, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-			} else if (zephir_memnstr_str(&columnType, SL("varchar"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 224)) {
-				ZEPHIR_INIT_NVAR(&_24$$15);
-				ZVAL_LONG(&_24$$15, 2);
-				zephir_array_update_string(&definition, SL("type"), &_24$$15, PH_COPY | PH_SEPARATE);
+				zephir_array_update_string(&definition, SL("isNumeric"), &__$true, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-			} else if (zephir_memnstr_str(&columnType, SL("char"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 229)) {
-				ZEPHIR_INIT_NVAR(&_25$$16);
-				ZVAL_LONG(&_25$$16, 5);
-				zephir_array_update_string(&definition, SL("type"), &_25$$16, PH_COPY | PH_SEPARATE);
+				ZEPHIR_INIT_NVAR(&_30$$17);
+				ZVAL_LONG(&_30$$17, 32);
+				zephir_array_update_string(&definition, SL("bindType"), &_30$$17, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-			} else if (zephir_memnstr_str(&columnType, SL("text"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 234)) {
-				ZEPHIR_INIT_NVAR(&_26$$17);
-				ZVAL_LONG(&_26$$17, 6);
-				zephir_array_update_string(&definition, SL("type"), &_26$$17, PH_COPY | PH_SEPARATE);
+			} else if (zephir_memnstr_str(&columnType, SL("timestamp"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 231)) {
+				ZEPHIR_INIT_NVAR(&_31$$18);
+				ZVAL_LONG(&_31$$18, 17);
+				zephir_array_update_string(&definition, SL("type"), &_31$$18, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-			} else if (zephir_memnstr_str(&columnType, SL("tinyblob"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 245)) {
-				ZEPHIR_INIT_NVAR(&_27$$18);
-				ZVAL_LONG(&_27$$18, 10);
-				zephir_array_update_string(&definition, SL("type"), &_27$$18, PH_COPY | PH_SEPARATE);
+			} else if (zephir_memnstr_str(&columnType, SL("varchar"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 240)) {
+				ZEPHIR_INIT_NVAR(&_32$$19);
+				ZVAL_LONG(&_32$$19, 2);
+				zephir_array_update_string(&definition, SL("type"), &_32$$19, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-			} else if (zephir_memnstr_str(&columnType, SL("mediumblob"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 247)) {
-				ZEPHIR_INIT_NVAR(&_28$$19);
-				ZVAL_LONG(&_28$$19, 12);
-				zephir_array_update_string(&definition, SL("type"), &_28$$19, PH_COPY | PH_SEPARATE);
+			} else if (zephir_memnstr_str(&columnType, SL("char"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 245)) {
+				ZEPHIR_INIT_NVAR(&_33$$20);
+				ZVAL_LONG(&_33$$20, 5);
+				zephir_array_update_string(&definition, SL("type"), &_33$$20, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-			} else if (zephir_memnstr_str(&columnType, SL("longblob"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 249)) {
-				ZEPHIR_INIT_NVAR(&_29$$20);
-				ZVAL_LONG(&_29$$20, 13);
-				zephir_array_update_string(&definition, SL("type"), &_29$$20, PH_COPY | PH_SEPARATE);
+			} else if (zephir_memnstr_str(&columnType, SL("text"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 250)) {
+				ZEPHIR_INIT_NVAR(&_34$$21);
+				ZVAL_LONG(&_34$$21, 6);
+				zephir_array_update_string(&definition, SL("type"), &_34$$21, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-			} else if (zephir_memnstr_str(&columnType, SL("blob"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 251)) {
-				ZEPHIR_INIT_NVAR(&_30$$21);
-				ZVAL_LONG(&_30$$21, 11);
-				zephir_array_update_string(&definition, SL("type"), &_30$$21, PH_COPY | PH_SEPARATE);
+			} else if (zephir_memnstr_str(&columnType, SL("tinyblob"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 261)) {
+				ZEPHIR_INIT_NVAR(&_35$$22);
+				ZVAL_LONG(&_35$$22, 10);
+				zephir_array_update_string(&definition, SL("type"), &_35$$22, PH_COPY | PH_SEPARATE);
+				if (UNEXPECTED(EG(exception))) {
+					ZEPHIR_MM_RESTORE();
+					return;
+				}
+			} else if (zephir_memnstr_str(&columnType, SL("mediumblob"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 263)) {
+				ZEPHIR_INIT_NVAR(&_36$$23);
+				ZVAL_LONG(&_36$$23, 12);
+				zephir_array_update_string(&definition, SL("type"), &_36$$23, PH_COPY | PH_SEPARATE);
+				if (UNEXPECTED(EG(exception))) {
+					ZEPHIR_MM_RESTORE();
+					return;
+				}
+			} else if (zephir_memnstr_str(&columnType, SL("longblob"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 265)) {
+				ZEPHIR_INIT_NVAR(&_37$$24);
+				ZVAL_LONG(&_37$$24, 13);
+				zephir_array_update_string(&definition, SL("type"), &_37$$24, PH_COPY | PH_SEPARATE);
+				if (UNEXPECTED(EG(exception))) {
+					ZEPHIR_MM_RESTORE();
+					return;
+				}
+			} else if (zephir_memnstr_str(&columnType, SL("blob"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 267)) {
+				ZEPHIR_INIT_NVAR(&_38$$25);
+				ZVAL_LONG(&_38$$25, 11);
+				zephir_array_update_string(&definition, SL("type"), &_38$$25, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
 			} else {
-				ZEPHIR_INIT_NVAR(&_31$$22);
-				ZVAL_LONG(&_31$$22, 2);
-				zephir_array_update_string(&definition, SL("type"), &_31$$22, PH_COPY | PH_SEPARATE);
+				ZEPHIR_INIT_NVAR(&_39$$26);
+				ZVAL_LONG(&_39$$26, 2);
+				zephir_array_update_string(&definition, SL("type"), &_39$$26, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
 			}
-			if (zephir_memnstr_str(&columnType, SL("("), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 265)) {
+			if (zephir_memnstr_str(&columnType, SL("("), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 281)) {
 				ZEPHIR_INIT_NVAR(&matches);
 				ZVAL_NULL(&matches);
-				ZEPHIR_INIT_NVAR(&_32$$23);
-				zephir_preg_match(&_32$$23, &sizePattern, &columnType, &matches, 0, 0 , 0 );
-				if (zephir_is_true(&_32$$23)) {
+				ZEPHIR_INIT_NVAR(&_40$$27);
+				zephir_preg_match(&_40$$27, &sizePattern, &columnType, &matches, 0, 0 , 0 );
+				if (zephir_is_true(&_40$$27)) {
 					ZEPHIR_OBS_NVAR(&matchOne);
-					_33$$24 = zephir_array_isset_long_fetch(&matchOne, &matches, 1, 0);
+					_41$$28 = zephir_array_isset_long_fetch(&matchOne, &matches, 1, 0);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					if (_33$$24) {
-						ZEPHIR_INIT_NVAR(&_34$$25);
-						ZVAL_LONG(&_34$$25, zephir_get_intval(&matchOne));
-						zephir_array_update_string(&definition, SL("size"), &_34$$25, PH_COPY | PH_SEPARATE);
+					if (_41$$28) {
+						ZEPHIR_INIT_NVAR(&_42$$29);
+						ZVAL_LONG(&_42$$29, zephir_get_intval(&matchOne));
+						zephir_array_update_string(&definition, SL("size"), &_42$$29, PH_COPY | PH_SEPARATE);
 						if (UNEXPECTED(EG(exception))) {
 							ZEPHIR_MM_RESTORE();
 							return;
 						}
 					}
 					ZEPHIR_OBS_NVAR(&matchTwo);
-					_35$$24 = zephir_array_isset_long_fetch(&matchTwo, &matches, 2, 0);
+					_43$$28 = zephir_array_isset_long_fetch(&matchTwo, &matches, 2, 0);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					if (_35$$24) {
-						ZEPHIR_INIT_NVAR(&_36$$26);
-						ZVAL_LONG(&_36$$26, zephir_get_intval(&matchTwo));
-						zephir_array_update_string(&definition, SL("scale"), &_36$$26, PH_COPY | PH_SEPARATE);
+					if (_43$$28) {
+						ZEPHIR_INIT_NVAR(&_44$$30);
+						ZVAL_LONG(&_44$$30, zephir_get_intval(&matchTwo));
+						zephir_array_update_string(&definition, SL("scale"), &_44$$30, PH_COPY | PH_SEPARATE);
 						if (UNEXPECTED(EG(exception))) {
 							ZEPHIR_MM_RESTORE();
 							return;
@@ -641,7 +708,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 					}
 				}
 			}
-			if (zephir_memnstr_str(&columnType, SL("unsigned"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 281)) {
+			if (zephir_memnstr_str(&columnType, SL("unsigned"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 297)) {
 				zephir_array_update_string(&definition, SL("unsigned"), &__$true, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
@@ -661,26 +728,26 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 					return;
 				}
 			}
-			ZEPHIR_OBS_NVAR(&_37$$3);
-			zephir_array_fetch_long(&_37$$3, &field, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 297);
+			ZEPHIR_OBS_NVAR(&_45$$7);
+			zephir_array_fetch_long(&_45$$7, &field, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 313);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			if (zephir_is_true(&_37$$3)) {
+			if (zephir_is_true(&_45$$7)) {
 				zephir_array_update_string(&definition, SL("primary"), &__$true, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
 			}
-			ZEPHIR_OBS_NVAR(&_38$$3);
-			zephir_array_fetch_long(&_38$$3, &field, 3, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 304);
+			ZEPHIR_OBS_NVAR(&_46$$7);
+			zephir_array_fetch_long(&_46$$7, &field, 3, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 320);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			if (ZEPHIR_IS_LONG(&_38$$3, 0)) {
+			if (ZEPHIR_IS_LONG(&_46$$7, 0)) {
 				zephir_array_update_string(&definition, SL("notNull"), &__$false, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
@@ -688,73 +755,84 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 				}
 			}
 			hiddenFlag = 0;
-			_39$$3 = zephir_array_isset_value_long(&field, 6);
+			_47$$7 = zephir_array_isset_value_long(&field, 6);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			if (_39$$3) {
-				ZEPHIR_OBS_NVAR(&_40$$32);
-				zephir_array_fetch_long(&_40$$32, &field, 6, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 317);
+			if (_47$$7) {
+				ZEPHIR_OBS_NVAR(&_48$$36);
+				zephir_array_fetch_long(&_48$$36, &field, 6, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 333);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				hiddenFlag = zephir_get_intval(&_40$$32);
+				hiddenFlag = zephir_get_intval(&_48$$36);
 			}
-			_41$$3 = hiddenFlag == 2;
-			if (!(_41$$3)) {
-				_41$$3 = hiddenFlag == 3;
+			_49$$7 = hiddenFlag == 2;
+			if (!(_49$$7)) {
+				_49$$7 = hiddenFlag == 3;
 			}
-			if (_41$$3) {
-				ZEPHIR_INIT_NVAR(&_42$$33);
-				ZVAL_STRING(&_42$$33, "");
-				zephir_array_update_string(&definition, SL("generated"), &_42$$33, PH_COPY | PH_SEPARATE);
+			if (_49$$7) {
+				ZEPHIR_INIT_NVAR(&_50$$37);
+				ZVAL_STRING(&_50$$37, "");
+				zephir_array_update_string(&definition, SL("generated"), &_50$$37, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				ZEPHIR_INIT_NVAR(&_43$$33);
-				ZVAL_BOOL(&_43$$33, (hiddenFlag == 3));
-				zephir_array_update_string(&definition, SL("generationStored"), &_43$$33, PH_COPY | PH_SEPARATE);
+				ZEPHIR_INIT_NVAR(&_51$$37);
+				ZVAL_BOOL(&_51$$37, (hiddenFlag == 3));
+				zephir_array_update_string(&definition, SL("generationStored"), &_51$$37, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
 			} else {
-				_44$$34 = zephir_isempty_dim_long(&field, 4);
+				ZEPHIR_OBS_NVAR(&_52$$38);
+				zephir_array_fetch_long(&_52$$38, &field, 4, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 345);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				_45$$34 = !(_44$$34);
-				if (_45$$34) {
-					ZEPHIR_OBS_NVAR(&_46$$34);
-					zephir_array_fetch_long(&_46$$34, &field, 4, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 328);
+				_53$$38 = Z_TYPE_P(&_52$$38) != IS_NULL;
+				if (_53$$38) {
+					ZEPHIR_OBS_NVAR(&_54$$38);
+					zephir_array_fetch_long(&_54$$38, &field, 4, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 345);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					ZEPHIR_INIT_NVAR(&_47$$34);
-					ZVAL_STRING(&_47$$34, "null");
-					ZEPHIR_CALL_FUNCTION(&_48$$34, "strcasecmp", &_49, 35, &_46$$34, &_47$$34);
-					zephir_check_call_status();
-					_45$$34 = !ZEPHIR_IS_LONG_IDENTICAL(&_48$$34, 0);
+					_53$$38 = !ZEPHIR_IS_STRING_IDENTICAL(&_54$$38, "");
 				}
-				if (_45$$34) {
-					ZEPHIR_OBS_NVAR(&_50$$35);
-					zephir_array_fetch_long(&_50$$35, &field, 4, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 333);
+				_55$$38 = _53$$38;
+				if (_55$$38) {
+					ZEPHIR_OBS_NVAR(&_56$$38);
+					zephir_array_fetch_long(&_56$$38, &field, 4, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 345);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					ZEPHIR_INIT_NVAR(&_51$$35);
-					ZVAL_STRING(&_51$$35, "/(?:^')|(?:'$)/");
-					ZEPHIR_INIT_NVAR(&_52$$35);
-					ZVAL_STRING(&_52$$35, "");
-					ZEPHIR_CALL_FUNCTION(&_53$$35, "preg_replace", &_54, 2, &_51$$35, &_52$$35, &_50$$35);
+					ZEPHIR_INIT_NVAR(&_57$$38);
+					ZVAL_STRING(&_57$$38, "null");
+					ZEPHIR_CALL_FUNCTION(&_58$$38, "strcasecmp", &_59, 35, &_56$$38, &_57$$38);
 					zephir_check_call_status();
-					zephir_array_update_string(&definition, SL("default"), &_53$$35, PH_COPY | PH_SEPARATE);
+					_55$$38 = !ZEPHIR_IS_LONG_IDENTICAL(&_58$$38, 0);
+				}
+				if (_55$$38) {
+					ZEPHIR_OBS_NVAR(&_60$$39);
+					zephir_array_fetch_long(&_60$$39, &field, 4, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 350);
+					if (UNEXPECTED(EG(exception))) {
+						ZEPHIR_MM_RESTORE();
+						return;
+					}
+					ZEPHIR_INIT_NVAR(&_61$$39);
+					ZVAL_STRING(&_61$$39, "/(?:^')|(?:'$)/");
+					ZEPHIR_INIT_NVAR(&_62$$39);
+					ZVAL_STRING(&_62$$39, "");
+					ZEPHIR_CALL_FUNCTION(&_63$$39, "preg_replace", &_64, 2, &_61$$39, &_62$$39, &_60$$39);
+					zephir_check_call_status();
+					zephir_array_update_string(&definition, SL("default"), &_63$$39, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -762,18 +840,18 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 				}
 			}
 			ZEPHIR_OBS_NVAR(&columnName);
-			zephir_array_fetch_long(&columnName, &field, 1, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 340);
+			zephir_array_fetch_long(&columnName, &field, 1, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 357);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			ZEPHIR_INIT_NVAR(&_6$$3);
-			object_init_ex(&_6$$3, phalcon_db_column_ce);
-			zephir_constructor_start(&_6$$3);
-			ZEPHIR_CALL_METHOD_CACHED(NULL, &_6$$3, "__construct", &_zephir_call_cache[2], &columnName, &definition);
+			ZEPHIR_INIT_NVAR(&_13$$7);
+			object_init_ex(&_13$$7, phalcon_db_column_ce);
+			zephir_constructor_start(&_13$$7);
+			ZEPHIR_CALL_METHOD_CACHED(NULL, &_13$$7, "__construct", &_zephir_call_cache[6], &columnName, &definition);
 			zephir_check_call_status();
-			zephir_constructor_finish(&_6$$3);
-			zephir_array_append(&columns, &_6$$3, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 341);
+			zephir_constructor_finish(&_13$$7);
+			zephir_array_append(&columns, &_13$$7, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 358);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -781,40 +859,40 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 			ZEPHIR_CPY_WRT(&oldColumn, &columnName);
 		} ZEND_HASH_FOREACH_END();
 	} else {
-		ZEPHIR_CALL_METHOD_CACHED(NULL, _3, "rewind", &_zephir_call_cache[3]);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, _10, "rewind", &_zephir_call_cache[7]);
 		zephir_check_call_status();
-		_56 = 1;
+		_66 = 1;
 		while (1) {
-			if (_56) {
-				_56 = 0;
+			if (_66) {
+				_66 = 0;
 			} else {
-				ZEPHIR_CALL_METHOD_CACHED(NULL, _3, "next", &_zephir_call_cache[4]);
+				ZEPHIR_CALL_METHOD_CACHED(NULL, _10, "next", &_zephir_call_cache[8]);
 				zephir_check_call_status();
 			}
-			ZEPHIR_CALL_METHOD_CACHED(&_55, _3, "valid", &_zephir_call_cache[5]);
+			ZEPHIR_CALL_METHOD_CACHED(&_65, _10, "valid", &_zephir_call_cache[9]);
 			zephir_check_call_status();
-			if (!zend_is_true(&_55)) {
+			if (!zend_is_true(&_65)) {
 				break;
 			}
-			ZEPHIR_CALL_METHOD_CACHED(&field, _3, "current", &_zephir_call_cache[6]);
+			ZEPHIR_CALL_METHOD_CACHED(&field, _10, "current", &_zephir_call_cache[10]);
 			zephir_check_call_status();
-				ZEPHIR_INIT_NVAR(&_57$$36);
-				zephir_create_array(&_57$$36, 1, 0);
-				add_assoc_long_ex(&_57$$36, SL("bindType"), 2);
-				ZEPHIR_CPY_WRT(&definition, &_57$$36);
+				ZEPHIR_INIT_NVAR(&_67$$40);
+				zephir_create_array(&_67$$40, 1, 0);
+				add_assoc_long_ex(&_67$$40, SL("bindType"), 2);
+				ZEPHIR_CPY_WRT(&definition, &_67$$40);
 				ZEPHIR_OBS_NVAR(&columnType);
-				zephir_array_fetch_long(&columnType, &field, 2, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 122);
+				zephir_array_fetch_long(&columnType, &field, 2, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 138);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				ZEPHIR_INIT_NVAR(&_58$$36);
-				zephir_fast_strtolower(&_58$$36, &columnType);
-				ZEPHIR_CPY_WRT(&columnType, &_58$$36);
-				if (zephir_memnstr_str(&columnType, SL("bigint"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 138)) {
-					ZEPHIR_INIT_NVAR(&_59$$37);
-					ZVAL_LONG(&_59$$37, 14);
-					zephir_array_update_string(&definition, SL("type"), &_59$$37, PH_COPY | PH_SEPARATE);
+				ZEPHIR_INIT_NVAR(&_68$$40);
+				zephir_fast_strtolower(&_68$$40, &columnType);
+				ZEPHIR_CPY_WRT(&columnType, &_68$$40);
+				if (zephir_memnstr_str(&columnType, SL("bigint"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 154)) {
+					ZEPHIR_INIT_NVAR(&_69$$41);
+					ZVAL_LONG(&_69$$41, 14);
+					zephir_array_update_string(&definition, SL("type"), &_69$$41, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -824,34 +902,34 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					ZEPHIR_INIT_NVAR(&_60$$37);
-					ZVAL_LONG(&_60$$37, 2);
-					zephir_array_update_string(&definition, SL("bindType"), &_60$$37, PH_COPY | PH_SEPARATE);
+					ZEPHIR_INIT_NVAR(&_70$$41);
+					ZVAL_LONG(&_70$$41, 2);
+					zephir_array_update_string(&definition, SL("bindType"), &_70$$41, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-				} else if (zephir_memnstr_str(&columnType, SL("tinyint(1)"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 145)) {
-					ZEPHIR_INIT_NVAR(&_61$$38);
-					ZVAL_LONG(&_61$$38, 8);
-					zephir_array_update_string(&definition, SL("type"), &_61$$38, PH_COPY | PH_SEPARATE);
+				} else if (zephir_memnstr_str(&columnType, SL("tinyint(1)"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 161)) {
+					ZEPHIR_INIT_NVAR(&_71$$42);
+					ZVAL_LONG(&_71$$42, 8);
+					zephir_array_update_string(&definition, SL("type"), &_71$$42, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					ZEPHIR_INIT_NVAR(&_62$$38);
-					ZVAL_LONG(&_62$$38, 5);
-					zephir_array_update_string(&definition, SL("bindType"), &_62$$38, PH_COPY | PH_SEPARATE);
+					ZEPHIR_INIT_NVAR(&_72$$42);
+					ZVAL_LONG(&_72$$42, 5);
+					zephir_array_update_string(&definition, SL("bindType"), &_72$$42, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
 					ZEPHIR_INIT_NVAR(&columnType);
 					ZVAL_STRING(&columnType, "boolean");
-				} else if (zephir_memnstr_str(&columnType, SL("int"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 152)) {
-					ZEPHIR_INIT_NVAR(&_63$$39);
-					ZVAL_LONG(&_63$$39, 0);
-					zephir_array_update_string(&definition, SL("type"), &_63$$39, PH_COPY | PH_SEPARATE);
+				} else if (zephir_memnstr_str(&columnType, SL("int"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 168)) {
+					ZEPHIR_INIT_NVAR(&_73$$43);
+					ZVAL_LONG(&_73$$43, 0);
+					zephir_array_update_string(&definition, SL("type"), &_73$$43, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -861,74 +939,58 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					ZEPHIR_INIT_NVAR(&_64$$39);
-					ZVAL_LONG(&_64$$39, 1);
-					zephir_array_update_string(&definition, SL("bindType"), &_64$$39, PH_COPY | PH_SEPARATE);
+					ZEPHIR_INIT_NVAR(&_74$$43);
+					ZVAL_LONG(&_74$$43, 1);
+					zephir_array_update_string(&definition, SL("bindType"), &_74$$43, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					ZEPHIR_OBS_NVAR(&_65$$39);
-					zephir_array_fetch_long(&_65$$39, &field, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 160);
-					if (UNEXPECTED(EG(exception))) {
-						ZEPHIR_MM_RESTORE();
-						return;
+					_75$$43 = !compositeKey;
+					if (_75$$43) {
+						ZEPHIR_OBS_NVAR(&_76$$43);
+						zephir_array_fetch_long(&_76$$43, &field, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 176);
+						if (UNEXPECTED(EG(exception))) {
+							ZEPHIR_MM_RESTORE();
+							return;
+						}
+						_75$$43 = zephir_is_true(&_76$$43);
 					}
-					if (zephir_is_true(&_65$$39)) {
+					if (_75$$43) {
 						zephir_array_update_string(&definition, SL("autoIncrement"), &__$true, PH_COPY | PH_SEPARATE);
 						if (UNEXPECTED(EG(exception))) {
 							ZEPHIR_MM_RESTORE();
 							return;
 						}
 					}
-				} else if (zephir_memnstr_str(&columnType, SL("enum"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 167)) {
-					ZEPHIR_INIT_NVAR(&_66$$41);
-					ZVAL_LONG(&_66$$41, 5);
-					zephir_array_update_string(&definition, SL("type"), &_66$$41, PH_COPY | PH_SEPARATE);
+				} else if (zephir_memnstr_str(&columnType, SL("enum"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 183)) {
+					ZEPHIR_INIT_NVAR(&_77$$45);
+					ZVAL_LONG(&_77$$45, 5);
+					zephir_array_update_string(&definition, SL("type"), &_77$$45, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-				} else if (zephir_memnstr_str(&columnType, SL("datetime"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 176)) {
-					ZEPHIR_INIT_NVAR(&_67$$42);
-					ZVAL_LONG(&_67$$42, 4);
-					zephir_array_update_string(&definition, SL("type"), &_67$$42, PH_COPY | PH_SEPARATE);
+				} else if (zephir_memnstr_str(&columnType, SL("datetime"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 192)) {
+					ZEPHIR_INIT_NVAR(&_78$$46);
+					ZVAL_LONG(&_78$$46, 4);
+					zephir_array_update_string(&definition, SL("type"), &_78$$46, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-				} else if (zephir_memnstr_str(&columnType, SL("date"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 181)) {
-					ZEPHIR_INIT_NVAR(&_68$$43);
-					ZVAL_LONG(&_68$$43, 1);
-					zephir_array_update_string(&definition, SL("type"), &_68$$43, PH_COPY | PH_SEPARATE);
+				} else if (zephir_memnstr_str(&columnType, SL("date"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 197)) {
+					ZEPHIR_INIT_NVAR(&_79$$47);
+					ZVAL_LONG(&_79$$47, 1);
+					zephir_array_update_string(&definition, SL("type"), &_79$$47, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-				} else if (zephir_memnstr_str(&columnType, SL("decimal"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 190)) {
-					ZEPHIR_INIT_NVAR(&_69$$44);
-					ZVAL_LONG(&_69$$44, 3);
-					zephir_array_update_string(&definition, SL("type"), &_69$$44, PH_COPY | PH_SEPARATE);
-					if (UNEXPECTED(EG(exception))) {
-						ZEPHIR_MM_RESTORE();
-						return;
-					}
-					zephir_array_update_string(&definition, SL("isNumeric"), &__$true, PH_COPY | PH_SEPARATE);
-					if (UNEXPECTED(EG(exception))) {
-						ZEPHIR_MM_RESTORE();
-						return;
-					}
-					ZEPHIR_INIT_NVAR(&_70$$44);
-					ZVAL_LONG(&_70$$44, 32);
-					zephir_array_update_string(&definition, SL("bindType"), &_70$$44, PH_COPY | PH_SEPARATE);
-					if (UNEXPECTED(EG(exception))) {
-						ZEPHIR_MM_RESTORE();
-						return;
-					}
-				} else if (zephir_memnstr_str(&columnType, SL("float"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 197)) {
-					ZEPHIR_INIT_NVAR(&_71$$45);
-					ZVAL_LONG(&_71$$45, 7);
-					zephir_array_update_string(&definition, SL("type"), &_71$$45, PH_COPY | PH_SEPARATE);
+				} else if (zephir_memnstr_str(&columnType, SL("decimal"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 206)) {
+					ZEPHIR_INIT_NVAR(&_80$$48);
+					ZVAL_LONG(&_80$$48, 3);
+					zephir_array_update_string(&definition, SL("type"), &_80$$48, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -938,17 +1000,17 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					ZEPHIR_INIT_NVAR(&_72$$45);
-					ZVAL_LONG(&_72$$45, 32);
-					zephir_array_update_string(&definition, SL("bindType"), &_72$$45, PH_COPY | PH_SEPARATE);
+					ZEPHIR_INIT_NVAR(&_81$$48);
+					ZVAL_LONG(&_81$$48, 32);
+					zephir_array_update_string(&definition, SL("bindType"), &_81$$48, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-				} else if (zephir_memnstr_str(&columnType, SL("real"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 204)) {
-					ZEPHIR_INIT_NVAR(&_73$$46);
-					ZVAL_LONG(&_73$$46, 7);
-					zephir_array_update_string(&definition, SL("type"), &_73$$46, PH_COPY | PH_SEPARATE);
+				} else if (zephir_memnstr_str(&columnType, SL("float"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 213)) {
+					ZEPHIR_INIT_NVAR(&_82$$49);
+					ZVAL_LONG(&_82$$49, 7);
+					zephir_array_update_string(&definition, SL("type"), &_82$$49, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -958,117 +1020,137 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					ZEPHIR_INIT_NVAR(&_74$$46);
-					ZVAL_LONG(&_74$$46, 32);
-					zephir_array_update_string(&definition, SL("bindType"), &_74$$46, PH_COPY | PH_SEPARATE);
+					ZEPHIR_INIT_NVAR(&_83$$49);
+					ZVAL_LONG(&_83$$49, 32);
+					zephir_array_update_string(&definition, SL("bindType"), &_83$$49, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-				} else if (zephir_memnstr_str(&columnType, SL("timestamp"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 215)) {
-					ZEPHIR_INIT_NVAR(&_75$$47);
-					ZVAL_LONG(&_75$$47, 17);
-					zephir_array_update_string(&definition, SL("type"), &_75$$47, PH_COPY | PH_SEPARATE);
+				} else if (zephir_memnstr_str(&columnType, SL("real"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 220)) {
+					ZEPHIR_INIT_NVAR(&_84$$50);
+					ZVAL_LONG(&_84$$50, 7);
+					zephir_array_update_string(&definition, SL("type"), &_84$$50, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-				} else if (zephir_memnstr_str(&columnType, SL("varchar"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 224)) {
-					ZEPHIR_INIT_NVAR(&_76$$48);
-					ZVAL_LONG(&_76$$48, 2);
-					zephir_array_update_string(&definition, SL("type"), &_76$$48, PH_COPY | PH_SEPARATE);
+					zephir_array_update_string(&definition, SL("isNumeric"), &__$true, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-				} else if (zephir_memnstr_str(&columnType, SL("char"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 229)) {
-					ZEPHIR_INIT_NVAR(&_77$$49);
-					ZVAL_LONG(&_77$$49, 5);
-					zephir_array_update_string(&definition, SL("type"), &_77$$49, PH_COPY | PH_SEPARATE);
+					ZEPHIR_INIT_NVAR(&_85$$50);
+					ZVAL_LONG(&_85$$50, 32);
+					zephir_array_update_string(&definition, SL("bindType"), &_85$$50, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-				} else if (zephir_memnstr_str(&columnType, SL("text"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 234)) {
-					ZEPHIR_INIT_NVAR(&_78$$50);
-					ZVAL_LONG(&_78$$50, 6);
-					zephir_array_update_string(&definition, SL("type"), &_78$$50, PH_COPY | PH_SEPARATE);
+				} else if (zephir_memnstr_str(&columnType, SL("timestamp"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 231)) {
+					ZEPHIR_INIT_NVAR(&_86$$51);
+					ZVAL_LONG(&_86$$51, 17);
+					zephir_array_update_string(&definition, SL("type"), &_86$$51, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-				} else if (zephir_memnstr_str(&columnType, SL("tinyblob"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 245)) {
-					ZEPHIR_INIT_NVAR(&_79$$51);
-					ZVAL_LONG(&_79$$51, 10);
-					zephir_array_update_string(&definition, SL("type"), &_79$$51, PH_COPY | PH_SEPARATE);
+				} else if (zephir_memnstr_str(&columnType, SL("varchar"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 240)) {
+					ZEPHIR_INIT_NVAR(&_87$$52);
+					ZVAL_LONG(&_87$$52, 2);
+					zephir_array_update_string(&definition, SL("type"), &_87$$52, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-				} else if (zephir_memnstr_str(&columnType, SL("mediumblob"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 247)) {
-					ZEPHIR_INIT_NVAR(&_80$$52);
-					ZVAL_LONG(&_80$$52, 12);
-					zephir_array_update_string(&definition, SL("type"), &_80$$52, PH_COPY | PH_SEPARATE);
+				} else if (zephir_memnstr_str(&columnType, SL("char"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 245)) {
+					ZEPHIR_INIT_NVAR(&_88$$53);
+					ZVAL_LONG(&_88$$53, 5);
+					zephir_array_update_string(&definition, SL("type"), &_88$$53, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-				} else if (zephir_memnstr_str(&columnType, SL("longblob"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 249)) {
-					ZEPHIR_INIT_NVAR(&_81$$53);
-					ZVAL_LONG(&_81$$53, 13);
-					zephir_array_update_string(&definition, SL("type"), &_81$$53, PH_COPY | PH_SEPARATE);
+				} else if (zephir_memnstr_str(&columnType, SL("text"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 250)) {
+					ZEPHIR_INIT_NVAR(&_89$$54);
+					ZVAL_LONG(&_89$$54, 6);
+					zephir_array_update_string(&definition, SL("type"), &_89$$54, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-				} else if (zephir_memnstr_str(&columnType, SL("blob"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 251)) {
-					ZEPHIR_INIT_NVAR(&_82$$54);
-					ZVAL_LONG(&_82$$54, 11);
-					zephir_array_update_string(&definition, SL("type"), &_82$$54, PH_COPY | PH_SEPARATE);
+				} else if (zephir_memnstr_str(&columnType, SL("tinyblob"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 261)) {
+					ZEPHIR_INIT_NVAR(&_90$$55);
+					ZVAL_LONG(&_90$$55, 10);
+					zephir_array_update_string(&definition, SL("type"), &_90$$55, PH_COPY | PH_SEPARATE);
+					if (UNEXPECTED(EG(exception))) {
+						ZEPHIR_MM_RESTORE();
+						return;
+					}
+				} else if (zephir_memnstr_str(&columnType, SL("mediumblob"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 263)) {
+					ZEPHIR_INIT_NVAR(&_91$$56);
+					ZVAL_LONG(&_91$$56, 12);
+					zephir_array_update_string(&definition, SL("type"), &_91$$56, PH_COPY | PH_SEPARATE);
+					if (UNEXPECTED(EG(exception))) {
+						ZEPHIR_MM_RESTORE();
+						return;
+					}
+				} else if (zephir_memnstr_str(&columnType, SL("longblob"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 265)) {
+					ZEPHIR_INIT_NVAR(&_92$$57);
+					ZVAL_LONG(&_92$$57, 13);
+					zephir_array_update_string(&definition, SL("type"), &_92$$57, PH_COPY | PH_SEPARATE);
+					if (UNEXPECTED(EG(exception))) {
+						ZEPHIR_MM_RESTORE();
+						return;
+					}
+				} else if (zephir_memnstr_str(&columnType, SL("blob"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 267)) {
+					ZEPHIR_INIT_NVAR(&_93$$58);
+					ZVAL_LONG(&_93$$58, 11);
+					zephir_array_update_string(&definition, SL("type"), &_93$$58, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
 				} else {
-					ZEPHIR_INIT_NVAR(&_83$$55);
-					ZVAL_LONG(&_83$$55, 2);
-					zephir_array_update_string(&definition, SL("type"), &_83$$55, PH_COPY | PH_SEPARATE);
+					ZEPHIR_INIT_NVAR(&_94$$59);
+					ZVAL_LONG(&_94$$59, 2);
+					zephir_array_update_string(&definition, SL("type"), &_94$$59, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
 				}
-				if (zephir_memnstr_str(&columnType, SL("("), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 265)) {
+				if (zephir_memnstr_str(&columnType, SL("("), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 281)) {
 					ZEPHIR_INIT_NVAR(&matches);
 					ZVAL_NULL(&matches);
-					ZEPHIR_INIT_NVAR(&_84$$56);
-					zephir_preg_match(&_84$$56, &sizePattern, &columnType, &matches, 0, 0 , 0 );
-					if (zephir_is_true(&_84$$56)) {
+					ZEPHIR_INIT_NVAR(&_95$$60);
+					zephir_preg_match(&_95$$60, &sizePattern, &columnType, &matches, 0, 0 , 0 );
+					if (zephir_is_true(&_95$$60)) {
 						ZEPHIR_OBS_NVAR(&matchOne);
-						_85$$57 = zephir_array_isset_long_fetch(&matchOne, &matches, 1, 0);
+						_96$$61 = zephir_array_isset_long_fetch(&matchOne, &matches, 1, 0);
 						if (UNEXPECTED(EG(exception))) {
 							ZEPHIR_MM_RESTORE();
 							return;
 						}
-						if (_85$$57) {
-							ZEPHIR_INIT_NVAR(&_86$$58);
-							ZVAL_LONG(&_86$$58, zephir_get_intval(&matchOne));
-							zephir_array_update_string(&definition, SL("size"), &_86$$58, PH_COPY | PH_SEPARATE);
+						if (_96$$61) {
+							ZEPHIR_INIT_NVAR(&_97$$62);
+							ZVAL_LONG(&_97$$62, zephir_get_intval(&matchOne));
+							zephir_array_update_string(&definition, SL("size"), &_97$$62, PH_COPY | PH_SEPARATE);
 							if (UNEXPECTED(EG(exception))) {
 								ZEPHIR_MM_RESTORE();
 								return;
 							}
 						}
 						ZEPHIR_OBS_NVAR(&matchTwo);
-						_87$$57 = zephir_array_isset_long_fetch(&matchTwo, &matches, 2, 0);
+						_98$$61 = zephir_array_isset_long_fetch(&matchTwo, &matches, 2, 0);
 						if (UNEXPECTED(EG(exception))) {
 							ZEPHIR_MM_RESTORE();
 							return;
 						}
-						if (_87$$57) {
-							ZEPHIR_INIT_NVAR(&_88$$59);
-							ZVAL_LONG(&_88$$59, zephir_get_intval(&matchTwo));
-							zephir_array_update_string(&definition, SL("scale"), &_88$$59, PH_COPY | PH_SEPARATE);
+						if (_98$$61) {
+							ZEPHIR_INIT_NVAR(&_99$$63);
+							ZVAL_LONG(&_99$$63, zephir_get_intval(&matchTwo));
+							zephir_array_update_string(&definition, SL("scale"), &_99$$63, PH_COPY | PH_SEPARATE);
 							if (UNEXPECTED(EG(exception))) {
 								ZEPHIR_MM_RESTORE();
 								return;
@@ -1076,7 +1158,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 						}
 					}
 				}
-				if (zephir_memnstr_str(&columnType, SL("unsigned"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 281)) {
+				if (zephir_memnstr_str(&columnType, SL("unsigned"), "phalcon/Db/Adapter/Pdo/Sqlite.zep", 297)) {
 					zephir_array_update_string(&definition, SL("unsigned"), &__$true, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
@@ -1096,26 +1178,26 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 						return;
 					}
 				}
-				ZEPHIR_OBS_NVAR(&_89$$36);
-				zephir_array_fetch_long(&_89$$36, &field, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 297);
+				ZEPHIR_OBS_NVAR(&_100$$40);
+				zephir_array_fetch_long(&_100$$40, &field, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 313);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				if (zephir_is_true(&_89$$36)) {
+				if (zephir_is_true(&_100$$40)) {
 					zephir_array_update_string(&definition, SL("primary"), &__$true, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
 				}
-				ZEPHIR_OBS_NVAR(&_90$$36);
-				zephir_array_fetch_long(&_90$$36, &field, 3, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 304);
+				ZEPHIR_OBS_NVAR(&_101$$40);
+				zephir_array_fetch_long(&_101$$40, &field, 3, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 320);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				if (ZEPHIR_IS_LONG(&_90$$36, 0)) {
+				if (ZEPHIR_IS_LONG(&_101$$40, 0)) {
 					zephir_array_update_string(&definition, SL("notNull"), &__$false, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
@@ -1123,73 +1205,84 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 					}
 				}
 				hiddenFlag = 0;
-				_91$$36 = zephir_array_isset_value_long(&field, 6);
+				_102$$40 = zephir_array_isset_value_long(&field, 6);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				if (_91$$36) {
-					ZEPHIR_OBS_NVAR(&_92$$65);
-					zephir_array_fetch_long(&_92$$65, &field, 6, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 317);
+				if (_102$$40) {
+					ZEPHIR_OBS_NVAR(&_103$$69);
+					zephir_array_fetch_long(&_103$$69, &field, 6, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 333);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					hiddenFlag = zephir_get_intval(&_92$$65);
+					hiddenFlag = zephir_get_intval(&_103$$69);
 				}
-				_93$$36 = hiddenFlag == 2;
-				if (!(_93$$36)) {
-					_93$$36 = hiddenFlag == 3;
+				_104$$40 = hiddenFlag == 2;
+				if (!(_104$$40)) {
+					_104$$40 = hiddenFlag == 3;
 				}
-				if (_93$$36) {
-					ZEPHIR_INIT_NVAR(&_94$$66);
-					ZVAL_STRING(&_94$$66, "");
-					zephir_array_update_string(&definition, SL("generated"), &_94$$66, PH_COPY | PH_SEPARATE);
+				if (_104$$40) {
+					ZEPHIR_INIT_NVAR(&_105$$70);
+					ZVAL_STRING(&_105$$70, "");
+					zephir_array_update_string(&definition, SL("generated"), &_105$$70, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					ZEPHIR_INIT_NVAR(&_95$$66);
-					ZVAL_BOOL(&_95$$66, (hiddenFlag == 3));
-					zephir_array_update_string(&definition, SL("generationStored"), &_95$$66, PH_COPY | PH_SEPARATE);
+					ZEPHIR_INIT_NVAR(&_106$$70);
+					ZVAL_BOOL(&_106$$70, (hiddenFlag == 3));
+					zephir_array_update_string(&definition, SL("generationStored"), &_106$$70, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
 				} else {
-					_96$$67 = zephir_isempty_dim_long(&field, 4);
+					ZEPHIR_OBS_NVAR(&_107$$71);
+					zephir_array_fetch_long(&_107$$71, &field, 4, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 345);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					_97$$67 = !(_96$$67);
-					if (_97$$67) {
-						ZEPHIR_OBS_NVAR(&_98$$67);
-						zephir_array_fetch_long(&_98$$67, &field, 4, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 328);
+					_108$$71 = Z_TYPE_P(&_107$$71) != IS_NULL;
+					if (_108$$71) {
+						ZEPHIR_OBS_NVAR(&_109$$71);
+						zephir_array_fetch_long(&_109$$71, &field, 4, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 345);
 						if (UNEXPECTED(EG(exception))) {
 							ZEPHIR_MM_RESTORE();
 							return;
 						}
-						ZEPHIR_INIT_NVAR(&_99$$67);
-						ZVAL_STRING(&_99$$67, "null");
-						ZEPHIR_CALL_FUNCTION(&_100$$67, "strcasecmp", &_49, 35, &_98$$67, &_99$$67);
-						zephir_check_call_status();
-						_97$$67 = !ZEPHIR_IS_LONG_IDENTICAL(&_100$$67, 0);
+						_108$$71 = !ZEPHIR_IS_STRING_IDENTICAL(&_109$$71, "");
 					}
-					if (_97$$67) {
-						ZEPHIR_OBS_NVAR(&_101$$68);
-						zephir_array_fetch_long(&_101$$68, &field, 4, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 333);
+					_110$$71 = _108$$71;
+					if (_110$$71) {
+						ZEPHIR_OBS_NVAR(&_111$$71);
+						zephir_array_fetch_long(&_111$$71, &field, 4, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 345);
 						if (UNEXPECTED(EG(exception))) {
 							ZEPHIR_MM_RESTORE();
 							return;
 						}
-						ZEPHIR_INIT_NVAR(&_102$$68);
-						ZVAL_STRING(&_102$$68, "/(?:^')|(?:'$)/");
-						ZEPHIR_INIT_NVAR(&_103$$68);
-						ZVAL_STRING(&_103$$68, "");
-						ZEPHIR_CALL_FUNCTION(&_104$$68, "preg_replace", &_54, 2, &_102$$68, &_103$$68, &_101$$68);
+						ZEPHIR_INIT_NVAR(&_112$$71);
+						ZVAL_STRING(&_112$$71, "null");
+						ZEPHIR_CALL_FUNCTION(&_113$$71, "strcasecmp", &_59, 35, &_111$$71, &_112$$71);
 						zephir_check_call_status();
-						zephir_array_update_string(&definition, SL("default"), &_104$$68, PH_COPY | PH_SEPARATE);
+						_110$$71 = !ZEPHIR_IS_LONG_IDENTICAL(&_113$$71, 0);
+					}
+					if (_110$$71) {
+						ZEPHIR_OBS_NVAR(&_114$$72);
+						zephir_array_fetch_long(&_114$$72, &field, 4, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 350);
+						if (UNEXPECTED(EG(exception))) {
+							ZEPHIR_MM_RESTORE();
+							return;
+						}
+						ZEPHIR_INIT_NVAR(&_115$$72);
+						ZVAL_STRING(&_115$$72, "/(?:^')|(?:'$)/");
+						ZEPHIR_INIT_NVAR(&_116$$72);
+						ZVAL_STRING(&_116$$72, "");
+						ZEPHIR_CALL_FUNCTION(&_117$$72, "preg_replace", &_64, 2, &_115$$72, &_116$$72, &_114$$72);
+						zephir_check_call_status();
+						zephir_array_update_string(&definition, SL("default"), &_117$$72, PH_COPY | PH_SEPARATE);
 						if (UNEXPECTED(EG(exception))) {
 							ZEPHIR_MM_RESTORE();
 							return;
@@ -1197,18 +1290,18 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 					}
 				}
 				ZEPHIR_OBS_NVAR(&columnName);
-				zephir_array_fetch_long(&columnName, &field, 1, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 340);
+				zephir_array_fetch_long(&columnName, &field, 1, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 357);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				ZEPHIR_INIT_NVAR(&_58$$36);
-				object_init_ex(&_58$$36, phalcon_db_column_ce);
-				zephir_constructor_start(&_58$$36);
-				ZEPHIR_CALL_METHOD_CACHED(NULL, &_58$$36, "__construct", &_zephir_call_cache[7], &columnName, &definition);
+				ZEPHIR_INIT_NVAR(&_68$$40);
+				object_init_ex(&_68$$40, phalcon_db_column_ce);
+				zephir_constructor_start(&_68$$40);
+				ZEPHIR_CALL_METHOD_CACHED(NULL, &_68$$40, "__construct", &_zephir_call_cache[11], &columnName, &definition);
 				zephir_check_call_status();
-				zephir_constructor_finish(&_58$$36);
-				zephir_array_append(&columns, &_58$$36, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 341);
+				zephir_constructor_finish(&_68$$40);
+				zephir_array_append(&columns, &_68$$40, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 358);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -1321,7 +1414,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 	}
 	ZEPHIR_INIT_VAR(&indexes);
 	array_init(&indexes);
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 615, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 617, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1338,14 +1431,14 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 	} else {
 		_4 = &_0;
 	}
-	zephir_is_iterable(_4, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 403);
+	zephir_is_iterable(_4, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 420);
 	if (Z_TYPE_P(_4) == IS_ARRAY) {
 		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_4), _6)
 		{
 			ZEPHIR_INIT_NVAR(&index);
 			ZVAL_COPY(&index, _6);
 			ZEPHIR_OBS_NVAR(&keyName);
-			zephir_array_fetch_string(&keyName, &index, SL("name"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 365);
+			zephir_array_fetch_string(&keyName, &index, SL("name"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 382);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -1364,7 +1457,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 					return;
 				}
 			}
-			zephir_array_fetch(&_9$$3, &indexes, &keyName, PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 371);
+			zephir_array_fetch(&_9$$3, &indexes, &keyName, PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 388);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -1378,19 +1471,19 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 				ZEPHIR_INIT_NVAR(&columns);
 				array_init(&columns);
 			} else {
-				zephir_array_fetch(&_11$$6, &indexes, &keyName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 374);
+				zephir_array_fetch(&_11$$6, &indexes, &keyName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 391);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
 				ZEPHIR_OBS_NVAR(&columns);
-				zephir_array_fetch_string(&columns, &_11$$6, SL("columns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 374);
+				zephir_array_fetch_string(&columns, &_11$$6, SL("columns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 391);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
 			}
-			zephir_read_property_cached(&_12$$3, this_ptr, _zephir_prop_0, 615, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_12$$3, this_ptr, _zephir_prop_0, 617, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -1407,19 +1500,19 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 			} else {
 				_15$$3 = &describeIndexes;
 			}
-			zephir_is_iterable(_15$$3, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 386);
+			zephir_is_iterable(_15$$3, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 403);
 			if (Z_TYPE_P(_15$$3) == IS_ARRAY) {
 				ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_15$$3), _17$$3)
 				{
 					ZEPHIR_INIT_NVAR(&describeIndex);
 					ZVAL_COPY(&describeIndex, _17$$3);
 					ZEPHIR_OBS_NVAR(&_18$$7);
-					zephir_array_fetch_string(&_18$$7, &describeIndex, SL("name"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 383);
+					zephir_array_fetch_string(&_18$$7, &describeIndex, SL("name"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 400);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					zephir_array_append(&columns, &_18$$7, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 383);
+					zephir_array_append(&columns, &_18$$7, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 400);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -1444,12 +1537,12 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 					ZEPHIR_CALL_METHOD_CACHED(&describeIndex, _15$$3, "current", &_zephir_call_cache[7]);
 					zephir_check_call_status();
 						ZEPHIR_OBS_NVAR(&_21$$8);
-						zephir_array_fetch_string(&_21$$8, &describeIndex, SL("name"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 383);
+						zephir_array_fetch_string(&_21$$8, &describeIndex, SL("name"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 400);
 						if (UNEXPECTED(EG(exception))) {
 							ZEPHIR_MM_RESTORE();
 							return;
 						}
-						zephir_array_append(&columns, &_21$$8, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 383);
+						zephir_array_append(&columns, &_21$$8, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 400);
 						if (UNEXPECTED(EG(exception))) {
 							ZEPHIR_MM_RESTORE();
 							return;
@@ -1461,7 +1554,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			zephir_read_property_cached(&_14$$3, this_ptr, _zephir_prop_0, 615, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_14$$3, this_ptr, _zephir_prop_0, 617, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -1471,7 +1564,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 			ZEPHIR_CALL_METHOD_CACHED(&indexSql, this_ptr, "fetchColumn", &_zephir_call_cache[9], &_22$$3);
 			zephir_check_call_status();
 			ZEPHIR_OBS_NVAR(&_23$$3);
-			zephir_array_fetch_string(&_23$$3, &index, SL("unique"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 392);
+			zephir_array_fetch_string(&_23$$3, &index, SL("unique"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 409);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -1530,7 +1623,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 			ZEPHIR_CALL_METHOD_CACHED(&index, _4, "current", &_zephir_call_cache[13]);
 			zephir_check_call_status();
 				ZEPHIR_OBS_NVAR(&keyName);
-				zephir_array_fetch_string(&keyName, &index, SL("name"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 365);
+				zephir_array_fetch_string(&keyName, &index, SL("name"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 382);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -1549,7 +1642,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 						return;
 					}
 				}
-				zephir_array_fetch(&_35$$13, &indexes, &keyName, PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 371);
+				zephir_array_fetch(&_35$$13, &indexes, &keyName, PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 388);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -1563,19 +1656,19 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 					ZEPHIR_INIT_NVAR(&columns);
 					array_init(&columns);
 				} else {
-					zephir_array_fetch(&_37$$16, &indexes, &keyName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 374);
+					zephir_array_fetch(&_37$$16, &indexes, &keyName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 391);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
 					ZEPHIR_OBS_NVAR(&columns);
-					zephir_array_fetch_string(&columns, &_37$$16, SL("columns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 374);
+					zephir_array_fetch_string(&columns, &_37$$16, SL("columns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 391);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
 				}
-				zephir_read_property_cached(&_38$$13, this_ptr, _zephir_prop_0, 615, PH_NOISY_CC | PH_READONLY);
+				zephir_read_property_cached(&_38$$13, this_ptr, _zephir_prop_0, 617, PH_NOISY_CC | PH_READONLY);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -1592,19 +1685,19 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 				} else {
 					_41$$13 = &describeIndexes;
 				}
-				zephir_is_iterable(_41$$13, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 386);
+				zephir_is_iterable(_41$$13, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 403);
 				if (Z_TYPE_P(_41$$13) == IS_ARRAY) {
 					ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_41$$13), _43$$13)
 					{
 						ZEPHIR_INIT_NVAR(&describeIndex);
 						ZVAL_COPY(&describeIndex, _43$$13);
 						ZEPHIR_OBS_NVAR(&_44$$17);
-						zephir_array_fetch_string(&_44$$17, &describeIndex, SL("name"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 383);
+						zephir_array_fetch_string(&_44$$17, &describeIndex, SL("name"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 400);
 						if (UNEXPECTED(EG(exception))) {
 							ZEPHIR_MM_RESTORE();
 							return;
 						}
-						zephir_array_append(&columns, &_44$$17, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 383);
+						zephir_array_append(&columns, &_44$$17, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 400);
 						if (UNEXPECTED(EG(exception))) {
 							ZEPHIR_MM_RESTORE();
 							return;
@@ -1629,12 +1722,12 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 						ZEPHIR_CALL_METHOD_CACHED(&describeIndex, _41$$13, "current", &_zephir_call_cache[19]);
 						zephir_check_call_status();
 							ZEPHIR_OBS_NVAR(&_47$$18);
-							zephir_array_fetch_string(&_47$$18, &describeIndex, SL("name"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 383);
+							zephir_array_fetch_string(&_47$$18, &describeIndex, SL("name"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 400);
 							if (UNEXPECTED(EG(exception))) {
 								ZEPHIR_MM_RESTORE();
 								return;
 							}
-							zephir_array_append(&columns, &_47$$18, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 383);
+							zephir_array_append(&columns, &_47$$18, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 400);
 							if (UNEXPECTED(EG(exception))) {
 								ZEPHIR_MM_RESTORE();
 								return;
@@ -1646,7 +1739,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				zephir_read_property_cached(&_40$$13, this_ptr, _zephir_prop_0, 615, PH_NOISY_CC | PH_READONLY);
+				zephir_read_property_cached(&_40$$13, this_ptr, _zephir_prop_0, 617, PH_NOISY_CC | PH_READONLY);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -1656,7 +1749,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 				ZEPHIR_CALL_METHOD_CACHED(&indexSql, this_ptr, "fetchColumn", &_zephir_call_cache[21], &_48$$13);
 				zephir_check_call_status();
 				ZEPHIR_OBS_NVAR(&_49$$13);
-				zephir_array_fetch_string(&_49$$13, &index, SL("unique"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 392);
+				zephir_array_fetch_string(&_49$$13, &index, SL("unique"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 409);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -1706,7 +1799,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 	} else {
 		_57 = &indexes;
 	}
-	zephir_is_iterable(_57, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 413);
+	zephir_is_iterable(_57, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 430);
 	ZEND_HASH_FOREACH_KEY_VAL(Z_ARRVAL_P(_57), _60, _61, _59)
 	{
 		ZEPHIR_INIT_NVAR(&name);
@@ -1721,13 +1814,13 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 		object_init_ex(&_62$$23, phalcon_db_index_ce);
 		zephir_constructor_start(&_62$$23);
 		ZEPHIR_OBS_NVAR(&_63$$23);
-		zephir_array_fetch_string(&_63$$23, &index, SL("columns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 408);
+		zephir_array_fetch_string(&_63$$23, &index, SL("columns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 425);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 		ZEPHIR_OBS_NVAR(&_64$$23);
-		zephir_array_fetch_string(&_64$$23, &index, SL("type"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 410);
+		zephir_array_fetch_string(&_64$$23, &index, SL("type"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 427);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1846,7 +1939,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 	array_init(&references);
 	ZEPHIR_INIT_VAR(&primaryKeys);
 	array_init(&primaryKeys);
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 615, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 617, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1863,14 +1956,14 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 	} else {
 		_4 = &_0;
 	}
-	zephir_is_iterable(_4, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 490);
+	zephir_is_iterable(_4, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 507);
 	if (Z_TYPE_P(_4) == IS_ARRAY) {
 		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_4), _6)
 		{
 			ZEPHIR_INIT_NVAR(&reference);
 			ZVAL_COPY(&reference, _6);
 			ZEPHIR_OBS_NVAR(&_7$$3);
-			zephir_array_fetch_long(&_7$$3, &reference, 0, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 435);
+			zephir_array_fetch_long(&_7$$3, &reference, 0, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 452);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -1890,7 +1983,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 				ZEPHIR_INIT_NVAR(&referencedSchema);
 				ZVAL_NULL(&referencedSchema);
 				ZEPHIR_OBS_NVAR(&referencedTable);
-				zephir_array_fetch_long(&referencedTable, &reference, 2, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 439);
+				zephir_array_fetch_long(&referencedTable, &reference, 2, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 456);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -1900,53 +1993,53 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 				ZEPHIR_INIT_NVAR(&referencedColumns);
 				array_init(&referencedColumns);
 			} else {
-				zephir_array_fetch(&_9$$5, &references, &constraintName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 443);
+				zephir_array_fetch(&_9$$5, &references, &constraintName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 460);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
 				ZEPHIR_OBS_NVAR(&referencedSchema);
-				zephir_array_fetch_string(&referencedSchema, &_9$$5, SL("referencedSchema"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 443);
+				zephir_array_fetch_string(&referencedSchema, &_9$$5, SL("referencedSchema"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 460);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				zephir_array_fetch(&_10$$5, &references, &constraintName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 444);
+				zephir_array_fetch(&_10$$5, &references, &constraintName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 461);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
 				ZEPHIR_OBS_NVAR(&referencedTable);
-				zephir_array_fetch_string(&referencedTable, &_10$$5, SL("referencedTable"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 444);
+				zephir_array_fetch_string(&referencedTable, &_10$$5, SL("referencedTable"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 461);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				zephir_array_fetch(&_11$$5, &references, &constraintName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 445);
+				zephir_array_fetch(&_11$$5, &references, &constraintName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 462);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
 				ZEPHIR_OBS_NVAR(&columns);
-				zephir_array_fetch_string(&columns, &_11$$5, SL("columns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 445);
+				zephir_array_fetch_string(&columns, &_11$$5, SL("columns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 462);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				zephir_array_fetch(&_12$$5, &references, &constraintName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 446);
+				zephir_array_fetch(&_12$$5, &references, &constraintName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 463);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
 				ZEPHIR_OBS_NVAR(&referencedColumns);
-				zephir_array_fetch_string(&referencedColumns, &_12$$5, SL("referencedColumns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 446);
+				zephir_array_fetch_string(&referencedColumns, &_12$$5, SL("referencedColumns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 463);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
 			}
 			ZEPHIR_OBS_NVAR(&referencedColumn);
-			zephir_array_fetch_long(&referencedColumn, &reference, 4, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 449);
+			zephir_array_fetch_long(&referencedColumn, &reference, 4, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 466);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -1961,7 +2054,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 				if (!(_13$$6)) {
 					ZEPHIR_INIT_NVAR(&primaryKey);
 					array_init(&primaryKey);
-					zephir_read_property_cached(&_15$$7, this_ptr, _zephir_prop_0, 615, PH_NOISY_CC | PH_READONLY);
+					zephir_read_property_cached(&_15$$7, this_ptr, _zephir_prop_0, 617, PH_NOISY_CC | PH_READONLY);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -1978,14 +2071,14 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 					} else {
 						_18$$7 = &_14$$7;
 					}
-					zephir_is_iterable(_18$$7, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 469);
+					zephir_is_iterable(_18$$7, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 486);
 					if (Z_TYPE_P(_18$$7) == IS_ARRAY) {
 						ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_18$$7), _20$$7)
 						{
 							ZEPHIR_INIT_NVAR(&column);
 							ZVAL_COPY(&column, _20$$7);
 							ZEPHIR_OBS_NVAR(&_21$$8);
-							zephir_array_fetch_long(&_21$$8, &column, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 462);
+							zephir_array_fetch_long(&_21$$8, &column, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 479);
 							if (UNEXPECTED(EG(exception))) {
 								ZEPHIR_MM_RESTORE();
 								return;
@@ -1994,7 +2087,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 							if (position > 0) {
 								_22$$9 = (position - 1);
 								ZEPHIR_OBS_NVAR(&_23$$9);
-								zephir_array_fetch_long(&_23$$9, &column, 1, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 465);
+								zephir_array_fetch_long(&_23$$9, &column, 1, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 482);
 								if (UNEXPECTED(EG(exception))) {
 									ZEPHIR_MM_RESTORE();
 									return;
@@ -2025,7 +2118,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 							ZEPHIR_CALL_METHOD_CACHED(&column, _18$$7, "current", &_zephir_call_cache[7]);
 							zephir_check_call_status();
 								ZEPHIR_OBS_NVAR(&_26$$10);
-								zephir_array_fetch_long(&_26$$10, &column, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 462);
+								zephir_array_fetch_long(&_26$$10, &column, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 479);
 								if (UNEXPECTED(EG(exception))) {
 									ZEPHIR_MM_RESTORE();
 									return;
@@ -2034,7 +2127,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 								if (position > 0) {
 									_27$$11 = (position - 1);
 									ZEPHIR_OBS_NVAR(&_28$$11);
-									zephir_array_fetch_long(&_28$$11, &column, 1, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 465);
+									zephir_array_fetch_long(&_28$$11, &column, 1, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 482);
 									if (UNEXPECTED(EG(exception))) {
 										ZEPHIR_MM_RESTORE();
 										return;
@@ -2054,7 +2147,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 					}
 				}
 				ZEPHIR_OBS_NVAR(&_29$$6);
-				zephir_array_fetch_long(&_29$$6, &reference, 1, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 472);
+				zephir_array_fetch_long(&_29$$6, &reference, 1, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 489);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -2072,17 +2165,17 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 				}
 			}
 			ZEPHIR_OBS_NVAR(&_31$$3);
-			zephir_array_fetch_long(&_31$$3, &reference, 3, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 479);
+			zephir_array_fetch_long(&_31$$3, &reference, 3, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 496);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			zephir_array_append(&columns, &_31$$3, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 479);
+			zephir_array_append(&columns, &_31$$3, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 496);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			zephir_array_append(&referencedColumns, &referencedColumn, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 480);
+			zephir_array_append(&referencedColumns, &referencedColumn, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 497);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -2118,7 +2211,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 			ZEPHIR_CALL_METHOD_CACHED(&reference, _4, "current", &_zephir_call_cache[11]);
 			zephir_check_call_status();
 				ZEPHIR_OBS_NVAR(&_35$$13);
-				zephir_array_fetch_long(&_35$$13, &reference, 0, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 435);
+				zephir_array_fetch_long(&_35$$13, &reference, 0, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 452);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -2138,7 +2231,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 					ZEPHIR_INIT_NVAR(&referencedSchema);
 					ZVAL_NULL(&referencedSchema);
 					ZEPHIR_OBS_NVAR(&referencedTable);
-					zephir_array_fetch_long(&referencedTable, &reference, 2, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 439);
+					zephir_array_fetch_long(&referencedTable, &reference, 2, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 456);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -2148,53 +2241,53 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 					ZEPHIR_INIT_NVAR(&referencedColumns);
 					array_init(&referencedColumns);
 				} else {
-					zephir_array_fetch(&_37$$15, &references, &constraintName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 443);
+					zephir_array_fetch(&_37$$15, &references, &constraintName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 460);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
 					ZEPHIR_OBS_NVAR(&referencedSchema);
-					zephir_array_fetch_string(&referencedSchema, &_37$$15, SL("referencedSchema"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 443);
+					zephir_array_fetch_string(&referencedSchema, &_37$$15, SL("referencedSchema"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 460);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					zephir_array_fetch(&_38$$15, &references, &constraintName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 444);
+					zephir_array_fetch(&_38$$15, &references, &constraintName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 461);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
 					ZEPHIR_OBS_NVAR(&referencedTable);
-					zephir_array_fetch_string(&referencedTable, &_38$$15, SL("referencedTable"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 444);
+					zephir_array_fetch_string(&referencedTable, &_38$$15, SL("referencedTable"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 461);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					zephir_array_fetch(&_39$$15, &references, &constraintName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 445);
+					zephir_array_fetch(&_39$$15, &references, &constraintName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 462);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
 					ZEPHIR_OBS_NVAR(&columns);
-					zephir_array_fetch_string(&columns, &_39$$15, SL("columns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 445);
+					zephir_array_fetch_string(&columns, &_39$$15, SL("columns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 462);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					zephir_array_fetch(&_40$$15, &references, &constraintName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 446);
+					zephir_array_fetch(&_40$$15, &references, &constraintName, PH_NOISY | PH_READONLY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 463);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
 					ZEPHIR_OBS_NVAR(&referencedColumns);
-					zephir_array_fetch_string(&referencedColumns, &_40$$15, SL("referencedColumns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 446);
+					zephir_array_fetch_string(&referencedColumns, &_40$$15, SL("referencedColumns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 463);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
 				}
 				ZEPHIR_OBS_NVAR(&referencedColumn);
-				zephir_array_fetch_long(&referencedColumn, &reference, 4, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 449);
+				zephir_array_fetch_long(&referencedColumn, &reference, 4, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 466);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -2209,7 +2302,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 					if (!(_41$$16)) {
 						ZEPHIR_INIT_NVAR(&primaryKey);
 						array_init(&primaryKey);
-						zephir_read_property_cached(&_43$$17, this_ptr, _zephir_prop_0, 615, PH_NOISY_CC | PH_READONLY);
+						zephir_read_property_cached(&_43$$17, this_ptr, _zephir_prop_0, 617, PH_NOISY_CC | PH_READONLY);
 						if (UNEXPECTED(EG(exception))) {
 							ZEPHIR_MM_RESTORE();
 							return;
@@ -2226,14 +2319,14 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 						} else {
 							_46$$17 = &_42$$17;
 						}
-						zephir_is_iterable(_46$$17, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 469);
+						zephir_is_iterable(_46$$17, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 486);
 						if (Z_TYPE_P(_46$$17) == IS_ARRAY) {
 							ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_46$$17), _48$$17)
 							{
 								ZEPHIR_INIT_NVAR(&column);
 								ZVAL_COPY(&column, _48$$17);
 								ZEPHIR_OBS_NVAR(&_49$$18);
-								zephir_array_fetch_long(&_49$$18, &column, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 462);
+								zephir_array_fetch_long(&_49$$18, &column, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 479);
 								if (UNEXPECTED(EG(exception))) {
 									ZEPHIR_MM_RESTORE();
 									return;
@@ -2242,7 +2335,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 								if (position > 0) {
 									_50$$19 = (position - 1);
 									ZEPHIR_OBS_NVAR(&_51$$19);
-									zephir_array_fetch_long(&_51$$19, &column, 1, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 465);
+									zephir_array_fetch_long(&_51$$19, &column, 1, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 482);
 									if (UNEXPECTED(EG(exception))) {
 										ZEPHIR_MM_RESTORE();
 										return;
@@ -2273,7 +2366,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 								ZEPHIR_CALL_METHOD_CACHED(&column, _46$$17, "current", &_zephir_call_cache[17]);
 								zephir_check_call_status();
 									ZEPHIR_OBS_NVAR(&_54$$20);
-									zephir_array_fetch_long(&_54$$20, &column, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 462);
+									zephir_array_fetch_long(&_54$$20, &column, 5, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 479);
 									if (UNEXPECTED(EG(exception))) {
 										ZEPHIR_MM_RESTORE();
 										return;
@@ -2282,7 +2375,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 									if (position > 0) {
 										_55$$21 = (position - 1);
 										ZEPHIR_OBS_NVAR(&_56$$21);
-										zephir_array_fetch_long(&_56$$21, &column, 1, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 465);
+										zephir_array_fetch_long(&_56$$21, &column, 1, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 482);
 										if (UNEXPECTED(EG(exception))) {
 											ZEPHIR_MM_RESTORE();
 											return;
@@ -2302,7 +2395,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 						}
 					}
 					ZEPHIR_OBS_NVAR(&_57$$16);
-					zephir_array_fetch_long(&_57$$16, &reference, 1, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 472);
+					zephir_array_fetch_long(&_57$$16, &reference, 1, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 489);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -2320,17 +2413,17 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 					}
 				}
 				ZEPHIR_OBS_NVAR(&_59$$13);
-				zephir_array_fetch_long(&_59$$13, &reference, 3, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 479);
+				zephir_array_fetch_long(&_59$$13, &reference, 3, PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 496);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				zephir_array_append(&columns, &_59$$13, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 479);
+				zephir_array_append(&columns, &_59$$13, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 496);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				zephir_array_append(&referencedColumns, &referencedColumn, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 480);
+				zephir_array_append(&referencedColumns, &referencedColumn, PH_SEPARATE, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 497);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -2357,7 +2450,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 	} else {
 		_61 = &references;
 	}
-	zephir_is_iterable(_61, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 504);
+	zephir_is_iterable(_61, 0, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 521);
 	ZEND_HASH_FOREACH_KEY_VAL(Z_ARRVAL_P(_61), _64, _65, _63)
 	{
 		ZEPHIR_INIT_NVAR(&name);
@@ -2374,28 +2467,28 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 		ZEPHIR_INIT_NVAR(&_67$$23);
 		zephir_create_array(&_67$$23, 4, 0);
 		ZEPHIR_OBS_NVAR(&_68$$23);
-		zephir_array_fetch_string(&_68$$23, &arrayReference, SL("referencedSchema"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 496);
+		zephir_array_fetch_string(&_68$$23, &arrayReference, SL("referencedSchema"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 513);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 		zephir_array_update_string(&_67$$23, SL("referencedSchema"), &_68$$23, PH_COPY | PH_SEPARATE);
 		ZEPHIR_OBS_NVAR(&_68$$23);
-		zephir_array_fetch_string(&_68$$23, &arrayReference, SL("referencedTable"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 497);
+		zephir_array_fetch_string(&_68$$23, &arrayReference, SL("referencedTable"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 514);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 		zephir_array_update_string(&_67$$23, SL("referencedTable"), &_68$$23, PH_COPY | PH_SEPARATE);
 		ZEPHIR_OBS_NVAR(&_68$$23);
-		zephir_array_fetch_string(&_68$$23, &arrayReference, SL("columns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 498);
+		zephir_array_fetch_string(&_68$$23, &arrayReference, SL("columns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 515);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 		zephir_array_update_string(&_67$$23, SL("columns"), &_68$$23, PH_COPY | PH_SEPARATE);
 		ZEPHIR_OBS_NVAR(&_68$$23);
-		zephir_array_fetch_string(&_68$$23, &arrayReference, SL("referencedColumns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 500);
+		zephir_array_fetch_string(&_68$$23, &arrayReference, SL("referencedColumns"), PH_NOISY, "phalcon/Db/Adapter/Pdo/Sqlite.zep", 517);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;

@@ -111,7 +111,7 @@ PHP_METHOD(Phalcon_Container_Resolver_Lazy_CsEnv, resolve)
 	ZVAL_STRING(&_3, "\\");
 	ZEPHIR_CALL_FUNCTION(&values, "str_getcsv", NULL, 118, &_0, &_1, &_2, &_3);
 	zephir_check_call_status();
-	zephir_read_property_cached(&_4, this_ptr, _zephir_prop_0, 567, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_4, this_ptr, _zephir_prop_0, 569, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -138,7 +138,7 @@ PHP_METHOD(Phalcon_Container_Resolver_Lazy_CsEnv, resolve)
 				}
 				ZEPHIR_INIT_NVAR(&value);
 				ZVAL_COPY(&value, _7$$3);
-				zephir_read_property_cached(&_10$$4, this_ptr, _zephir_prop_0, 567, PH_NOISY_CC | PH_READONLY);
+				zephir_read_property_cached(&_10$$4, this_ptr, _zephir_prop_0, 569, PH_NOISY_CC | PH_READONLY);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -174,7 +174,7 @@ PHP_METHOD(Phalcon_Container_Resolver_Lazy_CsEnv, resolve)
 				zephir_check_call_status();
 				ZEPHIR_CALL_METHOD_CACHED(&value, _5$$3, "current", &_zephir_call_cache[5]);
 				zephir_check_call_status();
-					zephir_read_property_cached(&_14$$5, this_ptr, _zephir_prop_0, 567, PH_NOISY_CC | PH_READONLY);
+					zephir_read_property_cached(&_14$$5, this_ptr, _zephir_prop_0, 569, PH_NOISY_CC | PH_READONLY);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;

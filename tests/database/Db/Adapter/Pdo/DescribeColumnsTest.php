@@ -351,6 +351,115 @@ final class DescribeColumnsTest extends AbstractDatabaseTestCase
     }
 
     /**
+     * Tests Phalcon\Db\Adapter\Pdo :: describeColumns() - SQLite composite
+     * primary key
+     *
+     * @issue  https://github.com/phalcon/phalcon/issues/940
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-22
+     */
+    #[Group('sqlite')]
+    public function testDbAdapterPdoDescribeColumnsSqliteCompositePrimaryKey(): void
+    {
+        $db = new Sqlite(['dbname' => ':memory:']);
+
+        $statements = [
+            'CREATE TABLE co_mixed (
+                field_store INTEGER NOT NULL,
+                field_code  TEXT    NOT NULL,
+                PRIMARY KEY (field_store, field_code)
+            )',
+            'CREATE TABLE co_rowid (
+                field_store INTEGER NOT NULL,
+                field_sku   INTEGER NOT NULL,
+                PRIMARY KEY (field_store, field_sku)
+            )',
+            'CREATE TABLE co_single (
+                field_id   INTEGER PRIMARY KEY,
+                field_name TEXT
+            )',
+            'CREATE TABLE co_three (
+                field_store INTEGER NOT NULL,
+                field_sku   INTEGER NOT NULL,
+                field_line  INTEGER NOT NULL,
+                PRIMARY KEY (field_store, field_sku, field_line)
+            )',
+            'CREATE TABLE co_without_rowid (
+                field_store INTEGER NOT NULL,
+                field_sku   INTEGER NOT NULL,
+                PRIMARY KEY (field_sku, field_store)
+            ) WITHOUT ROWID',
+        ];
+
+        foreach ($statements as $statement) {
+            $db->execute($statement);
+        }
+
+        $expected = [
+            'co_mixed'         => ['field_store', 'field_code'],
+            'co_rowid'         => ['field_store', 'field_sku'],
+            'co_three'         => ['field_store', 'field_sku', 'field_line'],
+            'co_without_rowid' => ['field_store', 'field_sku'],
+        ];
+
+        foreach ($expected as $table => $names) {
+            $columns = $this->getColumnsByName($db, $table);
+
+            foreach ($names as $name) {
+                $this->assertTrue($columns[$name]->isPrimary(), $table . '.' . $name);
+                $this->assertFalse($columns[$name]->isAutoIncrement(), $table . '.' . $name);
+            }
+        }
+
+        /**
+         * A single-column primary key does not change.
+         */
+        $columns = $this->getColumnsByName($db, 'co_single');
+
+        $this->assertTrue($columns['field_id']->isPrimary());
+        $this->assertTrue($columns['field_id']->isAutoIncrement());
+    }
+
+    /**
+     * Tests Phalcon\Db\Adapter\Pdo :: describeColumns() - SQLite defaults
+     *
+     * @issue  https://github.com/phalcon/phalcon/issues/939
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-21
+     */
+    #[Group('sqlite')]
+    public function testDbAdapterPdoDescribeColumnsSqliteDefaults(): void
+    {
+        $db = new Sqlite(['dbname' => ':memory:']);
+        $db->execute(
+            "CREATE TABLE co_defaults (
+                field_id     INTEGER PRIMARY KEY,
+                field_zero   INTEGER NOT NULL DEFAULT 0,
+                field_quoted TEXT    NOT NULL DEFAULT '0',
+                field_one    INTEGER NOT NULL DEFAULT 1,
+                field_empty  TEXT    NOT NULL DEFAULT '',
+                field_null   INTEGER DEFAULT NULL,
+                field_none   INTEGER
+            )"
+        );
+
+        $columns  = $this->getColumnsByName($db, 'co_defaults');
+        $expected = [
+            'field_id'     => null,
+            'field_zero'   => '0',
+            'field_quoted' => '0',
+            'field_one'    => '1',
+            'field_empty'  => '',
+            'field_null'   => null,
+            'field_none'   => null,
+        ];
+
+        foreach ($expected as $name => $value) {
+            $this->assertSame($value, $columns[$name]->getDefault(), $name);
+        }
+    }
+
+    /**
      * Tests Phalcon\Db\Adapter\Pdo :: describeColumns() - SQLite float bind type
      *
      * @issue  https://github.com/phalcon/cphalcon/issues/17724

@@ -77,13 +77,13 @@ PHP_METHOD(Phalcon_Queue_Adapter_Redis_RedisSubscriptionConsumer, __construct)
 		Z_PARAM_LONG(pollInterval)
 	ZEND_PARSE_PARAMETERS_END();
 	zephir_fetch_params_without_memory_grow(1, 1, &context, &pollInterval_param);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 1300, context);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 1302, context);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
 	ZVAL_UNDEF(&_0);
 	ZVAL_LONG(&_0, pollInterval);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 1301, &_0);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 1303, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}

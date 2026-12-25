@@ -19,12 +19,18 @@ trait DirFromFileTrait
     /**
      * @param string $file
      * @param bool   $filesystemSafe
+     * @param int    $length         Number of characters in each folder name
+     * @param int    $depth          Maximum number of folder levels (0 = no limit)
      *
      * @return string
      */
-    protected static function toDirFromFile(string file, bool filesystemSafe = false) -> string
-    {
-        var name, start;
+    protected static function toDirFromFile(
+        string file,
+        bool filesystemSafe = false,
+        int length = 2,
+        int depth = 0
+    ) -> string {
+        var name, parts, start;
 
         let name  = pathinfo(file, PATHINFO_FILENAME);
         let start = mb_substr(name, 0, -2);
@@ -37,6 +43,12 @@ trait DirFromFileTrait
             let start = mb_substr(name, 0, 1);
         }
 
-        return implode("/", mb_str_split(start, 2)) . "/";
+        let parts = mb_str_split(start, length);
+
+        if (depth > 0) {
+            let parts = array_slice(parts, 0, depth);
+        }
+
+        return implode("/", parts) . "/";
     }
 }

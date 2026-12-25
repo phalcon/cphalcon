@@ -14,7 +14,7 @@
 #include "kernel/main.h"
 #include "kernel/memory.h"
 #include "kernel/string.h"
-#include "kernel/array.h"
+#include "kernel/fcall.h"
 #include "kernel/operators.h"
 #include "kernel/concat.h"
 #include "kernel/object.h"
@@ -44,18 +44,20 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Helper_Str_Increment)
  */
 PHP_METHOD(Phalcon_Support_Helper_Str_Increment, __invoke)
 {
-	zend_bool _0;
-	zend_long number = 0;
+	zend_bool _0, _2;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zval text_zv, separator_zv, parts, _2, _3, _1$$3;
+	zend_long ZEPHIR_LAST_CALL_STATUS, number = 0;
+	zval text_zv, separator_zv, last, parts, _1, _3, _4, _5;
 	zend_string *text = NULL, *separator = NULL;
 
 	ZVAL_UNDEF(&text_zv);
 	ZVAL_UNDEF(&separator_zv);
+	ZVAL_UNDEF(&last);
 	ZVAL_UNDEF(&parts);
-	ZVAL_UNDEF(&_2);
+	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_3);
-	ZVAL_UNDEF(&_1$$3);
+	ZVAL_UNDEF(&_4);
+	ZVAL_UNDEF(&_5);
 	ZEND_PARSE_PARAMETERS_START(1, 2)
 		Z_PARAM_STR(text)
 		Z_PARAM_OPTIONAL
@@ -80,29 +82,36 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Increment, __invoke)
 		return;
 	}
 	number = 1;
-	_0 = zephir_array_isset_value_long(&parts, 1);
-	if (UNEXPECTED(EG(exception))) {
-		ZEPHIR_MM_RESTORE();
-		return;
-	}
-	if (1 == _0) {
-		zephir_memory_observe(&_1$$3);
-		zephir_array_fetch_long(&_1$$3, &parts, 1, PH_NOISY, "phalcon/Support/Helper/Str/Increment.zep", 32);
-		if (UNEXPECTED(EG(exception))) {
-			ZEPHIR_MM_RESTORE();
-			return;
+	ZEPHIR_OBSERVE_IF_UNDEF(&parts);
+	ZEPHIR_MAKE_REF(&parts);
+	ZEPHIR_CALL_FUNCTION(&last, "end", NULL, 165, &parts);
+	ZEPHIR_UNREF(&parts);
+	zephir_check_call_status();
+	_0 = zephir_fast_count_int(&parts) > 1;
+	if (_0) {
+		ZEPHIR_INIT_VAR(&_1);
+		ZVAL_STRING(&_1, "");
+		_2 = ZEPHIR_IS_IDENTICAL(&_1, &last);
+		if (!(_2)) {
+			ZEPHIR_CALL_FUNCTION(&_3, "ctype_digit", NULL, 152, &last);
+			zephir_check_call_status();
+			_2 = zephir_is_true(&_3);
 		}
-		number = (zephir_get_intval(&_1$$3) + 1);
+		_0 = _2;
 	}
-	zephir_memory_observe(&_2);
-	zephir_array_fetch_long(&_2, &parts, 0, PH_NOISY, "phalcon/Support/Helper/Str/Increment.zep", 35);
-	if (UNEXPECTED(EG(exception))) {
-		ZEPHIR_MM_RESTORE();
-		return;
+	if (_0) {
+		ZEPHIR_OBSERVE_IF_UNDEF(&parts);
+		ZEPHIR_MAKE_REF(&parts);
+		ZEPHIR_CALL_FUNCTION(NULL, "array_pop", NULL, 105, &parts);
+		ZEPHIR_UNREF(&parts);
+		zephir_check_call_status();
+		number = (zephir_get_intval(&last) + 1);
 	}
-	ZEPHIR_INIT_VAR(&_3);
-	ZVAL_LONG(&_3, number);
-	ZEPHIR_CONCAT_VVV(return_value, &_2, &separator_zv, &_3);
+	ZEPHIR_INIT_VAR(&_4);
+	zephir_fast_join(&_4, &separator_zv, &parts);
+	ZEPHIR_INIT_VAR(&_5);
+	ZVAL_LONG(&_5, number);
+	ZEPHIR_CONCAT_VVV(return_value, &_4, &separator_zv, &_5);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

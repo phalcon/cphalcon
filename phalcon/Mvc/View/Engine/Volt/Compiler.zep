@@ -757,7 +757,7 @@ class Compiler implements InjectionAwareInterface
      */
     public function compileFile(string path,  string compiledPath, bool extendsMode = false)
     {
-        var viewCode, compilation, finalCompilation;
+        var viewCode, compilation, finalCompilation, tmpPath;
 
         if unlikely path == compiledPath {
             throw new TemplatePathCollision();
@@ -796,8 +796,19 @@ class Compiler implements InjectionAwareInterface
         /**
          * Always use file_put_contents to write files instead of write the file
          * directly, this respect the open_basedir directive
+         *
+         * Write to a temporary file, then move it into place with one
+         * rename(). Other processes then never read a partial file.
          */
-        if unlikely this->phpFilePutContents(compiledPath, finalCompilation) === false {
+        let tmpPath = compiledPath . ".tmp." . uniqid("", true);
+
+        if unlikely this->phpFilePutContents(tmpPath, finalCompilation) === false {
+            throw new VoltDirectoryNotWritable();
+        }
+
+        if unlikely !rename(tmpPath, compiledPath) {
+            this->phpUnlink(tmpPath);
+
             throw new VoltDirectoryNotWritable();
         }
 

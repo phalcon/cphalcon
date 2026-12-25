@@ -17,9 +17,11 @@ use Phalcon\Events\Manager as EventsManager;
 use Phalcon\Mvc\Model;
 use Phalcon\Mvc\Model\Exceptions\InvalidDumpResultKey;
 use Phalcon\Tests\AbstractDatabaseTestCase;
+use Phalcon\Tests\Support\Models\Customers1;
 use Phalcon\Tests\Support\Models\Invoices;
 use Phalcon\Tests\Support\Models\InvoicesCloneResultProbe;
 use Phalcon\Tests\Support\Models\InvoicesWithPrivateSetters;
+use Phalcon\Tests\Support\Models\InvoicesWithProtectedSetter;
 use Phalcon\Tests\Support\Traits\DiTrait;
 use PHPUnit\Framework\Attributes\Group;
 use ReflectionProperty;
@@ -306,6 +308,29 @@ final class CloneResultTest extends AbstractDatabaseTestCase
     }
 
     /**
+     * Tests that cloneResult() does NOT call the setter of a protected
+     * property during hydration; the raw DB value must be written directly.
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17834
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-07
+     */
+    public function testMvcModelCloneResultProtectedDoesNotCallSetter(): void
+    {
+        /** @var InvoicesWithProtectedSetter $clone */
+        $clone = Model::cloneResult(
+            new InvoicesWithProtectedSetter(),
+            [
+                'inv_id'    => 5,
+                'inv_title' => 'raw-db-value',
+            ]
+        );
+
+        // The protected property receives the raw value - no 'SETTER:' prefix.
+        $this->assertSame('raw-db-value', $clone->getInvTitle());
+    }
+
+    /**
      * A non-string key is rejected, and the message names the base class.
      */
     public function testMvcModelCloneResultThrowsOnNonStringKey(): void
@@ -344,6 +369,31 @@ final class CloneResultTest extends AbstractDatabaseTestCase
 
         $property = new ReflectionProperty(Invoices::class, 'superSecret');
 
+        $this->assertSame('hidden', $property->getValue($clone));
+    }
+
+    /**
+     * A protected property with no getter or setter is written directly by
+     * reflection - the write does not fall back to __set(), which throws
+     * PropertyNotAccessible.
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17834
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-07
+     */
+    public function testMvcModelCloneResultWritesProtectedPropertyWithoutAccessors(): void
+    {
+        $clone = Model::cloneResult(
+            new Customers1(),
+            [
+                'id'              => 1,
+                'protected_field' => 'hidden',
+            ]
+        );
+
+        $property = new ReflectionProperty(Customers1::class, 'protected_field');
+
+        $this->assertSame(1, $clone->id);
         $this->assertSame('hidden', $property->getValue($clone));
     }
 

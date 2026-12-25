@@ -122,6 +122,8 @@
  * }
  * @phpstan-type storage_stream_options array{
  *     defaultSerializer?: string,
+ *     dirChunkLength?: int,
+ *     dirDepth?: int,
  *     lifetime?: int,
  *     prefix?: string,
  *     serializer?: SerializerInterface|null,

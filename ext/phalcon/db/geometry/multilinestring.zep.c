@@ -73,14 +73,14 @@ PHP_METHOD(Phalcon_Db_Geometry_MultiLineString, __construct)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 	zephir_fetch_params(1, 1, 1, &lineStrings_param, &srid_param);
 	zephir_get_arrval(&lineStrings, lineStrings_param);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 642, &lineStrings);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 644, &lineStrings);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZVAL_UNDEF(&_0);
 	ZVAL_LONG(&_0, srid);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 643, &_0);
+	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 645, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -131,7 +131,7 @@ PHP_METHOD(Phalcon_Db_Geometry_MultiLineString, toWkt)
 
 	ZEPHIR_INIT_VAR(&parts);
 	array_init(&parts);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 642, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 644, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
