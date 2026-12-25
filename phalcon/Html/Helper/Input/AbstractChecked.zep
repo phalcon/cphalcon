@@ -166,26 +166,36 @@ abstract class AbstractChecked extends AbstractInput
 
     /**
      * Returns the markup for the optional hidden companion input that lets
-     * a checkbox/radio submit a value when unchecked.
-     * It follows the `disabled` and `form` attributes of the checkbox/radio.
+     * a checkbox submit a value when unchecked.
+     * It follows the `disabled` and `form` attributes of the checkbox.
+     *
+     * An array name (`emails[]`) has no hidden input, because each one would
+     * add an item to the submitted array.
      */
     protected function processUnchecked() -> string
     {
-        var hidden, unchecked;
+        var hidden, name, unchecked;
         array attributes;
+        bool isArray;
 
         let attributes = this->attributes,
             hidden     = "";
+        if !fetch name, attributes["name"] {
+            let name = "";
+        }
+
         if !fetch unchecked, attributes["unchecked"] {
             let unchecked = "";
         }
+
+        let isArray = memstr((string) name, "[]");
 
         unset attributes["unchecked"];
 
         /**
          * `0` and `"0"` are valid values for an unchecked input
          */
-        if !empty unchecked || is_numeric(unchecked) {
+        if !isArray && (!empty unchecked || is_numeric(unchecked)) {
             let this->attributes = array_merge(
                 [
                     "type"  : "hidden",
