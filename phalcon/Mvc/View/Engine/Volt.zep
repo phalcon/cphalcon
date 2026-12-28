@@ -11,7 +11,7 @@
 namespace Phalcon\Mvc\View\Engine;
 
 use Countable;
-use Iterator;
+use IteratorAggregate;
 use Phalcon\Di\DiInterface;
 use Phalcon\Events\EventsAwareInterface;
 use Phalcon\Events\ManagerInterface;
@@ -23,6 +23,7 @@ use Phalcon\Mvc\View\Engine\Volt\Exceptions\MacroNotFound;
 use Phalcon\Mvc\View\Engine\Volt\Exceptions\MbstringRequired;
 use Phalcon\Mvc\View\Exception;
 use Phalcon\Traits\Php\InfoTrait;
+use Traversable;
 
 /**
  * Designer friendly and fast template engine for PHP written in Zephir/C
@@ -334,7 +335,7 @@ class Volt extends AbstractEngine implements EventsAwareInterface
     /**
      * Extracts a slice from a string/array/traversable object value
      *
-     * @phpstan-param array<array-key, mixed>|string|(Countable&Iterator<array-key, mixed>) $value
+     * @phpstan-param array<array-key, mixed>|string|(Countable&Traversable<array-key, mixed>) $value
      * @phpstan-param int|null $end
      * @phpstan-return array<array-key, mixed>|string
      */
@@ -354,6 +355,10 @@ class Volt extends AbstractEngine implements EventsAwareInterface
 
             let position = 0,
                 slice = [];
+
+            while value instanceof IteratorAggregate {
+                let value = value->getIterator();
+            }
 
             value->rewind();
 

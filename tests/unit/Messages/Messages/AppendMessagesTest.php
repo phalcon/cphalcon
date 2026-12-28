@@ -13,13 +13,49 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Messages\Messages;
 
+use ArrayIterator;
+use ArrayObject;
+use IteratorAggregate;
 use Phalcon\Messages\Exception;
 use Phalcon\Messages\Message;
 use Phalcon\Messages\Messages;
+use Phalcon\Support\Collection;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Traversable;
 
 final class AppendMessagesTest extends AbstractUnitTestCase
 {
+    /**
+     * @return array<string, array{0: Traversable<array-key, Message>}>
+     */
+    public static function provideTraversables(): array
+    {
+        $data = [new Message('one'), new Message('two')];
+
+        return [
+            'iterator'           => [new ArrayIterator($data)],
+            'generator'          => [(static fn () => yield from $data)()],
+            'array object'       => [new ArrayObject($data)],
+            'phalcon collection' => [new Collection($data)],
+            'nested aggregate'   => [
+                new class ($data) implements IteratorAggregate {
+                    /**
+                     * @param array<int, Message> $data
+                     */
+                    public function __construct(private array $data)
+                    {
+                    }
+
+                    public function getIterator(): Traversable
+                    {
+                        return new ArrayObject($this->data);
+                    }
+                },
+            ],
+        ];
+    }
+
     /**
      * @author Phalcon Team <team@phalcon.io>
      * @since  2020-09-09
@@ -103,5 +139,26 @@ final class AppendMessagesTest extends AbstractUnitTestCase
         $this->expectExceptionMessage('The messages must be iterable');
 
         (new Messages())->appendMessages(true);
+    }
+
+    /**
+     * @see https://github.com/phalcon/cphalcon/issues/17863
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-28
+     */
+    #[DataProvider('provideTraversables')]
+    public function testMessagesMessagesAppendMessagesTraversable(Traversable $source): void
+    {
+        $messages = new Messages([new Message('zero')]);
+
+        $messages->appendMessages($source);
+
+        $actual = [];
+        foreach ($messages as $message) {
+            $actual[] = $message->getMessage();
+        }
+
+        $this->assertSame(['zero', 'one', 'two'], $actual);
     }
 }
