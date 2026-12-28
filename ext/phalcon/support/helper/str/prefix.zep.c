@@ -42,6 +42,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Helper_Str_Prefix)
  */
 PHP_METHOD(Phalcon_Support_Helper_Str_Prefix, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zval _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_string *prefix = NULL;
@@ -54,8 +56,8 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Prefix, __invoke)
 		Z_PARAM_ZVAL(text)
 		Z_PARAM_STR(prefix)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	text = ZEND_CALL_ARG(execute_data, 1);
 	zephir_memory_observe(&prefix_zv);
 	ZVAL_STR_COPY(&prefix_zv, prefix);

@@ -18,6 +18,7 @@
 
 #include "kernel/fcall.h"
 #include "kernel/backtrace.h"
+#include "kernel/static.h"
 
 /*
  * Memory Frames/Virtual Symbol Scopes
@@ -30,9 +31,9 @@
  * This adds a minimum overhead to execution but save us the work of
  * free memory in each method manually.
  *
- * The whole memory frame is an open double-linked list which start is an
- * allocated empty frame that points to the real first frame. The start
- * memory frame is globally accessed using ZEPHIR_GLOBAL(start_frame)
+ * Each method's frame and the array of addresses it registers are declared on
+ * the method's own C stack, so a frame allocates nothing unless the method
+ * registers more variables than the compiler counted.
  *
  * Not all methods must grow/restore the zephir_memory_entry.
  */
@@ -47,27 +48,24 @@ static zend_always_inline zend_execute_data* find_symbol_table(zend_execute_data
 }
 
 /**
-* Adds a memory frame in the current executed method
-*/
-void ZEPHIR_FASTCALL zephir_memory_grow_stack(zephir_method_globals *g, const char *func)
+ * Opens the memory frame of the executed method in `g`, both on the method's
+ * C stack. `slots` holds `capacity` addresses, as many as the compiler
+ * counted variables the method may register; it may be NULL when that is 0.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2798
+ */
+void ZEPHIR_FASTCALL zephir_memory_grow_stack(zephir_method_globals *g, zval **slots, size_t capacity, const char *func)
 {
-if (g->active_memory == NULL) {
-	zephir_memory_entry *active_memory;
-
-	active_memory = (zephir_memory_entry *) pecalloc(1, sizeof(zephir_memory_entry), 0);
-
-	active_memory->addresses = pecalloc(24, sizeof(zval*), 0);
-	active_memory->capacity  = 24;
-
-	g->active_memory = active_memory;
-}
-
-assert(g->active_memory != NULL);
-assert(g->active_memory->pointer == 0);
-
+	g->memory.pointer   = 0;
+	g->memory.capacity  = capacity;
+	g->memory.addresses = slots;
+	g->memory.slots     = slots;
 #ifndef ZEPHIR_RELEASE
-g->active_memory->func = func;
+	g->memory.func = func;
 #endif
+
+	g->active_memory       = &g->memory;
+	g->active_symbol_table = NULL;
 }
 
 void ZEPHIR_FASTCALL zephir_memory_restore_stack(zephir_method_globals *g, const char *func)
@@ -114,6 +112,11 @@ if (EXPECTED(!CG(unclean_shutdown))) {
 				return;
 			}
 #endif
+			/* An included file binds the variables of the calling code to this
+			 * table. They move back into it, or nothing would release them.
+			 *
+			 * @see https://github.com/zephir-lang/zephir/issues/2936 */
+			zend_detach_symbol_table(ex);
 			zend_hash_destroy(ex->symbol_table);
 			efree(ex->symbol_table);
 			ex->symbol_table = active_symbol_table->symbol_table;
@@ -169,11 +172,11 @@ if (EXPECTED(!CG(unclean_shutdown))) {
 active_memory->func = NULL;
 #endif
 
-if (active_memory->addresses != NULL) {
-	pefree(active_memory->addresses, 0);
+/* Only addresses registered beyond the slots moved to the heap. */
+if (active_memory->addresses != active_memory->slots) {
+	efree(active_memory->addresses);
 }
 
-pefree(g->active_memory, 0);
 g->active_memory = NULL;
 
 #ifndef ZEPHIR_RELEASE
@@ -201,6 +204,13 @@ void zephir_deinitialize_memory()
 {
 	zend_zephir_globals_def *zephir_globals_ptr = ZEPHIR_VGLOBAL;
 
+	/**
+	 * The functions of PHP code are freed after this, and a call site with a
+	 * slot calls the function the slot holds: a call made after this, by a
+	 * post-request destructor, looks it up again (#2793).
+	 */
+	memset(zephir_globals_ptr->scache, '\0', sizeof(zephir_fcall_cache_entry*) * ZEPHIR_MAX_CACHE_SLOTS);
+
 	if (zephir_globals_ptr->initialized != 1) {
 		zephir_globals_ptr->initialized = 0;
 		return;
@@ -211,6 +221,8 @@ void zephir_deinitialize_memory()
 	zephir_globals_ptr->fcache = NULL;
 
 	zephir_globals_ptr->initialized = 0;
+
+	zephir_static_release();
 }
 
 /**
@@ -365,6 +377,39 @@ static int zephir_symbol_assign_str(const char *key_name, size_t key_length, zva
 }
 
 /**
+ * The value `${name}` has in the active symbol table, as BP_VAR_IS reads it:
+ * null, and no warning, when there is no such variable.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/1824
+ */
+void zephir_read_symbol_key(zval *return_value, zend_string *name)
+{
+	zend_array *symbol_table = zend_rebuild_symbol_table();
+	zval *slot               = symbol_table ? zend_hash_find_ind(symbol_table, name) : NULL;
+
+	if (slot != NULL) {
+		ZVAL_COPY_DEREF(return_value, slot);
+	} else {
+		ZVAL_NULL(return_value);
+	}
+}
+
+void zephir_read_symbol(zval *return_value, zval *key_name)
+{
+	zend_string *tmp_name, *name;
+
+	ZVAL_DEREF(key_name);
+	name = zval_try_get_tmp_string(key_name, &tmp_name);
+	if (UNEXPECTED(!name)) {
+		ZVAL_NULL(return_value);
+		return;
+	}
+
+	zephir_read_symbol_key(return_value, name);
+	zend_tmp_string_release(tmp_name);
+}
+
+/**
  * Exports `let {name} = value` to the active symbol table.
  */
 int zephir_set_symbol(zval *key_name, zval *value)
@@ -382,6 +427,23 @@ int zephir_set_symbol(zval *key_name, zval *value)
 int zephir_set_symbol_str(const char *key_name, size_t key_length, zval *value)
 {
 	return zephir_symbol_assign_str(key_name, key_length, value, NULL);
+}
+
+/**
+ * `let {"name"} = value` and `let {"name"} op= value` with the name the
+ * generated code made once for the process (see ZEPHIR_INTERNED in
+ * kernel/main.h).
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2794
+ */
+int zephir_set_symbol_key(zend_string *name, zval *value)
+{
+	return zephir_symbol_assign(name, value, NULL);
+}
+
+int zephir_set_symbol_key_op(zend_string *name, zval *value, binary_op_type op)
+{
+	return zephir_symbol_assign(name, value, op);
 }
 
 /**
@@ -411,15 +473,24 @@ void ZEPHIR_FASTCALL zephir_do_memory_observe(zval *var, const zephir_method_glo
 	}
 #endif
 
+	/**
+	 * More registered than the compiler counted, such as a variable registered
+	 * twice, or by C code: the addresses move to the heap, and grow there.
+	 */
 	if (UNEXPECTED(frame->pointer == frame->capacity)) {
-		void *buf = perealloc(frame->addresses, sizeof(zval *) * (frame->capacity + 16), 0);
-		if (EXPECTED(buf != NULL)) {
-			frame->capacity += 16;
-			frame->addresses = buf;
+		size_t capacity = frame->capacity + 16;
+
+		if (frame->addresses == frame->slots) {
+			zval **addresses = emalloc(sizeof(zval *) * capacity);
+			if (frame->pointer > 0) {
+				memcpy(addresses, frame->slots, sizeof(zval *) * frame->pointer);
+			}
+			frame->addresses = addresses;
 		} else {
-			zend_error(E_CORE_ERROR, "Memory allocation failed");
-			return;
+			frame->addresses = erealloc(frame->addresses, sizeof(zval *) * capacity);
 		}
+
+		frame->capacity = capacity;
 	}
 
 #ifndef ZEPHIR_RELEASE

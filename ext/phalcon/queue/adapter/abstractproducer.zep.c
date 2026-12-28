@@ -75,6 +75,8 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractProducer, send)
 
 PHP_METHOD(Phalcon_Queue_Adapter_AbstractProducer, setDeliveryDelay)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *deliveryDelay = NULL, deliveryDelay_sub, __$null, _0$$3;
@@ -89,8 +91,8 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractProducer, setDeliveryDelay)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(deliveryDelay)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_fetch_params(1, 0, 1, &deliveryDelay);
 	if (!deliveryDelay) {
 		deliveryDelay = &deliveryDelay_sub;
@@ -112,6 +114,8 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractProducer, setDeliveryDelay)
 
 PHP_METHOD(Phalcon_Queue_Adapter_AbstractProducer, setPriority)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *priority = NULL, priority_sub, __$null, _0$$3;
@@ -126,8 +130,8 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractProducer, setPriority)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(priority)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_fetch_params(1, 0, 1, &priority);
 	if (!priority) {
 		priority = &priority_sub;
@@ -149,6 +153,8 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractProducer, setPriority)
 
 PHP_METHOD(Phalcon_Queue_Adapter_AbstractProducer, setTimeToLive)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *timeToLive = NULL, timeToLive_sub, __$null, _0$$3;
@@ -163,8 +169,8 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractProducer, setTimeToLive)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(timeToLive)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_fetch_params(1, 0, 1, &timeToLive);
 	if (!timeToLive) {
 		timeToLive = &timeToLive_sub;

@@ -12,14 +12,15 @@
 #include <Zend/zend_interfaces.h>
 
 #include "kernel/main.h"
-#include "kernel/memory.h"
 #include "kernel/string.h"
+#include "kernel/memory.h"
 #include "kernel/array.h"
 #include "kernel/exception.h"
 #include "kernel/fcall.h"
 #include "kernel/object.h"
 #include "kernel/operators.h"
 #include "ext/pdo/php_pdo_driver.h"
+#include "kernel/iterator.h"
 
 
 /**
@@ -80,6 +81,8 @@ ZEPHIR_INIT_CLASS(Phalcon_DataMapper_Pdo_Connection)
  */
 PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[16];
 	zend_bool _1, _5;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -106,12 +109,8 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, __construct)
 	ZVAL_UNDEF(&queries);
 	ZVAL_UNDEF(&available);
 	ZVAL_UNDEF(&_8);
+	ZEND_TLS zend_string *_zephir_interned[5];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("arguments", 9, 1);
-	}
-
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(1, 6)
 		Z_PARAM_STR(dsn)
@@ -122,8 +121,8 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, __construct)
 		ZEPHIR_Z_PARAM_ARRAY(queries, queries_param)
 		Z_PARAM_OBJECT_OF_CLASS_OR_NULL(profiler, phalcon_datamapper_pdo_profiler_profilerinterface_ce)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 16, __func__);
 	if (ZEND_NUM_ARGS() > 3) {
 		options_param = ZEND_CALL_ARG(execute_data, 4);
 	}
@@ -136,13 +135,13 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, __construct)
 	zephir_memory_observe(&dsn_zv);
 	ZVAL_STR_COPY(&dsn_zv, dsn);
 	if (!username) {
-		ZEPHIR_INIT_VAR(&username_zv);
+		ZVAL_NULL(&username_zv);
 	} else {
 		zephir_memory_observe(&username_zv);
 	ZVAL_STR_COPY(&username_zv, username);
 	}
 	if (!password) {
-		ZEPHIR_INIT_VAR(&password_zv);
+		ZVAL_NULL(&password_zv);
 	} else {
 		zephir_memory_observe(&password_zv);
 	ZVAL_STR_COPY(&password_zv, password);
@@ -173,10 +172,10 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, __construct)
 	}
 	ZEPHIR_INIT_VAR(&available);
 	zephir_create_array(&available, 4, 0);
-	zephir_array_update_string(&available, SL("mysql"), &__$true, PH_COPY | PH_SEPARATE);
-	zephir_array_update_string(&available, SL("pgsql"), &__$true, PH_COPY | PH_SEPARATE);
-	zephir_array_update_string(&available, SL("sqlite"), &__$true, PH_COPY | PH_SEPARATE);
-	zephir_array_update_string(&available, SL("mssql"), &__$true, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&available, ZEPHIR_INTERNED(_zephir_interned[0], "mysql"), &__$true, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&available, ZEPHIR_INTERNED(_zephir_interned[1], "pgsql"), &__$true, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&available, ZEPHIR_INTERNED(_zephir_interned[2], "sqlite"), &__$true, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&available, ZEPHIR_INTERNED(_zephir_interned[3], "mssql"), &__$true, PH_COPY | PH_SEPARATE);
 	zephir_memory_observe(&_0);
 	zephir_array_fetch_long(&_0, &parts, 0, PH_NOISY, "phalcon/DataMapper/Pdo/Connection.zep", 76);
 	if (UNEXPECTED(EG(exception))) {
@@ -242,7 +241,7 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, __construct)
 	zephir_array_fast_append(&_8, &password_zv);
 	zephir_array_fast_append(&_8, &options);
 	zephir_array_fast_append(&_8, &queries);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 584, &_8);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "arguments"), 588, &_8);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -271,6 +270,8 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, __construct)
  */
 PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, __debugInfo)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[6];
 	zval _1, _2, _3, _4, _5;
 	zval _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
@@ -282,17 +283,14 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, __debugInfo)
 	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&_4);
 	ZVAL_UNDEF(&_5);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("arguments", 9, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEND_TLS zend_string *_zephir_interned[1];
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 
 	zephir_create_array(return_value, 1, 0);
 	ZEPHIR_INIT_VAR(&_0);
 	zephir_create_array(&_0, 5, 0);
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 584, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "arguments"), 588, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -310,7 +308,7 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, __debugInfo)
 	ZEPHIR_INIT_NVAR(&_3);
 	ZVAL_STRING(&_3, "****");
 	zephir_array_fast_append(&_0, &_3);
-	zephir_read_property_cached(&_4, this_ptr, _zephir_prop_0, 584, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "arguments"), 588, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -322,7 +320,7 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, __debugInfo)
 		return;
 	}
 	zephir_array_fast_append(&_0, &_2);
-	zephir_read_property_cached(&_5, this_ptr, _zephir_prop_0, 584, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_5, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "arguments"), 588, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -334,7 +332,7 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, __debugInfo)
 		return;
 	}
 	zephir_array_fast_append(&_0, &_2);
-	zephir_array_update_string(return_value, SL("arguments"), &_0, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(return_value, ZEPHIR_INTERNED(_zephir_interned[0], "arguments"), &_0, PH_COPY | PH_SEPARATE);
 	RETURN_MM();
 }
 
@@ -343,8 +341,11 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, __debugInfo)
  */
 PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, connect)
 {
-	zend_bool _15$$3;
-	zval dsn, options, password, query, queries, username, _0, _1$$3, _2$$3, _3$$3, _4$$3, _5$$3, _6$$3, _7$$3, _8$$3, _9$$3, _10$$3, _11$$3, *_12$$3, *_13$$3, _14$$3;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[18];
+	zephir_foreach_cursor _14$$3;
+	HashPosition _12$$3;
+	zval dsn, options, password, query, queries, username, _0, _1$$3, _2$$3, _3$$3, _4$$3, _5$$3, _6$$3, _7$$3, _8$$3, _9$$3, _10$$3, _11$$3, *_13$$3;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *this_ptr = getThis();
@@ -367,24 +368,12 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, connect)
 	ZVAL_UNDEF(&_9$$3);
 	ZVAL_UNDEF(&_10$$3);
 	ZVAL_UNDEF(&_11$$3);
-	ZVAL_UNDEF(&_14$$3);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[11];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("pdo", 3, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("profiler", 8, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("arguments", 9, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEND_TLS zend_string *_zephir_interned[3];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[6];
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 18, __func__);
 
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 585, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "pdo"), 589, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -394,16 +383,20 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, connect)
 		ZVAL_STRING(&_1$$3, "dm:beforeConnect");
 		ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "fireBefore", &_zephir_call_cache[0], &_1$$3);
 		zephir_check_call_status();
-		zephir_read_property_cached(&_2$$3, this_ptr, _zephir_prop_1, 586, PH_NOISY_CC | PH_READONLY);
+		zephir_memory_observe(&_2$$3);
+		zephir_read_property_cached(&_2$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "profiler"), 590, PH_NOISY_CC);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
+		ZEPHIR_RESOLVE_METHOD_CACHED(&_2$$3, "start", &_zephir_call_cache[1]);
+		zephir_check_call_status();
 		ZEPHIR_INIT_NVAR(&_1$$3);
 		ZVAL_STRING(&_1$$3, "connect");
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_2$$3, "start", &_zephir_call_cache[1], &_1$$3);
+		ZEPHIR_INIT_NVAR(&_2$$3);
 		zephir_check_call_status();
-		zephir_read_property_cached(&_3$$3, this_ptr, _zephir_prop_2, 584, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_3$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "arguments"), 588, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -414,7 +407,7 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, connect)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_4$$3, this_ptr, _zephir_prop_2, 584, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_4$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "arguments"), 588, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -425,7 +418,7 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, connect)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_5$$3, this_ptr, _zephir_prop_2, 584, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_5$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "arguments"), 588, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -436,7 +429,7 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, connect)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_6$$3, this_ptr, _zephir_prop_2, 584, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_6$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "arguments"), 588, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -447,7 +440,7 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, connect)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_7$$3, this_ptr, _zephir_prop_2, 584, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_7$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "arguments"), 588, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -464,12 +457,12 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, connect)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_1$$3, "__construct", &_zephir_call_cache[2], &dsn, &username, &password, &options);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_1$$3);
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 585, &_1$$3);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "pdo"), 589, &_1$$3);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_8$$3, this_ptr, _zephir_prop_1, 586, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_8$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "profiler"), 590, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -482,43 +475,27 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, connect)
 		ZVAL_BOOL(&_11$$3, 0);
 		ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "fireManagerEvent", &_zephir_call_cache[4], &_9$$3, &_10$$3, &_11$$3);
 		zephir_check_call_status();
-		if (Z_TYPE_P(&queries) == IS_STRING) {
-			ZEPHIR_INIT_NVAR(&_9$$3);
-			zephir_string_to_char_array(&_9$$3, &queries);
-			_12$$3 = &_9$$3;
-		} else {
-			_12$$3 = &queries;
+		ZEPHIR_INIT_NVAR(&_9$$3);
+		_12$$3 = zephir_foreach_init(&_9$$3, &queries, 0);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
 		}
-		zephir_is_iterable(_12$$3, 0, "phalcon/DataMapper/Pdo/Connection.zep", 151);
-		if (Z_TYPE_P(_12$$3) == IS_ARRAY) {
-			ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_12$$3), _13$$3)
-			{
-				ZEPHIR_INIT_NVAR(&query);
-				ZVAL_COPY(&query, _13$$3);
+		_14$$3 = zephir_foreach_cursor_at(&_9$$3, _12$$3, 0);
+		while (1) {
+			_13$$3 = zephir_foreach_next(&_9$$3, &_14$$3, 0, NULL);
+			if (!_13$$3) {
+				break;
+			}
+			ZEPHIR_INIT_NVAR(&query);
+			ZVAL_COPY_DEREF(&query, _13$$3);
 				ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "exec", &_zephir_call_cache[5], &query);
 				zephir_check_call_status();
-			} ZEND_HASH_FOREACH_END();
-		} else {
-			ZEPHIR_CALL_METHOD_CACHED(NULL, _12$$3, "rewind", &_zephir_call_cache[6]);
-			zephir_check_call_status();
-			_15$$3 = 1;
-			while (1) {
-				if (_15$$3) {
-					_15$$3 = 0;
-				} else {
-					ZEPHIR_CALL_METHOD_CACHED(NULL, _12$$3, "next", &_zephir_call_cache[7]);
-					zephir_check_call_status();
-				}
-				ZEPHIR_CALL_METHOD_CACHED(&_14$$3, _12$$3, "valid", &_zephir_call_cache[8]);
-				zephir_check_call_status();
-				if (!zend_is_true(&_14$$3)) {
-					break;
-				}
-				ZEPHIR_CALL_METHOD_CACHED(&query, _12$$3, "current", &_zephir_call_cache[9]);
-				zephir_check_call_status();
-					ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "exec", &_zephir_call_cache[10], &query);
-					zephir_check_call_status();
-			}
+		}
+		ZEPHIR_INIT_NVAR(&_9$$3);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
 		}
 	}
 	ZEPHIR_MM_RESTORE();
@@ -529,6 +506,8 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, connect)
  */
 PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, disconnect)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval __$null, _0, _1, _2, _3, _4;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -540,37 +519,34 @@ PHP_METHOD(Phalcon_DataMapper_Pdo_Connection, disconnect)
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&_4);
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[4];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("profiler", 8, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("pdo", 3, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 
 	ZEPHIR_INIT_VAR(&_0);
 	ZVAL_STRING(&_0, "dm:beforeDisconnect");
 	ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "fireBefore", &_zephir_call_cache[0], &_0);
 	zephir_check_call_status();
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 586, PH_NOISY_CC | PH_READONLY);
+	zephir_memory_observe(&_1);
+	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "profiler"), 590, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_1, "start", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_NVAR(&_0);
 	ZVAL_STRING(&_0, "disconnect");
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &_1, "start", &_zephir_call_cache[1], &_0);
+	ZEPHIR_INIT_NVAR(&_1);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 585, &__$null);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "pdo"), 589, &__$null);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_read_property_cached(&_2, this_ptr, _zephir_prop_0, 586, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_2, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "profiler"), 590, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

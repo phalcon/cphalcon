@@ -35,17 +35,6 @@ zend_string* i_parent = NULL;
 zend_string* i_static = NULL;
 zend_string* i_self   = NULL;
 
-int zephir_is_iterable_ex(zval *arr, int duplicate)
-{
-	if (UNEXPECTED(Z_TYPE_P(arr) == IS_OBJECT && zephir_instance_of_ev(arr, (const zend_class_entry *)zend_ce_iterator))) {
-		return 1;
-	} else if (UNEXPECTED(Z_TYPE_P(arr) != IS_ARRAY)) {
-		return 0;
-	}
-    //TODO: duplicate
-    return 1;
-}
-
 /**
  * Parses method parameters with minimum overhead
  */
@@ -151,10 +140,24 @@ static zval *zephir_global_slot(zend_string *name)
 int zephir_get_global(zval *arr, const char *global, unsigned int global_length)
 {
 	zend_string *name = zend_string_init(global, global_length, 0);
-	zval *slot        = zephir_global_slot(name);
-	int status        = SUCCESS;
+	int status        = zephir_get_global_fast(arr, name);
 
 	zend_string_release(name);
+
+	return status;
+}
+
+/**
+ * The same with a superglobal name the generated code made once for the
+ * process (see ZEPHIR_INTERNED in kernel/main.h).
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2794
+ */
+int zephir_get_global_fast(zval *arr, zend_string *name)
+{
+	zval *slot = zephir_global_slot(name);
+	int status = SUCCESS;
+
 	ZVAL_DEREF(slot);
 
 	if (Z_TYPE_P(slot) == IS_NULL) {
@@ -180,9 +183,19 @@ int zephir_get_global(zval *arr, const char *global, unsigned int global_length)
 int zephir_set_global(const char *global, unsigned int global_length, zval *value)
 {
 	zend_string *name = zend_string_init(global, global_length, 0);
+	int status        = zephir_set_global_fast(name, value);
 
-	zephir_array_assign_value(zephir_global_slot(name), value);
 	zend_string_release(name);
+
+	return status;
+}
+
+/**
+ * The same with a superglobal name made once for the process (#2794).
+ */
+int zephir_set_global_fast(zend_string *name, zval *value)
+{
+	zephir_array_assign_value(zephir_global_slot(name), value);
 
 	return EG(exception) ? FAILURE : SUCCESS;
 }
@@ -341,19 +354,80 @@ int zephir_function_exists_ex(const char *function_name, unsigned int function_l
 }
 
 /**
- * Checks if a zval is callable
+ * Checks if a zval is callable from the running method, as is_callable()
+ * judges it from the code that calls it: zend_is_callable_ex() judges it
+ * from the nearest userland frame instead, the caller of the method, which
+ * cannot see the method's private and protected methods (#2785).
  */
 int zephir_is_callable(zval *var)
 {
 	char *error = NULL;
 	zend_bool retval;
 
-	retval = zend_is_callable_ex(var, NULL, 0, NULL, NULL, &error);
+	retval = zend_is_callable_at_frame(var, NULL, EG(current_execute_data), 0, NULL, &error);
 	if (error) {
 		efree(error);
 	}
 
 	return (int) retval;
+}
+
+/**
+ * Checks the argument of a `callable` parameter and throws PHP's TypeError.
+ * PHP judges it from inside the method that takes it, so a private method of
+ * the calling class does not pass and "self::name" means the method's class.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2275
+ */
+int zephir_verify_callable_arg(zval *arg, uint32_t arg_num, bool nullable)
+{
+	if (EXPECTED(zephir_is_callable(arg))) {
+		/* The deprecation of "self::name" (PHP 8.2) may have thrown. */
+		return EG(exception) == NULL;
+	}
+
+	if (EG(exception) == NULL) {
+		zend_argument_type_error(arg_num, "must be of type %s, %s given", nullable ? "?callable" : "callable",
+#if PHP_VERSION_ID >= 80300
+			zend_zval_value_name(arg)
+#else
+			zend_zval_type_name(arg)
+#endif
+		);
+	}
+
+	return 0;
+}
+
+/**
+ * Checks an argument against a type its arg_info does not name: IS_CALLABLE,
+ * IS_OBJECT or IS_RESOURCE.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2275
+ */
+int zephir_verify_type_arg(zval *arg, uint32_t arg_num, int type, bool nullable)
+{
+	ZVAL_DEREF(arg);
+
+	if (Z_TYPE_P(arg) == type || (nullable && Z_TYPE_P(arg) == IS_NULL)) {
+		return 1;
+	}
+
+	if (type == IS_CALLABLE) {
+		return zephir_verify_callable_arg(arg, arg_num, nullable);
+	}
+
+	zend_argument_type_error(arg_num, "must be of type %s%s, %s given",
+		nullable ? "?" : "",
+		type == IS_OBJECT ? "object" : "resource",
+#if PHP_VERSION_ID >= 80300
+		zend_zval_value_name(arg)
+#else
+		zend_zval_type_name(arg)
+#endif
+	);
+
+	return 0;
 }
 
 /**
@@ -479,7 +553,8 @@ int zephir_declare_class_constant(zend_class_entry *ce, const char *name, size_t
 
 /**
  * A string owned by the module for the life of the process: persistent, and
- * marked interned so that nothing may addref or release it.
+ * marked interned so that nothing may addref or release it. The method names
+ * of call sites are made with it too (#2793).
  *
  * The interned mark is what lets zephir_persist_constant_zval() below keep
  * HASH_FLAG_STATIC_KEYS truthful. zend_string_addref(), zend_string_delref()
@@ -500,7 +575,7 @@ int zephir_declare_class_constant(zend_class_entry *ce, const char *name, size_t
  * in opcache's zend_set_str_gc_flags(), whose file-cache branch marks a string
  * it allocated IS_STR_INTERNED without interning it.
  */
-static zend_string *zephir_persist_string(const char *val, size_t len)
+zend_string *zephir_persist_string(const char *val, size_t len)
 {
 	/* zend_string_init(..., 1) already sets IS_STR_PERSISTENT. */
 	zend_string *str = zend_string_init(val, len, 1);
@@ -508,6 +583,43 @@ static zend_string *zephir_persist_string(const char *val, size_t len)
 	GC_ADD_FLAGS(str, IS_STR_INTERNED | IS_STR_PERMANENT);
 	/* An interned string is expected to carry its hash. */
 	zend_string_hash_val(str);
+
+	return str;
+}
+
+/**
+ * The literal array keys, property names and superglobal names of the
+ * generated code, keyed by their text, so each distinct text is made once for
+ * the whole process however many functions and threads use it. Every site
+ * holding "shared" then holds the same pointer, which the engine compares
+ * before it compares bytes. Made with zephir_persist_string() and never
+ * freed: a function's slot may outlive a reload of the module, as a call
+ * site's method names do (#2793).
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2794
+ */
+static HashTable zephir_interned_strings;
+#ifdef ZTS
+static MUTEX_T zephir_interned_strings_mutex = NULL;
+#endif
+
+zend_string *zephir_intern_string(const char *val, size_t len)
+{
+	zend_string *str;
+
+#ifdef ZTS
+	tsrm_mutex_lock(zephir_interned_strings_mutex);
+#endif
+
+	str = zend_hash_str_find_ptr(&zephir_interned_strings, val, len);
+	if (!str) {
+		str = zephir_persist_string(val, len);
+		zend_hash_add_new_ptr(&zephir_interned_strings, str, str);
+	}
+
+#ifdef ZTS
+	tsrm_mutex_unlock(zephir_interned_strings_mutex);
+#endif
 
 	return str;
 }
@@ -784,11 +896,14 @@ int zephir_verify_union_arg(zval *arg, uint32_t arg_num)
 	zend_reference *ref = NULL;
 	uint32_t type_mask;
 
-	if (arg_num > func->common.num_args) {
+	if (arg_num <= func->common.num_args) {
+		arg_info = &func->common.arg_info[arg_num - 1];
+	} else if (func->common.fn_flags & ZEND_ACC_VARIADIC) {
+		arg_info = &func->common.arg_info[func->common.num_args];
+	} else {
 		return 1;
 	}
 
-	arg_info = &func->common.arg_info[arg_num - 1];
 	if (!ZEND_TYPE_IS_SET(arg_info->type)) {
 		return 1;
 	}
@@ -840,6 +955,41 @@ int zephir_verify_union_arg(zval *arg, uint32_t arg_num)
 	zend_string_release(type_str);
 
 	return 0;
+}
+
+/**
+ * Checks what a typed variadic parameter collects: the arguments after the
+ * first `skip`, and the named ones the method has no parameter for, which PHP
+ * counts as the argument after them. `type` is one arg_info does not name, or
+ * IS_UNDEF.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2275
+ */
+int zephir_verify_variadic_args(uint32_t skip, int type)
+{
+	zend_execute_data *ex = EG(current_execute_data);
+	uint32_t arg_num      = skip + 1;
+	zval *arg;
+
+#define ZEPHIR_VERIFY_VARIADIC_ARG() \
+	if (UNEXPECTED(!(type == IS_UNDEF ? zephir_verify_union_arg(arg, arg_num) : zephir_verify_type_arg(arg, arg_num, type, 0)))) { \
+		return 0; \
+	}
+
+	for (; arg_num <= ZEND_CALL_NUM_ARGS(ex); ++arg_num) {
+		arg = ZEND_CALL_ARG(ex, arg_num);
+		ZEPHIR_VERIFY_VARIADIC_ARG();
+	}
+
+	if (ZEND_CALL_INFO(ex) & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS) {
+		ZEND_HASH_FOREACH_VAL(ex->extra_named_params, arg) {
+			ZEPHIR_VERIFY_VARIADIC_ARG();
+		} ZEND_HASH_FOREACH_END();
+	}
+
+#undef ZEPHIR_VERIFY_VARIADIC_ARG
+
+	return 1;
 }
 
 zend_property_info *zephir_declare_typed_property_union(zend_class_entry *ce, const char *name, size_t name_length, zval *value, int access_type, uint32_t type_mask, const char **class_names, uint32_t num_classes)
@@ -1319,7 +1469,11 @@ void zephir_get_args(zval *return_value)
 	}
 }
 
-void zephir_get_args_from(zval *return_value, uint32_t skip)
+/**
+ * The arguments from `skip` on, for a variadic parameter. `&...args` keeps
+ * those passed as references.
+ */
+static void zephir_collect_args_from(zval *return_value, uint32_t skip, int by_reference)
 {
 	zend_execute_data *ex = EG(current_execute_data);
 	uint32_t arg_count    = ZEND_CALL_NUM_ARGS(ex);
@@ -1337,7 +1491,9 @@ void zephir_get_args_from(zval *return_value, uint32_t skip)
 					zval *q = p;
 
 					if (Z_TYPE_P(q) != IS_UNDEF) {
-						ZVAL_DEREF(q);
+						if (!by_reference) {
+							ZVAL_DEREF(q);
+						}
 						Z_TRY_ADDREF_P(q);
 						zend_hash_next_index_insert_new(Z_ARRVAL_P(return_value), q);
 					}
@@ -1355,7 +1511,9 @@ void zephir_get_args_from(zval *return_value, uint32_t skip)
 				zval *q = p;
 
 				if (Z_TYPE_P(q) != IS_UNDEF) {
-					ZVAL_DEREF(q);
+					if (!by_reference) {
+						ZVAL_DEREF(q);
+					}
 					Z_TRY_ADDREF_P(q);
 					zend_hash_next_index_insert_new(Z_ARRVAL_P(return_value), q);
 				}
@@ -1377,11 +1535,23 @@ void zephir_get_args_from(zval *return_value, uint32_t skip)
 		zval *value;
 
 		ZEND_HASH_FOREACH_STR_KEY_VAL(ex->extra_named_params, name, value) {
-			ZVAL_DEREF(value);
+			if (!by_reference) {
+				ZVAL_DEREF(value);
+			}
 			Z_TRY_ADDREF_P(value);
 			zend_hash_add_new(Z_ARRVAL_P(return_value), name, value);
 		} ZEND_HASH_FOREACH_END();
 	}
+}
+
+void zephir_get_args_from(zval *return_value, uint32_t skip)
+{
+	zephir_collect_args_from(return_value, skip, 0);
+}
+
+void zephir_get_reference_args_from(zval *return_value, uint32_t skip)
+{
+	zephir_collect_args_from(return_value, skip, 1);
 }
 
 void zephir_get_arg(zval *return_value, zend_long idx)
@@ -1429,8 +1599,15 @@ void zephir_module_init()
 	i_static = zend_new_interned_string(zend_string_init(ZEND_STRL("static"), 1));
 	i_self   = zend_new_interned_string(zend_string_init(ZEND_STRL("self"), 1));
 
+	/* Before any class is registered: everything after may make a string (#2794). */
+	zend_hash_init(&zephir_interned_strings, 64, NULL, NULL, 1);
+#ifdef ZTS
+	zephir_interned_strings_mutex = tsrm_mutex_alloc();
+#endif
+
 	zephir_buffer_module_init();
 	zephir_generator_module_init();
+	zephir_fcall_module_init();
 	zephir_closure_module_init();
 }
 
@@ -1444,6 +1621,15 @@ void zephir_module_init()
 void zephir_module_shutdown(void)
 {
 	zephir_closure_module_shutdown();
+	zephir_fcall_module_shutdown();
+
+	/* The strings stay, see zephir_intern_string(); only the lock goes (#2794). */
+#ifdef ZTS
+	if (zephir_interned_strings_mutex) {
+		tsrm_mutex_free(zephir_interned_strings_mutex);
+		zephir_interned_strings_mutex = NULL;
+	}
+#endif
 }
 
 ZEND_INI_MH(zephir_OnUpdateChar)
@@ -1455,24 +1641,36 @@ ZEND_INI_MH(zephir_OnUpdateChar)
 	return SUCCESS;
 }
 
-void zephir_ini_activate_globals(const char *const *names)
+void zephir_ini_mark_modified(zend_ini_entry **entry, const char *name, size_t length)
 {
-	for (; *names; names++) {
-		zend_ini_entry *entry = zend_hash_str_find_ptr(EG(ini_directives), *names, strlen(*names));
+	zend_ini_entry *ini_entry = *entry;
 
-		/* An entry the engine refused to register (a duplicate name) leaves
-		 * its global at whatever MINIT left behind, which is the same
-		 * outcome as before this call existed. */
-		if (entry && entry->on_modify) {
-			entry->on_modify(
-				entry,
-				entry->value,
-				entry->mh_arg1,
-				entry->mh_arg2,
-				entry->mh_arg3,
-				ZEND_INI_STAGE_ACTIVATE
-			);
+	if (UNEXPECTED(!ini_entry)) {
+		ini_entry = zend_hash_str_find_ptr(EG(ini_directives), name, length);
+
+		/* The engine refused to register the directive, so there is no
+		 * value to put back. */
+		if (!ini_entry) {
+			return;
 		}
+
+		*entry = ini_entry;
+	}
+
+	if (ini_entry->modified) {
+		return;
+	}
+
+	/* The same steps as error_reporting() in Zend/zend_builtin_functions.c. */
+	if (!EG(modified_ini_directives)) {
+		ALLOC_HASHTABLE(EG(modified_ini_directives));
+		zend_hash_init(EG(modified_ini_directives), 8, NULL, NULL, 0);
+	}
+
+	if (EXPECTED(zend_hash_add_ptr(EG(modified_ini_directives), ini_entry->name, ini_entry) != NULL)) {
+		ini_entry->orig_value      = ini_entry->value;
+		ini_entry->orig_modifiable = ini_entry->modifiable;
+		ini_entry->modified        = 1;
 	}
 }
 
@@ -1563,4 +1761,91 @@ void zephir_globals_release_hash(HashTable **member)
 	if (previous) {
 		zend_array_release(previous);
 	}
+}
+
+/**
+ * What the engine makes of the source of a default in arg_info: a value, or a
+ * constant expression to evaluate in the scope of the class.
+ */
+static zend_result zephir_parse_default_value(zval *value, const char *code)
+{
+	zend_result status;
+#if PHP_VERSION_ID >= 80600
+	zend_arg_info arg_info;
+
+	memset(&arg_info, 0, sizeof(zend_arg_info));
+	arg_info.default_value = zend_string_init(code, strlen(code), 0);
+	status = zend_get_default_from_internal_arg_info(value, &arg_info);
+	zend_string_release(arg_info.default_value);
+#else
+	zend_internal_arg_info arg_info;
+# if PHP_VERSION_ID < 80100
+	/* PHP 8.0 asks the function being compiled whether the class `self` names
+	 * is known, and there is none. In a closure it is not known. */
+	zend_op_array *active_op_array = CG(active_op_array);
+	zend_op_array closure;
+
+	memset(&closure, 0, sizeof(zend_op_array));
+	closure.fn_flags    = ZEND_ACC_CLOSURE;
+	CG(active_op_array) = &closure;
+# endif
+
+	memset(&arg_info, 0, sizeof(zend_internal_arg_info));
+	arg_info.default_value = code;
+	status = zend_get_default_from_internal_arg_info(value, &arg_info);
+
+# if PHP_VERSION_ID < 80100
+	CG(active_op_array) = active_op_array;
+# endif
+#endif
+
+	return status;
+}
+
+/**
+ * Evaluates the default of a parameter whose value only the running PHP
+ * knows, such as a constant of a class outside the extension.
+ *
+ * `code` is the PHP source arg_info has for it and `scope` the class `self`
+ * names there: a call with named arguments that skips the parameter gets its
+ * value from the engine the same way. `type` is a mask of the types the
+ * parameter takes, and the value is converted to one as an argument is.
+ * FAILURE leaves an exception, and `result` as it was.
+ */
+zend_result zephir_default_value(zval *result, const char *code, zend_class_entry *scope, uint32_t type, uint32_t arg_num)
+{
+	zval value;
+
+	if (UNEXPECTED(zephir_parse_default_value(&value, code) == FAILURE)) {
+		return FAILURE;
+	}
+
+	if (Z_TYPE(value) == IS_CONSTANT_AST && UNEXPECTED(zval_update_constant_ex(&value, scope) == FAILURE)) {
+		zval_ptr_dtor(&value);
+		return FAILURE;
+	}
+
+	if (UNEXPECTED(!(type & (1u << Z_TYPE(value))))
+		&& !zend_verify_scalar_type_hint(type, &value, ZEND_ARG_USES_STRICT_TYPES(), 0)) {
+		if (!EG(exception)) {
+			zend_string *expected = zend_type_to_string((zend_type) ZEND_TYPE_INIT_MASK(type));
+
+			zend_argument_type_error(arg_num, "must be of type %s, %s given",
+				ZSTR_VAL(expected),
+#if PHP_VERSION_ID >= 80300
+				zend_zval_value_name(&value)
+#else
+				zend_zval_type_name(&value)
+#endif
+			);
+			zend_string_release(expected);
+		}
+
+		zval_ptr_dtor(&value);
+		return FAILURE;
+	}
+
+	ZVAL_COPY_VALUE(result, &value);
+
+	return SUCCESS;
 }

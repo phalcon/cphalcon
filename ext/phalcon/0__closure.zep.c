@@ -29,6 +29,8 @@ ZEPHIR_INIT_CLASS(phalcon_0__closure)
 
 PHP_METHOD(phalcon_0__closure, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -39,16 +41,17 @@ PHP_METHOD(phalcon_0__closure, __invoke)
 	ZVAL_UNDEF(&defaultValue);
 	ZVAL_UNDEF(&element_sub);
 	ZVAL_UNDEF(&_1);
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(element)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_memory_observe(&defaultValue);
-	zephir_read_property(&defaultValue, this_ptr, SL("defaultValue"), PH_NOISY_CC);
+	zephir_read_property_fast(&defaultValue, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "defaultValue"), PH_NOISY_CC);
 	zephir_memory_observe(&serializer);
-	zephir_read_property(&serializer, this_ptr, SL("serializer"), PH_NOISY_CC);
+	zephir_read_property_fast(&serializer, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "serializer"), PH_NOISY_CC);
 	zephir_fetch_params(1, 1, 0, &element);
 	if (ZEPHIR_IS_FALSE_IDENTICAL(element)) {
 		RETVAL_ZVAL(&defaultValue, 1, 0);

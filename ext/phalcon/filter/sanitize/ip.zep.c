@@ -47,6 +47,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Filter_Sanitize_Ip)
  */
 PHP_METHOD(Phalcon_Filter_Sanitize_Ip, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[15];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_3 = NULL;
 	zend_long filter = 0, ZEPHIR_LAST_CALL_STATUS;
@@ -73,8 +75,8 @@ PHP_METHOD(Phalcon_Filter_Sanitize_Ip, __invoke)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG(filter)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 15, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		filter_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -104,12 +106,12 @@ PHP_METHOD(Phalcon_Filter_Sanitize_Ip, __invoke)
 		}
 		ZVAL_LONG(&_1$$3, 275);
 		ZVAL_LONG(&_2$$3, filter);
-		ZEPHIR_CALL_FUNCTION(&filtered, "filter_var", &_3, 150, &ip, &_1$$3, &_2$$3);
+		ZEPHIR_CALL_FUNCTION(&filtered, "filter_var", &_3, 151, &ip, &_1$$3, &_2$$3);
 		zephir_check_call_status();
 		if (ZEPHIR_IS_FALSE_IDENTICAL(&filtered)) {
 			RETURN_MM_BOOL(0);
 		}
-		ZEPHIR_CALL_FUNCTION(&_4$$3, "ctype_digit", NULL, 152, &mask);
+		ZEPHIR_CALL_FUNCTION(&_4$$3, "ctype_digit", NULL, 153, &mask);
 		zephir_check_call_status();
 		if (!zephir_is_true(&_4$$3)) {
 			RETURN_MM_BOOL(0);
@@ -137,7 +139,7 @@ PHP_METHOD(Phalcon_Filter_Sanitize_Ip, __invoke)
 	}
 	ZVAL_LONG(&_7, 275);
 	ZVAL_LONG(&_8, filter);
-	ZEPHIR_RETURN_CALL_FUNCTION("filter_var", &_3, 150, &ipInput, &_7, &_8);
+	ZEPHIR_RETURN_CALL_FUNCTION("filter_var", &_3, 151, &ipInput, &_7, &_8);
 	zephir_check_call_status();
 	RETURN_MM();
 }

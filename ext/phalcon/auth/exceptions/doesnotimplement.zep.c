@@ -42,6 +42,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Auth_Exceptions_DoesNotImplement)
 
 PHP_METHOD(Phalcon_Auth_Exceptions_DoesNotImplement, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zval _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -56,8 +58,8 @@ PHP_METHOD(Phalcon_Auth_Exceptions_DoesNotImplement, __construct)
 		Z_PARAM_STR(type)
 		Z_PARAM_STR(name)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_memory_observe(&type_zv);
 	ZVAL_STR_COPY(&type_zv, type);
 	zephir_memory_observe(&name_zv);
@@ -81,6 +83,8 @@ PHP_METHOD(Phalcon_Auth_Exceptions_DoesNotImplement, __construct)
  */
 PHP_METHOD(Phalcon_Auth_Exceptions_DoesNotImplement, assert)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -99,8 +103,8 @@ PHP_METHOD(Phalcon_Auth_Exceptions_DoesNotImplement, assert)
 		Z_PARAM_STR(type)
 		Z_PARAM_STR(name)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	value = ZEND_CALL_ARG(execute_data, 1);
 	zephir_memory_observe(&interfaceName_zv);
 	ZVAL_STR_COPY(&interfaceName_zv, interfaceName);
@@ -110,7 +114,7 @@ PHP_METHOD(Phalcon_Auth_Exceptions_DoesNotImplement, assert)
 	ZVAL_STR_COPY(&name_zv, name);
 	_0 = !((Z_TYPE_P(value) == IS_OBJECT));
 	if (!(_0)) {
-		_0 = !((zephir_is_instance_of(value, Z_STRVAL_P(&interfaceName_zv), Z_STRLEN_P(&interfaceName_zv))));
+		_0 = !((zephir_instance_of_ev(value, zephir_fetch_class_no_autoload(&interfaceName_zv))));
 	}
 	if (_0) {
 		ZEPHIR_INIT_VAR(&_1$$3);

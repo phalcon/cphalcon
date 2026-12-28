@@ -50,7 +50,7 @@ PHP_METHOD(Phalcon_Encryption_Crypt, phpOpensslCipherIvLength);
 PHP_METHOD(Phalcon_Encryption_Crypt, phpOpensslRandomPseudoBytes);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_encryption_crypt___construct, 0, 0, 0)
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, cipher, IS_STRING, 0, "'aes-256-cfb'")
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, cipher, IS_STRING, 0, "self::DEFAULT_CIPHER")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, useSigning, _IS_BOOL, 0, "true")
 	ZEND_ARG_OBJ_TYPE_MASK(0, padFactory, Phalcon\\Encryption\\Crypt\\PadFactory, MAY_BE_NULL, "null")
 ZEND_END_ARG_INFO()

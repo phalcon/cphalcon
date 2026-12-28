@@ -12,7 +12,6 @@
 #include <Zend/zend_interfaces.h>
 
 #include "kernel/main.h"
-#include "Zend/zend_closures.h"
 #include "kernel/object.h"
 #include "kernel/memory.h"
 #include "kernel/fcall.h"
@@ -31,7 +30,7 @@
  * Composer dependency, and from service-interop and resolver-interop. The
  * latter two are copied and re-implemented here: service-interop is not yet
  * published on Packagist, and resolver-interop requires PHP 8.4 (this project
- * targets PHP 8.1). Once both packages become available and compatible, the
+ * targets PHP 8.3). Once both packages become available and compatible, the
  * copies will be replaced with the actual Composer dependencies.
  *
  * @link    https://github.com/capsulephp/di
@@ -84,6 +83,8 @@ PHP_METHOD(Phalcon_Container_Definition_Processor_ClosureProcessor, canProcess)
  */
 PHP_METHOD(Phalcon_Container_Definition_Processor_ClosureProcessor, process)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[6];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval name_zv, *definition, definition_sub, *container, container_sub, def, _0, _1;
@@ -101,8 +102,8 @@ PHP_METHOD(Phalcon_Container_Definition_Processor_ClosureProcessor, process)
 		Z_PARAM_ZVAL(definition)
 		Z_PARAM_OBJECT(container)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 	definition = ZEND_CALL_ARG(execute_data, 2);
 	container = ZEND_CALL_ARG(execute_data, 3);
 	zephir_memory_observe(&name_zv);

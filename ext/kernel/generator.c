@@ -21,6 +21,7 @@
 
 #include "kernel/main.h"
 #include "kernel/memory.h"
+#include "kernel/fcall.h"
 #include "kernel/generator.h"
 
 #ifndef ZEPHIR_GENERATOR_ENABLED
@@ -58,6 +59,8 @@ static zend_object *zephir_generator_create_object(zend_class_entry *ce)
 	ZVAL_UNDEF(&g->current);
 	ZVAL_UNDEF(&g->key);
 	ZVAL_UNDEF(&g->retval);
+	memset(&g->frame_func, 0, sizeof(zend_internal_function));
+	g->frame = NULL;
 
 	zend_object_std_init(&g->std, ce);
 	object_properties_init(&g->std, ce);
@@ -83,6 +86,17 @@ static void zephir_generator_free_object(zend_object *object)
 		efree(g->slots);
 	}
 
+	if (g->frame) {
+		zval *arg = ZEND_CALL_ARG(g->frame, 1);
+		for (i = 0; i < ZEND_CALL_NUM_ARGS(g->frame); ++i) {
+			zval_ptr_dtor(&arg[i]);
+		}
+		efree(g->frame);
+	}
+	if (g->frame_func.function_name) {
+		zend_string_release(g->frame_func.function_name);
+	}
+
 	zend_object_std_dtor(&g->std);
 }
 
@@ -98,6 +112,12 @@ static HashTable *zephir_generator_get_gc(zend_object *object, zval **table, int
 	zend_get_gc_buffer_add_zval(gc_buffer, &g->retval);
 	for (i = 0; i < g->n_slots; ++i) {
 		zend_get_gc_buffer_add_zval(gc_buffer, &g->slots[i]);
+	}
+	if (g->frame) {
+		zval *arg = ZEND_CALL_ARG(g->frame, 1);
+		for (i = 0; i < ZEND_CALL_NUM_ARGS(g->frame); ++i) {
+			zend_get_gc_buffer_add_zval(gc_buffer, &arg[i]);
+		}
 	}
 	zend_get_gc_buffer_use(gc_buffer, table, n);
 
@@ -117,11 +137,17 @@ static void zephir_generator_close(zephir_generator_object *g)
 
 /* Enter (or resume) the step function once. On return the generator is
  * either suspended at the next yield, finished cleanly, or closed by an
- * exception now propagating in EG(exception). */
+ * exception now propagating in EG(exception).
+ *
+ * The body runs on the generator's own frame, linked to the code resuming
+ * it the way PHP links a generator's frame, so `static`, get_called_class(),
+ * `$this` and func_get_args() read the creating call, and a backtrace shows
+ * the generator method (issue #2785). */
 static void zephir_generator_run(zephir_generator_object *g)
 {
 	zval rv, genzv;
 	const zend_class_entry *old_fake_scope;
+	zend_execute_data *resumer;
 
 	if (g->state < 0 || g->step == NULL) {
 		return;
@@ -140,11 +166,25 @@ static void zephir_generator_run(zephir_generator_object *g)
 	old_fake_scope = EG(fake_scope);
 	EG(fake_scope) = g->scope;
 
-	g->step(0, EG(current_execute_data), &rv,
+	resumer = EG(current_execute_data);
+	g->frame->prev_execute_data = resumer;
+	EG(current_execute_data) = g->frame;
+
+	g->step(0, g->frame, &rv,
 		Z_TYPE(g->bound_this) == IS_OBJECT ? &g->bound_this : NULL, 0, &genzv);
 
+	EG(current_execute_data) = resumer;
+	g->frame->prev_execute_data = NULL;
 	EG(fake_scope) = (zend_class_entry *) old_fake_scope;
 	g->running = 0;
+
+	/* An exception thrown on the generator's frame did not send the code
+	 * resuming it to its handler, which only happens for user code that is
+	 * current. A foreach calls the iterator directly and would carry on, so
+	 * do what zend_call_function() does on return. */
+	if (EG(exception) && resumer && resumer->func && ZEND_USER_CODE(resumer->func->common.type)) {
+		zend_rethrow_exception(resumer);
+	}
 
 	zval_ptr_dtor(&rv);
 
@@ -178,19 +218,59 @@ static void zephir_generator_resume(zephir_generator_object *g)
 
 /* -------------------------------------------------------------- creator */
 
+/* Sets up the frame the body will run on from the frame of the creating
+ * call, which is current: the method's name, the called class when there is
+ * no object, and a copy of the arguments, which func_get_args() and its
+ * siblings read as in any method. frame_func declares no parameters, so
+ * nothing looks for an arg_info it does not have; zephir_get_args() then
+ * reads every argument from the slots that follow the frame. */
+static void zephir_generator_frame_init(zephir_generator_object *g, zend_execute_data *creator, zend_class_entry *called_scope)
+{
+	uint32_t num_args = ZEND_CALL_NUM_ARGS(creator);
+	zval *src = ZEND_CALL_ARG(creator, 1);
+	zval *dst;
+	uint32_t i;
+
+	g->frame_func.type          = ZEND_INTERNAL_FUNCTION;
+	g->frame_func.function_name = zend_string_copy(creator->func->common.function_name);
+	g->frame_func.scope         = g->scope;
+
+	g->frame = ecalloc(1, (ZEND_CALL_FRAME_SLOT + num_args) * sizeof(zval));
+	g->frame->func = (zend_function *) &g->frame_func;
+	if (Z_TYPE(g->bound_this) == IS_OBJECT) {
+		ZVAL_OBJ(&g->frame->This, Z_OBJ(g->bound_this));
+	} else {
+		Z_CE(g->frame->This) = called_scope;
+	}
+	ZEND_CALL_NUM_ARGS(g->frame) = num_args;
+
+	dst = ZEND_CALL_ARG(g->frame, 1);
+	for (i = 0; i < num_args; ++i) {
+		ZVAL_COPY(&dst[i], &src[i]);
+	}
+}
+
 void zephir_generator_create(zval *return_value, zval *bound_this, zend_class_entry *scope,
 	zephir_generator_step_fn step, uint32_t n_params)
 {
+	zend_execute_data *creator = EG(current_execute_data);
+	zend_class_entry *called_scope;
 	zephir_generator_object *g;
 
 	object_init_ex(return_value, zephir_generator_ce);
 	g = ZEPHIR_GENERATOR_P(return_value);
 
-	g->step  = step;
-	g->scope = scope;
+	g->step = step;
+	/* The class of the method as the engine registered it: for a method of a
+	 * trait a PHP class uses, that class, as `self` is in PHP. */
+	g->scope = creator->func->common.scope ? creator->func->common.scope : scope;
 	if (bound_this != NULL && Z_TYPE_P(bound_this) == IS_OBJECT) {
 		ZVAL_COPY(&g->bound_this, bound_this);
 	}
+
+	called_scope = zephir_get_called_scope(creator);
+	zephir_generator_frame_init(g, creator, called_scope ? called_scope : g->scope);
+
 	if (n_params > 0) {
 		zephir_generator_slots_ensure(return_value, n_params);
 	}
@@ -230,6 +310,23 @@ void zephir_generator_slot_set(zval *gen, uint32_t i, zval *value)
 		ZVAL_COPY(&g->slots[i], value);
 	} else {
 		ZVAL_UNDEF(&g->slots[i]);
+	}
+}
+
+/**
+ * Restores a local that is a PHP reference: a static variable, or one a
+ * closure captured with `use (&x)`. Unlike ZEPHIR_GEN_RESTORE_ZVAL() it
+ * replaces the value the prologue gave the local, which is registered with the
+ * memory frame already.
+ */
+void zephir_generator_restore_reference(zval *gen, uint32_t i, zval *local)
+{
+	zval *slot = zephir_generator_slot(gen, i);
+
+	if (Z_TYPE_P(slot) != IS_UNDEF) {
+		zval_ptr_dtor(local);
+		ZVAL_COPY_VALUE(local, slot);
+		ZVAL_UNDEF(slot);
 	}
 }
 

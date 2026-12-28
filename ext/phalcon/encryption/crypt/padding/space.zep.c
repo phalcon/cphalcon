@@ -41,6 +41,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Encryption_Crypt_Padding_Space)
 
 PHP_METHOD(Phalcon_Encryption_Crypt_Padding_Space, pad)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *paddingSize_param = NULL, _0, _1;
 	zend_long paddingSize, ZEPHIR_LAST_CALL_STATUS;
@@ -50,8 +52,8 @@ PHP_METHOD(Phalcon_Encryption_Crypt_Padding_Space, pad)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_LONG(paddingSize)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_fetch_params(1, 1, 0, &paddingSize_param);
 	ZEPHIR_INIT_VAR(&_0);
 	ZVAL_STRING(&_0, " ");
@@ -63,27 +65,28 @@ PHP_METHOD(Phalcon_Encryption_Crypt_Padding_Space, pad)
 
 PHP_METHOD(Phalcon_Encryption_Crypt_Padding_Space, unpad)
 {
-	zend_bool _2, _7;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
+	zend_bool _1, _6;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zephir_fcall_cache_entry *_6 = NULL;
+	zephir_fcall_cache_entry *_5 = NULL;
 	zend_long blockSize, ZEPHIR_LAST_CALL_STATUS, counter = 0, paddingSize = 0;
-	zval input_zv, *blockSize_param = NULL, length, inputArray, _0, _1, _3, _4, _5;
+	zval input_zv, *blockSize_param = NULL, length, inputArray, _0, _2, _3, _4;
 	zend_string *input = NULL;
 
 	ZVAL_UNDEF(&input_zv);
 	ZVAL_UNDEF(&length);
 	ZVAL_UNDEF(&inputArray);
 	ZVAL_UNDEF(&_0);
-	ZVAL_UNDEF(&_1);
+	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&_4);
-	ZVAL_UNDEF(&_5);
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_STR(input)
 		Z_PARAM_LONG(blockSize)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	blockSize_param = ZEND_CALL_ARG(execute_data, 2);
 	zephir_memory_observe(&input_zv);
 	ZVAL_STR_COPY(&input_zv, input);
@@ -92,34 +95,32 @@ PHP_METHOD(Phalcon_Encryption_Crypt_Padding_Space, unpad)
 	ZEPHIR_CALL_FUNCTION(&inputArray, "str_split", NULL, 69, &input_zv);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_0);
-	ZVAL_LONG(&_0, 1);
-	ZEPHIR_INIT_VAR(&_1);
-	zephir_sub_function(&_1, &length, &_0);
+	zephir_sub_zval_long(&_0, &length, 1);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	counter = zephir_get_intval(&_1);
+	counter = zephir_get_intval(&_0);
 	paddingSize = 0;
 	while (1) {
-		_2 = counter >= 0;
-		if (_2) {
-			ZEPHIR_OBS_NVAR(&_3);
-			zephir_array_fetch_long(&_3, &inputArray, counter, PH_NOISY, "phalcon/Encryption/Crypt/Padding/Space.zep", 35);
+		_1 = counter >= 0;
+		if (_1) {
+			ZEPHIR_OBS_NVAR(&_2);
+			zephir_array_fetch_long(&_2, &inputArray, counter, PH_NOISY, "phalcon/Encryption/Crypt/Padding/Space.zep", 35);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			ZVAL_LONG(&_4, 32);
-			ZEPHIR_CALL_FUNCTION(&_5, "chr", &_6, 123, &_4);
+			ZVAL_LONG(&_3, 32);
+			ZEPHIR_CALL_FUNCTION(&_4, "chr", &_5, 124, &_3);
 			zephir_check_call_status();
-			_2 = ZEPHIR_IS_IDENTICAL(&_3, &_5);
+			_1 = ZEPHIR_IS_IDENTICAL(&_2, &_4);
 		}
-		_7 = _2;
-		if (_7) {
-			_7 = paddingSize <= blockSize;
+		_6 = _1;
+		if (_6) {
+			_6 = paddingSize <= blockSize;
 		}
-		if (!(_7)) {
+		if (!(_6)) {
 			break;
 		}
 		paddingSize++;

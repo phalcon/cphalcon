@@ -41,6 +41,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Translate_Interpolator_IndexedArray)
  */
 PHP_METHOD(Phalcon_Translate_Interpolator_IndexedArray, replacePlaceholders)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval placeholders;
@@ -56,8 +58,8 @@ PHP_METHOD(Phalcon_Translate_Interpolator_IndexedArray, replacePlaceholders)
 		Z_PARAM_OPTIONAL
 		ZEPHIR_Z_PARAM_ARRAY(placeholders, placeholders_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		placeholders_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -73,7 +75,7 @@ PHP_METHOD(Phalcon_Translate_Interpolator_IndexedArray, replacePlaceholders)
 
 		/* try_start_1: */
 
-			ZEPHIR_RETURN_CALL_FUNCTION("vsprintf", NULL, 289, &translation_zv, &placeholders);
+			ZEPHIR_RETURN_CALL_FUNCTION("vsprintf", NULL, 290, &translation_zv, &placeholders);
 			zephir_check_call_status_or_jump(try_end_1);
 			RETURN_MM();
 

@@ -12,13 +12,14 @@
 #include <Zend/zend_interfaces.h>
 
 #include "kernel/main.h"
-#include "kernel/memory.h"
 #include "kernel/operators.h"
+#include "kernel/memory.h"
 #include "kernel/fcall.h"
 #include "kernel/string.h"
 #include "kernel/array.h"
 #include "kernel/object.h"
 #include "kernel/exception.h"
+#include "kernel/iterator.h"
 
 
 /**
@@ -48,6 +49,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Helper_Str_Friendly)
  */
 PHP_METHOD(Phalcon_Support_Helper_Str_Friendly, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[13];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_6 = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -71,17 +74,18 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Friendly, __invoke)
 	ZVAL_UNDEF(&_8);
 	ZVAL_UNDEF(&_0$$3);
 	ZVAL_UNDEF(&_7$$5);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(1, 4)
-		Z_PARAM_ZVAL(text_param)
+		ZEPHIR_Z_PARAM_STR(text_param)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_STR(separator)
 		Z_PARAM_BOOL(lowercase)
 		Z_PARAM_ZVAL_OR_NULL(replace)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 13, __func__);
 	text_param = ZEND_CALL_ARG(execute_data, 1);
 	if (ZEND_NUM_ARGS() > 2) {
 		lowercase_param = ZEND_CALL_ARG(execute_data, 3);
@@ -91,8 +95,7 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Friendly, __invoke)
 	}
 	zephir_get_strval(&text, text_param);
 	if (!separator) {
-		separator = zend_string_init(ZEND_STRL("-"), 0);
-		zephir_memory_observe(&separator_zv);
+		separator = ZEPHIR_INTERNED(_zephir_interned[0], "-");
 		ZVAL_STR(&separator_zv, separator);
 	} else {
 		zephir_memory_observe(&separator_zv);
@@ -153,6 +156,8 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Friendly, __invoke)
  */
 PHP_METHOD(Phalcon_Support_Helper_Str_Friendly, checkReplace)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *replace = NULL, replace_sub, _1$$4;
@@ -162,8 +167,8 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Friendly, checkReplace)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(replace)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_fetch_params(1, 1, 0, &replace);
 	ZEPHIR_SEPARATE_PARAM(replace);
 	_0 = Z_TYPE_P(replace) != IS_ARRAY;
@@ -191,146 +196,133 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Friendly, checkReplace)
  */
 PHP_METHOD(Phalcon_Support_Helper_Str_Friendly, getMatrix)
 {
-	zend_bool _3;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
+	zephir_foreach_cursor _3;
+	HashPosition _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *replace_param = NULL, item, *_0, _2, _1$$3, _4$$4;
+	zval *replace_param = NULL, item, _0, *_2, _4$$3;
 	zval replace, matrix;
 
 	ZVAL_UNDEF(&replace);
 	ZVAL_UNDEF(&matrix);
 	ZVAL_UNDEF(&item);
-	ZVAL_UNDEF(&_2);
-	ZVAL_UNDEF(&_1$$3);
-	ZVAL_UNDEF(&_4$$4);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[4];
+	ZVAL_UNDEF(&_0);
+	ZVAL_UNDEF(&_4$$3);
+	ZEND_TLS zend_string *_zephir_interned[78];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		ZEPHIR_Z_PARAM_ARRAY(replace, replace_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	zephir_fetch_params(1, 1, 0, &replace_param);
 	zephir_get_arrval(&replace, replace_param);
 	ZEPHIR_INIT_VAR(&matrix);
 	zephir_create_array(&matrix, 79, 0);
-	add_assoc_stringl_ex(&matrix, SL("Š"), SL("S"));
-	add_assoc_stringl_ex(&matrix, SL("š"), SL("s"));
-	add_assoc_stringl_ex(&matrix, SL("Đ"), SL("Dj"));
-	add_assoc_stringl_ex(&matrix, SL("Ð"), SL("Dj"));
-	add_assoc_stringl_ex(&matrix, SL("đ"), SL("dj"));
-	add_assoc_stringl_ex(&matrix, SL("Ž"), SL("Z"));
-	add_assoc_stringl_ex(&matrix, SL("ž"), SL("z"));
-	add_assoc_stringl_ex(&matrix, SL("Č"), SL("C"));
-	add_assoc_stringl_ex(&matrix, SL("č"), SL("c"));
-	add_assoc_stringl_ex(&matrix, SL("Ć"), SL("C"));
-	add_assoc_stringl_ex(&matrix, SL("ć"), SL("c"));
-	add_assoc_stringl_ex(&matrix, SL("À"), SL("A"));
-	add_assoc_stringl_ex(&matrix, SL("Á"), SL("A"));
-	add_assoc_stringl_ex(&matrix, SL("Â"), SL("A"));
-	add_assoc_stringl_ex(&matrix, SL("Ã"), SL("A"));
-	add_assoc_stringl_ex(&matrix, SL("Ä"), SL("A"));
-	add_assoc_stringl_ex(&matrix, SL("Å"), SL("A"));
-	add_assoc_stringl_ex(&matrix, SL("Æ"), SL("A"));
-	add_assoc_stringl_ex(&matrix, SL("Ç"), SL("C"));
-	add_assoc_stringl_ex(&matrix, SL("È"), SL("E"));
-	add_assoc_stringl_ex(&matrix, SL("É"), SL("E"));
-	add_assoc_stringl_ex(&matrix, SL("Ê"), SL("E"));
-	add_assoc_stringl_ex(&matrix, SL("Ë"), SL("E"));
-	add_assoc_stringl_ex(&matrix, SL("Ì"), SL("I"));
-	add_assoc_stringl_ex(&matrix, SL("Í"), SL("I"));
-	add_assoc_stringl_ex(&matrix, SL("Î"), SL("I"));
-	add_assoc_stringl_ex(&matrix, SL("Ï"), SL("I"));
-	add_assoc_stringl_ex(&matrix, SL("Ñ"), SL("N"));
-	add_assoc_stringl_ex(&matrix, SL("Ò"), SL("O"));
-	add_assoc_stringl_ex(&matrix, SL("Ó"), SL("O"));
-	add_assoc_stringl_ex(&matrix, SL("Ô"), SL("O"));
-	add_assoc_stringl_ex(&matrix, SL("Õ"), SL("O"));
-	add_assoc_stringl_ex(&matrix, SL("Ö"), SL("O"));
-	add_assoc_stringl_ex(&matrix, SL("Ø"), SL("O"));
-	add_assoc_stringl_ex(&matrix, SL("Ù"), SL("U"));
-	add_assoc_stringl_ex(&matrix, SL("Ú"), SL("U"));
-	add_assoc_stringl_ex(&matrix, SL("Û"), SL("U"));
-	add_assoc_stringl_ex(&matrix, SL("Ü"), SL("U"));
-	add_assoc_stringl_ex(&matrix, SL("Ý"), SL("Y"));
-	add_assoc_stringl_ex(&matrix, SL("Þ"), SL("B"));
-	add_assoc_stringl_ex(&matrix, SL("ß"), SL("Ss"));
-	add_assoc_stringl_ex(&matrix, SL("à"), SL("a"));
-	add_assoc_stringl_ex(&matrix, SL("á"), SL("a"));
-	add_assoc_stringl_ex(&matrix, SL("â"), SL("a"));
-	add_assoc_stringl_ex(&matrix, SL("ã"), SL("a"));
-	add_assoc_stringl_ex(&matrix, SL("ä"), SL("a"));
-	add_assoc_stringl_ex(&matrix, SL("å"), SL("a"));
-	add_assoc_stringl_ex(&matrix, SL("æ"), SL("a"));
-	add_assoc_stringl_ex(&matrix, SL("ç"), SL("c"));
-	add_assoc_stringl_ex(&matrix, SL("è"), SL("e"));
-	add_assoc_stringl_ex(&matrix, SL("é"), SL("e"));
-	add_assoc_stringl_ex(&matrix, SL("ê"), SL("e"));
-	add_assoc_stringl_ex(&matrix, SL("ë"), SL("e"));
-	add_assoc_stringl_ex(&matrix, SL("ì"), SL("i"));
-	add_assoc_stringl_ex(&matrix, SL("í"), SL("i"));
-	add_assoc_stringl_ex(&matrix, SL("î"), SL("i"));
-	add_assoc_stringl_ex(&matrix, SL("ï"), SL("i"));
-	add_assoc_stringl_ex(&matrix, SL("ð"), SL("o"));
-	add_assoc_stringl_ex(&matrix, SL("ñ"), SL("n"));
-	add_assoc_stringl_ex(&matrix, SL("ò"), SL("o"));
-	add_assoc_stringl_ex(&matrix, SL("ó"), SL("o"));
-	add_assoc_stringl_ex(&matrix, SL("ô"), SL("o"));
-	add_assoc_stringl_ex(&matrix, SL("õ"), SL("o"));
-	add_assoc_stringl_ex(&matrix, SL("ö"), SL("o"));
-	add_assoc_stringl_ex(&matrix, SL("ø"), SL("o"));
-	add_assoc_stringl_ex(&matrix, SL("ù"), SL("u"));
-	add_assoc_stringl_ex(&matrix, SL("ú"), SL("u"));
-	add_assoc_stringl_ex(&matrix, SL("û"), SL("u"));
-	add_assoc_stringl_ex(&matrix, SL("ý"), SL("y"));
-	add_assoc_stringl_ex(&matrix, SL("þ"), SL("b"));
-	add_assoc_stringl_ex(&matrix, SL("ÿ"), SL("y"));
-	add_assoc_stringl_ex(&matrix, SL("Ŕ"), SL("R"));
-	add_assoc_stringl_ex(&matrix, SL("ŕ"), SL("r"));
-	add_assoc_stringl_ex(&matrix, SL("ē"), SL("e"));
-	add_assoc_stringl_ex(&matrix, SL("'"), SL(""));
-	add_assoc_stringl_ex(&matrix, SL("&"), SL(" and "));
-	add_assoc_stringl_ex(&matrix, SL("\r\n"), SL(" "));
-	add_assoc_stringl_ex(&matrix, SL("\n"), SL(" "));
-	zephir_is_iterable(&replace, 0, "phalcon/Support/Helper/Str/Friendly.zep", 117);
-	if (Z_TYPE_P(&replace) == IS_ARRAY) {
-		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(&replace), _0)
-		{
-			ZEPHIR_INIT_NVAR(&item);
-			ZVAL_COPY(&item, _0);
-			ZEPHIR_INIT_NVAR(&_1$$3);
-			ZVAL_STRING(&_1$$3, " ");
-			zephir_array_update_zval(&matrix, &item, &_1$$3, PH_COPY | PH_SEPARATE);
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[0], "Š"), SL("S"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[1], "š"), SL("s"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[2], "Đ"), SL("Dj"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[3], "Ð"), SL("Dj"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[4], "đ"), SL("dj"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[5], "Ž"), SL("Z"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[6], "ž"), SL("z"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[7], "Č"), SL("C"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[8], "č"), SL("c"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[9], "Ć"), SL("C"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[10], "ć"), SL("c"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[11], "À"), SL("A"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[12], "Á"), SL("A"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[13], "Â"), SL("A"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[14], "Ã"), SL("A"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[15], "Ä"), SL("A"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[16], "Å"), SL("A"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[17], "Æ"), SL("A"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[18], "Ç"), SL("C"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[19], "È"), SL("E"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[20], "É"), SL("E"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[21], "Ê"), SL("E"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[22], "Ë"), SL("E"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[23], "Ì"), SL("I"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[24], "Í"), SL("I"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[25], "Î"), SL("I"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[26], "Ï"), SL("I"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[27], "Ñ"), SL("N"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[28], "Ò"), SL("O"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[29], "Ó"), SL("O"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[30], "Ô"), SL("O"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[31], "Õ"), SL("O"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[32], "Ö"), SL("O"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[33], "Ø"), SL("O"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[34], "Ù"), SL("U"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[35], "Ú"), SL("U"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[36], "Û"), SL("U"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[37], "Ü"), SL("U"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[38], "Ý"), SL("Y"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[39], "Þ"), SL("B"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[40], "ß"), SL("Ss"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[41], "à"), SL("a"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[42], "á"), SL("a"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[43], "â"), SL("a"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[44], "ã"), SL("a"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[45], "ä"), SL("a"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[46], "å"), SL("a"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[47], "æ"), SL("a"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[48], "ç"), SL("c"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[49], "è"), SL("e"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[50], "é"), SL("e"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[51], "ê"), SL("e"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[52], "ë"), SL("e"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[53], "ì"), SL("i"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[54], "í"), SL("i"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[55], "î"), SL("i"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[56], "ï"), SL("i"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[57], "ð"), SL("o"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[58], "ñ"), SL("n"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[59], "ò"), SL("o"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[60], "ó"), SL("o"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[61], "ô"), SL("o"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[62], "õ"), SL("o"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[63], "ö"), SL("o"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[64], "ø"), SL("o"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[65], "ù"), SL("u"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[66], "ú"), SL("u"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[67], "û"), SL("u"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[68], "ý"), SL("y"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[69], "þ"), SL("b"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[70], "ÿ"), SL("y"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[71], "Ŕ"), SL("R"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[72], "ŕ"), SL("r"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[73], "ē"), SL("e"));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[74], "'"), SL(""));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[75], "&"), SL(" and "));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[76], "\r\n"), SL(" "));
+	zephir_array_add_key_stringl(&matrix, ZEPHIR_INTERNED(_zephir_interned[77], "\n"), SL(" "));
+	ZEPHIR_INIT_NVAR(&_0);
+	_1 = zephir_foreach_init(&_0, &replace, 0);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	_3 = zephir_foreach_cursor_at(&_0, _1, 0);
+	while (1) {
+		_2 = zephir_foreach_next(&_0, &_3, 0, NULL);
+		if (!_2) {
+			break;
+		}
+		ZEPHIR_INIT_NVAR(&item);
+		ZVAL_COPY_DEREF(&item, _2);
+			ZEPHIR_INIT_NVAR(&_4$$3);
+			ZVAL_STRING(&_4$$3, " ");
+			zephir_array_update_zval(&matrix, &item, &_4$$3, PH_COPY | PH_SEPARATE);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-		} ZEND_HASH_FOREACH_END();
-	} else {
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &replace, "rewind", &_zephir_call_cache[0]);
-		zephir_check_call_status();
-		_3 = 1;
-		while (1) {
-			if (_3) {
-				_3 = 0;
-			} else {
-				ZEPHIR_CALL_METHOD_CACHED(NULL, &replace, "next", &_zephir_call_cache[1]);
-				zephir_check_call_status();
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&_2, &replace, "valid", &_zephir_call_cache[2]);
-			zephir_check_call_status();
-			if (!zend_is_true(&_2)) {
-				break;
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&item, &replace, "current", &_zephir_call_cache[3]);
-			zephir_check_call_status();
-				ZEPHIR_INIT_NVAR(&_4$$4);
-				ZVAL_STRING(&_4$$4, " ");
-				zephir_array_update_zval(&matrix, &item, &_4$$4, PH_COPY | PH_SEPARATE);
-				if (UNEXPECTED(EG(exception))) {
-					ZEPHIR_MM_RESTORE();
-					return;
-				}
-		}
+	}
+	ZEPHIR_INIT_NVAR(&_0);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
 	}
 	RETURN_CTOR(&matrix);
 }

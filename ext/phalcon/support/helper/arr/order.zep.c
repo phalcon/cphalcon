@@ -13,11 +13,11 @@
 
 #include "kernel/main.h"
 #include "kernel/memory.h"
+#include "kernel/iterator.h"
 #include "kernel/fcall.h"
 #include "kernel/main.h"
-#include "kernel/operators.h"
 #include "kernel/array.h"
-#include "kernel/string.h"
+#include "kernel/operators.h"
 #include "kernel/object.h"
 
 
@@ -59,12 +59,13 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Helper_Arr_Order)
  */
 PHP_METHOD(Phalcon_Support_Helper_Arr_Order, __invoke)
 {
-	zend_bool _6;
-	zend_string *_2;
-	zend_ulong _1;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[15];
+	zephir_foreach_cursor _4, _13;
+	HashPosition _1, _11;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long order = 1, flags = 0, ZEPHIR_LAST_CALL_STATUS;
-	zval *collection_param = NULL, *attribute, attribute_sub, *order_param = NULL, *flags_param = NULL, index, item, *_0, _5, _11, *_12, _13, *_14, _3$$3, _4$$3, _7$$4, _8$$4, _9$$5, _10$$6, _15$$7;
+	zval *collection_param = NULL, *attribute, attribute_sub, *order_param = NULL, *flags_param = NULL, index, item, _0, *_2, _3, _9, _10, *_12, _5$$3, _6$$3, _7$$4, _8$$5, _14$$6;
 	zval collection, sorted, values;
 	zval *this_ptr = getThis();
 
@@ -74,17 +75,16 @@ PHP_METHOD(Phalcon_Support_Helper_Arr_Order, __invoke)
 	ZVAL_UNDEF(&attribute_sub);
 	ZVAL_UNDEF(&index);
 	ZVAL_UNDEF(&item);
-	ZVAL_UNDEF(&_5);
-	ZVAL_UNDEF(&_11);
-	ZVAL_UNDEF(&_13);
-	ZVAL_UNDEF(&_3$$3);
-	ZVAL_UNDEF(&_4$$3);
+	ZVAL_UNDEF(&_0);
+	ZVAL_UNDEF(&_3);
+	ZVAL_UNDEF(&_9);
+	ZVAL_UNDEF(&_10);
+	ZVAL_UNDEF(&_5$$3);
+	ZVAL_UNDEF(&_6$$3);
 	ZVAL_UNDEF(&_7$$4);
-	ZVAL_UNDEF(&_8$$4);
-	ZVAL_UNDEF(&_9$$5);
-	ZVAL_UNDEF(&_10$$6);
-	ZVAL_UNDEF(&_15$$7);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[9];
+	ZVAL_UNDEF(&_8$$5);
+	ZVAL_UNDEF(&_14$$6);
+	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
 	ZEND_PARSE_PARAMETERS_START(2, 4)
 		ZEPHIR_Z_PARAM_ARRAY(collection, collection_param)
 		Z_PARAM_ZVAL(attribute)
@@ -92,121 +92,100 @@ PHP_METHOD(Phalcon_Support_Helper_Arr_Order, __invoke)
 		Z_PARAM_LONG(order)
 		Z_PARAM_LONG(flags)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 15, __func__);
 	zephir_fetch_params(1, 2, 2, &collection_param, &attribute, &order_param, &flags_param);
 	zephir_get_arrval(&collection, collection_param);
 	ZEPHIR_INIT_VAR(&values);
 	array_init(&values);
-	zephir_is_iterable(&collection, 0, "phalcon/Support/Helper/Arr/Order.zep", 50);
-	if (Z_TYPE_P(&collection) == IS_ARRAY) {
-		ZEND_HASH_FOREACH_KEY_VAL(Z_ARRVAL_P(&collection), _1, _2, _0)
-		{
-			ZEPHIR_INIT_NVAR(&index);
-			if (_2 != NULL) { 
-				ZVAL_STR_COPY(&index, _2);
-			} else {
-				ZVAL_LONG(&index, _1);
-			}
-			ZEPHIR_INIT_NVAR(&item);
-			ZVAL_COPY(&item, _0);
-			ZEPHIR_CALL_METHOD_CACHED(&_3$$3, this_ptr, "checkObject", &_zephir_call_cache[0], &values, attribute, &item, &index);
-			zephir_check_call_status();
-			if (UNEXPECTED(Z_TYPE_P(&_3$$3) != IS_ARRAY)) {
-				zephir_throw_variable_type_error(&_3$$3, "values", "array");
-				ZEPHIR_MM_RESTORE();
-				return;
-			}
-			ZEPHIR_CPY_WRT(&values, &_3$$3);
-			ZEPHIR_CALL_METHOD_CACHED(&_4$$3, this_ptr, "checkNonObject", &_zephir_call_cache[1], &values, attribute, &item, &index);
-			zephir_check_call_status();
-			if (UNEXPECTED(Z_TYPE_P(&_4$$3) != IS_ARRAY)) {
-				zephir_throw_variable_type_error(&_4$$3, "values", "array");
-				ZEPHIR_MM_RESTORE();
-				return;
-			}
-			ZEPHIR_CPY_WRT(&values, &_4$$3);
-		} ZEND_HASH_FOREACH_END();
-	} else {
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &collection, "rewind", &_zephir_call_cache[2]);
-		zephir_check_call_status();
-		_6 = 1;
-		while (1) {
-			if (_6) {
-				_6 = 0;
-			} else {
-				ZEPHIR_CALL_METHOD_CACHED(NULL, &collection, "next", &_zephir_call_cache[3]);
-				zephir_check_call_status();
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&_5, &collection, "valid", &_zephir_call_cache[4]);
-			zephir_check_call_status();
-			if (!zend_is_true(&_5)) {
-				break;
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&index, &collection, "key", &_zephir_call_cache[5]);
-			zephir_check_call_status();
-			ZEPHIR_CALL_METHOD_CACHED(&item, &collection, "current", &_zephir_call_cache[6]);
-			zephir_check_call_status();
-				ZEPHIR_CALL_METHOD_CACHED(&_7$$4, this_ptr, "checkObject", &_zephir_call_cache[7], &values, attribute, &item, &index);
-				zephir_check_call_status();
-				if (UNEXPECTED(Z_TYPE_P(&_7$$4) != IS_ARRAY)) {
-					zephir_throw_variable_type_error(&_7$$4, "values", "array");
-					ZEPHIR_MM_RESTORE();
-					return;
-				}
-				ZEPHIR_CPY_WRT(&values, &_7$$4);
-				ZEPHIR_CALL_METHOD_CACHED(&_8$$4, this_ptr, "checkNonObject", &_zephir_call_cache[8], &values, attribute, &item, &index);
-				zephir_check_call_status();
-				if (UNEXPECTED(Z_TYPE_P(&_8$$4) != IS_ARRAY)) {
-					zephir_throw_variable_type_error(&_8$$4, "values", "array");
-					ZEPHIR_MM_RESTORE();
-					return;
-				}
-				ZEPHIR_CPY_WRT(&values, &_8$$4);
+	ZEPHIR_INIT_NVAR(&_0);
+	_1 = zephir_foreach_init(&_0, &collection, 0);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	_4 = zephir_foreach_cursor_at(&_0, _1, 0);
+	while (1) {
+		_2 = zephir_foreach_next(&_0, &_4, 0, &_3);
+		if (!_2) {
+			break;
 		}
+		ZEPHIR_INIT_NVAR(&item);
+		ZVAL_COPY_DEREF(&item, _2);
+		ZEPHIR_INIT_NVAR(&index);
+		ZVAL_COPY_VALUE(&index, &_3);
+			ZEPHIR_CALL_METHOD_CACHED(&_5$$3, this_ptr, "checkObject", &_zephir_call_cache[0], &values, attribute, &item, &index);
+			zephir_check_call_status();
+			if (UNEXPECTED(Z_TYPE_P(&_5$$3) != IS_ARRAY)) {
+				zephir_throw_variable_type_error(&_5$$3, "values", "array");
+				ZEPHIR_MM_RESTORE();
+				return;
+			}
+			ZEPHIR_CPY_WRT(&values, &_5$$3);
+			ZEPHIR_CALL_METHOD_CACHED(&_6$$3, this_ptr, "checkNonObject", &_zephir_call_cache[1], &values, attribute, &item, &index);
+			zephir_check_call_status();
+			if (UNEXPECTED(Z_TYPE_P(&_6$$3) != IS_ARRAY)) {
+				zephir_throw_variable_type_error(&_6$$3, "values", "array");
+				ZEPHIR_MM_RESTORE();
+				return;
+			}
+			ZEPHIR_CPY_WRT(&values, &_6$$3);
+	}
+	ZEPHIR_INIT_NVAR(&_0);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
 	}
 	if (1 == order) {
-		ZVAL_LONG(&_9$$5, flags);
+		ZVAL_LONG(&_7$$4, flags);
 		ZEPHIR_OBSERVE_IF_UNDEF(&values);
 		ZEPHIR_MAKE_REF(&values);
-		ZEPHIR_CALL_FUNCTION(NULL, "asort", NULL, 16, &values, &_9$$5);
+		ZEPHIR_CALL_FUNCTION(NULL, "asort", NULL, 16, &values, &_7$$4);
 		ZEPHIR_UNREF(&values);
 		zephir_check_call_status();
 	} else {
-		ZVAL_LONG(&_10$$6, flags);
+		ZVAL_LONG(&_8$$5, flags);
 		ZEPHIR_OBSERVE_IF_UNDEF(&values);
 		ZEPHIR_MAKE_REF(&values);
-		ZEPHIR_CALL_FUNCTION(NULL, "arsort", NULL, 15, &values, &_10$$6);
+		ZEPHIR_CALL_FUNCTION(NULL, "arsort", NULL, 15, &values, &_8$$5);
 		ZEPHIR_UNREF(&values);
 		zephir_check_call_status();
 	}
 	ZEPHIR_INIT_VAR(&sorted);
 	array_init(&sorted);
-	ZEPHIR_INIT_VAR(&_11);
-	zephir_array_keys(&_11, &values);
-	if (Z_TYPE_P(&_11) == IS_STRING) {
-		ZEPHIR_INIT_VAR(&_13);
-		zephir_string_to_char_array(&_13, &_11);
-		_12 = &_13;
-	} else {
-		_12 = &_11;
+	ZEPHIR_INIT_VAR(&_9);
+	zephir_array_keys(&_9, &values);
+	ZEPHIR_INIT_NVAR(&_10);
+	_11 = zephir_foreach_init(&_10, &_9, 0);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
 	}
-	zephir_is_iterable(_12, 0, "phalcon/Support/Helper/Arr/Order.zep", 61);
-	ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_12), _14)
-	{
+	_13 = zephir_foreach_cursor_at(&_10, _11, 0);
+	while (1) {
+		_12 = zephir_foreach_next(&_10, &_13, 0, NULL);
+		if (!_12) {
+			break;
+		}
 		ZEPHIR_INIT_NVAR(&index);
-		ZVAL_COPY(&index, _14);
-		zephir_array_fetch(&_15$$7, &collection, &index, PH_NOISY | PH_READONLY, "phalcon/Support/Helper/Arr/Order.zep", 58);
-		if (UNEXPECTED(EG(exception))) {
-			ZEPHIR_MM_RESTORE();
-			return;
-		}
-		zephir_array_append(&sorted, &_15$$7, PH_SEPARATE, "phalcon/Support/Helper/Arr/Order.zep", 58);
-		if (UNEXPECTED(EG(exception))) {
-			ZEPHIR_MM_RESTORE();
-			return;
-		}
-	} ZEND_HASH_FOREACH_END();
+		ZVAL_COPY_DEREF(&index, _12);
+			ZEPHIR_OBS_NVAR(&_14$$6);
+			zephir_array_fetch(&_14$$6, &collection, &index, PH_NOISY, "phalcon/Support/Helper/Arr/Order.zep", 58);
+			if (UNEXPECTED(EG(exception))) {
+				ZEPHIR_MM_RESTORE();
+				return;
+			}
+			zephir_array_append(&sorted, &_14$$6, PH_SEPARATE, "phalcon/Support/Helper/Arr/Order.zep", 58);
+			if (UNEXPECTED(EG(exception))) {
+				ZEPHIR_MM_RESTORE();
+				return;
+			}
+	}
+	ZEPHIR_INIT_NVAR(&_10);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
 	RETURN_CTOR(&sorted);
 }
 
@@ -220,6 +199,8 @@ PHP_METHOD(Phalcon_Support_Helper_Arr_Order, __invoke)
  */
 PHP_METHOD(Phalcon_Support_Helper_Arr_Order, checkNonObject)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[6];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_string *attribute = NULL;
 	zval *values_param = NULL, attribute_zv, *item, item_sub, *index, index_sub, value, _0$$3;
@@ -237,8 +218,8 @@ PHP_METHOD(Phalcon_Support_Helper_Arr_Order, checkNonObject)
 		Z_PARAM_ZVAL(item)
 		Z_PARAM_ZVAL(index)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 	values_param = ZEND_CALL_ARG(execute_data, 1);
 	item = ZEND_CALL_ARG(execute_data, 3);
 	index = ZEND_CALL_ARG(execute_data, 4);
@@ -278,6 +259,8 @@ PHP_METHOD(Phalcon_Support_Helper_Arr_Order, checkNonObject)
  */
 PHP_METHOD(Phalcon_Support_Helper_Arr_Order, checkObject)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[6];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_string *attribute = NULL;
 	zval *values_param = NULL, attribute_zv, *item, item_sub, *index, index_sub, value, _0$$3;
@@ -295,8 +278,8 @@ PHP_METHOD(Phalcon_Support_Helper_Arr_Order, checkObject)
 		Z_PARAM_ZVAL(item)
 		Z_PARAM_ZVAL(index)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 	values_param = ZEND_CALL_ARG(execute_data, 1);
 	item = ZEND_CALL_ARG(execute_data, 3);
 	index = ZEND_CALL_ARG(execute_data, 4);

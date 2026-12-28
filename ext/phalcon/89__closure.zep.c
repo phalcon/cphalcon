@@ -26,6 +26,7 @@ ZEPHIR_INIT_CLASS(phalcon_89__closure)
 
 PHP_METHOD(phalcon_89__closure, __invoke)
 {
+	zend_long _0;
 	zval *a, a_sub, *b, b_sub;
 
 	ZVAL_UNDEF(&a_sub);
@@ -35,6 +36,7 @@ PHP_METHOD(phalcon_89__closure, __invoke)
 		Z_PARAM_ZVAL(b)
 	ZEND_PARSE_PARAMETERS_END();
 	zephir_fetch_params_without_memory_grow(2, 0, &a, &b);
-	RETURN_LONG((zephir_fast_strlen_ev(b) - zephir_fast_strlen_ev(a)));
+	_0 = zephir_fast_strlen_ev(b);
+	RETURN_LONG((_0 - zephir_fast_strlen_ev(a)));
 }
 

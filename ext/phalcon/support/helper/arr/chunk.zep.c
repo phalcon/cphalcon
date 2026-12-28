@@ -44,6 +44,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Helper_Arr_Chunk)
  */
 PHP_METHOD(Phalcon_Support_Helper_Arr_Chunk, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_bool preserveKeys = 0;
 	zend_long size, ZEPHIR_LAST_CALL_STATUS;
@@ -59,13 +61,13 @@ PHP_METHOD(Phalcon_Support_Helper_Arr_Chunk, __invoke)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_BOOL(preserveKeys)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_fetch_params(1, 2, 1, &collection_param, &size_param, &preserveKeys_param);
 	zephir_get_arrval(&collection, collection_param);
 	ZVAL_LONG(&_0, size);
 	ZVAL_BOOL(&_1, (preserveKeys ? 1 : 0));
-	ZEPHIR_RETURN_CALL_FUNCTION("array_chunk", NULL, 275, &collection, &_0, &_1);
+	ZEPHIR_RETURN_CALL_FUNCTION("array_chunk", NULL, 276, &collection, &_0, &_1);
 	zephir_check_call_status();
 	RETURN_MM();
 }

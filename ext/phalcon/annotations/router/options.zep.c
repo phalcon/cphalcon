@@ -12,8 +12,8 @@
 #include <Zend/zend_interfaces.h>
 
 #include "kernel/main.h"
-#include "kernel/memory.h"
 #include "kernel/fcall.h"
+#include "kernel/memory.h"
 #include "kernel/operators.h"
 #include "kernel/object.h"
 
@@ -54,6 +54,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Annotations_Router_Options)
  */
 PHP_METHOD(Phalcon_Annotations_Router_Options, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[6];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval paths, converters;
@@ -77,8 +79,8 @@ PHP_METHOD(Phalcon_Annotations_Router_Options, __construct)
 		ZEPHIR_Z_PARAM_ARRAY(converters, converters_param)
 		Z_PARAM_ZVAL_OR_NULL(beforeMatch)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 	if (ZEND_NUM_ARGS() > 2) {
 		paths_param = ZEND_CALL_ARG(execute_data, 3);
 	}
@@ -91,7 +93,7 @@ PHP_METHOD(Phalcon_Annotations_Router_Options, __construct)
 	zephir_memory_observe(&route_zv);
 	ZVAL_STR_COPY(&route_zv, route);
 	if (!name) {
-		ZEPHIR_INIT_VAR(&name_zv);
+		ZVAL_NULL(&name_zv);
 	} else {
 		zephir_memory_observe(&name_zv);
 	ZVAL_STR_COPY(&name_zv, name);

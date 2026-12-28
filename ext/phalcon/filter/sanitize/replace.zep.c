@@ -45,6 +45,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Filter_Sanitize_Replace)
  */
 PHP_METHOD(Phalcon_Filter_Sanitize_Replace, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *input, input_sub, *from, from_sub, *to, to_sub, _0;
 
@@ -57,8 +59,8 @@ PHP_METHOD(Phalcon_Filter_Sanitize_Replace, __invoke)
 		Z_PARAM_ZVAL(from)
 		Z_PARAM_ZVAL(to)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 3, 0, &input, &from, &to);
 	ZEPHIR_INIT_VAR(&_0);
 	zephir_fast_str_replace(&_0, from, to, input);
