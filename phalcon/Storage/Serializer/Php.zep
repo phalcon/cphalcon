@@ -12,6 +12,7 @@ namespace Phalcon\Storage\Serializer;
 
 use Phalcon\Storage\Serializer\Exceptions\InvalidUnserializationInput;
 use Phalcon\Traits\Php\SerializeTrait;
+use Throwable;
 
 class Php extends AbstractSerializer
 {
@@ -66,7 +67,7 @@ class Php extends AbstractSerializer
      */
     public function unserialize(mixed data) -> void
     {
-        var result;
+        var ex, result;
 
         if (true !== this->isSerializable(data)) {
             let this->data = data;
@@ -86,10 +87,16 @@ class Php extends AbstractSerializer
             E_NOTICE | E_WARNING
         );
 
-        let result = this->phpUnserialize(
-            data,
-            ["allowed_classes": this->allowedClasses]
-        );
+        try {
+            let result = this->phpUnserialize(
+                data,
+                ["allowed_classes": this->allowedClasses]
+            );
+        } catch Throwable, ex {
+            restore_error_handler();
+
+            throw ex;
+        }
 
         restore_error_handler();
 
