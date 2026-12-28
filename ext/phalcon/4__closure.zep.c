@@ -26,6 +26,8 @@ ZEPHIR_INIT_CLASS(phalcon_4__closure)
 
 PHP_METHOD(phalcon_4__closure, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *container, container_sub, _0, _1;
@@ -37,11 +39,13 @@ PHP_METHOD(phalcon_4__closure, __invoke)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(container)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_fetch_params(1, 1, 0, &container);
 	object_init_ex(return_value, phalcon_adr_dispatcher_ce);
 	zephir_constructor_start(return_value);
+	ZEPHIR_RESOLVE_METHOD_CACHED(container, "get", &_zephir_call_cache[0]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_1);
 	ZVAL_STRING(&_1, "Phalcon\\Contracts\\Events\\Manager");
 	ZEPHIR_CALL_METHOD_CACHED(&_0, container, "get", &_zephir_call_cache[0], &_1);

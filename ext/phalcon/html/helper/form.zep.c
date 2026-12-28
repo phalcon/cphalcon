@@ -52,6 +52,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Html_Helper_Form)
  */
 PHP_METHOD(Phalcon_Html_Helper_Form, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *attributes_param = NULL, overrides, _0, _1;
@@ -62,13 +64,14 @@ PHP_METHOD(Phalcon_Html_Helper_Form, __invoke)
 	ZVAL_UNDEF(&overrides);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
 	ZEND_PARSE_PARAMETERS_START(0, 1)
 		Z_PARAM_OPTIONAL
 		ZEPHIR_Z_PARAM_ARRAY(attributes, attributes_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &attributes_param);
 	if (!attributes_param) {
 		ZEPHIR_INIT_VAR(&attributes);
@@ -78,8 +81,8 @@ PHP_METHOD(Phalcon_Html_Helper_Form, __invoke)
 	}
 	ZEPHIR_INIT_VAR(&overrides);
 	zephir_create_array(&overrides, 2, 0);
-	add_assoc_stringl_ex(&overrides, SL("method"), SL("post"));
-	add_assoc_stringl_ex(&overrides, SL("enctype"), SL("multipart/form-data"));
+	zephir_array_add_key_stringl(&overrides, ZEPHIR_INTERNED(_zephir_interned[0], "method"), SL("post"));
+	zephir_array_add_key_stringl(&overrides, ZEPHIR_INTERNED(_zephir_interned[1], "enctype"), SL("multipart/form-data"));
 	ZEPHIR_CALL_METHOD_CACHED(&_0, this_ptr, "orderAttributes", &_zephir_call_cache[0], &overrides, &attributes);
 	zephir_check_call_status();
 	ZEPHIR_CPY_WRT(&overrides, &_0);

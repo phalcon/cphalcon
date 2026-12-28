@@ -12,10 +12,11 @@
 #include <Zend/zend_interfaces.h>
 
 #include "kernel/main.h"
-#include "kernel/memory.h"
 #include "kernel/fcall.h"
-#include "kernel/string.h"
+#include "kernel/memory.h"
+#include "kernel/iterator.h"
 #include "kernel/concat.h"
+#include "kernel/string.h"
 #include "kernel/object.h"
 #include "kernel/operators.h"
 #include "kernel/array.h"
@@ -41,11 +42,14 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Helper_Str_PascalCase)
 
 PHP_METHOD(Phalcon_Support_Helper_Str_PascalCase, __invoke)
 {
-	zend_bool _8;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[9];
+	zephir_foreach_cursor _3;
+	HashPosition _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zephir_fcall_cache_entry *_5 = NULL;
+	zephir_fcall_cache_entry *_6 = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval text_zv, delimiters_zv, exploded, output, element, *_0, _1, *_2, _7, _3$$3, _4$$3, _6$$3, _9$$4, _10$$4, _11$$4;
+	zval text_zv, delimiters_zv, exploded, output, element, _0, *_2, _4$$3, _5$$3, _7$$3;
 	zend_string *text = NULL, *delimiters = NULL;
 	zval *this_ptr = getThis();
 
@@ -54,27 +58,23 @@ PHP_METHOD(Phalcon_Support_Helper_Str_PascalCase, __invoke)
 	ZVAL_UNDEF(&exploded);
 	ZVAL_UNDEF(&output);
 	ZVAL_UNDEF(&element);
-	ZVAL_UNDEF(&_1);
-	ZVAL_UNDEF(&_7);
-	ZVAL_UNDEF(&_3$$3);
+	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_4$$3);
-	ZVAL_UNDEF(&_6$$3);
-	ZVAL_UNDEF(&_9$$4);
-	ZVAL_UNDEF(&_10$$4);
-	ZVAL_UNDEF(&_11$$4);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[5];
+	ZVAL_UNDEF(&_5$$3);
+	ZVAL_UNDEF(&_7$$3);
+	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(1, 2)
 		Z_PARAM_STR(text)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_STR_OR_NULL(delimiters)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 9, __func__);
 	zephir_memory_observe(&text_zv);
 	ZVAL_STR_COPY(&text_zv, text);
 	if (!delimiters) {
-		ZEPHIR_INIT_VAR(&delimiters_zv);
+		ZVAL_NULL(&delimiters_zv);
 	} else {
 		zephir_memory_observe(&delimiters_zv);
 	ZVAL_STR_COPY(&delimiters_zv, delimiters);
@@ -83,61 +83,36 @@ PHP_METHOD(Phalcon_Support_Helper_Str_PascalCase, __invoke)
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&output);
 	ZVAL_STRING(&output, "");
-	if (Z_TYPE_P(&exploded) == IS_STRING) {
-		ZEPHIR_INIT_VAR(&_1);
-		zephir_string_to_char_array(&_1, &exploded);
-		_0 = &_1;
-	} else {
-		_0 = &exploded;
+	ZEPHIR_INIT_NVAR(&_0);
+	_1 = zephir_foreach_init(&_0, &exploded, 0);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
 	}
-	zephir_is_iterable(_0, 0, "phalcon/Support/Helper/Str/PascalCase.zep", 31);
-	if (Z_TYPE_P(_0) == IS_ARRAY) {
-		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_0), _2)
-		{
-			ZEPHIR_INIT_NVAR(&element);
-			ZVAL_COPY(&element, _2);
-			ZEPHIR_INIT_NVAR(&_3$$3);
-			ZEPHIR_CALL_FUNCTION(&_4$$3, "mb_strtolower", &_5, 9, &element);
+	_3 = zephir_foreach_cursor_at(&_0, _1, 0);
+	while (1) {
+		_2 = zephir_foreach_next(&_0, &_3, 0, NULL);
+		if (!_2) {
+			break;
+		}
+		ZEPHIR_INIT_NVAR(&element);
+		ZVAL_COPY_DEREF(&element, _2);
+			ZEPHIR_INIT_NVAR(&_4$$3);
+			ZEPHIR_CALL_FUNCTION(&_5$$3, "mb_strtolower", &_6, 9, &element);
 			zephir_check_call_status();
-			zephir_ucfirst(&_3$$3, &_4$$3);
-			ZEPHIR_INIT_NVAR(&_6$$3);
-			ZEPHIR_CONCAT_VV(&_6$$3, &output, &_3$$3);
+			zephir_ucfirst(&_4$$3, &_5$$3);
+			ZEPHIR_INIT_NVAR(&_7$$3);
+			ZEPHIR_CONCAT_VV(&_7$$3, &output, &_4$$3);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			ZEPHIR_CPY_WRT(&output, &_6$$3);
-		} ZEND_HASH_FOREACH_END();
-	} else {
-		ZEPHIR_CALL_METHOD_CACHED(NULL, _0, "rewind", &_zephir_call_cache[1]);
-		zephir_check_call_status();
-		_8 = 1;
-		while (1) {
-			if (_8) {
-				_8 = 0;
-			} else {
-				ZEPHIR_CALL_METHOD_CACHED(NULL, _0, "next", &_zephir_call_cache[2]);
-				zephir_check_call_status();
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&_7, _0, "valid", &_zephir_call_cache[3]);
-			zephir_check_call_status();
-			if (!zend_is_true(&_7)) {
-				break;
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&element, _0, "current", &_zephir_call_cache[4]);
-			zephir_check_call_status();
-				ZEPHIR_INIT_NVAR(&_9$$4);
-				ZEPHIR_CALL_FUNCTION(&_10$$4, "mb_strtolower", &_5, 9, &element);
-				zephir_check_call_status();
-				zephir_ucfirst(&_9$$4, &_10$$4);
-				ZEPHIR_INIT_NVAR(&_11$$4);
-				ZEPHIR_CONCAT_VV(&_11$$4, &output, &_9$$4);
-				if (UNEXPECTED(EG(exception))) {
-					ZEPHIR_MM_RESTORE();
-					return;
-				}
-				ZEPHIR_CPY_WRT(&output, &_11$$4);
-		}
+			ZEPHIR_CPY_WRT(&output, &_7$$3);
+	}
+	ZEPHIR_INIT_NVAR(&_0);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
 	}
 	RETURN_CCTOR(&output);
 }
@@ -147,6 +122,8 @@ PHP_METHOD(Phalcon_Support_Helper_Str_PascalCase, __invoke)
  */
 PHP_METHOD(Phalcon_Support_Helper_Str_PascalCase, processArray)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[16];
 	zval _6$$4, _8$$4;
 	zend_bool _2;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
@@ -175,10 +152,10 @@ PHP_METHOD(Phalcon_Support_Helper_Str_PascalCase, processArray)
 	ZEND_PARSE_PARAMETERS_START(1, 2)
 		Z_PARAM_STR(text)
 		Z_PARAM_OPTIONAL
-		Z_PARAM_ZVAL_OR_NULL(delimiters_param)
+		ZEPHIR_Z_PARAM_STR_OR_NULL(delimiters_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 16, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		delimiters_param = ZEND_CALL_ARG(execute_data, 2);
 	}

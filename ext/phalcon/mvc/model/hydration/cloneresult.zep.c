@@ -15,6 +15,7 @@
 #include "kernel/object.h"
 #include "kernel/memory.h"
 #include "kernel/fcall.h"
+#include "kernel/iterator.h"
 #include "kernel/exception.h"
 #include "kernel/array.h"
 #include "kernel/operators.h"
@@ -56,13 +57,15 @@ ZEPHIR_INIT_CLASS(Phalcon_Mvc_Model_Hydration_CloneResult)
  */
 PHP_METHOD(Phalcon_Mvc_Model_Hydration_CloneResult, cloneResult)
 {
-	zend_bool _11, _8$$3, _9$$3, _14$$8, _15$$8;
-	zend_string *_5;
-	zend_ulong _4;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[15];
+	zend_bool _9$$3, _10$$3;
+	zephir_foreach_cursor _6;
+	HashPosition _4;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long dirtyState = 0, ZEPHIR_LAST_CALL_STATUS;
 	zval data;
-	zval *base, base_sub, *data_param = NULL, *dirtyState_param = NULL, instance, key, privateProperties, protectedProperties, reflectionProperty, value, _0, _1, _2, *_3, _10, _16, _6$$4, _7$$4, _12$$9, _13$$9;
+	zval *base, base_sub, *data_param = NULL, *dirtyState_param = NULL, instance, key, privateProperties, protectedProperties, reflectionProperty, value, _0, _1, _2, _3, *_5, _11, _7$$4, _8$$4;
 
 	ZVAL_UNDEF(&base_sub);
 	ZVAL_UNDEF(&instance);
@@ -74,22 +77,20 @@ PHP_METHOD(Phalcon_Mvc_Model_Hydration_CloneResult, cloneResult)
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_2);
-	ZVAL_UNDEF(&_10);
-	ZVAL_UNDEF(&_16);
-	ZVAL_UNDEF(&_6$$4);
+	ZVAL_UNDEF(&_3);
+	ZVAL_UNDEF(&_11);
 	ZVAL_UNDEF(&_7$$4);
-	ZVAL_UNDEF(&_12$$9);
-	ZVAL_UNDEF(&_13$$9);
+	ZVAL_UNDEF(&_8$$4);
 	ZVAL_UNDEF(&data);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[15];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[7];
 	ZEND_PARSE_PARAMETERS_START(2, 3)
 		Z_PARAM_OBJECT_OF_CLASS(base, phalcon_mvc_modelinterface_ce)
 		ZEPHIR_Z_PARAM_ARRAY(data, data_param)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG(dirtyState)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 15, __func__);
 	zephir_fetch_params(1, 2, 1, &base, &data_param, &dirtyState_param);
 	zephir_get_arrval(&data, data_param);
 	ZEPHIR_INIT_VAR(&instance);
@@ -108,37 +109,41 @@ PHP_METHOD(Phalcon_Mvc_Model_Hydration_CloneResult, cloneResult)
 	ZVAL_LONG(&_2, dirtyState);
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &instance, "setDirtyState", &_zephir_call_cache[2], &_2);
 	zephir_check_call_status();
-	zephir_is_iterable(&data, 0, "phalcon/Mvc/Model/Hydration/CloneResult.zep", 81);
-	if (Z_TYPE_P(&data) == IS_ARRAY) {
-		ZEND_HASH_FOREACH_KEY_VAL(Z_ARRVAL_P(&data), _4, _5, _3)
-		{
-			ZEPHIR_INIT_NVAR(&key);
-			if (_5 != NULL) { 
-				ZVAL_STR_COPY(&key, _5);
-			} else {
-				ZVAL_LONG(&key, _4);
-			}
-			ZEPHIR_INIT_NVAR(&value);
-			ZVAL_COPY(&value, _3);
+	ZEPHIR_INIT_NVAR(&_3);
+	_4 = zephir_foreach_init(&_3, &data, 0);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	_6 = zephir_foreach_cursor_at(&_3, _4, 0);
+	while (1) {
+		_5 = zephir_foreach_next(&_3, &_6, 0, &_2);
+		if (!_5) {
+			break;
+		}
+		ZEPHIR_INIT_NVAR(&value);
+		ZVAL_COPY_DEREF(&value, _5);
+		ZEPHIR_INIT_NVAR(&key);
+		ZVAL_COPY_VALUE(&key, &_2);
 			if (UNEXPECTED(Z_TYPE_P(&key) != IS_STRING)) {
-				ZEPHIR_INIT_NVAR(&_6$$4);
-				object_init_ex(&_6$$4, phalcon_mvc_model_exceptions_invaliddumpresultkey_ce);
-				zephir_constructor_start(&_6$$4);
 				ZEPHIR_INIT_NVAR(&_7$$4);
-				zephir_get_class(&_7$$4, base, 0);
-				ZEPHIR_CALL_METHOD_CACHED(NULL, &_6$$4, "__construct", &_zephir_call_cache[3], &_7$$4);
+				object_init_ex(&_7$$4, phalcon_mvc_model_exceptions_invaliddumpresultkey_ce);
+				zephir_constructor_start(&_7$$4);
+				ZEPHIR_INIT_NVAR(&_8$$4);
+				zephir_get_class(&_8$$4, base, 0);
+				ZEPHIR_CALL_METHOD_CACHED(NULL, &_7$$4, "__construct", &_zephir_call_cache[3], &_8$$4);
 				zephir_check_call_status();
-				zephir_constructor_finish(&_6$$4);
-				zephir_throw_exception_debug(&_6$$4, "phalcon/Mvc/Model/Hydration/CloneResult.zep", 63);
+				zephir_constructor_finish(&_7$$4);
+				zephir_throw_exception_debug(&_7$$4, "phalcon/Mvc/Model/Hydration/CloneResult.zep", 63);
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			_8$$3 = zephir_array_isset_value(&privateProperties, &key);
+			_9$$3 = zephir_array_isset_value(&privateProperties, &key);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			if (UNEXPECTED(_8$$3)) {
+			if (UNEXPECTED(_9$$3)) {
 				ZEPHIR_OBS_NVAR(&reflectionProperty);
 				zephir_array_fetch(&reflectionProperty, &privateProperties, &key, PH_NOISY, "phalcon/Mvc/Model/Hydration/CloneResult.zep", 67);
 				if (UNEXPECTED(EG(exception))) {
@@ -148,12 +153,12 @@ PHP_METHOD(Phalcon_Mvc_Model_Hydration_CloneResult, cloneResult)
 				ZEPHIR_CALL_METHOD_CACHED(NULL, &reflectionProperty, "setValue", &_zephir_call_cache[4], &instance, &value);
 				zephir_check_call_status();
 			} else {
-				_9$$3 = zephir_array_isset_value(&protectedProperties, &key);
+				_10$$3 = zephir_array_isset_value(&protectedProperties, &key);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				if (_9$$3) {
+				if (_10$$3) {
 					ZEPHIR_OBS_NVAR(&reflectionProperty);
 					zephir_array_fetch(&reflectionProperty, &protectedProperties, &key, PH_NOISY, "phalcon/Mvc/Model/Hydration/CloneResult.zep", 70);
 					if (UNEXPECTED(EG(exception))) {
@@ -170,82 +175,15 @@ PHP_METHOD(Phalcon_Mvc_Model_Hydration_CloneResult, cloneResult)
 					}
 				}
 			}
-		} ZEND_HASH_FOREACH_END();
-	} else {
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &data, "rewind", &_zephir_call_cache[6]);
-		zephir_check_call_status();
-		_11 = 1;
-		while (1) {
-			if (_11) {
-				_11 = 0;
-			} else {
-				ZEPHIR_CALL_METHOD_CACHED(NULL, &data, "next", &_zephir_call_cache[7]);
-				zephir_check_call_status();
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&_10, &data, "valid", &_zephir_call_cache[8]);
-			zephir_check_call_status();
-			if (!zend_is_true(&_10)) {
-				break;
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&key, &data, "key", &_zephir_call_cache[9]);
-			zephir_check_call_status();
-			ZEPHIR_CALL_METHOD_CACHED(&value, &data, "current", &_zephir_call_cache[10]);
-			zephir_check_call_status();
-				if (UNEXPECTED(Z_TYPE_P(&key) != IS_STRING)) {
-					ZEPHIR_INIT_NVAR(&_12$$9);
-					object_init_ex(&_12$$9, phalcon_mvc_model_exceptions_invaliddumpresultkey_ce);
-					zephir_constructor_start(&_12$$9);
-					ZEPHIR_INIT_NVAR(&_13$$9);
-					zephir_get_class(&_13$$9, base, 0);
-					ZEPHIR_CALL_METHOD_CACHED(NULL, &_12$$9, "__construct", &_zephir_call_cache[11], &_13$$9);
-					zephir_check_call_status();
-					zephir_constructor_finish(&_12$$9);
-					zephir_throw_exception_debug(&_12$$9, "phalcon/Mvc/Model/Hydration/CloneResult.zep", 63);
-					ZEPHIR_MM_RESTORE();
-					return;
-				}
-				_14$$8 = zephir_array_isset_value(&privateProperties, &key);
-				if (UNEXPECTED(EG(exception))) {
-					ZEPHIR_MM_RESTORE();
-					return;
-				}
-				if (UNEXPECTED(_14$$8)) {
-					ZEPHIR_OBS_NVAR(&reflectionProperty);
-					zephir_array_fetch(&reflectionProperty, &privateProperties, &key, PH_NOISY, "phalcon/Mvc/Model/Hydration/CloneResult.zep", 67);
-					if (UNEXPECTED(EG(exception))) {
-						ZEPHIR_MM_RESTORE();
-						return;
-					}
-					ZEPHIR_CALL_METHOD_CACHED(NULL, &reflectionProperty, "setValue", &_zephir_call_cache[12], &instance, &value);
-					zephir_check_call_status();
-				} else {
-					_15$$8 = zephir_array_isset_value(&protectedProperties, &key);
-					if (UNEXPECTED(EG(exception))) {
-						ZEPHIR_MM_RESTORE();
-						return;
-					}
-					if (_15$$8) {
-						ZEPHIR_OBS_NVAR(&reflectionProperty);
-						zephir_array_fetch(&reflectionProperty, &protectedProperties, &key, PH_NOISY, "phalcon/Mvc/Model/Hydration/CloneResult.zep", 70);
-						if (UNEXPECTED(EG(exception))) {
-							ZEPHIR_MM_RESTORE();
-							return;
-						}
-						ZEPHIR_CALL_METHOD_CACHED(NULL, &reflectionProperty, "setValue", &_zephir_call_cache[13], &instance, &value);
-						zephir_check_call_status();
-					} else {
-						zephir_update_property_zval_zval(&instance, &key, &value);
-						if (UNEXPECTED(EG(exception))) {
-							ZEPHIR_MM_RESTORE();
-							return;
-						}
-					}
-				}
-		}
 	}
-	ZEPHIR_INIT_VAR(&_16);
-	ZVAL_STRING(&_16, "afterFetch");
-	ZEPHIR_CALL_METHOD_CACHED(NULL, &instance, "fireEvent", &_zephir_call_cache[14], &_16);
+	ZEPHIR_INIT_NVAR(&_3);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	ZEPHIR_INIT_VAR(&_11);
+	ZVAL_STRING(&_11, "afterFetch");
+	ZEPHIR_CALL_METHOD_CACHED(NULL, &instance, "fireEvent", &_zephir_call_cache[6], &_11);
 	zephir_check_call_status();
 	RETURN_CCTOR(&instance);
 }

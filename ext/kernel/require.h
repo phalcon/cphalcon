@@ -14,6 +14,7 @@
 
 #include "php_ext.h"
 
+void zephir_release_op_array(zend_op_array *op_array);
 int zephir_require_ret(zval *return_value_ptr, const char *require_path) ZEPHIR_ATTR_NONNULL1(2);
 int zephir_require_once_ret(zval *return_value_ptr, const char *require_path) ZEPHIR_ATTR_NONNULL1(2);
 

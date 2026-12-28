@@ -60,6 +60,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Queue_Cli_ConsumerTask)
 
 PHP_METHOD(Phalcon_Queue_Cli_ConsumerTask, mainAction)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[20];
 	zval config, context, consumer, di, dispatcher, queueConfig, queueName, queueFactory, options, params, processor, processorService, _0, _1, _2, _3, _4, _5, _6, _7;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -86,8 +88,8 @@ PHP_METHOD(Phalcon_Queue_Cli_ConsumerTask, mainAction)
 	ZVAL_UNDEF(&_6);
 	ZVAL_UNDEF(&_7);
 	ZEND_TLS zephir_method_cache _zephir_call_cache[20];
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 20, __func__);
 
 	ZEPHIR_CALL_METHOD_CACHED(&di, this_ptr, "getDI", &_zephir_call_cache[0]);
 	zephir_check_call_status();
@@ -127,9 +129,11 @@ PHP_METHOD(Phalcon_Queue_Cli_ConsumerTask, mainAction)
 	ZEPHIR_INIT_NVAR(&_0);
 	ZEPHIR_CALL_METHOD_CACHED(&processorService, &di, "get", &_zephir_call_cache[10], &processor);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(&_2, &context, "createQueue", &_zephir_call_cache[11], &queueName);
+	ZEPHIR_RESOLVE_METHOD_CACHED(&consumer, "bind", &_zephir_call_cache[11]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(NULL, &consumer, "bind", &_zephir_call_cache[12], &_2, &processorService);
+	ZEPHIR_CALL_METHOD_CACHED(&_2, &context, "createQueue", &_zephir_call_cache[12], &queueName);
+	zephir_check_call_status();
+	ZEPHIR_CALL_METHOD_CACHED(NULL, &consumer, "bind", &_zephir_call_cache[11], &_2, &processorService);
 	zephir_check_call_status();
 	ZEPHIR_INIT_NVAR(&_0);
 	object_init_ex(&_0, phalcon_queue_consumer_workeroptions_ce);
@@ -172,6 +176,8 @@ PHP_METHOD(Phalcon_Queue_Cli_ConsumerTask, mainAction)
  */
 PHP_METHOD(Phalcon_Queue_Cli_ConsumerTask, intOption)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[6];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zend_string *name = NULL;
@@ -188,8 +194,8 @@ PHP_METHOD(Phalcon_Queue_Cli_ConsumerTask, intOption)
 		Z_PARAM_OBJECT_OF_CLASS(dispatcher, phalcon_cli_dispatcher_ce)
 		Z_PARAM_STR(name)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 	dispatcher = ZEND_CALL_ARG(execute_data, 1);
 	zephir_memory_observe(&name_zv);
 	ZVAL_STR_COPY(&name_zv, name);
@@ -216,6 +222,8 @@ PHP_METHOD(Phalcon_Queue_Cli_ConsumerTask, intOption)
  */
 PHP_METHOD(Phalcon_Queue_Cli_ConsumerTask, stringParam)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zval _2;
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
@@ -231,8 +239,8 @@ PHP_METHOD(Phalcon_Queue_Cli_ConsumerTask, stringParam)
 		ZEPHIR_Z_PARAM_ARRAY(params, params_param)
 		Z_PARAM_LONG(index)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 2, 0, &params_param, &index_param);
 	zephir_get_arrval(&params, params_param);
 	_0 = zephir_array_isset_value_long(&params, index);

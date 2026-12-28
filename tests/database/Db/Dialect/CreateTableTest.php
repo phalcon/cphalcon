@@ -81,15 +81,12 @@ final class CreateTableTest extends AbstractDatabaseTestCase
         return [
             [
                 Mysql::class,
-
             ],
             [
                 Postgresql::class,
-                '3',
             ],
             [
                 Sqlite::class,
-                '4',
             ],
         ];
     }

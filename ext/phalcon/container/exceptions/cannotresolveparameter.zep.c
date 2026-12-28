@@ -31,7 +31,7 @@
  * Composer dependency, and from service-interop and resolver-interop. The
  * latter two are copied and re-implemented here: service-interop is not yet
  * published on Packagist, and resolver-interop requires PHP 8.4 (this project
- * targets PHP 8.1). Once both packages become available and compatible, the
+ * targets PHP 8.3). Once both packages become available and compatible, the
  * copies will be replaced with the actual Composer dependencies.
  *
  * @link    https://github.com/capsulephp/di
@@ -63,6 +63,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Container_Exceptions_CannotResolveParameter)
  */
 PHP_METHOD(Phalcon_Container_Exceptions_CannotResolveParameter, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zval _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -77,8 +79,8 @@ PHP_METHOD(Phalcon_Container_Exceptions_CannotResolveParameter, __construct)
 		Z_PARAM_STR(param)
 		Z_PARAM_STR(className)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_memory_observe(&param_zv);
 	ZVAL_STR_COPY(&param_zv, param);
 	zephir_memory_observe(&className_zv);

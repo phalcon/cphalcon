@@ -178,12 +178,6 @@ final class AllowTest extends AbstractUnitTestCase
      */
     public function testAclAdapterMemoryAllowFunctionException(): void
     {
-        set_error_handler(
-            function ($errno, $errstr) {
-                throw new Exception($errstr);
-            }
-        );
-
         $errorMessage = "You did not provide any parameters when 'Guests' can "
             . "'update' 'Post'. We will use default action when no arguments.";
         $this->expectException(Exception::class);
@@ -224,19 +218,27 @@ final class AllowTest extends AbstractUnitTestCase
 
         $acl->allow('Admins', 'Post', 'update');
 
-        $actual = $acl->isAllowed($guest, $model, 'update');
-        $this->assertFalse($actual);
+        set_error_handler(
+            function ($errno, $errstr) {
+                throw new Exception($errstr);
+            }
+        );
 
-        $actual = $acl->isAllowed($member, $model, 'update');
-        $this->assertFalse($actual);
+        try {
+            $actual = $acl->isAllowed($guest, $model, 'update');
+            $this->assertFalse($actual);
 
-        $actual = $acl->isAllowed($anotherMember, $model, 'update');
-        $this->assertFalse($actual);
+            $actual = $acl->isAllowed($member, $model, 'update');
+            $this->assertFalse($actual);
 
-        $actual = $acl->isAllowed($admin, $model, 'update');
-        $this->assertTrue($actual);
+            $actual = $acl->isAllowed($anotherMember, $model, 'update');
+            $this->assertFalse($actual);
 
-        restore_error_handler();
+            $actual = $acl->isAllowed($admin, $model, 'update');
+            $this->assertTrue($actual);
+        } finally {
+            restore_error_handler();
+        }
     }
 
     /**

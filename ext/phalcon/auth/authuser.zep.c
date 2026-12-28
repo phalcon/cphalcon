@@ -59,6 +59,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Auth_AuthUser)
  */
 PHP_METHOD(Phalcon_Auth_AuthUser, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zend_bool _0, _1, _3;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -70,20 +72,16 @@ PHP_METHOD(Phalcon_Auth_AuthUser, __construct)
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_4);
 	ZVAL_UNDEF(&_5$$3);
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("data", 4, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		ZEPHIR_Z_PARAM_ARRAY(data, data_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 1, 0, &data_param);
 	zephir_get_arrval(&data, data_param);
-	_0 = zephir_array_isset_value_string(&data, SL("id"));
+	_0 = zephir_array_isset_value_key(&data, ZEPHIR_INTERNED(_zephir_interned[0], "id"));
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -91,7 +89,7 @@ PHP_METHOD(Phalcon_Auth_AuthUser, __construct)
 	_1 = !(_0);
 	if (!(_1)) {
 		zephir_memory_observe(&_2);
-		zephir_array_fetch_string(&_2, &data, SL("id"), PH_NOISY, "phalcon/Auth/AuthUser.zep", 37);
+		zephir_array_fetch_key(&_2, &data, ZEPHIR_INTERNED(_zephir_interned[0], "id"), PH_NOISY, "phalcon/Auth/AuthUser.zep", 37);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -99,7 +97,7 @@ PHP_METHOD(Phalcon_Auth_AuthUser, __construct)
 		_3 = Z_TYPE_P(&_2) != IS_LONG;
 		if (_3) {
 			zephir_memory_observe(&_4);
-			zephir_array_fetch_string(&_4, &data, SL("id"), PH_NOISY, "phalcon/Auth/AuthUser.zep", 37);
+			zephir_array_fetch_key(&_4, &data, ZEPHIR_INTERNED(_zephir_interned[0], "id"), PH_NOISY, "phalcon/Auth/AuthUser.zep", 37);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -119,7 +117,7 @@ PHP_METHOD(Phalcon_Auth_AuthUser, __construct)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 459, &data);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "data"), 462, &data);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -129,26 +127,25 @@ PHP_METHOD(Phalcon_Auth_AuthUser, __construct)
 
 PHP_METHOD(Phalcon_Auth_AuthUser, getAuthIdentifier)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zval id, _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&id);
 	ZVAL_UNDEF(&_0);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("data", 4, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEND_TLS zend_string *_zephir_interned[2];
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 459, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "data"), 462, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&id);
-	zephir_array_fetch_string(&id, &_0, SL("id"), PH_NOISY, "phalcon/Auth/AuthUser.zep", 49);
+	zephir_array_fetch_key(&id, &_0, ZEPHIR_INTERNED(_zephir_interned[1], "id"), PH_NOISY, "phalcon/Auth/AuthUser.zep", 49);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -158,6 +155,8 @@ PHP_METHOD(Phalcon_Auth_AuthUser, getAuthIdentifier)
 
 PHP_METHOD(Phalcon_Auth_AuthUser, getAuthPassword)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zend_bool _1;
 	zval password, _0, _2;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
@@ -166,20 +165,17 @@ PHP_METHOD(Phalcon_Auth_AuthUser, getAuthPassword)
 	ZVAL_UNDEF(&password);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_2);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("data", 4, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEND_TLS zend_string *_zephir_interned[2];
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 
 	zephir_memory_observe(&password);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 459, PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "data"), 462, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	_1 = zephir_array_isset_string_fetch(&password, &_0, SL("password"), 0);
+	_1 = zephir_array_isset_key_fetch(&password, &_0, ZEPHIR_INTERNED(_zephir_interned[1], "password"), 0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

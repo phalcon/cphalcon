@@ -16,7 +16,7 @@
 #include "kernel/fcall.h"
 #include "kernel/memory.h"
 #include "kernel/operators.h"
-#include "kernel/string.h"
+#include "kernel/iterator.h"
 #include "kernel/array.h"
 
 
@@ -56,6 +56,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Forms_Element_Select)
  */
 PHP_METHOD(Phalcon_Forms_Element_Select, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval attributes;
@@ -67,12 +69,8 @@ PHP_METHOD(Phalcon_Forms_Element_Select, __construct)
 	ZVAL_UNDEF(&options_sub);
 	ZVAL_NULL(&__$null);
 	ZVAL_UNDEF(&attributes);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("optionsValues", 13, 1);
-	}
-
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(1, 3)
 		Z_PARAM_STR(name)
@@ -80,8 +78,8 @@ PHP_METHOD(Phalcon_Forms_Element_Select, __construct)
 		Z_PARAM_ZVAL_OR_NULL(options)
 		ZEPHIR_Z_PARAM_ARRAY(attributes, attributes_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		options = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -100,7 +98,7 @@ PHP_METHOD(Phalcon_Forms_Element_Select, __construct)
 	} else {
 		zephir_get_arrval(&attributes, attributes_param);
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 800, options);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "optionsValues"), 807, options);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -117,12 +115,12 @@ PHP_METHOD(Phalcon_Forms_Element_Select, __construct)
  */
 PHP_METHOD(Phalcon_Forms_Element_Select, addOption)
 {
-	zend_bool _9$$5;
-	zend_string *_7$$5;
-	zend_ulong _6$$5;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[8];
+	zephir_foreach_cursor _7$$5;
+	HashPosition _4$$5;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *option, option_sub, key, value, _0, _2, _1$$3, *_3$$5, _4$$5, *_5$$5, _8$$5;
+	zval *option, option_sub, key, value, _0, _2, _1$$3, _3$$5, *_5$$5, _6$$5;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&option_sub);
@@ -131,21 +129,16 @@ PHP_METHOD(Phalcon_Forms_Element_Select, addOption)
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_1$$3);
-	ZVAL_UNDEF(&_4$$5);
-	ZVAL_UNDEF(&_8$$5);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[5];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("optionsValues", 13, 1);
-	}
-
+	ZVAL_UNDEF(&_3$$5);
+	ZVAL_UNDEF(&_6$$5);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(option)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 8, __func__);
 	zephir_fetch_params(1, 1, 0, &option);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 800, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "optionsValues"), 807, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -153,74 +146,49 @@ PHP_METHOD(Phalcon_Forms_Element_Select, addOption)
 	if (Z_TYPE_P(&_0) == IS_NULL) {
 		ZEPHIR_INIT_VAR(&_1$$3);
 		array_init(&_1$$3);
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 800, &_1$$3);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "optionsValues"), 807, &_1$$3);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	}
 	zephir_memory_observe(&_2);
-	zephir_read_property_cached(&_2, this_ptr, _zephir_prop_0, 800, PH_NOISY_CC);
+	zephir_read_property_cached(&_2, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "optionsValues"), 807, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	if (Z_TYPE_P(&_2) == IS_ARRAY) {
 		if (Z_TYPE_P(option) == IS_ARRAY) {
-			if (Z_TYPE_P(option) == IS_STRING) {
-				ZEPHIR_INIT_VAR(&_4$$5);
-				zephir_string_to_char_array(&_4$$5, option);
-				_3$$5 = &_4$$5;
-			} else {
-				_3$$5 = option;
+			ZEPHIR_INIT_NVAR(&_3$$5);
+			_4$$5 = zephir_foreach_init(&_3$$5, option, 0);
+			if (UNEXPECTED(EG(exception))) {
+				ZEPHIR_MM_RESTORE();
+				return;
 			}
-			zephir_is_iterable(_3$$5, 0, "phalcon/Forms/Element/Select.zep", 64);
-			if (Z_TYPE_P(_3$$5) == IS_ARRAY) {
-				ZEND_HASH_FOREACH_KEY_VAL(Z_ARRVAL_P(_3$$5), _6$$5, _7$$5, _5$$5)
-				{
-					ZEPHIR_INIT_NVAR(&key);
-					if (_7$$5 != NULL) { 
-						ZVAL_STR_COPY(&key, _7$$5);
-					} else {
-						ZVAL_LONG(&key, _6$$5);
-					}
-					ZEPHIR_INIT_NVAR(&value);
-					ZVAL_COPY(&value, _5$$5);
-					zephir_update_property_array(this_ptr, SL("optionsValues"), &key, &value);
+			_7$$5 = zephir_foreach_cursor_at(&_3$$5, _4$$5, 0);
+			while (1) {
+				_5$$5 = zephir_foreach_next(&_3$$5, &_7$$5, 0, &_6$$5);
+				if (!_5$$5) {
+					break;
+				}
+				ZEPHIR_INIT_NVAR(&value);
+				ZVAL_COPY_DEREF(&value, _5$$5);
+				ZEPHIR_INIT_NVAR(&key);
+				ZVAL_COPY_VALUE(&key, &_6$$5);
+					zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "optionsValues"), 807, &key, &value);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-				} ZEND_HASH_FOREACH_END();
-			} else {
-				ZEPHIR_CALL_METHOD_CACHED(NULL, _3$$5, "rewind", &_zephir_call_cache[0]);
-				zephir_check_call_status();
-				_9$$5 = 1;
-				while (1) {
-					if (_9$$5) {
-						_9$$5 = 0;
-					} else {
-						ZEPHIR_CALL_METHOD_CACHED(NULL, _3$$5, "next", &_zephir_call_cache[1]);
-						zephir_check_call_status();
-					}
-					ZEPHIR_CALL_METHOD_CACHED(&_8$$5, _3$$5, "valid", &_zephir_call_cache[2]);
-					zephir_check_call_status();
-					if (!zend_is_true(&_8$$5)) {
-						break;
-					}
-					ZEPHIR_CALL_METHOD_CACHED(&key, _3$$5, "key", &_zephir_call_cache[3]);
-					zephir_check_call_status();
-					ZEPHIR_CALL_METHOD_CACHED(&value, _3$$5, "current", &_zephir_call_cache[4]);
-					zephir_check_call_status();
-						zephir_update_property_array(this_ptr, SL("optionsValues"), &key, &value);
-						if (UNEXPECTED(EG(exception))) {
-							ZEPHIR_MM_RESTORE();
-							return;
-						}
-				}
+			}
+			ZEPHIR_INIT_NVAR(&_3$$5);
+			if (UNEXPECTED(EG(exception))) {
+				ZEPHIR_MM_RESTORE();
+				return;
 			}
 		} else {
-			zephir_update_property_array_append(this_ptr, SL("optionsValues"), option);
+			zephir_update_property_array_append_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "optionsValues"), 807, option);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -248,6 +216,8 @@ PHP_METHOD(Phalcon_Forms_Element_Select, getOptions)
  */
 PHP_METHOD(Phalcon_Forms_Element_Select, render)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *attributes_param = NULL, _0, _1;
@@ -257,18 +227,14 @@ PHP_METHOD(Phalcon_Forms_Element_Select, render)
 	ZVAL_UNDEF(&attributes);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("optionsValues", 13, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(0, 1)
 		Z_PARAM_OPTIONAL
 		ZEPHIR_Z_PARAM_ARRAY(attributes, attributes_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_fetch_params(1, 0, 1, &attributes_param);
 	if (!attributes_param) {
 		ZEPHIR_INIT_VAR(&attributes);
@@ -278,7 +244,7 @@ PHP_METHOD(Phalcon_Forms_Element_Select, render)
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&_0, this_ptr, "prepareAttributes", &_zephir_call_cache[0], &attributes);
 	zephir_check_call_status();
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 800, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "optionsValues"), 807, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -299,16 +265,12 @@ PHP_METHOD(Phalcon_Forms_Element_Select, setOptions)
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&options_sub);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("optionsValues", 13, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(options)
 	ZEND_PARSE_PARAMETERS_END();
 	zephir_fetch_params_without_memory_grow(1, 0, &options);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 800, options);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "optionsValues"), 807, options);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -324,6 +286,8 @@ PHP_METHOD(Phalcon_Forms_Element_Select, setOptions)
  */
 PHP_METHOD(Phalcon_Forms_Element_Select, prepareAttributes)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[6];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *attributes_param = NULL, value, name, mergedAttributes, defaultAttributes, _0;
@@ -336,22 +300,14 @@ PHP_METHOD(Phalcon_Forms_Element_Select, prepareAttributes)
 	ZVAL_UNDEF(&mergedAttributes);
 	ZVAL_UNDEF(&defaultAttributes);
 	ZVAL_UNDEF(&_0);
+	ZEND_TLS zend_string *_zephir_interned[3];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("name", 4, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("attributes", 10, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(0, 1)
 		Z_PARAM_OPTIONAL
 		ZEPHIR_Z_PARAM_ARRAY(attributes, attributes_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 	zephir_fetch_params(1, 0, 1, &attributes_param);
 	if (!attributes_param) {
 		ZEPHIR_INIT_VAR(&attributes);
@@ -359,7 +315,7 @@ PHP_METHOD(Phalcon_Forms_Element_Select, prepareAttributes)
 	} else {
 		zephir_get_arrval(&attributes, attributes_param);
 	}
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 801, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "name"), 808, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -371,7 +327,7 @@ PHP_METHOD(Phalcon_Forms_Element_Select, prepareAttributes)
 		return;
 	}
 	zephir_memory_observe(&defaultAttributes);
-	zephir_read_property_cached(&defaultAttributes, this_ptr, _zephir_prop_1, 802, PH_NOISY_CC);
+	zephir_read_property_cached(&defaultAttributes, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "attributes"), 809, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -381,7 +337,7 @@ PHP_METHOD(Phalcon_Forms_Element_Select, prepareAttributes)
 	ZEPHIR_CALL_METHOD_CACHED(&value, this_ptr, "getValue", &_zephir_call_cache[0]);
 	zephir_check_call_status();
 	if (Z_TYPE_P(&value) != IS_NULL) {
-		zephir_array_update_string(&mergedAttributes, SL("value"), &value, PH_COPY | PH_SEPARATE);
+		zephir_array_update_key(&mergedAttributes, ZEPHIR_INTERNED(_zephir_interned[2], "value"), &value, PH_COPY | PH_SEPARATE);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;

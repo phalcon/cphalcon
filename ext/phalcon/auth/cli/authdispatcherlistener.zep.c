@@ -42,6 +42,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Auth_Cli_AuthDispatcherListener)
  */
 PHP_METHOD(Phalcon_Auth_Cli_AuthDispatcherListener, beforeExecuteRoute)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[6];
 	zval _2;
 	zval _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
@@ -55,13 +57,14 @@ PHP_METHOD(Phalcon_Auth_Cli_AuthDispatcherListener, beforeExecuteRoute)
 	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_2);
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[4];
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJECT_OF_CLASS(event, phalcon_events_event_ce)
 		Z_PARAM_OBJECT_OF_CLASS(dispatcher, phalcon_cli_dispatcher_ce)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 	zephir_fetch_params(1, 2, 0, &event, &dispatcher);
 	ZEPHIR_CALL_METHOD_CACHED(&_0, dispatcher, "getActionName", &_zephir_call_cache[0]);
 	zephir_check_call_status();
@@ -74,10 +77,10 @@ PHP_METHOD(Phalcon_Auth_Cli_AuthDispatcherListener, beforeExecuteRoute)
 	zephir_create_array(&_2, 2, 0);
 	ZEPHIR_CALL_METHOD_CACHED(&_3, dispatcher, "getTaskName", &_zephir_call_cache[1]);
 	zephir_check_call_status();
-	zephir_array_update_string(&_2, SL("handler"), &_3, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&_2, ZEPHIR_INTERNED(_zephir_interned[0], "handler"), &_3, PH_COPY | PH_SEPARATE);
 	ZEPHIR_CALL_METHOD_CACHED(&_3, dispatcher, "getParams", &_zephir_call_cache[2]);
 	zephir_check_call_status();
-	zephir_array_update_string(&_2, SL("params"), &_3, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&_2, ZEPHIR_INTERNED(_zephir_interned[1], "params"), &_3, PH_COPY | PH_SEPARATE);
 	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "enforce", &_zephir_call_cache[3], &_1, &_2);
 	zephir_check_call_status();
 	RETURN_MM();

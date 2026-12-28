@@ -10,7 +10,7 @@
  * Implementation of this file has been heavily influenced by CapsulePHP.
  * Additionally, there are implementations from ioc-interop, which is a
  * Composer dependency, and from service-interop and resolver-interop. They
- * are copied and re-implemented here because we need to support PHP 8.1.
+ * are copied and re-implemented here because we need to support PHP 8.3.
  * Once we move to min 8.4 and packages become available and compatible, the
  * copies will be replaced with the actual Composer dependencies.
  *

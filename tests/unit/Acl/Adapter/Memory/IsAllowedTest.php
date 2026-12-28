@@ -34,15 +34,6 @@ use function set_error_handler;
 final class IsAllowedTest extends AbstractUnitTestCase
 {
     /**
-     * @author  Phalcon Team <team@phalcon.io>
-     * @since   2021-09-27
-     */
-    public function tearDown(): void
-    {
-        restore_error_handler();
-    }
-
-    /**
      * @issue   https://github.com/phalcon/cphalcon/issues/12573
      * @author  Wojciech Slawski <jurigag@gmail.com>
      * @since   2017-01-25
@@ -420,12 +411,6 @@ final class IsAllowedTest extends AbstractUnitTestCase
      */
     public function testAclAdapterMemoryIsAllowedFunctionMoreParameters(): void
     {
-        set_error_handler(
-            function ($errno, $errstr) {
-                throw new Exception($errstr);
-            }
-        );
-
         $errorMessage = "Number of parameters in array is higher than the "
             . "number of parameters in defined function when checking if "
             . "'Members' can 'update' 'Post'. Extra parameters will be ignored.";
@@ -451,15 +436,25 @@ final class IsAllowedTest extends AbstractUnitTestCase
             }
         );
 
-        $acl->isAllowed(
-            $member,
-            $model,
-            'update',
-            [
-                'parameter' => 1,
-                'one'       => 2,
-            ]
+        set_error_handler(
+            function ($errno, $errstr) {
+                throw new Exception($errstr);
+            }
         );
+
+        try {
+            $acl->isAllowed(
+                $member,
+                $model,
+                'update',
+                [
+                    'parameter' => 1,
+                    'one'       => 2,
+                ]
+            );
+        } finally {
+            restore_error_handler();
+        }
     }
 
     /**

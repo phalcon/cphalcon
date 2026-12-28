@@ -56,6 +56,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Html_Helper_Style)
  */
 PHP_METHOD(Phalcon_Html_Helper_Style, add)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long position = -1, ZEPHIR_LAST_CALL_STATUS;
 	zval attributes, _0, _2;
@@ -77,8 +79,8 @@ PHP_METHOD(Phalcon_Html_Helper_Style, add)
 		ZEPHIR_Z_PARAM_ARRAY(attributes, attributes_param)
 		Z_PARAM_LONG(position)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		attributes_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -130,22 +132,18 @@ PHP_METHOD(Phalcon_Html_Helper_Style, setStyle)
 
 	ZVAL_BOOL(&__$true, 1);
 	ZVAL_BOOL(&__$false, 0);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("isStyle", 7, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_BOOL(flag)
 	ZEND_PARSE_PARAMETERS_END();
 	zephir_fetch_params_without_memory_grow(1, 0, &flag_param);
 	if (flag) {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 281, &__$true);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "isStyle"), 285, &__$true);
 		if (UNEXPECTED(EG(exception))) {
 			return;
 		}
 	} else {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 281, &__$false);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "isStyle"), 285, &__$false);
 		if (UNEXPECTED(EG(exception))) {
 			return;
 		}
@@ -162,6 +160,8 @@ PHP_METHOD(Phalcon_Html_Helper_Style, setStyle)
  */
 PHP_METHOD(Phalcon_Html_Helper_Style, getAttributes)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval attributes, required;
 	zval url_zv, *attributes_param = NULL, _0;
@@ -172,40 +172,36 @@ PHP_METHOD(Phalcon_Html_Helper_Style, getAttributes)
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&attributes);
 	ZVAL_UNDEF(&required);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("isStyle", 7, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[5];
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_STR(url)
 		ZEPHIR_Z_PARAM_ARRAY(attributes, attributes_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	attributes_param = ZEND_CALL_ARG(execute_data, 2);
 	zephir_memory_observe(&url_zv);
 	ZVAL_STR_COPY(&url_zv, url);
 	zephir_get_arrval(&attributes, attributes_param);
 	ZEPHIR_INIT_VAR(&required);
 	zephir_create_array(&required, 4, 0);
-	add_assoc_stringl_ex(&required, SL("rel"), SL("stylesheet"));
-	zephir_array_update_string(&required, SL("href"), &url_zv, PH_COPY | PH_SEPARATE);
-	add_assoc_stringl_ex(&required, SL("type"), SL("text/css"));
-	add_assoc_stringl_ex(&required, SL("media"), SL("screen"));
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 281, PH_NOISY_CC | PH_READONLY);
+	zephir_array_add_key_stringl(&required, ZEPHIR_INTERNED(_zephir_interned[0], "rel"), SL("stylesheet"));
+	zephir_array_update_key(&required, ZEPHIR_INTERNED(_zephir_interned[1], "href"), &url_zv, PH_COPY | PH_SEPARATE);
+	zephir_array_add_key_stringl(&required, ZEPHIR_INTERNED(_zephir_interned[2], "type"), SL("text/css"));
+	zephir_array_add_key_stringl(&required, ZEPHIR_INTERNED(_zephir_interned[3], "media"), SL("screen"));
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "isStyle"), 285, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	if (ZEPHIR_IS_TRUE_IDENTICAL(&_0)) {
-		zephir_array_unset_string(&required, SL("rel"), PH_SEPARATE);
+		zephir_array_unset_key(&required, ZEPHIR_INTERNED(_zephir_interned[0], "rel"), PH_SEPARATE);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	}
-	zephir_array_unset_string(&attributes, SL("href"), PH_SEPARATE);
+	zephir_array_unset_key(&attributes, ZEPHIR_INTERNED(_zephir_interned[1], "href"), PH_SEPARATE);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -216,21 +212,20 @@ PHP_METHOD(Phalcon_Html_Helper_Style, getAttributes)
 
 PHP_METHOD(Phalcon_Html_Helper_Style, getTag)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zval _0, _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("isStyle", 7, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEND_TLS zend_string *_zephir_interned[1];
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 
 	ZEPHIR_INIT_VAR(&_0);
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 281, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "isStyle"), 285, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

@@ -26,7 +26,7 @@
     }
   ],
   "require": {
-    "php": ">=8.1 <9.0"
+    "php": ">=8.3 <9.0"
   },
   "require-dev": {
     "ext-apcu": "*",
@@ -46,20 +46,17 @@
     "ext-sqlite3": "*",
     "ext-xml": "*",
     "friendsofphp/php-cs-fixer": "^3.95",
-    "mustache/mustache": "^3.2",
     "phalcon/code-quality": "^1.0",
-    "phalcon/ide-stubs": "^5.13.0",
     "phalcon/quill": "^0.6.0",
     "phalcon/talon": "^2.0.0",
-    "phalcon/zephir": "^1.10.0",
-    "phpbench/phpbench": "^1.4",
-    "phpstan/phpstan": "^2.2",
-    "phpunit/phpunit": "^10.5",
-    "predis/predis": "^3.4",
+    "phalcon/zephir": "^2.0.0",
+    "phpbench/phpbench": "^1.7",
+    "phpstan/phpstan": "^2.4",
+    "phpunit/phpunit": "^12.5",
+    "predis/predis": "^3.8",
     "squizlabs/php_codesniffer": "^4.0",
-    "twig/twig": "^3.27",
-    "vimeo/psalm": "^6.16",
-    "vlucas/phpdotenv": "^5.6"
+    "vimeo/psalm": "^7.56",
+    "vlucas/phpdotenv": "^5.8"
   },
   "config": {
     "optimize-autoloader": true,
@@ -70,7 +67,7 @@
       "dealerdirect/phpcodesniffer-composer-installer": true
     },
     "platform": {
-      "php": "8.1.99"
+      "php": "8.3.99"
     }
   },
   "autoload-dev": {

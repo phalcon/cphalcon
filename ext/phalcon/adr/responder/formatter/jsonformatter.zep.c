@@ -43,6 +43,8 @@ ZEPHIR_INIT_CLASS(Phalcon_ADR_Responder_Formatter_JsonFormatter)
 
 PHP_METHOD(Phalcon_ADR_Responder_Formatter_JsonFormatter, accepts)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zend_bool _2;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval acceptHeader_zv, _0, _1, _3, _4;
@@ -56,8 +58,8 @@ PHP_METHOD(Phalcon_ADR_Responder_Formatter_JsonFormatter, accepts)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(acceptHeader)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	zephir_memory_observe(&acceptHeader_zv);
 	ZVAL_STR_COPY(&acceptHeader_zv, acceptHeader);
 	ZEPHIR_INIT_VAR(&_0);
@@ -83,6 +85,8 @@ PHP_METHOD(Phalcon_ADR_Responder_Formatter_JsonFormatter, contentType)
 
 PHP_METHOD(Phalcon_ADR_Responder_Formatter_JsonFormatter, format)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zval _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -96,8 +100,8 @@ PHP_METHOD(Phalcon_ADR_Responder_Formatter_JsonFormatter, format)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_OBJECT_OF_CLASS(payload, phalcon_contracts_adr_payload_payload_ce)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 1, 0, &payload);
 	ZEPHIR_CALL_METHOD_CACHED(&content, payload, "getResult", &_zephir_call_cache[0]);
 	zephir_check_call_status();
@@ -105,8 +109,8 @@ PHP_METHOD(Phalcon_ADR_Responder_Formatter_JsonFormatter, format)
 		ZEPHIR_CALL_METHOD_CACHED(&content, payload, "getMessages", &_zephir_call_cache[1]);
 		zephir_check_call_status();
 	}
-	ZEPHIR_INIT_VAR(&_0);
-	zephir_json_encode(&_0, &content, 0 );
+	ZEPHIR_CALL_FUNCTION(&_0, "json_encode", NULL, 103, &content);
+	zephir_check_call_status();
 	zephir_cast_to_string(&_1, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();

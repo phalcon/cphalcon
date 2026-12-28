@@ -101,7 +101,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_contracts_support_collec
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_phalcon_contracts_support_collection_sort, 0, 0, MAY_BE_STATIC)
-	ZEND_ARG_INFO(0, callback)
+	ZEND_ARG_INFO_WITH_DEFAULT_VALUE(0, callback, "null")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, order, IS_LONG, 0, "4")
 ZEND_END_ARG_INFO()
 

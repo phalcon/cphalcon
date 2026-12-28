@@ -37,6 +37,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Annotations_Exceptions_InvalidSourceTable)
 
 PHP_METHOD(Phalcon_Annotations_Exceptions_InvalidSourceTable, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -49,8 +51,8 @@ PHP_METHOD(Phalcon_Annotations_Exceptions_InvalidSourceTable, __construct)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(table)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_fetch_params(1, 1, 0, &table);
 	_0 = zephir_is_scalar(table);
 	if (!(_0)) {
@@ -60,7 +62,7 @@ PHP_METHOD(Phalcon_Annotations_Exceptions_InvalidSourceTable, __construct)
 		ZEPHIR_INIT_VAR(&value);
 		zephir_var_export_ex(&value, table);
 	} else {
-		ZEPHIR_CALL_FUNCTION(&value, "get_debug_type", NULL, 110, table);
+		ZEPHIR_CALL_FUNCTION(&value, "get_debug_type", NULL, 111, table);
 		zephir_check_call_status();
 	}
 	ZEPHIR_INIT_VAR(&_1);

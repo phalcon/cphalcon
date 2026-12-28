@@ -49,7 +49,7 @@ class Collection implements CollectionInterface
      *
      * @param mixed $handler
      */
-    public function delete(string routePattern, callable handler, string name = null) -> <CollectionInterface>
+    public function delete(string routePattern, var handler, string name = null) -> <CollectionInterface>
     {
         this->addMap("DELETE", routePattern, handler, name);
 
@@ -62,7 +62,7 @@ class Collection implements CollectionInterface
      *
      * @param mixed $handler
      */
-    public function get(string routePattern, callable handler, string name = null) -> <CollectionInterface>
+    public function get(string routePattern, var handler, string name = null) -> <CollectionInterface>
     {
         this->addMap("GET", routePattern, handler, name);
 
@@ -100,7 +100,7 @@ class Collection implements CollectionInterface
      *
      * @param mixed $handler
      */
-    public function head(string routePattern, callable handler, string name = null) -> <CollectionInterface>
+    public function head(string routePattern, var handler, string name = null) -> <CollectionInterface>
     {
         this->addMap("HEAD", routePattern, handler, name);
 
@@ -120,7 +120,7 @@ class Collection implements CollectionInterface
      *
      * @param mixed $handler
      */
-    public function map(string routePattern, callable handler, string name = null) -> <CollectionInterface>
+    public function map(string routePattern, var handler, string name = null) -> <CollectionInterface>
     {
         this->addMap(null, routePattern, handler, name);
 
@@ -142,7 +142,7 @@ class Collection implements CollectionInterface
      * @param callable     $handler
      * @param string|array $method
      */
-    public function mapVia(string routePattern, callable handler, var method, string name = null) -> <CollectionInterface>
+    public function mapVia(string routePattern, var handler, var method, string name = null) -> <CollectionInterface>
     {
         this->addMap(method, routePattern, handler, name);
 
@@ -155,7 +155,7 @@ class Collection implements CollectionInterface
      *
      * @param callable $handler
      */
-    public function options(string routePattern, callable handler, string name = null) -> <CollectionInterface>
+    public function options(string routePattern, var handler, string name = null) -> <CollectionInterface>
     {
         this->addMap("OPTIONS", routePattern, handler, name);
 
@@ -168,7 +168,7 @@ class Collection implements CollectionInterface
      *
      * @param callable $handler
      */
-    public function patch(string routePattern, callable handler, string name = null) -> <CollectionInterface>
+    public function patch(string routePattern, var handler, string name = null) -> <CollectionInterface>
     {
         this->addMap("PATCH", routePattern, handler, name);
 
@@ -181,7 +181,7 @@ class Collection implements CollectionInterface
      *
      * @param callable $handler
      */
-    public function post(string routePattern, callable handler, string name = null) -> <CollectionInterface>
+    public function post(string routePattern, var handler, string name = null) -> <CollectionInterface>
     {
         this->addMap("POST", routePattern, handler, name);
 
@@ -193,7 +193,7 @@ class Collection implements CollectionInterface
      *
      * @param callable $handler
      */
-    public function put(string routePattern, callable handler, string name = null) -> <CollectionInterface>
+    public function put(string routePattern, var handler, string name = null) -> <CollectionInterface>
     {
         this->addMap("PUT", routePattern, handler, name);
 
@@ -237,7 +237,7 @@ class Collection implements CollectionInterface
      * @param string|array $method
      * @param callable     $handler
      */
-    protected function addMap(var method,  string routePattern, callable handler, string name = null) -> void
+    protected function addMap(var method,  string routePattern, var handler, string name = null) -> void
     {
         let this->handlers[] = [method, routePattern, handler, name];
     }

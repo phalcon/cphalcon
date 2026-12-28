@@ -13,8 +13,6 @@
 
 #include "kernel/main.h"
 #include "kernel/memory.h"
-#include "kernel/operators.h"
-#include "kernel/fcall.h"
 #include "kernel/object.h"
 
 
@@ -27,10 +25,8 @@
  * file that was distributed with this source code.
  */
 /**
- * Sanitizes a value to string using `filter_var()`. The filter provides
- * backwards compatibility with versions prior to v5. For PHP higher or equal to
- * 8.1, the filter will remain the string unchanged. If anything other than a
- * string is passed, the method will return false
+ * Returns the value unchanged. The filter provides backwards compatibility with
+ * versions prior to v5.
  */
 ZEPHIR_INIT_CLASS(Phalcon_Filter_Sanitize_StringValLegacy)
 {
@@ -41,46 +37,20 @@ ZEPHIR_INIT_CLASS(Phalcon_Filter_Sanitize_StringValLegacy)
 }
 
 /**
- * @param string $input The text to sanitize
+ * @param mixed $input The text to sanitize
  *
- * @return false|string
+ * @return mixed
  */
 PHP_METHOD(Phalcon_Filter_Sanitize_StringValLegacy, __invoke)
 {
-	zend_bool _0, _1;
-	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *input, input_sub, major, minor, _2$$3;
+	zval *input, input_sub;
 
 	ZVAL_UNDEF(&input_sub);
-	ZVAL_UNDEF(&major);
-	ZVAL_UNDEF(&minor);
-	ZVAL_UNDEF(&_2$$3);
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(input)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
-	zephir_fetch_params(1, 1, 0, &input);
-	ZEPHIR_INIT_VAR(&major);
-	ZEPHIR_GET_CONSTANT(&major, "PHP_MAJOR_VERSION");
-	ZEPHIR_INIT_VAR(&minor);
-	ZEPHIR_GET_CONSTANT(&minor, "PHP_MINOR_VERSION");
-	_0 = ZEPHIR_LT_LONG(&major, 8);
-	if (!(_0)) {
-		_1 = ZEPHIR_IS_LONG_IDENTICAL(&major, 8);
-		if (_1) {
-			_1 = ZEPHIR_IS_LONG_IDENTICAL(&minor, 0);
-		}
-		_0 = _1;
-	}
-	if (_0) {
-		ZVAL_LONG(&_2$$3, 513);
-		ZEPHIR_RETURN_CALL_FUNCTION("filter_var", NULL, 150, input, &_2$$3);
-		zephir_check_call_status();
-		RETURN_MM();
-	}
+	zephir_fetch_params_without_memory_grow(1, 0, &input);
 	RETVAL_ZVAL(input, 1, 0);
-	RETURN_MM();
+	return;
 }
 

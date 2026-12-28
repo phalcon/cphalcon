@@ -57,10 +57,12 @@ ZEPHIR_INIT_CLASS(Phalcon_Encryption_Security_Uuid_Version1)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version1, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[29];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zephir_fcall_cache_entry *_12 = NULL;
+	zephir_fcall_cache_entry *_11 = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS, sec = 0, usec = 0, timestamp = 0;
-	zval *dateTime = NULL, dateTime_sub, *node = NULL, node_sub, __$true, __$null, nowSec, nowUsec, dateTimestamp, dateUsec, timeLow, timeMid, timeHi, clockSeqBytes, clockSeqHiRes, clockSeqLow, nodeStr, _8, _9, _10, _11, _13, _14, _15, _16, _17, _19, _0$$3, _1$$3, _2$$4, _3$$4, _4$$4, _5$$4, _6$$4, _7$$4, _18$$6;
+	zval *dateTime = NULL, dateTime_sub, *node = NULL, node_sub, __$true, __$null, nowSec, nowUsec, dateTimestamp, dateUsec, timeLow, timeMid, timeHi, clockSeqBytes, clockSeqHiRes, clockSeqLow, nodeStr, _8, _9, _10, _12, _13, _14, _16, _0$$3, _1$$3, _2$$4, _3$$4, _4$$4, _5$$4, _6$$4, _7$$4, _15$$6;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&dateTime_sub);
@@ -81,13 +83,10 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version1, __construct)
 	ZVAL_UNDEF(&_8);
 	ZVAL_UNDEF(&_9);
 	ZVAL_UNDEF(&_10);
-	ZVAL_UNDEF(&_11);
+	ZVAL_UNDEF(&_12);
 	ZVAL_UNDEF(&_13);
 	ZVAL_UNDEF(&_14);
-	ZVAL_UNDEF(&_15);
 	ZVAL_UNDEF(&_16);
-	ZVAL_UNDEF(&_17);
-	ZVAL_UNDEF(&_19);
 	ZVAL_UNDEF(&_0$$3);
 	ZVAL_UNDEF(&_1$$3);
 	ZVAL_UNDEF(&_2$$4);
@@ -96,21 +95,17 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version1, __construct)
 	ZVAL_UNDEF(&_5$$4);
 	ZVAL_UNDEF(&_6$$4);
 	ZVAL_UNDEF(&_7$$4);
-	ZVAL_UNDEF(&_18$$6);
+	ZVAL_UNDEF(&_15$$6);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[4];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("uid", 3, 1);
-	}
-
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(0, 2)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_OBJECT_OF_CLASS_OR_NULL(dateTime, php_date_get_interface_ce())
 		Z_PARAM_ZVAL_OR_NULL(node)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 29, __func__);
 	zephir_fetch_params(1, 0, 2, &dateTime, &node);
 	if (!dateTime) {
 		dateTime = &dateTime_sub;
@@ -169,47 +164,43 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version1, __construct)
 	ZVAL_LONG(&_8, 2);
 	ZEPHIR_CALL_FUNCTION(&clockSeqBytes, "random_bytes", NULL, 70, &_8);
 	zephir_check_call_status();
-	ZVAL_LONG(&_8, 0);
-	ZVAL_LONG(&_9, 1);
-	ZEPHIR_INIT_VAR(&_10);
-	zephir_substr(&_10, &clockSeqBytes, 0 , 1 , 0);
-	ZEPHIR_CALL_FUNCTION(&_11, "ord", &_12, 135, &_10);
+	ZEPHIR_INIT_VAR(&_9);
+	zephir_substr(&_9, &clockSeqBytes, 0 , 1 , 0);
+	ZEPHIR_CALL_FUNCTION(&_10, "ord", &_11, 136, &_9);
 	zephir_check_call_status();
+	ZEPHIR_INIT_VAR(&_12);
+	ZVAL_LONG(&_12, 0x3f);
 	ZEPHIR_INIT_VAR(&_13);
-	ZVAL_LONG(&_13, 0x3f);
-	ZEPHIR_INIT_VAR(&_14);
-	zephir_bitwise_and_function(&_14, &_11, &_13);
+	zephir_bitwise_and_function(&_13, &_10, &_12);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_INIT_NVAR(&_13);
-	ZVAL_LONG(&_13, 0x80);
+	ZEPHIR_INIT_NVAR(&_12);
+	ZVAL_LONG(&_12, 0x80);
 	ZEPHIR_INIT_VAR(&clockSeqHiRes);
-	zephir_bitwise_or_function(&clockSeqHiRes, &_14, &_13);
+	zephir_bitwise_or_function(&clockSeqHiRes, &_13, &_12);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZVAL_LONG(&_15, 1);
-	ZVAL_LONG(&_16, 1);
-	ZEPHIR_INIT_VAR(&_17);
-	zephir_substr(&_17, &clockSeqBytes, 1 , 1 , 0);
-	ZEPHIR_CALL_FUNCTION(&clockSeqLow, "ord", &_12, 135, &_17);
+	ZEPHIR_INIT_VAR(&_14);
+	zephir_substr(&_14, &clockSeqBytes, 1 , 1 , 0);
+	ZEPHIR_CALL_FUNCTION(&clockSeqLow, "ord", &_11, 136, &_14);
 	zephir_check_call_status();
 	if (Z_TYPE_P(node) != IS_NULL) {
 		ZEPHIR_CPY_WRT(&nodeStr, node);
 	} else {
-		ZEPHIR_CALL_METHOD_CACHED(&_18$$6, this_ptr, "getNodeProvider", &_zephir_call_cache[2]);
+		ZEPHIR_CALL_METHOD_CACHED(&_15$$6, this_ptr, "getNodeProvider", &_zephir_call_cache[2]);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(&nodeStr, &_18$$6, "getNode", &_zephir_call_cache[3]);
+		ZEPHIR_CALL_METHOD_CACHED(&nodeStr, &_15$$6, "getNode", &_zephir_call_cache[3]);
 		zephir_check_call_status();
 	}
-	ZEPHIR_INIT_VAR(&_19);
-	ZVAL_STRING(&_19, "%08x-%04x-%04x-%02x%02x-%s");
-	ZEPHIR_CALL_FUNCTION(&_11, "sprintf", NULL, 38, &_19, &timeLow, &timeMid, &timeHi, &clockSeqHiRes, &clockSeqLow, &nodeStr);
+	ZEPHIR_INIT_VAR(&_16);
+	ZVAL_STRING(&_16, "%08x-%04x-%04x-%02x%02x-%s");
+	ZEPHIR_CALL_FUNCTION(&_10, "sprintf", NULL, 38, &_16, &timeLow, &timeMid, &timeHi, &clockSeqHiRes, &clockSeqLow, &nodeStr);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 742, &_11);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "uid"), 750, &_10);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -222,6 +213,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version1, __construct)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version1, getDateTime)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[11];
 	zval parts, hexTimeLow, hexTimeMid, hexTimeHi, _0, _1, _3, _4, _5, _6, _7;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS, timeLow = 0, timeMid = 0, timeHi = 0, timestamp = 0;
@@ -239,15 +232,12 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version1, getDateTime)
 	ZVAL_UNDEF(&_5);
 	ZVAL_UNDEF(&_6);
 	ZVAL_UNDEF(&_7);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("uid", 3, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 11, __func__);
 
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 742, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "uid"), 750, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -264,7 +254,7 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version1, getDateTime)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_CALL_FUNCTION(&hexTimeLow, "hexdec", &_2, 145, &_1);
+	ZEPHIR_CALL_FUNCTION(&hexTimeLow, "hexdec", &_2, 146, &_1);
 	zephir_check_call_status();
 	zephir_memory_observe(&_3);
 	zephir_array_fetch_long(&_3, &parts, 1, PH_NOISY, "phalcon/Encryption/Security/Uuid/Version1.zep", 86);
@@ -272,7 +262,7 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version1, getDateTime)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_CALL_FUNCTION(&hexTimeMid, "hexdec", &_2, 145, &_3);
+	ZEPHIR_CALL_FUNCTION(&hexTimeMid, "hexdec", &_2, 146, &_3);
 	zephir_check_call_status();
 	zephir_memory_observe(&_4);
 	zephir_array_fetch_long(&_4, &parts, 2, PH_NOISY, "phalcon/Encryption/Security/Uuid/Version1.zep", 87);
@@ -280,7 +270,7 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version1, getDateTime)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_CALL_FUNCTION(&_5, "hexdec", &_2, 145, &_4);
+	ZEPHIR_CALL_FUNCTION(&_5, "hexdec", &_2, 146, &_4);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_6);
 	ZVAL_LONG(&_6, 0x0fff);
@@ -305,20 +295,15 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version1, getDateTime)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version1, getNode)
 {
-	zval _0, _1;
+	zval _0;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&_0);
-	ZVAL_UNDEF(&_1);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("uid", 3, 1);
-	}
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 742, PH_NOISY_CC | PH_READONLY);
+	ZEND_TLS zend_string *_zephir_interned[1];
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "uid"), 750, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
-	ZVAL_LONG(&_1, 24);
 	zephir_substr(return_value, &_0, 24 , 0, ZEPHIR_SUBSTR_NO_LENGTH);
 	return;
 }

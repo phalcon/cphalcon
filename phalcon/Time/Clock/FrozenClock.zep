@@ -59,44 +59,15 @@ final class FrozenClock implements ClockInterface
      */
     public function adjust(string modifier) -> <static>
     {
-        var ex, modified, priorWarning;
-        bool failed;
+        var ex, modified;
 
-        let failed = false;
-
-        if version_compare(phpversion(), "8.3", ">=") {
-            try {
-                let modified = this->now->modify(modifier);
-            } catch Throwable, ex {
-                throw new InvalidModifier(modifier, ex);
-            }
-        } else {
-            /**
-             * Pre-8.3 fallback: DateTimeImmutable::modify() emits a warning
-             * instead of throwing on an invalid modifier, so the warning is
-             * captured through a temporary error handler. Remove this branch
-             * once the minimum supported PHP version reaches 8.3.
-             */
-            let priorWarning = globals_get("warning.enable");
-
-            globals_set("warning.enable", false);
-            set_error_handler(
-                function (number, message, file, line) {
-                    globals_set("warning.enable", true);
-                },
-                E_WARNING
-            );
-
+        try {
             let modified = this->now->modify(modifier);
-
-            restore_error_handler();
-
-            let failed = (bool) globals_get("warning.enable");
-
-            globals_set("warning.enable", priorWarning);
+        } catch Throwable, ex {
+            throw new InvalidModifier(modifier, ex);
         }
 
-        if unlikely failed || false === modified {
+        if unlikely false === modified {
             throw new InvalidModifier(modifier);
         }
 

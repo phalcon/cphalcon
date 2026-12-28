@@ -52,6 +52,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Auth_Internal_Options)
  */
 PHP_METHOD(Phalcon_Auth_Internal_Options, arrayOption)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -68,8 +70,8 @@ PHP_METHOD(Phalcon_Auth_Internal_Options, arrayOption)
 		Z_PARAM_STR(key)
 		ZEPHIR_Z_PARAM_ARRAY(defaultValue, defaultValue_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	options_param = ZEND_CALL_ARG(execute_data, 1);
 	defaultValue_param = ZEND_CALL_ARG(execute_data, 3);
 	zephir_get_arrval(&options, options_param);
@@ -107,6 +109,8 @@ PHP_METHOD(Phalcon_Auth_Internal_Options, arrayOption)
  */
 PHP_METHOD(Phalcon_Auth_Internal_Options, requireArray)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zend_bool _0, _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -125,8 +129,8 @@ PHP_METHOD(Phalcon_Auth_Internal_Options, requireArray)
 		Z_PARAM_STR(key)
 		Z_PARAM_STR(context)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	options_param = ZEND_CALL_ARG(execute_data, 1);
 	zephir_get_arrval(&options, options_param);
 	zephir_memory_observe(&key_zv);
@@ -164,6 +168,8 @@ PHP_METHOD(Phalcon_Auth_Internal_Options, requireArray)
  */
 PHP_METHOD(Phalcon_Auth_Internal_Options, requireString)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zend_bool _0, _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -182,8 +188,8 @@ PHP_METHOD(Phalcon_Auth_Internal_Options, requireString)
 		Z_PARAM_STR(key)
 		Z_PARAM_STR(context)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	options_param = ZEND_CALL_ARG(execute_data, 1);
 	zephir_get_arrval(&options, options_param);
 	zephir_memory_observe(&key_zv);
@@ -219,6 +225,8 @@ PHP_METHOD(Phalcon_Auth_Internal_Options, requireString)
  */
 PHP_METHOD(Phalcon_Auth_Internal_Options, stringOrNull)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_string *key = NULL;
@@ -233,8 +241,8 @@ PHP_METHOD(Phalcon_Auth_Internal_Options, stringOrNull)
 		ZEPHIR_Z_PARAM_ARRAY(options, options_param)
 		Z_PARAM_STR(key)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	options_param = ZEND_CALL_ARG(execute_data, 1);
 	zephir_get_arrval(&options, options_param);
 	zephir_memory_observe(&key_zv);

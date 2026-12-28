@@ -39,8 +39,10 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Helper_Str_CountVowels)
 
 PHP_METHOD(Phalcon_Support_Helper_Str_CountVowels, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zval text_zv, matches, _0, _1, _2, _3;
+	zval text_zv, matches, _0, _1, _2;
 	zend_string *text = NULL;
 
 	ZVAL_UNDEF(&text_zv);
@@ -48,26 +50,29 @@ PHP_METHOD(Phalcon_Support_Helper_Str_CountVowels, __invoke)
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_2);
-	ZVAL_UNDEF(&_3);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(text)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	zephir_memory_observe(&text_zv);
 	ZVAL_STR_COPY(&text_zv, text);
+	ZEPHIR_OBSERVE_IF_UNDEF(&matches);
 	ZEPHIR_INIT_VAR(&_0);
-	ZVAL_STRING(&_0, "/[aeiouy]/i");
 	ZEPHIR_INIT_VAR(&_1);
-	ZEPHIR_INIT_VAR(&_2);
-	ZVAL_STRING(&_2, "/[aeiouy]/i");
-	zephir_preg_match(&_1, &_2, &text_zv, &matches, 1, 0 , 0 );
-	zephir_memory_observe(&_3);
-	zephir_array_fetch_long(&_3, &matches, 0, PH_NOISY, "phalcon/Support/Helper/Str/CountVowels.zep", 25);
+	ZVAL_INTERNED_STR(&_1, ZEPHIR_INTERNED(_zephir_interned[0], "/[aeiouy]/i"));
+	zephir_preg_match(&_0, &_1, &text_zv, &matches, 1, NULL, NULL);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	RETURN_MM_LONG(zephir_fast_count_int(&_3));
+	zephir_memory_observe(&_2);
+	zephir_array_fetch_long(&_2, &matches, 0, PH_NOISY, "phalcon/Support/Helper/Str/CountVowels.zep", 25);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	RETURN_MM_LONG(zephir_fast_count_int(&_2));
 }
 

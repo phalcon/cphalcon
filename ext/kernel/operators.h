@@ -21,7 +21,7 @@
 /** Strict comparing */
 #define ZEPHIR_IS_LONG(op1, op2)   ((Z_TYPE_P(op1) == IS_LONG && Z_LVAL_P(op1) == op2) || zephir_compare_strict_long(op1, op2))
 #define ZEPHIR_IS_DOUBLE(op1, op2) ((Z_TYPE_P(op1) == IS_DOUBLE && Z_DVAL_P(op1) == op2) || zephir_compare_strict_double(op1, op2))
-#define ZEPHIR_IS_STRING(op1, op2) zephir_compare_strict_string(op1, op2, strlen(op2))
+#define ZEPHIR_IS_STRING(op1, op2) zephir_is_equal_string(op1, op2, strlen(op2))
 
 #define ZEPHIR_IS_LONG_IDENTICAL(op1, op2)   (Z_TYPE_P(op1) == IS_LONG && Z_LVAL_P(op1) == op2)
 #define ZEPHIR_IS_DOUBLE_IDENTICAL(op1, op2) (Z_TYPE_P(op1) == IS_DOUBLE && Z_DVAL_P(op1) == op2)
@@ -46,6 +46,20 @@
 #define ZEPHIR_IS_EMPTY(var)       (Z_TYPE_P(var) == IS_NULL || ZEPHIR_IS_FALSE(var) || (Z_TYPE_P(var) == IS_STRING && !Z_STRLEN_P(var)) || !zend_is_true(var))
 #define ZEPHIR_IS_NOT_EMPTY(var)   (!ZEPHIR_IS_EMPTY(var))
 
+/**
+ * Truthiness of a native double, as PHP's zend_is_true() gives it: PHP 8.5
+ * and later warn when a NAN is coerced to bool.
+ */
+static zend_always_inline zend_bool zephir_is_true_double(double value)
+{
+#if PHP_VERSION_ID >= 80500
+	if (UNEXPECTED(zend_isnan(value))) {
+		zend_nan_coerced_to_type_warning(_IS_BOOL);
+	}
+#endif
+	return value != 0.0;
+}
+
 /** Is scalar */
 #define ZEPHIR_IS_SCALAR(var)      (!ZEPHIR_IS_NOT_SCALAR(var))
 #define ZEPHIR_IS_NOT_SCALAR(var)  (Z_TYPE_P(var) == IS_NULL || Z_TYPE_P(var) == IS_ARRAY || Z_TYPE_P(var) == IS_OBJECT || Z_TYPE_P(var) == IS_RESOURCE)
@@ -67,6 +81,17 @@
 #define ZEPHIR_GT(op1, op2)       zephir_greater(op1, op2)
 #define ZEPHIR_GT_LONG(op1, op2)  ((Z_TYPE_P(op1) == IS_LONG && Z_LVAL_P(op1) > op2) || zephir_greater_long(op1, op2))
 #define ZEPHIR_GT_DOUBLE(op1, op2)  ((Z_TYPE_P(op1) == IS_DOUBLE && Z_DVAL_P(op1) > op2) || zephir_greater_double(op1, op2))
+
+/*
+ * A char compared with a string is that 1-character string, as PHP's
+ * `$s[$i] == "c"`; compared with any other value it is its byte (#2773).
+ */
+#define ZEPHIR_IS_CHAR(op1, op2)            zephir_is_equal_char(op1, op2)
+#define ZEPHIR_IS_CHAR_IDENTICAL(op1, op2)  zephir_is_identical_char(op1, op2)
+#define ZEPHIR_LT_CHAR(op1, op2)            zephir_less_char(op1, op2)
+#define ZEPHIR_LE_CHAR(op1, op2)            zephir_less_equal_char(op1, op2)
+#define ZEPHIR_GT_CHAR(op1, op2)            zephir_greater_char(op1, op2)
+#define ZEPHIR_GE_CHAR(op1, op2)            zephir_greater_equal_char(op1, op2)
 
 #define ZEPHIR_STRING_OFFSET(op1, index) ((index >= 0 && index < Z_STRLEN_P(op1)) ? Z_STRVAL_P(op1)[index] : '\0')
 
@@ -141,6 +166,15 @@ int zephir_greater_equal(zval *op1, zval *op2);
 int zephir_greater_equal_long(zval *op1, zend_long op2);
 int zephir_greater_equal_double(zval *op1, double op2);
 
+int zephir_is_equal_string(zval *op1, const char *op2, size_t op2_length);
+
+int zephir_is_equal_char(zval *op1, zend_long op2);
+int zephir_is_identical_char(zval *op1, zend_long op2);
+int zephir_less_char(zval *op1, zend_long op2);
+int zephir_less_equal_char(zval *op1, zend_long op2);
+int zephir_greater_char(zval *op1, zend_long op2);
+int zephir_greater_equal_char(zval *op1, zend_long op2);
+
 /*
  * PHP's `/`: an exact integer quotient is an int, anything else a float. The
  * zval operand variants go through div_function(), so a TypeError or a
@@ -203,8 +237,156 @@ void zephir_mod_double_zval(zval *result, double op1, zval *op2);
 #endif
 #define zephir_sub_function(result, left, right) sub_function(result, left, right)
 #define zephir_pow_function(result, op1, op2) pow_function(result, op1, op2)
-#define zephir_increment(var) increment_function(var)
-#define zephir_decrement(var) decrement_function(var)
+
+/**
+ * `+`, `-` and `*` of two ints as PHP computes them: an overflow gives the
+ * float of the exact result. The integers are passed by value, so the result
+ * may be the zval one of them was read from.
+ *
+ * `+` and `-` compare op1 with the limit op2 leaves before they compute, so
+ * no step can overflow. The engine's portable path computes first and tests
+ * the sign of the result, and MSVC 19.29 (VS 2019) drops that test once an
+ * operand is a known constant, in the signed form of the engine headers
+ * before PHP 8.3.18 as well as in the unsigned form of php-src GH-17666.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2800
+ */
+static zend_always_inline void zephir_add_long_long(zval *result, zend_long op1, zend_long op2)
+{
+	if (UNEXPECTED(op2 > 0 ? op1 > ZEND_LONG_MAX - op2 : op1 < ZEND_LONG_MIN - op2)) {
+		ZVAL_DOUBLE(result, (double) op1 + (double) op2);
+		return;
+	}
+
+	ZVAL_LONG(result, op1 + op2);
+}
+
+static zend_always_inline void zephir_sub_long_long(zval *result, zend_long op1, zend_long op2)
+{
+	if (UNEXPECTED(op2 > 0 ? op1 < ZEND_LONG_MIN + op2 : op1 > ZEND_LONG_MAX + op2)) {
+		ZVAL_DOUBLE(result, (double) op1 - (double) op2);
+		return;
+	}
+
+	ZVAL_LONG(result, op1 - op2);
+}
+
+static zend_always_inline void zephir_mul_long_long(zval *result, zend_long op1, zend_long op2)
+{
+	zend_long overflow;
+
+	ZEND_SIGNED_MULTIPLY_LONG(op1, op2, Z_LVAL_P(result), Z_DVAL_P(result), overflow);
+	Z_TYPE_INFO_P(result) = overflow ? IS_DOUBLE : IS_LONG;
+}
+
+/**
+ * `+`, `-` and `*` of a zval and a native integer. A zval holding an int is
+ * computed inline as above. Any other value goes to PHP's operator with the
+ * operands in the same order, which throws or warns as PHP does.
+ */
+static zend_always_inline void zephir_add_zval_long(zval *result, zval *op1, zend_long op2)
+{
+	zval right;
+
+	if (EXPECTED(Z_TYPE_P(op1) == IS_LONG)) {
+		zephir_add_long_long(result, Z_LVAL_P(op1), op2);
+		return;
+	}
+
+	ZVAL_LONG(&right, op2);
+	zephir_add_function(result, op1, &right);
+}
+
+static zend_always_inline void zephir_add_long_zval(zval *result, zend_long op1, zval *op2)
+{
+	zval left;
+
+	if (EXPECTED(Z_TYPE_P(op2) == IS_LONG)) {
+		zephir_add_long_long(result, op1, Z_LVAL_P(op2));
+		return;
+	}
+
+	ZVAL_LONG(&left, op1);
+	zephir_add_function(result, &left, op2);
+}
+
+static zend_always_inline void zephir_sub_zval_long(zval *result, zval *op1, zend_long op2)
+{
+	zval right;
+
+	if (EXPECTED(Z_TYPE_P(op1) == IS_LONG)) {
+		zephir_sub_long_long(result, Z_LVAL_P(op1), op2);
+		return;
+	}
+
+	ZVAL_LONG(&right, op2);
+	zephir_sub_function(result, op1, &right);
+}
+
+static zend_always_inline void zephir_sub_long_zval(zval *result, zend_long op1, zval *op2)
+{
+	zval left;
+
+	if (EXPECTED(Z_TYPE_P(op2) == IS_LONG)) {
+		zephir_sub_long_long(result, op1, Z_LVAL_P(op2));
+		return;
+	}
+
+	ZVAL_LONG(&left, op1);
+	zephir_sub_function(result, &left, op2);
+}
+
+static zend_always_inline void zephir_mul_zval_long(zval *result, zval *op1, zend_long op2)
+{
+	zval right;
+
+	if (EXPECTED(Z_TYPE_P(op1) == IS_LONG)) {
+		zephir_mul_long_long(result, Z_LVAL_P(op1), op2);
+		return;
+	}
+
+	ZVAL_LONG(&right, op2);
+	mul_function(result, op1, &right);
+}
+
+static zend_always_inline void zephir_mul_long_zval(zval *result, zend_long op1, zval *op2)
+{
+	zval left;
+
+	if (EXPECTED(Z_TYPE_P(op2) == IS_LONG)) {
+		zephir_mul_long_long(result, op1, Z_LVAL_P(op2));
+		return;
+	}
+
+	ZVAL_LONG(&left, op1);
+	mul_function(result, &left, op2);
+}
+
+/**
+ * `++` and `--` of a zval: an int in place, as the engine's own handlers do,
+ * anything else through PHP's increment_function() / decrement_function().
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2800
+ */
+static zend_always_inline zend_result zephir_increment(zval *var)
+{
+	if (EXPECTED(Z_TYPE_P(var) == IS_LONG)) {
+		fast_long_increment_function(var);
+		return SUCCESS;
+	}
+
+	return increment_function(var);
+}
+
+static zend_always_inline zend_result zephir_decrement(zval *var)
+{
+	if (EXPECTED(Z_TYPE_P(var) == IS_LONG)) {
+		fast_long_decrement_function(var);
+		return SUCCESS;
+	}
+
+	return decrement_function(var);
+}
 
 /* `z += v`, matching PHP's `+` for every operand type.
    - array + array: in-place union (SEPARATE_ARRAY for copy-on-write, then merge

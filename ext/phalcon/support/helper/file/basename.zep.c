@@ -51,10 +51,13 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Helper_File_Basename)
  */
 PHP_METHOD(Phalcon_Support_Helper_File_Basename, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[15];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
+	zephir_fcall_cache_entry *_6 = NULL;
 	zend_string *suffix = NULL;
-	zval *uri_param = NULL, suffix_zv, fileName, matches, _0, _1, _2, _3, _4, _5, _6$$3, _7$$3, _8$$3, _9$$3;
+	zval *uri_param = NULL, suffix_zv, fileName, matches, _0, _1, _2, _3, _4, _5, _7, _8$$3, _9$$3, _10$$3, _11$$3;
 	zval uri;
 
 	ZVAL_UNDEF(&uri);
@@ -67,22 +70,23 @@ PHP_METHOD(Phalcon_Support_Helper_File_Basename, __invoke)
 	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&_4);
 	ZVAL_UNDEF(&_5);
-	ZVAL_UNDEF(&_6$$3);
-	ZVAL_UNDEF(&_7$$3);
+	ZVAL_UNDEF(&_7);
 	ZVAL_UNDEF(&_8$$3);
 	ZVAL_UNDEF(&_9$$3);
+	ZVAL_UNDEF(&_10$$3);
+	ZVAL_UNDEF(&_11$$3);
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(1, 2)
-		Z_PARAM_ZVAL(uri_param)
+		ZEPHIR_Z_PARAM_STR(uri_param)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_STR_OR_NULL(suffix)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 15, __func__);
 	uri_param = ZEND_CALL_ARG(execute_data, 1);
 	zephir_get_strval(&uri, uri_param);
 	if (!suffix) {
-		ZEPHIR_INIT_VAR(&suffix_zv);
+		ZVAL_NULL(&suffix_zv);
 	} else {
 		zephir_memory_observe(&suffix_zv);
 	ZVAL_STR_COPY(&suffix_zv, suffix);
@@ -96,20 +100,25 @@ PHP_METHOD(Phalcon_Support_Helper_File_Basename, __invoke)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
+	ZEPHIR_OBSERVE_IF_UNDEF(&matches);
 	ZEPHIR_INIT_VAR(&_2);
-	ZVAL_STRING(&_2, "/");
 	ZEPHIR_INIT_VAR(&_3);
-	ZVAL_STRING(&_3, "@");
-	ZEPHIR_CALL_FUNCTION(&_4, "preg_quote", NULL, 173, &_2, &_3);
+	ZVAL_STRING(&_3, "/");
+	ZEPHIR_INIT_VAR(&_4);
+	ZVAL_STRING(&_4, "@");
+	ZEPHIR_CALL_FUNCTION(&_5, "preg_quote", &_6, 174, &_3, &_4);
 	zephir_check_call_status();
-	ZEPHIR_INIT_VAR(&_5);
-	ZEPHIR_CONCAT_SVS(&_5, "@[^", &_4, "]+$@");
+	ZEPHIR_INIT_VAR(&_7);
+	ZEPHIR_CONCAT_SVS(&_7, "@[^", &_5, "]+$@");
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_INIT_NVAR(&_2);
-	zephir_preg_match(&_2, &_5, &uri, &matches, 0, 0 , 0 );
+	zephir_preg_match(&_2, &_7, &uri, &matches, 0, NULL, NULL);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
 	if (zephir_is_true(&_2)) {
 		zephir_memory_observe(&fileName);
 		zephir_array_fetch_long(&fileName, &matches, 0, PH_NOISY, "phalcon/Support/Helper/File/Basename.zep", 39);
@@ -122,21 +131,21 @@ PHP_METHOD(Phalcon_Support_Helper_File_Basename, __invoke)
 		ZVAL_STRING(&fileName, "");
 	}
 	if (1 != ZEPHIR_IS_EMPTY(&suffix_zv)) {
-		ZEPHIR_INIT_VAR(&_6$$3);
-		ZVAL_STRING(&_6$$3, "@");
-		ZEPHIR_CALL_FUNCTION(&_7$$3, "preg_quote", NULL, 173, &suffix_zv, &_6$$3);
-		zephir_check_call_status();
 		ZEPHIR_INIT_VAR(&_8$$3);
-		ZEPHIR_CONCAT_SVS(&_8$$3, "@", &_7$$3, "$@");
+		ZVAL_STRING(&_8$$3, "@");
+		ZEPHIR_CALL_FUNCTION(&_9$$3, "preg_quote", &_6, 174, &suffix_zv, &_8$$3);
+		zephir_check_call_status();
+		ZEPHIR_INIT_VAR(&_10$$3);
+		ZEPHIR_CONCAT_SVS(&_10$$3, "@", &_9$$3, "$@");
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		ZEPHIR_INIT_NVAR(&_6$$3);
-		ZVAL_STRING(&_6$$3, "");
-		ZEPHIR_CALL_FUNCTION(&_9$$3, "preg_replace", NULL, 2, &_8$$3, &_6$$3, &fileName);
+		ZEPHIR_INIT_NVAR(&_8$$3);
+		ZVAL_STRING(&_8$$3, "");
+		ZEPHIR_CALL_FUNCTION(&_11$$3, "preg_replace", NULL, 2, &_10$$3, &_8$$3, &fileName);
 		zephir_check_call_status();
-		ZEPHIR_CPY_WRT(&fileName, &_9$$3);
+		ZEPHIR_CPY_WRT(&fileName, &_11$$3);
 	}
 	RETURN_CCTOR(&fileName);
 }

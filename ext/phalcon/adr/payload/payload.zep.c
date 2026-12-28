@@ -85,6 +85,8 @@ ZEPHIR_INIT_CLASS(Phalcon_ADR_Payload_Payload)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, accepted)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *result = NULL, result_sub, __$null, _0, _1, _2;
@@ -100,8 +102,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, accepted)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(result)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &result);
 	if (!result) {
 		result = &result_sub;
@@ -118,6 +120,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, accepted)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "ACCEPTED");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -132,6 +136,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, accepted)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, authenticated)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *result = NULL, result_sub, __$null, _0, _1, _2;
@@ -147,8 +153,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, authenticated)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(result)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &result);
 	if (!result) {
 		result = &result_sub;
@@ -165,6 +171,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, authenticated)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "AUTHENTICATED");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -179,6 +187,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, authenticated)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, authorized)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *result = NULL, result_sub, __$null, _0, _1, _2;
@@ -194,8 +204,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, authorized)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(result)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &result);
 	if (!result) {
 		result = &result_sub;
@@ -212,6 +222,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, authorized)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "AUTHORIZED");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -226,6 +238,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, authorized)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, created)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *result = NULL, result_sub, __$null, _0, _1, _2;
@@ -241,8 +255,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, created)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(result)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &result);
 	if (!result) {
 		result = &result_sub;
@@ -259,6 +273,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, created)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "CREATED");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -273,6 +289,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, created)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, deleted)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *result = NULL, result_sub, __$null, _0, _1, _2;
@@ -288,8 +306,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, deleted)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(result)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &result);
 	if (!result) {
 		result = &result_sub;
@@ -306,6 +324,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, deleted)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "DELETED");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -320,6 +340,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, deleted)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, error)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *messages = NULL, messages_sub, __$null, _0, _1, _2;
@@ -335,8 +357,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, error)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(messages)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &messages);
 	if (!messages) {
 		messages = &messages_sub;
@@ -353,6 +375,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, error)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "ERROR");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -368,6 +392,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, error)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, forbidden)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *messages = NULL, messages_sub, __$null, _0, _1, _2;
@@ -383,8 +409,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, forbidden)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(messages)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &messages);
 	if (!messages) {
 		messages = &messages_sub;
@@ -401,6 +427,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, forbidden)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "NOT_AUTHORIZED");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -415,6 +443,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, forbidden)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, found)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *result = NULL, result_sub, __$null, _0, _1, _2;
@@ -430,8 +460,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, found)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(result)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &result);
 	if (!result) {
 		result = &result_sub;
@@ -448,6 +478,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, found)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "FOUND");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -462,6 +494,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, found)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, invalid)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *messages = NULL, messages_sub, __$null, _0, _1, _2;
@@ -477,8 +511,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, invalid)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(messages)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &messages);
 	if (!messages) {
 		messages = &messages_sub;
@@ -495,6 +529,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, invalid)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "NOT_VALID");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -509,6 +545,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, invalid)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, notAccepted)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *messages = NULL, messages_sub, __$null, _0, _1, _2;
@@ -524,8 +562,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, notAccepted)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(messages)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &messages);
 	if (!messages) {
 		messages = &messages_sub;
@@ -542,6 +580,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, notAccepted)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "NOT_ACCEPTED");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -556,6 +596,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, notAccepted)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, notCreated)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *messages = NULL, messages_sub, __$null, _0, _1, _2;
@@ -571,8 +613,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, notCreated)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(messages)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &messages);
 	if (!messages) {
 		messages = &messages_sub;
@@ -589,6 +631,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, notCreated)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "NOT_CREATED");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -603,6 +647,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, notCreated)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, notDeleted)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *messages = NULL, messages_sub, __$null, _0, _1, _2;
@@ -618,8 +664,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, notDeleted)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(messages)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &messages);
 	if (!messages) {
 		messages = &messages_sub;
@@ -636,6 +682,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, notDeleted)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "NOT_DELETED");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -650,6 +698,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, notDeleted)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, notFound)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *messages = NULL, messages_sub, __$null, _0, _1, _2;
@@ -665,8 +715,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, notFound)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(messages)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &messages);
 	if (!messages) {
 		messages = &messages_sub;
@@ -683,6 +733,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, notFound)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "NOT_FOUND");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -697,6 +749,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, notFound)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, notUpdated)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *messages = NULL, messages_sub, __$null, _0, _1, _2;
@@ -712,8 +766,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, notUpdated)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(messages)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &messages);
 	if (!messages) {
 		messages = &messages_sub;
@@ -730,6 +784,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, notUpdated)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "NOT_UPDATED");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -744,6 +800,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, notUpdated)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, processing)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *result = NULL, result_sub, __$null, _0, _1, _2;
@@ -759,8 +817,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, processing)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(result)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &result);
 	if (!result) {
 		result = &result_sub;
@@ -777,6 +835,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, processing)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "PROCESSING");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -791,6 +851,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, processing)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, success)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *result = NULL, result_sub, __$null, _0, _1, _2;
@@ -806,8 +868,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, success)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(result)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &result);
 	if (!result) {
 		result = &result_sub;
@@ -824,6 +886,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, success)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "SUCCESS");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -839,6 +903,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, success)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, unauthenticated)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *messages = NULL, messages_sub, __$null, _0, _1, _2;
@@ -854,8 +920,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, unauthenticated)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(messages)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &messages);
 	if (!messages) {
 		messages = &messages_sub;
@@ -872,6 +938,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, unauthenticated)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "NOT_AUTHENTICATED");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -886,6 +954,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, unauthenticated)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, updated)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *result = NULL, result_sub, __$null, _0, _1, _2;
@@ -901,8 +971,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, updated)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(result)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &result);
 	if (!result) {
 		result = &result_sub;
@@ -919,6 +989,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, updated)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "UPDATED");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -933,6 +1005,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, updated)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, valid)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *result = NULL, result_sub, __$null, _0, _1, _2;
@@ -948,8 +1022,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, valid)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(result)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 0, 1, &result);
 	if (!result) {
 		result = &result_sub;
@@ -966,6 +1040,8 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, valid)
 		zephir_constructor_finish(&_0);
 	}
 
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "withStatus", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "VALID");
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &_0, "withStatus", &_zephir_call_cache[1], &_2);
@@ -1034,29 +1110,27 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, getStatus)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, withException)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *exception, exception_sub, cloned;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&exception_sub);
 	ZVAL_UNDEF(&cloned);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("exception", 9, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_OBJECT_OF_CLASS(exception, zend_ce_throwable)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_fetch_params(1, 1, 0, &exception);
 	ZEPHIR_INIT_VAR(&cloned);
 	if (zephir_clone(&cloned, this_ptr) == FAILURE) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(&cloned, _zephir_prop_0, 0, exception);
+	zephir_update_property_zval_cached(&cloned, ZEPHIR_INTERNED(_zephir_interned[0], "exception"), 0, exception);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1069,29 +1143,27 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, withException)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, withExtras)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *extras, extras_sub, cloned;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&extras_sub);
 	ZVAL_UNDEF(&cloned);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("extras", 6, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(extras)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_fetch_params(1, 1, 0, &extras);
 	ZEPHIR_INIT_VAR(&cloned);
 	if (zephir_clone(&cloned, this_ptr) == FAILURE) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(&cloned, _zephir_prop_0, 0, extras);
+	zephir_update_property_zval_cached(&cloned, ZEPHIR_INTERNED(_zephir_interned[0], "extras"), 0, extras);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1104,29 +1176,27 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, withExtras)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, withInput)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *input, input_sub, cloned;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&input_sub);
 	ZVAL_UNDEF(&cloned);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("input", 5, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(input)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_fetch_params(1, 1, 0, &input);
 	ZEPHIR_INIT_VAR(&cloned);
 	if (zephir_clone(&cloned, this_ptr) == FAILURE) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(&cloned, _zephir_prop_0, 0, input);
+	zephir_update_property_zval_cached(&cloned, ZEPHIR_INTERNED(_zephir_interned[0], "input"), 0, input);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1139,29 +1209,27 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, withInput)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, withMessages)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *messages, messages_sub, cloned;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&messages_sub);
 	ZVAL_UNDEF(&cloned);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("messages", 8, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(messages)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_fetch_params(1, 1, 0, &messages);
 	ZEPHIR_INIT_VAR(&cloned);
 	if (zephir_clone(&cloned, this_ptr) == FAILURE) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(&cloned, _zephir_prop_0, 0, messages);
+	zephir_update_property_zval_cached(&cloned, ZEPHIR_INTERNED(_zephir_interned[0], "messages"), 0, messages);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1174,29 +1242,27 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, withMessages)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, withResult)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *result, result_sub, cloned;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&result_sub);
 	ZVAL_UNDEF(&cloned);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("result", 6, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(result)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_fetch_params(1, 1, 0, &result);
 	ZEPHIR_INIT_VAR(&cloned);
 	if (zephir_clone(&cloned, this_ptr) == FAILURE) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(&cloned, _zephir_prop_0, 0, result);
+	zephir_update_property_zval_cached(&cloned, ZEPHIR_INTERNED(_zephir_interned[0], "result"), 0, result);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1209,29 +1275,27 @@ PHP_METHOD(Phalcon_ADR_Payload_Payload, withResult)
  */
 PHP_METHOD(Phalcon_ADR_Payload_Payload, withStatus)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *status, status_sub, cloned;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&status_sub);
 	ZVAL_UNDEF(&cloned);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("status", 6, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(status)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_fetch_params(1, 1, 0, &status);
 	ZEPHIR_INIT_VAR(&cloned);
 	if (zephir_clone(&cloned, this_ptr) == FAILURE) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(&cloned, _zephir_prop_0, 0, status);
+	zephir_update_property_zval_cached(&cloned, ZEPHIR_INTERNED(_zephir_interned[0], "status"), 0, status);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

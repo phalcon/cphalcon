@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Support\Collection;
 
-use Error;
 use Phalcon\Support\Collection;
 use Throwable;
+use TypeError;
 
 final class EachTest extends AbstractCollectionTestCase
 {
@@ -38,7 +38,7 @@ final class EachTest extends AbstractCollectionTestCase
     }
 
     /**
-     * A callback that cannot be called throws Error with the cphalcon message.
+     * A callback that cannot be called throws TypeError.
      *
      * @issue  https://github.com/phalcon/phalcon/issues/818
      * @author Phalcon Team <team@phalcon.io>
@@ -55,11 +55,18 @@ final class EachTest extends AbstractCollectionTestCase
             $actual = [$ex::class, $ex->getMessage()];
         }
 
-        $this->assertSame([Error::class, 'Call to undefined function nope()'], $actual);
+        $this->assertSame(
+            [
+                TypeError::class,
+                'Phalcon\Support\Collection::each(): Argument #1 ($callback) '
+                . 'must be of type callable, string given',
+            ],
+            $actual
+        );
     }
 
     /**
-     * With no items, a callback that cannot be called is not called.
+     * With no items, a callback that cannot be called also throws TypeError.
      *
      * @issue  https://github.com/phalcon/phalcon/issues/818
      * @author Phalcon Team <team@phalcon.io>
@@ -69,7 +76,9 @@ final class EachTest extends AbstractCollectionTestCase
     {
         $collection = new Collection();
 
-        $this->assertSame($collection, $collection->each('nope'));
+        $this->expectException(TypeError::class);
+
+        $collection->each('nope');
     }
 
     /**

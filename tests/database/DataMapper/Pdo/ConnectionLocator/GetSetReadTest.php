@@ -64,8 +64,7 @@ final class GetSetReadTest extends AbstractDatabaseTestCase
     }
 
     /**
-     * A read factory that cannot be called throws the TypeError of
-     * call_user_func().
+     * A read factory that cannot be called throws TypeError.
      *
      * @issue  https://github.com/phalcon/phalcon/issues/818
      * @author Phalcon Team <team@phalcon.io>
@@ -73,20 +72,18 @@ final class GetSetReadTest extends AbstractDatabaseTestCase
      */
     public function testDMPdoConnectionLocatorGetReadNotCallable(): void
     {
-        $locator = new ConnectionLocator(
+        $this->expectException(TypeError::class);
+        $this->expectExceptionMessage(
+            'Phalcon\DataMapper\Pdo\ConnectionLocator::setRead(): Argument #2 ($callableObject) '
+            . 'must be of type callable, string given'
+        );
+
+        new ConnectionLocator(
             self::getDataMapperConnection(),
             [
                 'read1' => 'nope',
             ]
         );
-
-        $this->expectException(TypeError::class);
-        $this->expectExceptionMessage(
-            'call_user_func(): Argument #1 ($callback) must be a valid callback, '
-            . 'function "nope" not found or invalid function name'
-        );
-
-        $locator->getRead('read1');
     }
 
     /**

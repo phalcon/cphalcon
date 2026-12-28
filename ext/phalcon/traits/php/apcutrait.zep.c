@@ -45,6 +45,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Traits_Php_ApcuTrait)
  */
 PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuDec)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long step = 1, ZEPHIR_LAST_CALL_STATUS;
 	zval *key, key_sub, *step_param = NULL, _0;
@@ -56,8 +58,8 @@ PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuDec)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG(step)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_fetch_params(1, 1, 1, &key, &step_param);
 	ZVAL_LONG(&_0, step);
 	ZEPHIR_RETURN_CALL_FUNCTION("apcu_dec", NULL, 84, key, &_0);
@@ -74,6 +76,8 @@ PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuDec)
  */
 PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuDelete)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *key, key_sub;
@@ -82,8 +86,8 @@ PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuDelete)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(key)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 1, 0, &key);
 	ZEPHIR_RETURN_CALL_FUNCTION("apcu_delete", NULL, 85, key);
 	zephir_check_call_status();
@@ -99,6 +103,8 @@ PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuDelete)
  */
 PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuExists)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *key, key_sub;
@@ -107,8 +113,8 @@ PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuExists)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(key)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 1, 0, &key);
 	ZEPHIR_RETURN_CALL_FUNCTION("apcu_exists", NULL, 86, key);
 	zephir_check_call_status();
@@ -124,6 +130,8 @@ PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuExists)
  */
 PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuFetch)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *key, key_sub;
@@ -132,8 +140,8 @@ PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuFetch)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(key)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 1, 0, &key);
 	ZEPHIR_RETURN_CALL_FUNCTION("apcu_fetch", NULL, 87, key);
 	zephir_check_call_status();
@@ -150,6 +158,8 @@ PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuFetch)
  */
 PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuInc)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long step = 1, ZEPHIR_LAST_CALL_STATUS;
 	zval *key, key_sub, *step_param = NULL, _0;
@@ -161,8 +171,8 @@ PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuInc)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG(step)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_fetch_params(1, 1, 1, &key, &step_param);
 	ZVAL_LONG(&_0, step);
 	ZEPHIR_RETURN_CALL_FUNCTION("apcu_inc", NULL, 88, key, &_0);
@@ -179,6 +189,8 @@ PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuInc)
  */
 PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuIterator)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval pattern_zv;
@@ -189,8 +201,8 @@ PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuIterator)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(pattern)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&pattern_zv);
 	ZVAL_STR_COPY(&pattern_zv, pattern);
 	object_init_ex(return_value, zephir_get_internal_ce(SL("apcuiterator")));
@@ -212,6 +224,8 @@ PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuIterator)
  */
 PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuStore)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ttl = 0, ZEPHIR_LAST_CALL_STATUS;
 	zval *key, key_sub, *payload, payload_sub, *ttl_param = NULL, _0;
@@ -225,8 +239,8 @@ PHP_METHOD(Phalcon_Traits_Php_ApcuTrait, phpApcuStore)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG(ttl)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_fetch_params(1, 2, 1, &key, &payload, &ttl_param);
 	ZVAL_LONG(&_0, ttl);
 	ZEPHIR_RETURN_CALL_FUNCTION("apcu_store", NULL, 89, key, payload, &_0);

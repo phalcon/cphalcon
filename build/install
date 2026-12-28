@@ -12,7 +12,7 @@
 #  --php-config
 #
 #  Example:
-#  ./install --phpize /usr/bin/phpize7.4 --php-config /usr/bin/php-config7.4
+#  ./install --phpize /usr/bin/phpize8.3 --php-config /usr/bin/php-config8.3
 
 # Check best compilation flags for GCC
 # By default we compile to be as compatible as possible with all processors.
@@ -59,8 +59,8 @@ if [ $? != 0 ]; then
 	exit 1
 fi
 
-if [[ "${PHP_FULL_VERSION:0:1}" == "7" && ${PHP_FULL_VERSION:2:1} < 4 ]]; then
-	echo "PHP <= 7.4 is no longer supported"
+if [ "$(${PHPCONFIG_BIN} --vernum)" -lt 80300 ]; then
+	echo "PHP < 8.3 is not supported"
 	exit 1
 fi
 

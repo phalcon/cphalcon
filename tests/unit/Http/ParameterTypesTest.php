@@ -224,7 +224,9 @@ final class ParameterTypesTest extends AbstractHttpBase
     public function testHttpResponseConstructStatusObject(): void
     {
         $this->expectException(Error::class);
-        $this->expectExceptionMessage(self::NOT_STRING);
+        $this->expectExceptionMessage(
+            'Phalcon\\Http\\Response::setStatusCode(): Argument #2 ($message) must be of type ?string, stdClass given'
+        );
 
         new Response(null, 200, new stdClass());
     }

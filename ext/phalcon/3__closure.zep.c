@@ -27,6 +27,8 @@ ZEPHIR_INIT_CLASS(phalcon_3__closure)
 
 PHP_METHOD(phalcon_3__closure, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *container, container_sub, adapters, noop, _0;
@@ -35,12 +37,13 @@ PHP_METHOD(phalcon_3__closure, __invoke)
 	ZVAL_UNDEF(&adapters);
 	ZVAL_UNDEF(&noop);
 	ZVAL_UNDEF(&_0);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(container)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 1, 0, &container);
 	ZEPHIR_INIT_VAR(&_0);
 	object_init_ex(&_0, phalcon_logger_adapter_noop_ce);
@@ -55,7 +58,7 @@ PHP_METHOD(phalcon_3__closure, __invoke)
 	ZEPHIR_INIT_NVAR(&_0);
 	ZEPHIR_INIT_VAR(&adapters);
 	zephir_create_array(&adapters, 1, 0);
-	zephir_array_update_string(&adapters, SL("main"), &noop, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&adapters, ZEPHIR_INTERNED(_zephir_interned[0], "main"), &noop, PH_COPY | PH_SEPARATE);
 	object_init_ex(return_value, phalcon_logger_logger_ce);
 	zephir_constructor_start(return_value);
 	ZEPHIR_INIT_NVAR(&_0);

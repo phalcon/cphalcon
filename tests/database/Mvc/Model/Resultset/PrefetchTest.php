@@ -77,7 +77,7 @@ final class PrefetchTest extends AbstractDatabaseTestCase
     #[Group('mysql')]
     #[Group('pgsql')]
     #[Group('sqlite')]
-    #[DataProvider('getExamples')]
+    #[DataProvider('getExamples', false)]
     public function testMvcModelResultsetPrefetchIrrelevantForEmptySet(
         int $prefetch
     ): void {

@@ -46,6 +46,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Assets_Inline_Css)
  */
 PHP_METHOD(Phalcon_Assets_Inline_Css, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval attributes;
@@ -58,6 +60,7 @@ PHP_METHOD(Phalcon_Assets_Inline_Css, __construct)
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&attributes);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
 	ZEND_PARSE_PARAMETERS_START(1, 3)
 		Z_PARAM_STR(content)
@@ -65,8 +68,8 @@ PHP_METHOD(Phalcon_Assets_Inline_Css, __construct)
 		Z_PARAM_BOOL(filter)
 		ZEPHIR_Z_PARAM_ARRAY(attributes, attributes_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		filter_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -84,7 +87,7 @@ PHP_METHOD(Phalcon_Assets_Inline_Css, __construct)
 	if (1 == ZEPHIR_IS_EMPTY(&attributes)) {
 		ZEPHIR_INIT_VAR(&_0$$3);
 		zephir_create_array(&_0$$3, 1, 0);
-		add_assoc_stringl_ex(&_0$$3, SL("type"), SL("text/css"));
+		zephir_array_add_key_stringl(&_0$$3, ZEPHIR_INTERNED(_zephir_interned[0], "type"), SL("text/css"));
 		ZEPHIR_CPY_WRT(&attributes, &_0$$3);
 	}
 	ZEPHIR_INIT_VAR(&_1);

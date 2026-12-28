@@ -28,6 +28,8 @@ ZEPHIR_INIT_CLASS(phalcon_33__closure)
 
 PHP_METHOD(phalcon_33__closure, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval schema, locator, *e, e_sub, _0;
@@ -37,16 +39,17 @@ PHP_METHOD(phalcon_33__closure, __invoke)
 	ZVAL_UNDEF(&locator);
 	ZVAL_UNDEF(&e_sub);
 	ZVAL_UNDEF(&_0);
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(e)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_memory_observe(&locator);
-	zephir_read_property(&locator, this_ptr, SL("locator"), PH_NOISY_CC);
+	zephir_read_property_fast(&locator, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "locator"), PH_NOISY_CC);
 	zephir_memory_observe(&schema);
-	zephir_read_property(&schema, this_ptr, SL("schema"), PH_NOISY_CC);
+	zephir_read_property_fast(&schema, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "schema"), PH_NOISY_CC);
 	zephir_fetch_params(1, 1, 0, &e);
 	ZEPHIR_INIT_VAR(&_0);
 	object_init_ex(&_0, phalcon_forms_form_ce);

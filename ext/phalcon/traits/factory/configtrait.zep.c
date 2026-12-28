@@ -43,24 +43,25 @@ ZEPHIR_INIT_CLASS(Phalcon_Traits_Factory_ConfigTrait)
  */
 PHP_METHOD(Phalcon_Traits_Factory_ConfigTrait, checkConfig)
 {
-	zend_class_entry *_3$$4;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
+	zend_class_entry *_2$$4;
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *config, config_sub, exceptionClass, _1$$4, _2$$4, _4$$4;
+	zval *config, config_sub, exceptionClass, _1$$4, _3$$4;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&config_sub);
 	ZVAL_UNDEF(&exceptionClass);
 	ZVAL_UNDEF(&_1$$4);
-	ZVAL_UNDEF(&_2$$4);
-	ZVAL_UNDEF(&_4$$4);
+	ZVAL_UNDEF(&_3$$4);
 	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(config)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 1, 0, &config);
 	_0 = Z_TYPE_P(config) == IS_OBJECT;
 	if (_0) {
@@ -75,20 +76,19 @@ PHP_METHOD(Phalcon_Traits_Factory_ConfigTrait, checkConfig)
 		ZEPHIR_CALL_METHOD_CACHED(&exceptionClass, this_ptr, "getExceptionClass", &_zephir_call_cache[1]);
 		zephir_check_call_status();
 		ZEPHIR_INIT_VAR(&_1$$4);
-		zephir_fetch_safe_class(&_2$$4, &exceptionClass);
-		_3$$4 = zephir_fetch_class_str_ex(Z_STRVAL_P(&_2$$4), Z_STRLEN_P(&_2$$4), ZEND_FETCH_CLASS_AUTO | ZEND_FETCH_CLASS_EXCEPTION);
-		if (!_3$$4) {
+		_2$$4 = zephir_fetch_class(&exceptionClass);
+		if (!_2$$4) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		object_init_ex(&_1$$4, _3$$4);
+		object_init_ex(&_1$$4, _2$$4);
 		ZEPHIR_LAST_CALL_STATUS = zephir_check_constructor_access(&_1$$4);
 		zephir_check_call_status();
 		if (zephir_has_constructor(&_1$$4)) {
 			zephir_constructor_start(&_1$$4);
-			ZEPHIR_INIT_VAR(&_4$$4);
-			ZVAL_STRING(&_4$$4, "Config must be array or Phalcon\\Config\\Config object");
-			ZEPHIR_CALL_METHOD_CACHED(NULL, &_1$$4, "__construct", &_zephir_call_cache[2], &_4$$4);
+			ZEPHIR_INIT_VAR(&_3$$4);
+			ZVAL_STRING(&_3$$4, "Config must be array or Phalcon\\Config\\Config object");
+			ZEPHIR_CALL_METHOD_CACHED(NULL, &_1$$4, "__construct", &_zephir_call_cache[2], &_3$$4);
 			zephir_check_call_status();
 			zephir_constructor_finish(&_1$$4);
 		}
@@ -111,13 +111,15 @@ PHP_METHOD(Phalcon_Traits_Factory_ConfigTrait, checkConfig)
  */
 PHP_METHOD(Phalcon_Traits_Factory_ConfigTrait, checkConfigElement)
 {
-	zval _4$$3, _5$$3;
-	zend_class_entry *_3$$3;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[6];
+	zval _3$$3, _4$$3;
+	zend_class_entry *_2$$3;
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zend_string *element = NULL;
-	zval *config_param = NULL, element_zv, exceptionClass, _1$$3, _2$$3;
+	zval *config_param = NULL, element_zv, exceptionClass, _1$$3;
 	zval config;
 	zval *this_ptr = getThis();
 
@@ -125,16 +127,15 @@ PHP_METHOD(Phalcon_Traits_Factory_ConfigTrait, checkConfigElement)
 	ZVAL_UNDEF(&element_zv);
 	ZVAL_UNDEF(&exceptionClass);
 	ZVAL_UNDEF(&_1$$3);
-	ZVAL_UNDEF(&_2$$3);
+	ZVAL_UNDEF(&_3$$3);
 	ZVAL_UNDEF(&_4$$3);
-	ZVAL_UNDEF(&_5$$3);
 	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		ZEPHIR_Z_PARAM_ARRAY(config, config_param)
 		Z_PARAM_STR(element)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 	config_param = ZEND_CALL_ARG(execute_data, 1);
 	zephir_get_arrval(&config, config_param);
 	zephir_memory_observe(&element_zv);
@@ -148,30 +149,29 @@ PHP_METHOD(Phalcon_Traits_Factory_ConfigTrait, checkConfigElement)
 		ZEPHIR_CALL_METHOD_CACHED(&exceptionClass, this_ptr, "getExceptionClass", &_zephir_call_cache[0]);
 		zephir_check_call_status();
 		ZEPHIR_INIT_VAR(&_1$$3);
-		zephir_fetch_safe_class(&_2$$3, &exceptionClass);
-		_3$$3 = zephir_fetch_class_str_ex(Z_STRVAL_P(&_2$$3), Z_STRLEN_P(&_2$$3), ZEND_FETCH_CLASS_AUTO | ZEND_FETCH_CLASS_EXCEPTION);
-		if (!_3$$3) {
+		_2$$3 = zephir_fetch_class(&exceptionClass);
+		if (!_2$$3) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		object_init_ex(&_1$$3, _3$$3);
+		object_init_ex(&_1$$3, _2$$3);
 		ZEPHIR_LAST_CALL_STATUS = zephir_check_constructor_access(&_1$$3);
 		zephir_check_call_status();
 		if (zephir_has_constructor(&_1$$3)) {
 			zephir_constructor_start(&_1$$3);
-			ZEPHIR_INIT_VAR(&_4$$3);
-			ZEPHIR_CONCAT_SVS(&_4$$3, "You must provide the '", &element_zv, "' option in the factory config parameter.");
+			ZEPHIR_INIT_VAR(&_3$$3);
+			ZEPHIR_CONCAT_SVS(&_3$$3, "You must provide the '", &element_zv, "' option in the factory config parameter.");
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			ZEPHIR_CALL_METHOD_CACHED(NULL, &_1$$3, "__construct", &_zephir_call_cache[1], &_4$$3);
+			ZEPHIR_CALL_METHOD_CACHED(NULL, &_1$$3, "__construct", &_zephir_call_cache[1], &_3$$3);
 			zephir_check_call_status();
 			zephir_constructor_finish(&_1$$3);
 		} else {
 			zephir_constructor_start(&_1$$3);
-			ZEPHIR_INIT_VAR(&_5$$3);
-			ZEPHIR_CONCAT_SVS(&_5$$3, "You must provide the '", &element_zv, "' option in the factory config parameter.");
+			ZEPHIR_INIT_VAR(&_4$$3);
+			ZEPHIR_CONCAT_SVS(&_4$$3, "You must provide the '", &element_zv, "' option in the factory config parameter.");
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;

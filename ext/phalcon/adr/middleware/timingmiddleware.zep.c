@@ -44,6 +44,8 @@ ZEPHIR_INIT_CLASS(Phalcon_ADR_Middleware_TimingMiddleware)
 
 PHP_METHOD(Phalcon_ADR_Middleware_TimingMiddleware, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[9];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *request, request_sub, *next, next_sub, __$true, start, response, elapsed, _0, _1, _2, _3;
@@ -63,8 +65,8 @@ PHP_METHOD(Phalcon_ADR_Middleware_TimingMiddleware, __invoke)
 		Z_PARAM_OBJECT_OF_CLASS(request, phalcon_contracts_http_attributerequest_ce)
 		Z_PARAM_OBJECT_OF_CLASS(next, phalcon_contracts_adr_handler_ce)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 9, __func__);
 	zephir_fetch_params(1, 2, 0, &request, &next);
 	ZEPHIR_INIT_VAR(&start);
 	zephir_microtime(&start, &__$true);
@@ -86,6 +88,8 @@ PHP_METHOD(Phalcon_ADR_Middleware_TimingMiddleware, __invoke)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
+	ZEPHIR_RESOLVE_METHOD_CACHED(&response, "setHeader", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_NVAR(&_0);
 	ZVAL_STRING(&_0, "%.2fms");
 	ZEPHIR_CALL_FUNCTION(&_3, "sprintf", NULL, 38, &_0, &elapsed);
