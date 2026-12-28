@@ -17,6 +17,7 @@ use Phalcon\ADR\Payload\Payload;
 use Phalcon\ADR\Payload\Status;
 use Phalcon\Contracts\ADR\Payload\Payload as PayloadInterface;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class FactoriesTest extends AbstractUnitTestCase
 {
@@ -47,9 +48,8 @@ final class FactoriesTest extends AbstractUnitTestCase
 
     /**
      * Unit Tests Phalcon\ADR\Payload\Payload :: named factories
-     *
-     * @dataProvider factoryProvider
      */
+    #[DataProvider('factoryProvider')]
     public function testAdrPayloadPayloadNamedFactories(string $method, string $expectedStatus): void
     {
         $payload = Payload::{$method}('value');
