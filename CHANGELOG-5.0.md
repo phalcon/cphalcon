@@ -2,6 +2,25 @@
 
 All notable changes are documented here. The format is based on [Keep a Changelog][keep_a_changelog] and this project adheres to [Semantic Versioning][semantic_versioning].
 
+## [Unreleased](https://github.com/phalcon/cphalcon/releases/tag/vx.x.x) (xxxx-xx-xx)
+
+### Tools
+
+- Zephir 1.11.0
+
+### Changed
+
+### Added
+
+### Fixed
+
+- `Phalcon\Messages\Messages::appendMessages()` failing for an `IteratorAggregate` object. [#17863](https://github.com/phalcon/cphalcon/issues/17863) [[doc]](https://docs.phalcon.io/5.25/filter-validation/)
+- `Phalcon\Mvc\View\Engine\Volt::slice()` failing for an `IteratorAggregate` object. [#17863](https://github.com/phalcon/cphalcon/issues/17863) [[doc]](https://docs.phalcon.io/5.25/volt/)
+
+### Removed
+
+### Upgrade Notes
+
 ## [5.25.0](https://github.com/phalcon/cphalcon/releases/tag/v5.25.0) (2026-12-25)
 
 ### Tools
