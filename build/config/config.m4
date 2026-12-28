@@ -7,7 +7,7 @@ if test "$PHP_PHALCON" = "yes"; then
     PHP_STRING=$($PHP_CONFIG --version)
     AC_MSG_CHECKING(PHP version)
 
-    if test $PHP_VERSION -lt 70401; then
+    if test $PHP_VERSION -lt 80300; then
       AC_MSG_ERROR(PHP version $PHP_STRING is not supported)
     fi
 

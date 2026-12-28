@@ -83,13 +83,6 @@ runs:
       with:
         arch: ${{ inputs.arch }}
 
-    - name: Configure Developer Command Prompt for MSVC toolset 14.16 (PHP 7.4)
-      if: inputs.php-version == '7.4'
-      uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
-      with:
-        arch: ${{ inputs.arch }}
-        toolset: 14.16
-
     - name: Getting Details About Installed PHP
       shell: powershell
       run: Get-Php (Get-Command php).Path

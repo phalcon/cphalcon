@@ -3,7 +3,7 @@ ARG_ENABLE("phalcon", "enable phalcon", "no");
 
 if (PHP_PHALCON != "no") {
   /* XXX tricky job here, override configure_module_dirname, define the basic extension, then set it back */
-  if (PHP_VERSION == 7 && PHP_MINOR_VERSION < 4) {
+  if (PHP_VERSION < 8 || (PHP_VERSION == 8 && PHP_MINOR_VERSION < 3)) {
     ERROR("PHP version " + PHP_VERSION + "." + PHP_MINOR_VERSION + " is not supported");
   }
 

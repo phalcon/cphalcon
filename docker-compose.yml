@@ -3,38 +3,6 @@
 name: ${PROJECT_PREFIX:-cphalcon}
 
 services:
-  cphalcon-dev-8.1:
-    container_name: ${PROJECT_PREFIX:-cphalcon}-dev-8.1
-    hostname: ${PROJECT_PREFIX:-cphalcon}-dev-81
-    build:
-      dockerfile: resources/docker/develop/Dockerfile
-      target: dev
-      args:
-        PHP_VERSION: 8.1
-        UID: ${UID:-1000}
-        GID: ${GID:-1000}
-    working_dir: /srv
-    volumes:
-      - .:/srv
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-
-  cphalcon-dev-8.2:
-    container_name: ${PROJECT_PREFIX:-cphalcon}-dev-8.2
-    hostname: ${PROJECT_PREFIX:-cphalcon}-dev-82
-    build:
-      dockerfile: resources/docker/develop/Dockerfile
-      target: dev
-      args:
-        PHP_VERSION: 8.2
-        UID: ${UID:-1000}
-        GID: ${GID:-1000}
-    working_dir: /srv
-    volumes:
-      - .:/srv
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-
   cphalcon-dev-8.3:
     container_name: ${PROJECT_PREFIX:-cphalcon}-dev-8.3
     hostname: ${PROJECT_PREFIX:-cphalcon}-dev-83
