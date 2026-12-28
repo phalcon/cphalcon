@@ -14,6 +14,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 ### Fixed
 
+- `Phalcon\Http\Request::getBestAccept()`, `getBestCharset()` and `getBestLanguage()` returning `null` for a header with no name. [#17864](https://github.com/phalcon/cphalcon/issues/17864) [[doc]](https://docs.phalcon.io/5.25/request/)
 - `Phalcon\Messages\Messages::appendMessages()` failing for an `IteratorAggregate` object. [#17863](https://github.com/phalcon/cphalcon/issues/17863) [[doc]](https://docs.phalcon.io/5.25/filter-validation/)
 - `Phalcon\Mvc\View\Engine\Volt::slice()` failing for an `IteratorAggregate` object. [#17863](https://github.com/phalcon/cphalcon/issues/17863) [[doc]](https://docs.phalcon.io/5.25/volt/)
 
