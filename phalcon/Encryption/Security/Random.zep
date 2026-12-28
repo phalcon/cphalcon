@@ -256,12 +256,11 @@ class Random
      */
     public function hex(int len = 16) -> string
     {
-        return array_shift(
-            unpack(
-                "H*",
-                this->bytes(len)
-            )
-        );
+        var result;
+
+        let result = unpack("H*", this->bytes(len));
+
+        return array_shift(result);
     }
 
     /**
