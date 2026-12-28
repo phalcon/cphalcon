@@ -90,5 +90,6 @@ return <<<HEADER
 #include <Zend/zend_closures.h>
 #include <Zend/zend_multiply.h>
 #include <Zend/zend_generators.h>
+#include <Zend/zend_observer.h>
 
 HEADER;

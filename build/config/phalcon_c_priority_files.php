@@ -28,6 +28,8 @@ return [
     'phalcon/mvc/url/utils.h',
     'kernel/main.h',
     'kernel/memory.h',
+    'kernel/reference.h',
+    'kernel/static.h',
     'kernel/exception.h',
     'kernel/hash.h',
     'kernel/debug.h',
@@ -74,4 +76,6 @@ return [
     'kernel/exit.c',
     'kernel/generator.c',
     'kernel/buffer.c',
+    'kernel/reference.c',
+    'kernel/static.c',
 ];
