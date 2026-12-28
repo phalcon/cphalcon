@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Unit\Container;
 
 use ArrayObject;
-use Error;
 use Phalcon\Container\Container;
 use Phalcon\Container\Definition\ServiceDefinition;
 use Phalcon\Container\Resolver\Lazy\GetCall;
@@ -29,41 +28,23 @@ use Throwable;
 use TypeError;
 
 /**
- * cphalcon does not enforce these parameter types. phalcon accepts the same
- * values, and the later call fails the same way as cphalcon.
+ * A callable parameter throws TypeError for a value that cannot be called. An
+ * id or a class name can have any type, and the later call uses it.
  */
 final class ParameterTypesTest extends AbstractUnitTestCase
 {
     /**
-     * A value that cannot be called and the cphalcon message.
+     * A value that cannot be called and its type.
      *
      * @return array<string, array{0: mixed, 1: string}>
      */
     public static function getNotCallableValues(): array
     {
         return [
-            'string' => ['nope', 'Call to undefined function nope()'],
-            'array'  => [[new stdClass(), 'missing'], 'Call to undefined method stdClass::missing()'],
-            'object' => [new stdClass(), 'Call to undefined function undefined()'],
-            'int'    => [5, 'Call to undefined function undefined()'],
-        ];
-    }
-
-    /**
-     * A value that cannot be called and the cphalcon message of
-     * resolveCall().
-     *
-     * @return array<string, array{0: mixed, 1: string}>
-     */
-    public static function getResolveCallValues(): array
-    {
-        $prefix = 'Failed to create closure from callable: ';
-
-        return [
-            'string' => ['nope', $prefix . 'function "nope" not found or invalid function name'],
-            'array'  => [[new stdClass(), 'missing'], $prefix . 'class stdClass does not have a method "missing"'],
-            'object' => [new stdClass(), $prefix . 'no array or string given'],
-            'int'    => [5, $prefix . 'no array or string given'],
+            'string' => ['nope', 'string'],
+            'array'  => [[new stdClass(), 'missing'], 'array'],
+            'object' => [new stdClass(), 'stdClass'],
+            'int'    => [5, 'int'],
         ];
     }
 
@@ -73,16 +54,20 @@ final class ParameterTypesTest extends AbstractUnitTestCase
      * @since  2026-11-16
      */
     #[DataProvider('getNotCallableValues')]
-    public function testContainerDefinitionAddExtenderNotCallable(mixed $value, string $expected): void
+    public function testContainerDefinitionAddExtenderNotCallable(mixed $value, string $type): void
     {
         $definition = new ServiceDefinition('stdClass', 'string');
-        $definition->addExtender($value);
 
-        $actual = $this->getThrown(
-            static fn () => $definition->buildService(new stdClass())
+        $actual = $this->getThrown(static fn () => $definition->addExtender($value));
+
+        $this->assertSame(
+            [
+                TypeError::class,
+                ServiceDefinition::class . '::addExtender(): Argument #1 ($extender) '
+                . 'must be of type callable, ' . $type . ' given',
+            ],
+            $actual
         );
-
-        $this->assertSame([Error::class, $expected], $actual);
     }
 
     /**
@@ -91,16 +76,20 @@ final class ParameterTypesTest extends AbstractUnitTestCase
      * @since  2026-11-16
      */
     #[DataProvider('getNotCallableValues')]
-    public function testContainerDefinitionSetFactoryNotCallable(mixed $value, string $expected): void
+    public function testContainerDefinitionSetFactoryNotCallable(mixed $value, string $type): void
     {
         $definition = new ServiceDefinition('svc', 'closure');
-        $definition->setFactory($value);
 
-        $actual = $this->getThrown(
-            static fn () => $definition->buildService(new stdClass())
+        $actual = $this->getThrown(static fn () => $definition->setFactory($value));
+
+        $this->assertSame(
+            [
+                TypeError::class,
+                ServiceDefinition::class . '::setFactory(): Argument #1 ($factory) '
+                . 'must be of type callable, ' . $type . ' given',
+            ],
+            $actual
         );
-
-        $this->assertSame([Error::class, $expected], $actual);
     }
 
     /**
@@ -109,15 +98,21 @@ final class ParameterTypesTest extends AbstractUnitTestCase
      * @since  2026-11-16
      */
     #[DataProvider('getNotCallableValues')]
-    public function testContainerExtendNotCallable(mixed $value, string $expected): void
+    public function testContainerExtendNotCallable(mixed $value, string $type): void
     {
         $container = new Container();
         $container->set('svc', static fn () => new stdClass());
-        $container->extend('svc', $value);
 
-        $actual = $this->getThrown(static fn () => $container->get('svc'));
+        $actual = $this->getThrown(static fn () => $container->extend('svc', $value));
 
-        $this->assertSame([Error::class, $expected], $actual);
+        $this->assertSame(
+            [
+                TypeError::class,
+                Container::class . '::extend(): Argument #2 ($callableObject) '
+                . 'must be of type callable, ' . $type . ' given',
+            ],
+            $actual
+        );
     }
 
     /**
@@ -126,13 +121,18 @@ final class ParameterTypesTest extends AbstractUnitTestCase
      * @since  2026-11-16
      */
     #[DataProvider('getNotCallableValues')]
-    public function testContainerLazyFactoryCallNotCallable(mixed $value, string $expected): void
+    public function testContainerLazyFactoryCallNotCallable(mixed $value, string $type): void
     {
-        $lazy = LazyFactory::call($value);
+        $actual = $this->getThrown(static fn () => LazyFactory::call($value));
 
-        $actual = $this->getThrown(static fn () => $lazy->resolve(new stdClass()));
-
-        $this->assertSame([Error::class, $expected], $actual);
+        $this->assertSame(
+            [
+                TypeError::class,
+                LazyFactory::class . '::call(): Argument #1 ($callableObject) '
+                . 'must be of type callable, ' . $type . ' given',
+            ],
+            $actual
+        );
     }
 
     /**
@@ -190,14 +190,21 @@ final class ParameterTypesTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-11-16
      */
-    #[DataProvider('getResolveCallValues')]
-    public function testContainerResolverResolveCallNotCallable(mixed $value, string $expected): void
+    #[DataProvider('getNotCallableValues')]
+    public function testContainerResolverResolveCallNotCallable(mixed $value, string $type): void
     {
         $actual = $this->getThrown(
             static fn () => (new Resolver())->resolveCall(new stdClass(), $value, [])
         );
 
-        $this->assertSame([TypeError::class, $expected], $actual);
+        $this->assertSame(
+            [
+                TypeError::class,
+                Resolver::class . '::resolveCall(): Argument #2 ($callableObject) '
+                . 'must be of type callable, ' . $type . ' given',
+            ],
+            $actual
+        );
     }
 
     /**

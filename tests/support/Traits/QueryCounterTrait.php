@@ -40,11 +40,8 @@ trait QueryCounterTrait
      * Tests that are about the probe itself - rather than about the code that
      * happens to trigger it - want it counted, and use the "raw" accessors
      * below instead.
-     *
-     * A static property rather than a constant: traits cannot declare
-     * constants before PHP 8.2 and the suite runs on 8.1.
      */
-    private static string $rowCountProbe = 'SELECT COUNT(*) "numrows" FROM (';
+    private const ROW_COUNT_PROBE = 'SELECT COUNT(*) "numrows" FROM (';
 
     /**
      * Every statement seen since the listener was attached, in order.
@@ -138,7 +135,7 @@ trait QueryCounterTrait
                 function (string $query) {
                     return !str_starts_with(
                         trim($query),
-                        self::$rowCountProbe
+                        self::ROW_COUNT_PROBE
                     );
                 }
             )

@@ -66,8 +66,7 @@ final class FilterTest extends AbstractDatabaseTestCase
     }
 
     /**
-     * A filter that cannot be called throws the TypeError of
-     * call_user_func_array(). An empty resultset does not call the filter.
+     * A filter that cannot be called throws TypeError.
      *
      * @issue  https://github.com/phalcon/phalcon/issues/815
      * @author Phalcon Team <team@phalcon.io>
@@ -79,14 +78,11 @@ final class FilterTest extends AbstractDatabaseTestCase
     public function testMvcModelResultsetFilterNotCallable(): void
     {
         $simple = $this->getResultset('simple');
-        $empty  = $this->getResultset('empty');
-
-        $this->assertSame([], $empty->filter('unknownFilterFunction'));
 
         $this->expectException(TypeError::class);
         $this->expectExceptionMessage(
-            'call_user_func_array(): Argument #1 ($callback) must be a valid callback, '
-            . 'function "unknownFilterFunction" not found or invalid function name'
+            'Phalcon\Mvc\Model\Resultset::filter(): Argument #1 ($filter) '
+            . 'must be of type callable, string given'
         );
 
         $simple->filter('unknownFilterFunction');

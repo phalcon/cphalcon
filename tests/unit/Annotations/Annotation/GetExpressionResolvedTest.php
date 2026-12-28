@@ -15,6 +15,7 @@ namespace Phalcon\Tests\Unit\Annotations\Annotation;
 
 use Phalcon\Annotations\Annotation;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class GetExpressionResolvedTest extends AbstractUnitTestCase
 {
@@ -35,11 +36,10 @@ final class GetExpressionResolvedTest extends AbstractUnitTestCase
     }
 
     /**
-     * @dataProvider providerResolvedValues
-     *
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-09-20
      */
+    #[DataProvider('providerResolvedValues')]
     public function testGetExpressionReturnsTheResolvedValue(mixed $value): void
     {
         $annotation = new Annotation(['name' => 'Sample']);

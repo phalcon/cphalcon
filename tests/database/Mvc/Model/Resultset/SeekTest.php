@@ -76,7 +76,7 @@ final class SeekTest extends AbstractDatabaseTestCase
     #[Group('mysql')]
     #[Group('pgsql')]
     #[Group('sqlite')]
-    #[DataProvider('getExamples')]
+    #[DataProvider('getExamples', false)]
     public function testMvcModelResultsetSeekPastTheEnd(string $type): void
     {
         $resultset = $this->getResultset($type);
@@ -97,7 +97,7 @@ final class SeekTest extends AbstractDatabaseTestCase
     #[Group('mysql')]
     #[Group('pgsql')]
     #[Group('sqlite')]
-    #[DataProvider('getExamples')]
+    #[DataProvider('getExamples', false)]
     public function testMvcModelResultsetSeekPastTheEndWhenMaterialised(
         string $type
     ): void {

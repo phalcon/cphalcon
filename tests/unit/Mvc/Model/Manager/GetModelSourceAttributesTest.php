@@ -458,7 +458,7 @@ final class GetModelSourceAttributesTest extends AbstractUnitTestCase
     public function testMvcModelManagerGetModelSourcePreservesAdapterException(): void
     {
         $exception = new RuntimeException('Cache unavailable');
-        $adapter   = $this->createMock(AdapterInterface::class);
+        $adapter   = $this->createStub(AdapterInterface::class);
         $adapter->method('getReader')->willReturn(new AttributesReader());
         $adapter->method('get')->willThrowException($exception);
         $this->container->setShared('annotations', $adapter);

@@ -22,29 +22,19 @@ use function file_put_contents;
 use function is_dir;
 use function mkdir;
 
-use const PHP_VERSION_ID;
-
 final class ReadCorruptFileTest extends AbstractUnitTestCase
 {
     /**
      * A cache file that does not hold serialized data raises an error, and
      * the adapter reports it.
      *
-     * The adapter traps E_WARNING, as the C implementation does. PHP raised
-     * this diagnostic of unserialize() as E_NOTICE before 8.3, so the test
-     * runs on 8.3 and later only.
+     * The adapter traps E_WARNING, as the C implementation does.
      *
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-09-19
      */
     public function testAnnotationsAdapterStreamReadCorruptFile(): void
     {
-        if (PHP_VERSION_ID < 80300) {
-            $this->markTestSkipped(
-                'unserialize() raises E_NOTICE for corrupt data before PHP 8.3'
-            );
-        }
-
         $dir = Talon::settings()->outputPath('tests/annotations/');
         if (!is_dir($dir)) {
             mkdir($dir, 0777, true);

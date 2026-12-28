@@ -94,8 +94,7 @@ final class GetSetWriteTest extends AbstractDatabaseTestCase
     }
 
     /**
-     * A write factory that cannot be called throws the TypeError of
-     * call_user_func().
+     * A write factory that cannot be called throws TypeError.
      *
      * @issue  https://github.com/phalcon/phalcon/issues/818
      * @author Phalcon Team <team@phalcon.io>
@@ -103,21 +102,19 @@ final class GetSetWriteTest extends AbstractDatabaseTestCase
      */
     public function testDMPdoConnectionLocatorGetWriteNotCallable(): void
     {
-        $locator = new ConnectionLocator(
+        $this->expectException(TypeError::class);
+        $this->expectExceptionMessage(
+            'Phalcon\DataMapper\Pdo\ConnectionLocator::setWrite(): Argument #2 ($callableObject) '
+            . 'must be of type callable, string given'
+        );
+
+        new ConnectionLocator(
             self::getDataMapperConnection(),
             [],
             [
                 'write1' => 'nope',
             ]
         );
-
-        $this->expectException(TypeError::class);
-        $this->expectExceptionMessage(
-            'call_user_func(): Argument #1 ($callback) must be a valid callback, '
-            . 'function "nope" not found or invalid function name'
-        );
-
-        $locator->getWrite('write1');
     }
 
     /**
