@@ -35,9 +35,12 @@
  * By default meta-data is stored for 48 hours (172800 seconds)
  *
  *```php
+ * use Phalcon\Cache\AdapterFactory;
  * use Phalcon\Mvc\Model\MetaData\Redis;
+ * use Phalcon\Storage\SerializerFactory;
  *
  * $metaData = new Redis(
+ *     new AdapterFactory(new SerializerFactory()),
  *     [
  *         "host"       => "127.0.0.1",
  *         "port"       => 6379,

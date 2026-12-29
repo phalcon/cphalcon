@@ -34,10 +34,16 @@
  *
  * By default meta-data is stored for 48 hours (172800 seconds)
  *
- * You can query the meta-data by printing apcu_fetch('$PMM$') or apcu_fetch('$PMM$my-app-id')
+ * The key of the meta-data is the prefix, `meta-` and the lowercase class name
+ * of the model, for example apcu_fetch('ph-mm-apcu-meta-invoices')
  *
  *```php
- * $metaData = new \Phalcon\Mvc\Model\MetaData\Apcu(
+ * use Phalcon\Cache\AdapterFactory;
+ * use Phalcon\Mvc\Model\MetaData\Apcu;
+ * use Phalcon\Storage\SerializerFactory;
+ *
+ * $metaData = new Apcu(
+ *     new AdapterFactory(new SerializerFactory()),
  *     [
  *         "prefix"   => "my-app-id",
  *         "lifetime" => 86400,
@@ -79,17 +85,17 @@ PHP_METHOD(Phalcon_Mvc_Model_MetaData_Apcu, __construct)
 	ZVAL_UNDEF(&options);
 	ZEND_TLS zend_string *_zephir_interned[3];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
-	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(1, 2)
 		Z_PARAM_OBJECT_OF_CLASS(factory, phalcon_cache_adapterfactory_ce)
 		Z_PARAM_OPTIONAL
-		ZEPHIR_Z_PARAM_ARRAY_OR_NULL(options, options_param)
+		ZEPHIR_Z_PARAM_ARRAY(options, options_param)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 8, __func__);
 	zephir_fetch_params(1, 1, 1, &factory, &options_param);
-	if (!options_param || Z_TYPE_P(options_param) == IS_NULL) {
+	if (!options_param) {
 		ZEPHIR_INIT_VAR(&options);
+		array_init(&options);
 	} else {
 		zephir_get_arrval(&options, options_param);
 	}

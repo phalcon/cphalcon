@@ -356,7 +356,7 @@ PHP_METHOD(Phalcon_Mvc_Micro_Collection, mapVia)
  * Maps a route to a handler that only matches if the HTTP method is
  * OPTIONS.
  *
- * @param callable $handler
+ * @param mixed $handler
  */
 PHP_METHOD(Phalcon_Mvc_Micro_Collection, options)
 {
@@ -402,7 +402,7 @@ PHP_METHOD(Phalcon_Mvc_Micro_Collection, options)
  * Maps a route to a handler that only matches if the HTTP method is PATCH.
  *
  *
- * @param callable $handler
+ * @param mixed $handler
  */
 PHP_METHOD(Phalcon_Mvc_Micro_Collection, patch)
 {
@@ -448,7 +448,7 @@ PHP_METHOD(Phalcon_Mvc_Micro_Collection, patch)
  * Maps a route to a handler that only matches if the HTTP method is POST.
  *
  *
- * @param callable $handler
+ * @param mixed $handler
  */
 PHP_METHOD(Phalcon_Mvc_Micro_Collection, post)
 {
@@ -493,7 +493,7 @@ PHP_METHOD(Phalcon_Mvc_Micro_Collection, post)
 /**
  * Maps a route to a handler that only matches if the HTTP method is PUT.
  *
- * @param callable $handler
+ * @param mixed $handler
  */
 PHP_METHOD(Phalcon_Mvc_Micro_Collection, put)
 {
