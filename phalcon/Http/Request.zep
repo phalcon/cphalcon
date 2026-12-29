@@ -1538,16 +1538,19 @@ class Request extends AbstractInjectionAware implements RequestInterface, Reques
             selectedName = "";
 
         for accept in qualityParts {
-            if i == 0 {
-                let quality = (double) accept["quality"],
-                    selectedName = accept[name];
-            } else {
-                let acceptQuality = (double) accept["quality"];
+            if !isset accept[name] {
+                continue;
+            }
 
-                if acceptQuality > quality {
-                    let quality = acceptQuality,
-                        selectedName = accept[name];
-                }
+            let acceptQuality = 0.0;
+
+            if isset accept["quality"] {
+                let acceptQuality = (double) accept["quality"];
+            }
+
+            if i == 0 || acceptQuality > quality {
+                let quality = acceptQuality,
+                    selectedName = accept[name];
             }
 
             let i++;
