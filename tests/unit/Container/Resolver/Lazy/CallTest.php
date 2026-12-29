@@ -33,8 +33,8 @@ final class CallTest extends AbstractUnitTestCase
         return [
             'string' => ['nope', 'Call to undefined function nope()'],
             'array'  => [[new stdClass(), 'missing'], 'Call to undefined method stdClass::missing()'],
-            'object' => [new stdClass(), 'Call to undefined function undefined()'],
-            'int'    => [5, 'Call to undefined function undefined()'],
+            'object' => [new stdClass(), 'Object of type stdClass is not callable'],
+            'int'    => [5, 'Value of type int is not callable'],
         ];
     }
 

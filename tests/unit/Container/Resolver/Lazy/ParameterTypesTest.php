@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Container\Resolver\Lazy;
 
-use Exception;
 use Phalcon\Container\Resolver\Lazy\ArrayValues;
 use Phalcon\Container\Resolver\Lazy\CallableGet;
 use Phalcon\Container\Resolver\Lazy\CallableNew;
@@ -22,6 +21,11 @@ use Phalcon\Container\Resolver\Lazy\NewInstance;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
+
+use function restore_error_handler;
+use function set_error_handler;
+
+use const E_WARNING;
 
 /**
  * cphalcon accepts a value of any type for these parameters. The method body
@@ -55,10 +59,29 @@ final class ParameterTypesTest extends AbstractUnitTestCase
      */
     public function testContainerResolverLazyArrayValuesMergeNull(): void
     {
-        $this->expectException(Exception::class);
-        $this->expectExceptionMessage('The argument is not initialized or iterable()');
+        $values   = new ArrayValues(['z' => 0]);
+        $warnings = [];
 
-        (new ArrayValues())->merge(null);
+        set_error_handler(
+            static function (int $number, string $message) use (&$warnings): bool {
+                $warnings[] = $message;
+
+                return true;
+            },
+            E_WARNING
+        );
+
+        try {
+            $values->merge(null);
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertSame(
+            ['foreach() argument must be of type array|object, null given'],
+            $warnings
+        );
+        $this->assertSame(['z' => 0], $values->resolve(new stdClass()));
     }
 
     /**
