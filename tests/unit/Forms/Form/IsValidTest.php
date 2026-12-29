@@ -41,6 +41,42 @@ final class IsValidTest extends AbstractUnitTestCase
     }
 
     /**
+     * Tests that isValid() validates an empty array, and not the data of the
+     * earlier bind().
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17868
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-29
+     */
+    public function testFormsFormIsValidAfterBindWithEmptyData(): void
+    {
+        $form = new Form();
+        $form->add((new Text('name'))->addValidator(new PresenceOf()));
+
+        $form->bind(['name' => 'one']);
+
+        $this->assertFalse($form->isValid([]));
+    }
+
+    /**
+     * Tests that isValid() uses the data of the earlier bind() if the data
+     * parameter is not an array.
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17868
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-29
+     */
+    public function testFormsFormIsValidAfterBindWithInvalidData(): void
+    {
+        $form = new Form();
+        $form->add((new Text('name'))->addValidator(new PresenceOf()));
+
+        $form->bind(['name' => 'one']);
+
+        $this->assertTrue($form->isValid('Invoices'));
+    }
+
+    /**
      * Tests that bind() + isValid() without parameters correctly uses the
      * entity stored via bind() and that allowEmpty=[null,''] works for a
      * field absent from the submitted data.
@@ -141,6 +177,43 @@ final class IsValidTest extends AbstractUnitTestCase
         $this->expectExceptionMessage('The base entity is not valid');
 
         $form->isValid(['name' => 'one'], 'Invoices');
+    }
+
+    /**
+     * Tests that isValid() uses the entity of the form if the entity parameter
+     * is not an object.
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17868
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-29
+     */
+    public function testFormsFormIsValidInvalidEntityUsesStoredEntity(): void
+    {
+        $entity       = new stdClass();
+        $entity->name = null;
+
+        $form = new Form($entity);
+        $form->add(new Text('name'));
+
+        $this->assertTrue($form->isValid(['name' => 'one'], 'Invoices'));
+        $this->assertSame('one', $entity->name);
+    }
+
+    /**
+     * Tests that isValid() ignores the entity of the form if it is not an
+     * object.
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17868
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-29
+     */
+    public function testFormsFormIsValidInvalidStoredEntity(): void
+    {
+        $form = new Form();
+        $form->add(new Text('name'));
+        $form->setEntity('Invoices');
+
+        $this->assertTrue($form->isValid(['name' => 'one']));
     }
 
     /**
