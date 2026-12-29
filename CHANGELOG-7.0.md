@@ -18,6 +18,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 ### Fixed
 
+- `Phalcon\Http\Request::getBestAccept()`, `getBestCharset()` and `getBestLanguage()` returning `null` for a header with no name. [#17864](https://github.com/phalcon/cphalcon/issues/17864)
 - `Phalcon\Messages\Messages::appendMessages()` failing for an `IteratorAggregate` object. [#17863](https://github.com/phalcon/cphalcon/issues/17863)
 - `Phalcon\Mvc\View\Engine\Volt::slice()` failing for an `IteratorAggregate` object. [#17863](https://github.com/phalcon/cphalcon/issues/17863)
 - `Phalcon\Storage\Serializer\Igbinary::unserialize()` and `Phalcon\Storage\Serializer\Php::unserialize()` not restoring the error handler when the data throws an exception. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
