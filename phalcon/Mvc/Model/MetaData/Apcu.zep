@@ -21,10 +21,16 @@ use Phalcon\Mvc\Model\MetaData;
  *
  * By default meta-data is stored for 48 hours (172800 seconds)
  *
- * You can query the meta-data by printing apcu_fetch('$PMM$') or apcu_fetch('$PMM$my-app-id')
+ * The key of the meta-data is the prefix, `meta-` and the lowercase class name
+ * of the model, for example apcu_fetch('ph-mm-apcu-meta-invoices')
  *
  *```php
- * $metaData = new \Phalcon\Mvc\Model\MetaData\Apcu(
+ * use Phalcon\Cache\AdapterFactory;
+ * use Phalcon\Mvc\Model\MetaData\Apcu;
+ * use Phalcon\Storage\SerializerFactory;
+ *
+ * $metaData = new Apcu(
+ *     new AdapterFactory(new SerializerFactory()),
  *     [
  *         "prefix"   => "my-app-id",
  *         "lifetime" => 86400,
@@ -41,7 +47,7 @@ class Apcu extends MetaData
      *
      * @param array<string, mixed> $options
      */
-    public function __construct(<AdapterFactory> factory,  array options = null)
+    public function __construct(<AdapterFactory> factory,  array options = [])
     {
         let options["prefix"]   = this->getArrVal(options, "prefix", "ph-mm-apcu-"),
             options["lifetime"] = this->getArrVal(options, "lifetime", 172800),
