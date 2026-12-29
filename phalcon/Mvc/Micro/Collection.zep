@@ -153,7 +153,7 @@ class Collection implements CollectionInterface
      * Maps a route to a handler that only matches if the HTTP method is
      * OPTIONS.
      *
-     * @param callable $handler
+     * @param mixed $handler
      */
     public function options(string routePattern, var handler, string name = null) -> <CollectionInterface>
     {
@@ -166,7 +166,7 @@ class Collection implements CollectionInterface
      * Maps a route to a handler that only matches if the HTTP method is PATCH.
      *
      *
-     * @param callable $handler
+     * @param mixed $handler
      */
     public function patch(string routePattern, var handler, string name = null) -> <CollectionInterface>
     {
@@ -179,7 +179,7 @@ class Collection implements CollectionInterface
      * Maps a route to a handler that only matches if the HTTP method is POST.
      *
      *
-     * @param callable $handler
+     * @param mixed $handler
      */
     public function post(string routePattern, var handler, string name = null) -> <CollectionInterface>
     {
@@ -191,7 +191,7 @@ class Collection implements CollectionInterface
     /**
      * Maps a route to a handler that only matches if the HTTP method is PUT.
      *
-     * @param callable $handler
+     * @param mixed $handler
      */
     public function put(string routePattern, var handler, string name = null) -> <CollectionInterface>
     {

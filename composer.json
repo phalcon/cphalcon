@@ -55,7 +55,7 @@
     "phpunit/phpunit": "^12.5",
     "predis/predis": "^3.8",
     "squizlabs/php_codesniffer": "^4.0",
-    "vimeo/psalm": "^7.56",
+    "vimeo/psalm": "^6.16",
     "vlucas/phpdotenv": "^5.8"
   },
   "config": {
