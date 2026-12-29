@@ -14,6 +14,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 ### Fixed
 
+- `Phalcon\Cli\Console::setArgument()` throwing an exception when it is called without the arguments. [#17872](https://github.com/phalcon/cphalcon/issues/17872) [[doc]](https://docs.phalcon.io/5.26/application-cli/)
 - `Phalcon\Forms\Form::bind()` failing with a PHP error for an entity that is not an object. [#17868](https://github.com/phalcon/cphalcon/issues/17868) [[doc]](https://docs.phalcon.io/5.26/forms/)
 - `Phalcon\Http\Request::getBestAccept()`, `getBestCharset()` and `getBestLanguage()` returning `null` for a header with no name. [#17864](https://github.com/phalcon/cphalcon/issues/17864) [[doc]](https://docs.phalcon.io/5.26/request/)
 - `Phalcon\Messages\Messages::appendMessages()` failing for an `IteratorAggregate` object. [#17863](https://github.com/phalcon/cphalcon/issues/17863) [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
