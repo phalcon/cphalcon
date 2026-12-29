@@ -210,6 +210,10 @@ class Console extends AbstractApplication
             opts = [],
             handleArgs = [];
 
+        if arguments === null {
+            let arguments = [];
+        }
+
         if shift && !empty arguments {
             array_shift(arguments);
         }
