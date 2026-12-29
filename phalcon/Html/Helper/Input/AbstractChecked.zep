@@ -169,6 +169,9 @@ abstract class AbstractChecked extends AbstractInput
      * a checkbox submit a value when unchecked.
      * It follows the `disabled` and `form` attributes of the checkbox.
      *
+     * The value of `unchecked` must be a string or a number: `false` gives no
+     * hidden input, and `true` gives a hidden input with no value.
+     *
      * An array name (`emails[]`) has no hidden input, because each one would
      * add an item to the submitted array.
      */
