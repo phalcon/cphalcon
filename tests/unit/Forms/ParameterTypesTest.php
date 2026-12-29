@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Forms;
 
-use Error;
 use Phalcon\Forms\Element\Select;
 use Phalcon\Forms\Element\Text;
 use Phalcon\Forms\Exceptions\InvalidEntity;
@@ -110,8 +109,8 @@ final class ParameterTypesTest extends AbstractUnitTestCase
         $form->bind(['name' => 'x'], null);
         $this->assertSame('x', $form->getValue('name'));
 
-        $this->expectException(Error::class);
-        $this->expectExceptionMessage('Attempt to assign property "name" on int');
+        $this->expectException(InvalidEntity::class);
+        $this->expectExceptionMessage('The base entity is not valid');
 
         $form->bind(['name' => 'x'], 5);
     }
