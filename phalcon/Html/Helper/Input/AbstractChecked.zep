@@ -19,8 +19,8 @@ use Phalcon\Contracts\Html\HtmlTypes;
 /**
  * Shared base for inputs that can be checked: `<input type="checkbox">` and
  * `<input type="radio">`. Holds the optional surrounding `<label>` markup,
- * the `unchecked` companion hidden input, and the rule that decides whether
- * the rendered tag carries `checked="checked"`.
+ * the hidden input that a checkbox renders for `unchecked`, and the rule that
+ * decides whether the rendered tag carries `checked="checked"`.
  *
  * The match between `checked` and `value` is loose (`==`) by default so that
  * mixed int/string form input round-trips correctly (e.g. `value=0` against
@@ -43,8 +43,8 @@ abstract class AbstractChecked extends AbstractInput
 
     /**
      * Returns the HTML for the input, optionally surrounded by the label
-     * fragment configured via `label()` and preceded by the hidden companion
-     * input emitted when an `unchecked` attribute is supplied.
+     * fragment configured via `label()`. A checkbox with an `unchecked`
+     * attribute is preceded by its hidden input, unless it has an array name.
      */
     public function __toString()
     {
@@ -166,32 +166,59 @@ abstract class AbstractChecked extends AbstractInput
 
     /**
      * Returns the markup for the optional hidden companion input that lets
-     * a checkbox/radio submit a value when unchecked.
+     * a checkbox submit a value when unchecked.
+     * It follows the `disabled` and `form` attributes of the checkbox.
+     *
+     * The value of `unchecked` must be a string or a number: `false` gives no
+     * hidden input, and `true` gives a hidden input with no value.
+     *
+     * An array name (`emails[]`) has no hidden input, because each one would
+     * add an item to the submitted array.
      */
     protected function processUnchecked() -> string
     {
-        var unchecked;
+        var hidden, name, unchecked;
         array attributes;
+        bool isArray;
 
-        let attributes = this->attributes;
+        let attributes = this->attributes,
+            hidden     = "";
+        if !fetch name, attributes["name"] {
+            let name = "";
+        }
+
         if !fetch unchecked, attributes["unchecked"] {
             let unchecked = "";
         }
 
+        let isArray = memstr((string) name, "[]");
+
         unset attributes["unchecked"];
 
-        if !empty unchecked {
-            let unchecked = this->renderTag(
-                "hidden",
+        /**
+         * `0` and `"0"` are valid values for an unchecked input
+         */
+        if !isArray && (!empty unchecked || is_numeric(unchecked)) {
+            let this->attributes = array_merge(
                 [
-                    "name"  : this->attributes["name"],
+                    "type"  : "hidden",
+                    "name"  : attributes["name"],
                     "value" : unchecked
-                ]
+                ],
+                array_intersect_key(
+                    attributes,
+                    [
+                        "disabled" : true,
+                        "form"     : true
+                    ]
+                )
             );
+
+            let hidden = parent::__toString();
         }
 
         let this->attributes = attributes;
 
-        return unchecked;
+        return hidden;
     }
 }
