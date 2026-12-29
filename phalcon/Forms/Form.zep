@@ -284,6 +284,10 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
             let filteredData[key] = filteredValue;
 
             if entity !== null {
+                if unlikely typeof entity != "object" {
+                    throw new InvalidEntity();
+                }
+
                 /**
                  * Use the setter if any available
                  */

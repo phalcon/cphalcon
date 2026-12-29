@@ -17,6 +17,7 @@ use Phalcon\Forms\Element\Check;
 use Phalcon\Forms\Element\Radio;
 use Phalcon\Forms\Element\Text;
 use Phalcon\Forms\Exception;
+use Phalcon\Forms\Exceptions\InvalidEntity;
 use Phalcon\Forms\Form;
 use Phalcon\Support\Settings;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
@@ -24,6 +25,7 @@ use Phalcon\Tests\Support\Forms\ContactFormTypedProperties;
 use Phalcon\Tests\Support\Traits\DiTrait;
 use Phalcon\Tests\Unit\Forms\Fake\FakeFormAfterBind;
 use Phalcon\Tests\Unit\Forms\Fake\FakeFormBeforeBind;
+use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
 use TypeError;
 
@@ -39,6 +41,23 @@ final class BindTest extends AbstractUnitTestCase
         Settings::reset();
 
         parent::tearDown();
+    }
+
+    /**
+     * @return array<string, array{0: mixed}>
+     */
+    public static function getInvalidEntities(): array
+    {
+        return [
+            'missing class'     => ['Invoices'],
+            'class with setter' => [ContactFormTypedProperties::class],
+            'class'             => [stdClass::class],
+            'empty string'      => [''],
+            'false'             => [false],
+            'true'              => [true],
+            'int'               => [5],
+            'array'             => [[]],
+        ];
     }
 
     public function testBindWhitelist(): void
@@ -163,6 +182,61 @@ final class BindTest extends AbstractUnitTestCase
         $form->bind([], $entity);
 
         $this->assertSame(1, $entity->ours);
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17868
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-28
+     */
+    #[DataProvider('getInvalidEntities')]
+    public function testFormsFormBindInvalidEntity(mixed $entity): void
+    {
+        $form = new Form();
+        $form->add(new Text('total'));
+
+        $this->expectException(InvalidEntity::class);
+        $this->expectExceptionMessage('The base entity is not valid');
+
+        $form->bind(['total' => '4.5'], $entity);
+    }
+
+    /**
+     * A call that writes no value does not examine the entity.
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17868
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-28
+     */
+    #[DataProvider('getInvalidEntities')]
+    public function testFormsFormBindInvalidEntityNoValue(mixed $entity): void
+    {
+        $form = new Form();
+        $form->add(new Text('name'));
+        $form->add(new Text('total'));
+
+        $this->assertSame($form, $form->bind([], $entity));
+        $this->assertSame($form, $form->bind(['unknown' => 'one'], $entity));
+        $this->assertSame($form, $form->bind(['total' => '4.5'], $entity, ['name']));
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17868
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-28
+     */
+    #[DataProvider('getInvalidEntities')]
+    public function testFormsFormBindInvalidEntityStrictCheck(mixed $entity): void
+    {
+        Settings::set('form.strict_entity_property_check', true);
+
+        $form = new Form();
+        $form->add(new Text('total'));
+
+        $this->expectException(InvalidEntity::class);
+        $this->expectExceptionMessage('The base entity is not valid');
+
+        $form->bind(['total' => '4.5'], $entity);
     }
 
     /**

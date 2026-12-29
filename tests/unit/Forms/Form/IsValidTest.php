@@ -20,6 +20,7 @@ use Phalcon\Filter\Validation\Validator\Numericality;
 use Phalcon\Filter\Validation\Validator\PresenceOf;
 use Phalcon\Filter\Validation\Validator\Regex;
 use Phalcon\Forms\Element\Text;
+use Phalcon\Forms\Exceptions\InvalidEntity;
 use Phalcon\Forms\Form;
 use Phalcon\Messages\Message;
 use Phalcon\Messages\Messages;
@@ -124,6 +125,22 @@ final class IsValidTest extends AbstractUnitTestCase
 
         $actual = $form->isValid(['name' => 'test']);
         $this->assertFalse($actual);
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17868
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-28
+     */
+    public function testFormsFormIsValidInvalidEntity(): void
+    {
+        $form = new Form();
+        $form->add(new Text('name'));
+
+        $this->expectException(InvalidEntity::class);
+        $this->expectExceptionMessage('The base entity is not valid');
+
+        $form->isValid(['name' => 'one'], 'Invoices');
     }
 
     /**
