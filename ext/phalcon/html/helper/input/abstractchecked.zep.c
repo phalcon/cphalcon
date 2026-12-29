@@ -37,8 +37,8 @@
 /**
  * Shared base for inputs that can be checked: `<input type="checkbox">` and
  * `<input type="radio">`. Holds the optional surrounding `<label>` markup,
- * the `unchecked` companion hidden input, and the rule that decides whether
- * the rendered tag carries `checked="checked"`.
+ * the hidden input that a checkbox renders for `unchecked`, and the rule that
+ * decides whether the rendered tag carries `checked="checked"`.
  *
  * The match between `checked` and `value` is loose (`==`) by default so that
  * mixed int/string form input round-trips correctly (e.g. `value=0` against
@@ -74,8 +74,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Html_Helper_Input_AbstractChecked)
 
 /**
  * Returns the HTML for the input, optionally surrounded by the label
- * fragment configured via `label()` and preceded by the hidden companion
- * input emitted when an `unchecked` attribute is supplied.
+ * fragment configured via `label()`. A checkbox with an `unchecked`
+ * attribute is preceded by its hidden input, unless it has an array name.
  */
 PHP_METHOD(Phalcon_Html_Helper_Input_AbstractChecked, __toString)
 {
@@ -406,30 +406,43 @@ PHP_METHOD(Phalcon_Html_Helper_Input_AbstractChecked, processChecked)
 
 /**
  * Returns the markup for the optional hidden companion input that lets
- * a checkbox/radio submit a value when unchecked.
+ * a checkbox submit a value when unchecked.
+ * It follows the `disabled` and `form` attributes of the checkbox.
+ *
+ * The value of `unchecked` must be a string or a number: `false` gives no
+ * hidden input, and `true` gives a hidden input with no value.
+ *
+ * An array name (`emails[]`) has no hidden input, because each one would
+ * add an item to the submitted array.
  */
 PHP_METHOD(Phalcon_Html_Helper_Input_AbstractChecked, processUnchecked)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[7];
-	zend_bool _1;
-	zval attributes, _2$$4;
-	zval unchecked, _0, _3$$4, _4$$4, _5$$4;
+	zval *ZEPHIR_METHOD_SLOTS[11];
+	zval _3;
+	zend_bool isArray = 0, _1, _2, _4, _5;
+	zval attributes, _7$$5, _9$$5;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
+	zval __$true, hidden, name, unchecked, _0, _6$$5, _8$$5, _10$$5;
 	zval *this_ptr = getThis();
 
+	ZVAL_BOOL(&__$true, 1);
+	ZVAL_UNDEF(&hidden);
+	ZVAL_UNDEF(&name);
 	ZVAL_UNDEF(&unchecked);
 	ZVAL_UNDEF(&_0);
-	ZVAL_UNDEF(&_3$$4);
-	ZVAL_UNDEF(&_4$$4);
-	ZVAL_UNDEF(&_5$$4);
+	ZVAL_UNDEF(&_6$$5);
+	ZVAL_UNDEF(&_8$$5);
+	ZVAL_UNDEF(&_10$$5);
 	ZVAL_UNDEF(&attributes);
-	ZVAL_UNDEF(&_2$$4);
-	ZEND_TLS zend_string *_zephir_interned[4];
+	ZVAL_UNDEF(&_7$$5);
+	ZVAL_UNDEF(&_9$$5);
+	ZVAL_UNDEF(&_3);
+	ZEND_TLS zend_string *_zephir_interned[7];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 11, __func__);
 
 	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "attributes"), 222, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
@@ -442,40 +455,73 @@ PHP_METHOD(Phalcon_Html_Helper_Input_AbstractChecked, processUnchecked)
 		return;
 	}
 	ZEPHIR_CPY_WRT(&attributes, &_0);
-	zephir_memory_observe(&unchecked);
-	_1 = zephir_array_isset_key_fetch(&unchecked, &attributes, ZEPHIR_INTERNED(_zephir_interned[1], "unchecked"), 0);
+	ZEPHIR_INIT_VAR(&hidden);
+	ZVAL_STRING(&hidden, "");
+	zephir_memory_observe(&name);
+	_1 = zephir_array_isset_key_fetch(&name, &attributes, ZEPHIR_INTERNED(_zephir_interned[1], "name"), 0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	if (!(_1)) {
-		ZEPHIR_INIT_NVAR(&unchecked);
-		ZVAL_STRING(&unchecked, "");
+		ZEPHIR_INIT_NVAR(&name);
+		ZVAL_STRING(&name, "");
 	}
-	zephir_array_unset_key(&attributes, ZEPHIR_INTERNED(_zephir_interned[1], "unchecked"), PH_SEPARATE);
+	zephir_memory_observe(&unchecked);
+	_2 = zephir_array_isset_key_fetch(&unchecked, &attributes, ZEPHIR_INTERNED(_zephir_interned[2], "unchecked"), 0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	if (!(ZEPHIR_IS_EMPTY(&unchecked))) {
-		ZEPHIR_INIT_VAR(&_2$$4);
-		zephir_create_array(&_2$$4, 2, 0);
-		zephir_read_property_cached(&_3$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "attributes"), 222, PH_NOISY_CC | PH_READONLY);
+	if (!(_2)) {
+		ZEPHIR_INIT_NVAR(&unchecked);
+		ZVAL_STRING(&unchecked, "");
+	}
+	zephir_cast_to_string(&_3, &name);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	isArray = zephir_memnstr_str(&_3, SL("[]"), "phalcon/Html/Helper/Input/AbstractChecked.zep", 194);
+	zephir_array_unset_key(&attributes, ZEPHIR_INTERNED(_zephir_interned[2], "unchecked"), PH_SEPARATE);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	_4 = !isArray;
+	if (_4) {
+		_5 = !(ZEPHIR_IS_EMPTY(&unchecked));
+		if (!(_5)) {
+			_5 = zephir_is_numeric(&unchecked);
+		}
+		_4 = _5;
+	}
+	if (_4) {
+		ZEPHIR_INIT_VAR(&_6$$5);
+		ZEPHIR_INIT_VAR(&_7$$5);
+		zephir_create_array(&_7$$5, 3, 0);
+		zephir_array_add_key_stringl(&_7$$5, ZEPHIR_INTERNED(_zephir_interned[3], "type"), SL("hidden"));
+		zephir_memory_observe(&_8$$5);
+		zephir_array_fetch_key(&_8$$5, &attributes, ZEPHIR_INTERNED(_zephir_interned[1], "name"), PH_NOISY, "phalcon/Html/Helper/Input/AbstractChecked.zep", 205);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_memory_observe(&_4$$4);
-		zephir_array_fetch_key(&_4$$4, &_3$$4, ZEPHIR_INTERNED(_zephir_interned[2], "name"), PH_NOISY, "phalcon/Html/Helper/Input/AbstractChecked.zep", 187);
+		zephir_array_update_key(&_7$$5, ZEPHIR_INTERNED(_zephir_interned[1], "name"), &_8$$5, PH_COPY | PH_SEPARATE);
+		zephir_array_update_key(&_7$$5, ZEPHIR_INTERNED(_zephir_interned[4], "value"), &unchecked, PH_COPY | PH_SEPARATE);
+		ZEPHIR_INIT_VAR(&_9$$5);
+		zephir_create_array(&_9$$5, 2, 0);
+		zephir_array_update_key(&_9$$5, ZEPHIR_INTERNED(_zephir_interned[5], "disabled"), &__$true, PH_COPY | PH_SEPARATE);
+		zephir_array_update_key(&_9$$5, ZEPHIR_INTERNED(_zephir_interned[6], "form"), &__$true, PH_COPY | PH_SEPARATE);
+		ZEPHIR_CALL_FUNCTION(&_10$$5, "array_intersect_key", NULL, 4, &attributes, &_9$$5);
+		zephir_check_call_status();
+		zephir_fast_array_merge(&_6$$5, &_7$$5, &_10$$5);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "attributes"), 222, &_6$$5);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_array_update_key(&_2$$4, ZEPHIR_INTERNED(_zephir_interned[2], "name"), &_4$$4, PH_COPY | PH_SEPARATE);
-		zephir_array_update_key(&_2$$4, ZEPHIR_INTERNED(_zephir_interned[3], "value"), &unchecked, PH_COPY | PH_SEPARATE);
-		ZEPHIR_INIT_VAR(&_5$$4);
-		ZVAL_STRING(&_5$$4, "hidden");
-		ZEPHIR_CALL_METHOD_CACHED(&unchecked, this_ptr, "renderTag", &_zephir_call_cache[0], &_5$$4, &_2$$4);
+		ZEPHIR_CALL_PARENT_CACHED(&hidden, phalcon_html_helper_input_abstractchecked_ce, getThis(), "__toString", &_zephir_call_cache[0]);
 		zephir_check_call_status();
 	}
 	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "attributes"), 222, &attributes);
@@ -483,6 +529,6 @@ PHP_METHOD(Phalcon_Html_Helper_Input_AbstractChecked, processUnchecked)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	RETURN_CCTOR(&unchecked);
+	RETURN_CCTOR(&hidden);
 }
 
