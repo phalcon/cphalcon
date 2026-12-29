@@ -19,8 +19,8 @@ use Phalcon\Contracts\Html\HtmlTypes;
 /**
  * Shared base for inputs that can be checked: `<input type="checkbox">` and
  * `<input type="radio">`. Holds the optional surrounding `<label>` markup,
- * the `unchecked` companion hidden input, and the rule that decides whether
- * the rendered tag carries `checked="checked"`.
+ * the hidden input that a checkbox renders for `unchecked`, and the rule that
+ * decides whether the rendered tag carries `checked="checked"`.
  *
  * The match between `checked` and `value` is loose (`==`) by default so that
  * mixed int/string form input round-trips correctly (e.g. `value=0` against
@@ -43,8 +43,8 @@ abstract class AbstractChecked extends AbstractInput
 
     /**
      * Returns the HTML for the input, optionally surrounded by the label
-     * fragment configured via `label()` and preceded by the hidden companion
-     * input emitted when an `unchecked` attribute is supplied.
+     * fragment configured via `label()`. A checkbox with an `unchecked`
+     * attribute is preceded by its hidden input, unless it has an array name.
      */
     public function __toString()
     {
