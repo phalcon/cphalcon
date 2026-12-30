@@ -11,6 +11,7 @@
 namespace Phalcon\Storage\Serializer;
 
 use Phalcon\Traits\Php\IgbinaryTrait;
+use Throwable;
 
 class Igbinary extends AbstractSerializer
 {
@@ -44,7 +45,7 @@ class Igbinary extends AbstractSerializer
      */
     public function unserialize(mixed data) -> void
     {
-        var result;
+        var ex, result;
 
         if (true !== this->isSerializable(data)) {
             let this->data = data;
@@ -57,8 +58,14 @@ class Igbinary extends AbstractSerializer
                 E_WARNING
             );
 
-            /** @var string $data */
-            let result = this->doUnserialize(data);
+            try {
+                /** @var string $data */
+                let result = this->doUnserialize(data);
+            } catch Throwable, ex {
+                restore_error_handler();
+
+                throw ex;
+            }
 
             restore_error_handler();
 
