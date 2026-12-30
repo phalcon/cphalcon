@@ -16,6 +16,7 @@
 #include "kernel/fcall.h"
 #include "kernel/object.h"
 #include "kernel/operators.h"
+#include "kernel/exception.h"
 
 
 /**
@@ -113,27 +114,29 @@ PHP_METHOD(Phalcon_Storage_Serializer_Igbinary, serialize)
 PHP_METHOD(Phalcon_Storage_Serializer_Igbinary, unserialize)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[5];
-	zend_bool _3$$4;
+	zval *ZEPHIR_METHOD_SLOTS[7];
+	zend_bool _4$$4;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *data, data_sub, __$false, __$true, result, _0, _1$$4, _2$$4;
+	zval *data, data_sub, __$false, __$true, ex, result, _0, _1$$4, _2$$4, _3$$4;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&data_sub);
 	ZVAL_BOOL(&__$false, 0);
 	ZVAL_BOOL(&__$true, 1);
+	ZVAL_UNDEF(&ex);
 	ZVAL_UNDEF(&result);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1$$4);
 	ZVAL_UNDEF(&_2$$4);
+	ZVAL_UNDEF(&_3$$4);
 	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(data)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	zephir_fetch_params(1, 1, 0, &data);
 	ZEPHIR_CALL_METHOD_CACHED(&_0, this_ptr, "isSerializable", &_zephir_call_cache[0], data);
 	zephir_check_call_status();
@@ -152,15 +155,38 @@ PHP_METHOD(Phalcon_Storage_Serializer_Igbinary, unserialize)
 		ZVAL_LONG(&_2$$4, 2);
 		ZEPHIR_CALL_FUNCTION(NULL, "set_error_handler", NULL, 92, &_1$$4, &_2$$4);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(&result, this_ptr, "doUnserialize", &_zephir_call_cache[1], data);
-		zephir_check_call_status();
+
+		/* try_start_1: */
+
+			ZEPHIR_CALL_METHOD_CACHED(&result, this_ptr, "doUnserialize", &_zephir_call_cache[1], data);
+			zephir_check_call_status_or_jump(try_end_1);
+
+		try_end_1:
+
+		if (EG(exception)) {
+			ZEPHIR_INIT_VAR(&_3$$4);
+			ZVAL_OBJ(&_3$$4, EG(exception));
+			Z_ADDREF_P(&_3$$4);
+			if (zephir_is_instance_of(&_3$$4, SL("Throwable"))) {
+				zend_clear_exception();
+				ZEPHIR_CPY_WRT(&ex, &_3$$4);
+				ZEPHIR_CALL_FUNCTION(NULL, "restore_error_handler", NULL, 93);
+				zephir_check_call_status();
+				zephir_throw_exception_debug(&ex, "phalcon/Storage/Serializer/Igbinary.zep", 67);
+				ZEPHIR_MM_RESTORE();
+				return;
+			} else {
+				ZEPHIR_MM_RESTORE();
+				return;
+			}
+		}
 		ZEPHIR_CALL_FUNCTION(NULL, "restore_error_handler", NULL, 93);
 		zephir_check_call_status();
-		_3$$4 = ZEPHIR_GLOBAL(warning).enable;
-		if (!(_3$$4)) {
-			_3$$4 = ZEPHIR_IS_FALSE_IDENTICAL(&result);
+		_4$$4 = ZEPHIR_GLOBAL(warning).enable;
+		if (!(_4$$4)) {
+			_4$$4 = ZEPHIR_IS_FALSE_IDENTICAL(&result);
 		}
-		if (UNEXPECTED(_3$$4)) {
+		if (UNEXPECTED(_4$$4)) {
 			if (0) {
 				zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "isSuccess"), 349, &__$true);
 				if (UNEXPECTED(EG(exception))) {
