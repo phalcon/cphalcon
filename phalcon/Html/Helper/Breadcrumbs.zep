@@ -107,7 +107,7 @@ class Breadcrumbs extends AbstractHelper
      * $breadcrumbs->add("Home", "/");
      *
      * // Adding a crumb with added attributes
-     * $breadcrumbs->add("Home", "/", ["class" => "main"]);
+     * $breadcrumbs->add("Home", "/", "", ["class" => "main"]);
      *
      * // Adding a crumb without a link (normally the last one)
      * $breadcrumbs->add("Users");
@@ -121,10 +121,14 @@ class Breadcrumbs extends AbstractHelper
         string icon = "",
         array attributes = []
     ) -> <static> {
-        var count;
+        int index;
 
-        let count = count(this->data) + 1;
-        let this->data[count] = [
+        /**
+         * The keys can have gaps after `remove()`
+         */
+        let index = (int) array_key_last(this->data) + 1;
+
+        let this->data[index] = [
             "attributes": attributes,
             "icon"      : icon,
             "link"      : link,
@@ -193,10 +197,10 @@ class Breadcrumbs extends AbstractHelper
     }
 
     /**
-     * Removes crumb by url.
+     * Removes a crumb by its index. The other crumbs keep their index.
      *
      * ```php
-     * // Remove the second element
+     * // Remove the crumb with index 2
      * $breadcrumbs->remove(2);
      * ```
      */
