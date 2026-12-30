@@ -14,8 +14,13 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Unit\Support\Helper\Json;
 
 use InvalidArgumentException;
+use JsonSerializable;
+use LogicException;
 use Phalcon\Support\Helper\Json\Encode;
+use Phalcon\Support\Helper\Json\Exceptions\JsonEncodeError;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+
+use function fopen;
 
 use const JSON_HEX_TAG;
 use const JSON_THROW_ON_ERROR;
@@ -78,5 +83,38 @@ final class EncodeTest extends AbstractUnitTestCase
         );
         $data = pack("H*", 'c32e');
         (new Encode())($data, JSON_THROW_ON_ERROR);
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17866
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-29
+     */
+    public function testSupportHelperJsonEncodeJsonSerializeException(): void
+    {
+        $data = new class implements JsonSerializable {
+            public function jsonSerialize(): mixed
+            {
+                throw new LogicException('from jsonSerialize');
+            }
+        };
+
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('from jsonSerialize');
+
+        (new Encode())($data);
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17866
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-29
+     */
+    public function testSupportHelperJsonEncodeResource(): void
+    {
+        $this->expectException(JsonEncodeError::class);
+        $this->expectExceptionMessage('json_encode error: Type is not supported');
+
+        (new Encode())(fopen('php://memory', 'r'));
     }
 }

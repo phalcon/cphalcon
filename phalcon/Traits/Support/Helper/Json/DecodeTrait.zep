@@ -34,7 +34,7 @@ trait DecodeTrait
         string data,
         bool associative = false,
         int depth = 512,
-        int options = 79
+        int options = 77
     ) {
         var decoded, error, message;
 

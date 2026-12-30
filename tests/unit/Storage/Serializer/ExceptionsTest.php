@@ -20,6 +20,7 @@ use Phalcon\Storage\Serializer\Msgpack;
 use Phalcon\Storage\Serializer\None;
 use Phalcon\Storage\Serializer\Php;
 use Phalcon\Support\Collection;
+use Phalcon\Support\Helper\Json\Exceptions\JsonEncodeError;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Unit\Storage\Fake\FakeBase64Decode;
 use Phalcon\Tests\Unit\Storage\Fake\FakeIgbinarySerialize;
@@ -27,6 +28,7 @@ use Phalcon\Tests\Unit\Storage\Fake\FakeIgbinaryUnserialize;
 use Phalcon\Tests\Unit\Storage\Fake\FakeIgbinaryUnserializeWarning;
 use stdClass;
 
+use function fopen;
 use function json_encode;
 
 final class ExceptionsTest extends AbstractUnitTestCase
@@ -190,6 +192,21 @@ final class ExceptionsTest extends AbstractUnitTestCase
         $expected = json_encode($data);
         $actual   = $serializer->serialize();
         $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17866
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-29
+     */
+    public function testStorageSerializerJsonSerializeResource(): void
+    {
+        $serializer = new Json(fopen('php://memory', 'r'));
+
+        $this->expectException(JsonEncodeError::class);
+        $this->expectExceptionMessage('json_encode error: Type is not supported');
+
+        $serializer->serialize();
     }
 
     /**
