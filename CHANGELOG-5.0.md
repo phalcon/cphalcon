@@ -2,6 +2,38 @@
 
 All notable changes are documented here. The format is based on [Keep a Changelog][keep_a_changelog] and this project adheres to [Semantic Versioning][semantic_versioning].
 
+## [Unreleased](https://github.com/phalcon/cphalcon/releases/tag/vx.x.x) (xxxx-xx-xx)
+
+### Tools
+
+- Zephir 1.12.0
+
+### Changed
+
+### Added
+
+### Fixed
+
+- `Phalcon\Cli\Console::setArgument()` throwing an exception when it is called without the arguments. [#17872](https://github.com/phalcon/cphalcon/issues/17872) [[doc]](https://docs.phalcon.io/5.26/application-cli/)
+- `Phalcon\Forms\Form::bind()` failing with a PHP error for an entity that is not an object. [#17868](https://github.com/phalcon/cphalcon/issues/17868) [[doc]](https://docs.phalcon.io/5.26/forms/)
+- `Phalcon\Http\Request::getBestAccept()`, `getBestCharset()` and `getBestLanguage()` returning `null` for a header with no name. [#17864](https://github.com/phalcon/cphalcon/issues/17864) [[doc]](https://docs.phalcon.io/5.26/request/)
+- `Phalcon\Messages\Messages::appendMessages()` failing for an `IteratorAggregate` object. [#17863](https://github.com/phalcon/cphalcon/issues/17863) [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
+- `Phalcon\Mvc\Model\MetaData\Apcu` throwing a `TypeError` when it is created without the options. [#17865](https://github.com/phalcon/cphalcon/issues/17865) [[doc]](https://docs.phalcon.io/5.26/db-models-metadata/)
+- `Phalcon\Mvc\View\Engine\Volt::slice()` failing for an `IteratorAggregate` object. [#17863](https://github.com/phalcon/cphalcon/issues/17863) [[doc]](https://docs.phalcon.io/5.26/volt/)
+- `Phalcon\Support\Helper\Json\Decode` ignoring the `depth` and `options` arguments. [#17866](https://github.com/phalcon/cphalcon/issues/17866) [[doc]](https://docs.phalcon.io/5.26/support-helper/)
+- `Phalcon\Support\Helper\Json\Encode` stopping PHP with a segmentation fault for a resource. [#17866](https://github.com/phalcon/cphalcon/issues/17866) [[doc]](https://docs.phalcon.io/5.26/support-helper/)
+- `Phalcon\Html\Helper\Input\Checkbox` rendering the `unchecked` value in a `<hidden>` tag, which browsers do not send, and printing an `unchecked` value of `0` as text. [#17857](https://github.com/phalcon/cphalcon/issues/17857) [[doc]](https://docs.phalcon.io/5.26/html-tagfactory/)
+
+### Removed
+
+### Upgrade Notes
+
+- `Phalcon\Forms\Form::bind()` now throws `Phalcon\Forms\Exceptions\InvalidEntity` for an entity that is not an object. Before, it gave a PHP `Error`. [#17868](https://github.com/phalcon/cphalcon/issues/17868) [[doc]](https://docs.phalcon.io/5.26/forms/)
+- `Phalcon\Html\Helper\Input\Checkbox` with the `unchecked` attribute now renders `<input type="hidden">`, so browsers send this value. Code that checks only if the field is present (`isset()`, `hasPost()`, `PresenceOf`) must now check its value. If a `Phalcon\Forms\Element\Check` has `unchecked` and also `setUncheckedValue()`, `Phalcon\Forms\Form::bind()` now uses the value of `unchecked`. An array name (`emails[]`) renders no hidden input, because it would add an item to the array. `Phalcon\Html\Helper\Input\Radio` ignores `unchecked`, because the hidden input would replace the selected value of the group. [#17857](https://github.com/phalcon/cphalcon/issues/17857) [[doc]](https://docs.phalcon.io/5.26/html-tagfactory/)
+- `Phalcon\Support\Helper\Json\Decode` now obeys the `depth` and `options` arguments. Before, it ignored them. A call with `JSON_BIGINT_AS_STRING` in `options` (also `79`, the old default value) now returns a large integer as text, and data that is deeper than `depth` now throws `JsonDecodeError`. The default `options` value is now `77`, so the result of a call without `options` does not change: a large integer is a float. [#17866](https://github.com/phalcon/cphalcon/issues/17866) [[doc]](https://docs.phalcon.io/5.26/support-helper/)
+- `Phalcon\Support\Helper\Json\Encode` and `Phalcon\Http\Response::setJsonContent()` now obey the `depth` argument. Before, they ignored it. Data that is deeper than `depth` now throws `JsonEncodeError`. [#17866](https://github.com/phalcon/cphalcon/issues/17866) [[doc]](https://docs.phalcon.io/5.26/support-helper/)
+- A loop in the framework over a value that is not iterable, such as `null`, now gives a PHP warning and is skipped, as with `foreach`. Before, it threw an `Exception` with the message "The argument is not initialized or iterable()". [#17866](https://github.com/phalcon/cphalcon/issues/17866)
+
 ## [5.25.0](https://github.com/phalcon/cphalcon/releases/tag/v5.25.0) (2026-12-25)
 
 ### Tools
