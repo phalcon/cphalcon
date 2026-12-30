@@ -35,6 +35,23 @@ final class WhereTest extends AbstractCollectionTestCase
     }
 
     /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17885
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testSupportCollectionWhereFiltersByCollectionKeyValue(): void
+    {
+        $collection = new Collection([
+            'a' => new Collection(['name' => 'Alice']),
+            'b' => new Collection(['name' => 'Bob']),
+        ]);
+
+        $filtered = $collection->where('name', 'Bob');
+
+        $this->assertSame(['b'], $filtered->keys(false));
+    }
+
+    /**
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-05-12
      */

@@ -36,6 +36,39 @@ final class ColumnTest extends AbstractCollectionTestCase
     }
 
     /**
+     * A key of a nested collection comes before a method with the same name.
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17885
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testSupportCollectionColumnExtractsFromCollectionKey(): void
+    {
+        $collection = new Collection([
+            'a' => new Collection(['name' => 'Alice', 'count' => 30]),
+            'b' => new Collection(['name' => 'Bob',   'count' => 25]),
+        ]);
+
+        $this->assertSame(['a' => 'Alice', 'b' => 'Bob'], $collection->column('name'));
+        $this->assertSame(['a' => 30, 'b' => 25], $collection->column('count'));
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17885
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testSupportCollectionColumnExtractsFromCollectionMethod(): void
+    {
+        $collection = new Collection([
+            'a' => new Collection(['x' => 1, 'y' => 2]),
+            'b' => new Collection(),
+        ]);
+
+        $this->assertSame(['a' => 2, 'b' => 0], $collection->column('count'));
+    }
+
+    /**
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-05-12
      */

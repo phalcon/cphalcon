@@ -130,4 +130,25 @@ class Bag extends Collection implements BagInterface, InjectionAwareInterface
     {
         let this->container = container;
     }
+
+    /**
+     * Builds a new bag with the given data. It does not use `replace()`,
+     * because `clear()` and `init()` write to the session.
+     *
+     * @param array<int|string, mixed> $data
+     */
+    protected function cloneEmpty(array data = []) -> <static>
+    {
+        var copy, key, value;
+
+        let copy            = clone this;
+        let copy->data      = [];
+        let copy->lowerKeys = [];
+
+        for key, value in data {
+            copy->setData(key, value);
+        }
+
+        return copy;
+    }
 }
