@@ -15,6 +15,7 @@ namespace Phalcon\Tests\Unit\Time\Clock;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Phalcon\Contracts\Time\Clock\Clock;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Time\Clock\SystemClock;
 
@@ -36,6 +37,11 @@ final class SystemClockTest extends AbstractUnitTestCase
         $now   = $clock->now();
 
         $this->assertSame('UTC', $now->getTimezone()->getName());
+    }
+
+    public function testImplementsTheContract(): void
+    {
+        $this->assertInstanceOf(Clock::class, SystemClock::fromUTC());
     }
 
     public function testNowKeepsProvidedTimezone(): void

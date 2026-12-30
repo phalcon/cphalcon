@@ -15,13 +15,16 @@ namespace Phalcon\Tests\Unit\Logger\Logger;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Phalcon\Contracts\Time\Clock\Clock;
 use Phalcon\Logger\Adapter\Stream;
 use Phalcon\Logger\Enum;
 use Phalcon\Logger\Formatter\Line;
 use Phalcon\Logger\Logger;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Talon\Talon;
+use Phalcon\Tests\Unit\Time\Fake\FakeClock;
 use Phalcon\Time\Clock\FrozenClock;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Log\LogLevel;
 
 use function file_get_contents;
@@ -30,6 +33,19 @@ use function uniqid;
 
 final class LogTest extends AbstractUnitTestCase
 {
+    /**
+     * @return array<string, array{Clock}>
+     */
+    public static function clockProvider(): array
+    {
+        $now = new DateTimeImmutable('2026-01-02 03:04:05 UTC');
+
+        return [
+            'frozen clock'      => [new FrozenClock($now)],
+            'application clock' => [new FakeClock($now)],
+        ];
+    }
+
     /**
      * @author Phalcon Team <team@phalcon.io>
      * @since  2020-09-09
@@ -206,16 +222,13 @@ final class LogTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-06-14
      */
-    public function testLoggerUsesInjectedClockForTimestamp(): void
+    #[DataProvider('clockProvider')]
+    public function testLoggerUsesInjectedClockForTimestamp(Clock $clock): void
     {
         $fileName   = $this->getNewFileName('log', 'log');
         $outputPath = Talon::settings()->outputPath('tests/logs/' . $fileName);
         $adapter    = new Stream($outputPath);
         $adapter->setFormatter(new Line('[%date%] %message%', 'Y-m-d H:i:s'));
-
-        $clock = new FrozenClock(
-            new DateTimeImmutable('2026-01-02 03:04:05', new DateTimeZone('UTC'))
-        );
 
         $logger = new Logger(
             'my-logger',

@@ -17,7 +17,6 @@
 #include "ext/date/php_date.h"
 #include "kernel/fcall.h"
 #include "kernel/exception.h"
-#include "kernel/operators.h"
 
 
 /**
@@ -43,7 +42,7 @@ ZEPHIR_INIT_CLASS(Phalcon_Time_Clock_FrozenClock)
 		zephir_declare_typed_property(phalcon_time_clock_frozenclock_ce, SL("now"), &_zc0, ZEND_ACC_PRIVATE, 0, SL("DateTimeImmutable"));
 	}
 
-	zend_class_implements(phalcon_time_clock_frozenclock_ce, 1, phalcon_time_clock_clockinterface_ce);
+	zend_class_implements(phalcon_time_clock_frozenclock_ce, 1, phalcon_contracts_time_clock_clock_ce);
 	return SUCCESS;
 }
 
@@ -157,10 +156,10 @@ PHP_METHOD(Phalcon_Time_Clock_FrozenClock, fromUTC)
 PHP_METHOD(Phalcon_Time_Clock_FrozenClock, adjust)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[7];
+	zval *ZEPHIR_METHOD_SLOTS[6];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval modifier_zv, ex, modified, _1, _0$$3, _2$$4, _3$$6;
+	zval modifier_zv, ex, modified, _1, _0$$3, _2$$4;
 	zend_string *modifier = NULL;
 	zval *this_ptr = getThis();
 
@@ -170,14 +169,13 @@ PHP_METHOD(Phalcon_Time_Clock_FrozenClock, adjust)
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_0$$3);
 	ZVAL_UNDEF(&_2$$4);
-	ZVAL_UNDEF(&_3$$6);
 	ZEND_TLS zend_string *_zephir_interned[1];
-	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(modifier)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 	zephir_memory_observe(&modifier_zv);
 	ZVAL_STR_COPY(&modifier_zv, modifier);
 	/* try_start_1: */
@@ -204,24 +202,13 @@ PHP_METHOD(Phalcon_Time_Clock_FrozenClock, adjust)
 			ZEPHIR_CALL_METHOD_CACHED(NULL, &_2$$4, "__construct", &_zephir_call_cache[1], &modifier_zv, &ex);
 			zephir_check_call_status();
 			zephir_constructor_finish(&_2$$4);
-			zephir_throw_exception_debug(&_2$$4, "phalcon/Time/Clock/FrozenClock.zep", 67);
+			zephir_throw_exception_debug(&_2$$4, "phalcon/Time/Clock/FrozenClock.zep", 68);
 			ZEPHIR_MM_RESTORE();
 			return;
 		} else {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-	}
-	if (UNEXPECTED(ZEPHIR_IS_FALSE_IDENTICAL(&modified))) {
-		ZEPHIR_INIT_VAR(&_3$$6);
-		object_init_ex(&_3$$6, phalcon_time_clock_exceptions_invalidmodifier_ce);
-		zephir_constructor_start(&_3$$6);
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &_3$$6, "__construct", &_zephir_call_cache[2], &modifier_zv);
-		zephir_check_call_status();
-		zephir_constructor_finish(&_3$$6);
-		zephir_throw_exception_debug(&_3$$6, "phalcon/Time/Clock/FrozenClock.zep", 71);
-		ZEPHIR_MM_RESTORE();
-		return;
 	}
 	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "now"), 1402, &modified);
 	if (UNEXPECTED(EG(exception))) {

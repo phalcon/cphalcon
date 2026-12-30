@@ -14,15 +14,31 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Unit\Encryption\Security\JWT\Validator;
 
 use DateTimeImmutable;
+use Phalcon\Contracts\Time\Clock\Clock;
 use Phalcon\Encryption\Security\JWT\Token\Enum;
 use Phalcon\Encryption\Security\JWT\Validator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Unit\Encryption\Fake\JWTTrait;
+use Phalcon\Tests\Unit\Time\Fake\FakeClock;
 use Phalcon\Time\Clock\FrozenClock;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class ConstructTest extends AbstractUnitTestCase
 {
     use JWTTrait;
+
+    /**
+     * @return array<string, array{Clock}>
+     */
+    public static function clockProvider(): array
+    {
+        $now = new DateTimeImmutable('@1700000000');
+
+        return [
+            'frozen clock'      => [new FrozenClock($now)],
+            'application clock' => [new FakeClock($now)],
+        ];
+    }
 
     /**
      * @author Phalcon Team <team@phalcon.io>
@@ -64,10 +80,10 @@ final class ConstructTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-06-14
      */
-    public function testEncryptionSecurityJWTValidatorConstructWithClock(): void
+    #[DataProvider('clockProvider')]
+    public function testEncryptionSecurityJWTValidatorConstructWithClock(Clock $clock): void
     {
         $token     = $this->newToken();
-        $clock     = new FrozenClock(new DateTimeImmutable('@1700000000'));
         $validator = new Validator($token, 0, $clock);
 
         $this->assertSame(1700000000, $validator->get(Enum::EXPIRATION_TIME));

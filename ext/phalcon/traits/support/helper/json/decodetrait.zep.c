@@ -58,7 +58,7 @@ PHP_METHOD(Phalcon_Traits_Support_Helper_Json_DecodeTrait, toDecode)
 	zval *ZEPHIR_METHOD_SLOTS[8];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_0 = NULL;
-	zend_long depth = 512, options = 79, ZEPHIR_LAST_CALL_STATUS;
+	zend_long depth = 512, options = 77, ZEPHIR_LAST_CALL_STATUS;
 	zend_bool associative = 0;
 	zval data_zv, *associative_param = NULL, *depth_param = NULL, *options_param = NULL, __$null, decoded, error, message, _1, _2, _3, _4$$3;
 	zend_string *data = NULL;

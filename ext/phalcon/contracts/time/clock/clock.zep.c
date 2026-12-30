@@ -1,11 +1,11 @@
 
 #ifdef HAVE_CONFIG_H
-#include "../../../ext_config.h"
+#include "../../../../ext_config.h"
 #endif
 
 #include <php.h>
-#include "../../../php_ext.h"
-#include "../../../ext.h"
+#include "../../../../php_ext.h"
+#include "../../../../ext.h"
 
 #include <Zend/zend_exceptions.h>
 
@@ -25,11 +25,17 @@
  * @link    https://github.com/lcobucci/clock
  * @license https://github.com/lcobucci/clock/blob/3.7.x/LICENSE
  */
-ZEPHIR_INIT_CLASS(Phalcon_Time_Clock_ClockInterface)
+/**
+ * Canonical contract for the clocks of Phalcon\Time\Clock.
+ */
+ZEPHIR_INIT_CLASS(Phalcon_Contracts_Time_Clock_Clock)
 {
-	ZEPHIR_REGISTER_INTERFACE(Phalcon\\Time\\Clock, ClockInterface, phalcon, time_clock_clockinterface, phalcon_time_clock_clockinterface_method_entry);
+	ZEPHIR_REGISTER_INTERFACE(Phalcon\\Contracts\\Time\\Clock, Clock, phalcon, contracts_time_clock_clock, phalcon_contracts_time_clock_clock_method_entry);
 
 	return SUCCESS;
 }
 
-ZEPHIR_DOC_METHOD(Phalcon_Time_Clock_ClockInterface, now);
+/**
+ * Returns the current time
+ */
+ZEPHIR_DOC_METHOD(Phalcon_Contracts_Time_Clock_Clock, now);

@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Unit\Time\Clock;
 
 use DateTimeImmutable;
+use Phalcon\Contracts\Time\Clock\Clock;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Time\Clock\Exceptions\InvalidModifier;
 use Phalcon\Time\Clock\FrozenClock;
@@ -63,6 +64,11 @@ final class FrozenClockTest extends AbstractUnitTestCase
         $now   = $clock->now();
 
         $this->assertSame('UTC', $now->getTimezone()->getName());
+    }
+
+    public function testImplementsTheContract(): void
+    {
+        $this->assertInstanceOf(Clock::class, FrozenClock::fromUTC());
     }
 
     public function testNowReturnsSameObject(): void

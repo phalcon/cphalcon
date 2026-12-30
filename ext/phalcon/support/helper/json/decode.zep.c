@@ -31,10 +31,8 @@
  * Decodes a string using `json_decode` and throws an exception if the
  * JSON data cannot be decoded
  *
- * The following options are used if none specified for json_encode
- *
- * JSON_HEX_TAG, JSON_HEX_APOS, JSON_HEX_AMP, JSON_HEX_QUOT,
- * JSON_UNESCAPED_SLASHES
+ * The default options do not include JSON_BIGINT_AS_STRING: an integer that is
+ * too large for PHP becomes a float.
  *
  * If JSON_THROW_ON_ERROR is defined in the options a JsonException will be
  * thrown in the case of an error. Otherwise, any error will throw
@@ -58,7 +56,7 @@ PHP_METHOD(Phalcon_Support_Helper_Json_Decode, __invoke)
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zval *ZEPHIR_METHOD_SLOTS[9];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zend_long depth = 512, options = 79, ZEPHIR_LAST_CALL_STATUS;
+	zend_long depth = 512, options = 77, ZEPHIR_LAST_CALL_STATUS;
 	zend_bool associative = 0;
 	zval data_zv, *associative_param = NULL, *depth_param = NULL, *options_param = NULL, ex, _3, _0$$3, _1$$3, _2$$3, _4$$4, _5$$4, _6$$4;
 	zend_string *data = NULL;
@@ -126,7 +124,7 @@ PHP_METHOD(Phalcon_Support_Helper_Json_Decode, __invoke)
 			ZEPHIR_CALL_METHOD_CACHED(NULL, &_4$$4, "__construct", &_zephir_call_cache[3], &_5$$4, &_6$$4, &ex);
 			zephir_check_call_status();
 			zephir_constructor_finish(&_4$$4);
-			zephir_throw_exception_debug(&_4$$4, "phalcon/Support/Helper/Json/Decode.zep", 51);
+			zephir_throw_exception_debug(&_4$$4, "phalcon/Support/Helper/Json/Decode.zep", 49);
 			ZEPHIR_MM_RESTORE();
 			return;
 		} else {
@@ -155,7 +153,7 @@ PHP_METHOD(Phalcon_Support_Helper_Json_Decode, toDecode)
 	zval *ZEPHIR_METHOD_SLOTS[8];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_0 = NULL;
-	zend_long depth = 512, options = 79, ZEPHIR_LAST_CALL_STATUS;
+	zend_long depth = 512, options = 77, ZEPHIR_LAST_CALL_STATUS;
 	zend_bool associative = 0;
 	zval data_zv, *associative_param = NULL, *depth_param = NULL, *options_param = NULL, __$null, decoded, error, message, _1, _2, _3, _4$$3;
 	zend_string *data = NULL;
