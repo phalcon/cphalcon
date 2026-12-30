@@ -32,7 +32,6 @@ use Phalcon\Time\Clock\SystemClock;
  * @property array              $excluded
  * @property int                $logLevel
  * @property string             $name
- * @property DateTimeZone       $timezone
  *
  * @phpstan-import-type logger_adapters from LoggerTypes
  * @phpstan-import-type logger_context from LoggerTypes
@@ -110,10 +109,12 @@ abstract class AbstractLogger
      */
     protected int logLevel = 8;
     protected string name = "";
-    protected <DateTimeZone> timezone;
 
     /**
      * Constructor.
+     *
+     * The time zone is for the default clock. When a clock is given, the clock
+     * sets the time zone.
      *
      * @phpstan-param logger_adapters $adapters
      */
@@ -135,8 +136,7 @@ abstract class AbstractLogger
             let timezone = new DateTimeZone(defaultTimezone);
         }
 
-        let this->name     = name,
-            this->timezone = timezone;
+        let this->name = name;
 
         if (null === clock) {
             let clock = new SystemClock(timezone);
