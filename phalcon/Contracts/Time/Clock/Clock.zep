@@ -13,11 +13,17 @@
  * @license https://github.com/lcobucci/clock/blob/3.7.x/LICENSE
  */
 
-namespace Phalcon\Time\Clock;
+namespace Phalcon\Contracts\Time\Clock;
 
 use DateTimeImmutable;
 
-interface ClockInterface
+/**
+ * Canonical contract for the clocks of Phalcon\Time\Clock.
+ */
+interface Clock
 {
+    /**
+     * Returns the current time
+     */
     public function now() -> <DateTimeImmutable>;
 }

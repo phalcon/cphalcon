@@ -26,11 +26,11 @@ use Phalcon\Contracts\Auth\AuthUser;
 use Phalcon\Contracts\Auth\Guard\BasicAuth;
 use Phalcon\Contracts\Auth\Guard\GuardStateful;
 use Phalcon\Contracts\Auth\RememberToken;
+use Phalcon\Contracts\Time\Clock\Clock;
 use Phalcon\Http\RequestInterface;
 use Phalcon\Http\Response\CookiesInterface;
 use Phalcon\Session\ManagerInterface as SessionManagerInterface;
 use Phalcon\Support\Helper\Json\Encode;
-use Phalcon\Time\Clock\ClockInterface;
 use Phalcon\Time\Clock\SystemClock;
 
 /**
@@ -40,7 +40,7 @@ use Phalcon\Time\Clock\SystemClock;
  */
 class Session extends AbstractGuard implements GuardStateful, BasicAuth
 {
-    protected <ClockInterface> clock;
+    protected <Clock> clock;
     protected <CookiesInterface> cookies;
     protected <RequestInterface> request;
     protected <SessionManagerInterface> session;
@@ -52,7 +52,7 @@ class Session extends AbstractGuard implements GuardStateful, BasicAuth
         <CookiesInterface> cookies,
         <SessionManagerInterface> session,
         <SessionGuardConfig> config = null,
-        <ClockInterface> clock = null
+        <Clock> clock = null
     ) {
         let this->request = request;
         let this->cookies = cookies;

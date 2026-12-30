@@ -17,24 +17,40 @@ use DateTimeImmutable;
 use Phalcon\Auth\Adapter\Config\MemoryAdapterConfig;
 use Phalcon\Auth\Guard\Config\SessionGuardConfig;
 use Phalcon\Auth\Guard\Session;
+use Phalcon\Contracts\Time\Clock\Clock;
 use Phalcon\Encryption\Security;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Unit\Auth\Fake\FakeCookies;
 use Phalcon\Tests\Unit\Auth\Fake\FakeRememberAdapter;
 use Phalcon\Tests\Unit\Auth\Fake\FakeRequest;
 use Phalcon\Tests\Unit\Auth\Fake\FakeSessionManager;
+use Phalcon\Tests\Unit\Time\Fake\FakeClock;
 use Phalcon\Time\Clock\FrozenClock;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class RememberExpiryTest extends AbstractUnitTestCase
 {
     /**
+     * @return array<string, array{Clock}>
+     */
+    public static function clockProvider(): array
+    {
+        $now = new DateTimeImmutable('@1700000000');
+
+        return [
+            'frozen clock'      => [new FrozenClock($now)],
+            'application clock' => [new FakeClock($now)],
+        ];
+    }
+
+    /**
      * Guards our own arithmetic: the remember cookie expiry is the injected
      * clock's UTC epoch plus the TTL (seconds).
      */
-    public function testRememberCookieExpiryIsNowPlusTtl(): void
+    #[DataProvider('clockProvider')]
+    public function testRememberCookieExpiryIsNowPlusTtl(Clock $clock): void
     {
         $security = new Security();
-        $clock    = new FrozenClock(new DateTimeImmutable('@1700000000'));
         $config   = new SessionGuardConfig(null, null, null, 1209600);
 
         $adapter = new FakeRememberAdapter(
@@ -65,7 +81,7 @@ final class RememberExpiryTest extends AbstractUnitTestCase
 
         $this->assertTrue($result);
         $this->assertSame(
-            $clock->now()->getTimestamp() + $config->getRememberTtl(),
+            1700000000 + 1209600,
             $cookies->get($config->getRememberName())->getExpiration()
         );
     }
