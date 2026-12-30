@@ -21,6 +21,39 @@ final class AddClearRemoveToArrayTest extends AbstractUnitTestCase
 {
     /**
      * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-25
+     * @issue  https://github.com/phalcon/cphalcon/issues/17876
+     */
+    public function testHtmlHelperBreadcrumbsAddAfterRemove(): void
+    {
+        $breadcrumbs = new Breadcrumbs(new Escaper());
+
+        $breadcrumbs
+            ->add('Home', '/')
+            ->add('Invoices', '/invoices')
+            ->add('Customers', '/customers')
+        ;
+        $breadcrumbs->remove(1);
+        $breadcrumbs->add('Edit');
+
+        $expected = ['Invoices', 'Customers', 'Edit'];
+        $actual   = array_column($breadcrumbs->toArray(), 'text');
+        $this->assertSame($expected, $actual);
+        $this->assertSame([2, 3, 4], array_keys($breadcrumbs->toArray()));
+
+        /**
+         * Starts again from 1 when everything is removed
+         */
+        $breadcrumbs->remove(2);
+        $breadcrumbs->remove(3);
+        $breadcrumbs->remove(4);
+        $breadcrumbs->add('Home', '/');
+
+        $this->assertSame([1], array_keys($breadcrumbs->toArray()));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
      * @since  2020-09-09
      */
     public function testHtmlHelperBreadcrumbsAddClearRemoveToArray(): void
