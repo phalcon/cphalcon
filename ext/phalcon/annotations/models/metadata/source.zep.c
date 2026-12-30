@@ -76,7 +76,7 @@ PHP_METHOD(Phalcon_Annotations_Models_MetaData_Source, __construct)
 		Z_PARAM_STR(table)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&table_zv, table);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "table"), 424, &table_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "table"), 423, &table_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}

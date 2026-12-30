@@ -372,7 +372,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_StringLength, __construct)
 					continue;
 				}
 			}
-			zephir_update_property_array_append_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[8], "validators"), 791, &validator);
+			zephir_update_property_array_append_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[8], "validators"), 790, &validator);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
