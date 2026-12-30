@@ -657,9 +657,10 @@ class Collection implements
     }
 
     /**
-     * Extracts a single value from an item. For arrays returns the keyed
-     * entry; for objects, prefers a callable method, then a readable
-     * property. Returns null when nothing matches.
+     * Extracts a single value from an item. For arrays, and for collections
+     * that have the key, returns the keyed entry; for objects, prefers a
+     * callable method, then a readable property. Returns null when nothing
+     * matches.
      */
     protected function extractValue(var item, string propertyOrMethod) -> mixed
     {
@@ -668,6 +669,10 @@ class Collection implements
         }
 
         if (typeof item === "object") {
+            if (item instanceof CollectionInterface && item->has(propertyOrMethod)) {
+                return item->get(propertyOrMethod);
+            }
+
             if (method_exists(item, propertyOrMethod)) {
                 return item->{propertyOrMethod}();
             }
