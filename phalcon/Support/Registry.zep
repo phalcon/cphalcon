@@ -238,4 +238,22 @@ final class Registry extends Collection
     {
         parent::unserialize(data);
     }
+
+    /**
+     * Builds a new registry with the given data. It clones the object, because
+     * the constructor accepts only the data and not the other arguments of the
+     * parent constructor.
+     *
+     * @param array<int|string, mixed> $data
+     */
+    final protected function cloneEmpty(array data = []) -> <static>
+    {
+        var copy;
+
+        let copy = clone this;
+
+        copy->replace(data);
+
+        return copy;
+    }
 }
