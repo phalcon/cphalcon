@@ -29,8 +29,10 @@
 int zephir_class_exists(zval *class_name, int autoload);
 int zephir_interface_exists(zval *interface_name, int autoload);
 void zephir_get_called_class(zval *return_value);
+void zephir_get_self_class(zval *return_value);
 void zephir_get_class_constant(zval *return_value, zend_class_entry *ce, const char *constant_name, size_t constant_length);
 zend_class_entry *zephir_fetch_class(zval *class_name);
+zend_class_entry *zephir_fetch_class_no_autoload(zval *class_name);
 zend_class_entry *zephir_fetch_class_str_ex(const char *class_name, size_t length, int fetch_type);
 void zephir_get_class(zval *result, zval *object, int lower);
 void zephir_get_class_ns(zval *result, zval *object, int lower);
@@ -56,9 +58,8 @@ int zephir_isset_property_value_zval(zval *object, const zval *property);
 /**
  * Same as zephir_isset_property_value() but takes a pre-allocated zend_string,
  * skipping the per-call zend_string_init/release. Intended for compile-time
- * known property names: the codegen emits a method-static zend_string * slot
- * that is lazily initialized on first use and reused for the lifetime of the
- * worker process.
+ * known property names: the codegen passes the name made once for the
+ * process (see ZEPHIR_INTERNED in kernel/main.h).
  */
 int zephir_isset_property_value_fast(zval *object, zend_string *property_name);
 
@@ -69,9 +70,20 @@ int zephir_isset_property_value_fast(zval *object, zend_string *property_name);
 int zephir_isempty_property_fast(zval *object, zend_string *property_name);
 int zephir_isempty_property_zval(zval *object, const zval *property);
 
+/**
+ * isset() and empty() of a property named in the code, with the inline cache
+ * slot of the access, 0 for none (see zephir_read_property_cached()).
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2796
+ */
+int zephir_isset_property_cached(zval *object, zend_string *name, zend_ulong cache_slot);
+int zephir_isempty_property_cached(zval *object, zend_string *name, zend_ulong cache_slot);
+
 /** Reading properties */
 int zephir_read_property_ex(zval *result, zval *object, const char *property_name, uint32_t property_length, int flags);
 int zephir_read_property(zval *result, zval *object, const char *property_name, uint32_t property_length, int flags);
+int zephir_read_property_ex_fast(zval *result, zval *object, zend_string *name, int flags);
+int zephir_read_property_fast(zval *result, zval *object, zend_string *name, int flags);
 int zephir_read_property_cached(zval *result, zval *object, zend_string *name, zend_ulong cache_slot, int flags);
 int zephir_read_property_zval(zval *result, zval *object, zval *property, int flags);
 int zephir_return_property(zval *return_value, zval *object, char *property_name, unsigned int property_length);
@@ -83,6 +95,7 @@ int zephir_return_property(zval *return_value, zval *object, char *property_name
  * @see https://github.com/zephir-lang/zephir/issues/2832
  */
 int zephir_fetch_property(zval *result, zval *object, const char *property_name, uint32_t property_length, int silent);
+int zephir_fetch_property_fast(zval *result, zval *object, zend_string *name, int silent);
 int zephir_fetch_property_zval(zval *result, zval *object, zval *property, int silent);
 
 /**
@@ -96,27 +109,42 @@ int zephir_fetch_property_zval(zval *result, zval *object, zval *property, int s
  * @see https://github.com/zephir-lang/zephir/issues/2691
  */
 zval *zephir_fetch_property_write(zval *object, zend_string *name, zval *fallback);
+zval *zephir_fetch_property_write_cached(zval *object, zend_string *name, zend_ulong cache_slot, zval *fallback);
 zval *zephir_fetch_property_write_zval(zval *object, zval *property, zval *fallback);
 zval *zephir_fetch_static_property_write_ce(zend_class_entry *ce, const char *property, uint32_t property_length, zval *fallback);
 zval *zephir_fetch_property_rw(zval *object, zend_string *name, zval *fallback);
+zval *zephir_fetch_property_rw_cached(zval *object, zend_string *name, zend_ulong cache_slot, zval *fallback);
 zval *zephir_fetch_static_property_rw_ce(zend_class_entry *ce, const char *property, uint32_t property_length, zval *fallback);
 
 /** Updating properties */
 int zephir_update_property_zval_ex(zval *obj, const char *property_name, unsigned int property_length, zval *value);
+int zephir_update_property_zval_ex_fast(zval *object, zend_string *name, zval *value);
 int zephir_update_property_zval(zval *obj, const char *property_name, unsigned int property_length, zval *value);
 int zephir_update_property_zval_cached(zval *obj, zend_string *name, zend_ulong cache_slot, zval *value);
 int zephir_update_property_zval_zval(zval *obj, zval *property, zval *value);
 
-/** Updating array properties */
+/**
+ * Updating array properties.
+ *
+ * The `_cached` forms take a property name made once for the process and the
+ * inline cache slot of the access, 0 for none.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2796
+ */
 int zephir_update_property_array(zval *object, const char *property, uint32_t property_length, const zval *index, zval *value);
+int zephir_update_property_array_cached(zval *object, zend_string *name, zend_ulong cache_slot, const zval *index, zval *value);
 int zephir_update_property_array_string(zval *object, char *property, unsigned int property_length, char *index, unsigned int index_length, zval *value);
 int zephir_update_property_array_append(zval *object, char *property, unsigned int property_length, zval *value);
+int zephir_update_property_array_append_cached(zval *object, zend_string *name, zend_ulong cache_slot, zval *value);
 int zephir_update_property_array_multi(zval *object, const char *property, uint32_t property_length, zval *value, const char *types, int types_length, int types_count, ...);
+int zephir_update_property_array_multi_cached(zval *object, zend_string *name, zend_ulong cache_slot, zval *value, const char *types, int types_length, int types_count, ...);
 
 /** Unset properties */
 int zephir_unset_property(zval* object, const char* name);
+int zephir_unset_property_cached(zval *object, zend_string *name, zend_ulong cache_slot);
 int zephir_unset_property_zval(zval *object, const zval *name);
 int zephir_unset_property_array(zval *object, char *property, unsigned int property_length, zval *index);
+int zephir_unset_property_array_cached(zval *object, zend_string *name, zend_ulong cache_slot, zval *index);
 
 /**
  * Static properties.
@@ -146,6 +174,7 @@ int zephir_create_closure_ex(zval *return_value, zval *this_ptr, zend_class_entr
 void zephir_closure_name(zval *return_value, const char *legacy, size_t legacy_length, const char *modern, size_t modern_length);
 int zephir_create_closure_bound(zval *return_value, zval *bound_this, zval *scope_this, zend_class_entry *ce, const char *method_name, uint32_t method_length);
 int zephir_update_property_reference(zval *object, const char *property_name, uint32_t property_length, zval *value);
+int zephir_update_property_reference_fast(zval *object, zend_string *property, zval *value);
 void zephir_make_local_reference(zval *var);
 
 /** Rebinding a closure that owns a capture carrier (issue #2667) */
@@ -159,16 +188,8 @@ int zephir_create_instance_params(zval *return_value, const zval *class_name, zv
 /** Increment/Decrement properties */
 void zephir_property_assign_op(zval *object, zend_string *name, zend_ulong cache_slot, zval *value, binary_op_type op);
 void zephir_property_assign_op_zval(zval *object, zval *property, zval *value, binary_op_type op);
+int zephir_static_property_assign_op(zend_class_entry *ce, zend_class_entry *scope, const char *property, uint32_t property_length, zephir_static_property_cache *site, zval *value, binary_op_type op);
 void zephir_property_incdec(zval *object, zend_string *name, zend_ulong cache_slot, int increment);
-
-#define zephir_fetch_safe_class(destination, var) { \
-		if (Z_TYPE_P(var) == IS_STRING) { \
-			ZEPHIR_CPY_WRT(destination, var); \
-		} else { \
-			ZEPHIR_INIT_NVAR(destination); \
-			ZVAL_STRING(destination, "<undefined class>"); \
-		} \
-	}
 
 /** Methods */
 int zephir_method_exists_ex(zval *object, const char *method_name, unsigned int method_len);

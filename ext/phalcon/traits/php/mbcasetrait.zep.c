@@ -48,6 +48,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Traits_Php_MbCaseTrait)
  */
 PHP_METHOD(Phalcon_Traits_Php_MbCaseTrait, phpMbConvertCase)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long mode, ZEPHIR_LAST_CALL_STATUS;
 	zval input_zv, *mode_param = NULL, _0, _1;
@@ -60,8 +62,8 @@ PHP_METHOD(Phalcon_Traits_Php_MbCaseTrait, phpMbConvertCase)
 		Z_PARAM_STR(input)
 		Z_PARAM_LONG(mode)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	mode_param = ZEND_CALL_ARG(execute_data, 2);
 	zephir_memory_observe(&input_zv);
 	ZVAL_STR_COPY(&input_zv, input);

@@ -77,6 +77,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Registry)
  */
 PHP_METHOD(Phalcon_Support_Registry, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *data_param = NULL;
@@ -88,8 +90,8 @@ PHP_METHOD(Phalcon_Support_Registry, __construct)
 		Z_PARAM_OPTIONAL
 		ZEPHIR_Z_PARAM_ARRAY(data, data_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 0, 1, &data_param);
 	if (!data_param) {
 		ZEPHIR_INIT_VAR(&data);
@@ -107,6 +109,8 @@ PHP_METHOD(Phalcon_Support_Registry, __construct)
  */
 PHP_METHOD(Phalcon_Support_Registry, __get)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval element_zv;
@@ -117,8 +121,8 @@ PHP_METHOD(Phalcon_Support_Registry, __get)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(element)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&element_zv);
 	ZVAL_STR_COPY(&element_zv, element);
 	ZEPHIR_RETURN_CALL_PARENT_CACHED(phalcon_support_registry_ce, getThis(), "get", &_zephir_call_cache[0], &element_zv);
@@ -131,6 +135,8 @@ PHP_METHOD(Phalcon_Support_Registry, __get)
  */
 PHP_METHOD(Phalcon_Support_Registry, __isset)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval element_zv;
@@ -141,8 +147,8 @@ PHP_METHOD(Phalcon_Support_Registry, __isset)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(element)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&element_zv);
 	ZVAL_STR_COPY(&element_zv, element);
 	ZEPHIR_RETURN_CALL_PARENT_CACHED(phalcon_support_registry_ce, getThis(), "has", &_zephir_call_cache[0], &element_zv);
@@ -155,6 +161,8 @@ PHP_METHOD(Phalcon_Support_Registry, __isset)
  */
 PHP_METHOD(Phalcon_Support_Registry, __set)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval element_zv, *value, value_sub;
@@ -167,8 +175,8 @@ PHP_METHOD(Phalcon_Support_Registry, __set)
 		Z_PARAM_STR(element)
 		Z_PARAM_ZVAL(value)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	value = ZEND_CALL_ARG(execute_data, 2);
 	zephir_memory_observe(&element_zv);
 	ZVAL_STR_COPY(&element_zv, element);
@@ -182,6 +190,8 @@ PHP_METHOD(Phalcon_Support_Registry, __set)
  */
 PHP_METHOD(Phalcon_Support_Registry, __unset)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval element_zv;
@@ -192,8 +202,8 @@ PHP_METHOD(Phalcon_Support_Registry, __unset)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(element)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&element_zv);
 	ZVAL_STR_COPY(&element_zv, element);
 	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_support_registry_ce, getThis(), "remove", &_zephir_call_cache[0], &element_zv);
@@ -206,12 +216,13 @@ PHP_METHOD(Phalcon_Support_Registry, __unset)
  */
 PHP_METHOD(Phalcon_Support_Registry, clear)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, NULL, 0, __func__);
 
 	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_support_registry_ce, getThis(), "clear", &_zephir_call_cache[0]);
 	zephir_check_call_status();
@@ -223,12 +234,13 @@ PHP_METHOD(Phalcon_Support_Registry, clear)
  */
 PHP_METHOD(Phalcon_Support_Registry, count)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, NULL, 0, __func__);
 
 	ZEPHIR_RETURN_CALL_PARENT_CACHED(phalcon_support_registry_ce, getThis(), "count", &_zephir_call_cache[0]);
 	zephir_check_call_status();
@@ -240,6 +252,8 @@ PHP_METHOD(Phalcon_Support_Registry, count)
  */
 PHP_METHOD(Phalcon_Support_Registry, get)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval element_zv, *defaultValue = NULL, defaultValue_sub, cast_zv, __$null;
@@ -257,8 +271,8 @@ PHP_METHOD(Phalcon_Support_Registry, get)
 		Z_PARAM_ZVAL_OR_NULL(defaultValue)
 		Z_PARAM_STR_OR_NULL(cast)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		defaultValue = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -269,7 +283,7 @@ PHP_METHOD(Phalcon_Support_Registry, get)
 		defaultValue = &__$null;
 	}
 	if (!cast) {
-		ZEPHIR_INIT_VAR(&cast_zv);
+		ZVAL_NULL(&cast_zv);
 	} else {
 		zephir_memory_observe(&cast_zv);
 	ZVAL_STR_COPY(&cast_zv, cast);
@@ -286,12 +300,13 @@ PHP_METHOD(Phalcon_Support_Registry, get)
  */
 PHP_METHOD(Phalcon_Support_Registry, getIterator)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, NULL, 0, __func__);
 
 	ZEPHIR_RETURN_CALL_PARENT_CACHED(phalcon_support_registry_ce, getThis(), "getIterator", &_zephir_call_cache[0]);
 	zephir_check_call_status();
@@ -303,6 +318,8 @@ PHP_METHOD(Phalcon_Support_Registry, getIterator)
  */
 PHP_METHOD(Phalcon_Support_Registry, has)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval element_zv;
@@ -313,8 +330,8 @@ PHP_METHOD(Phalcon_Support_Registry, has)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(element)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&element_zv);
 	ZVAL_STR_COPY(&element_zv, element);
 	ZEPHIR_RETURN_CALL_PARENT_CACHED(phalcon_support_registry_ce, getThis(), "has", &_zephir_call_cache[0], &element_zv);
@@ -327,6 +344,8 @@ PHP_METHOD(Phalcon_Support_Registry, has)
  */
 PHP_METHOD(Phalcon_Support_Registry, init)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *data_param = NULL;
@@ -338,8 +357,8 @@ PHP_METHOD(Phalcon_Support_Registry, init)
 		Z_PARAM_OPTIONAL
 		ZEPHIR_Z_PARAM_ARRAY(data, data_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 0, 1, &data_param);
 	if (!data_param) {
 		ZEPHIR_INIT_VAR(&data);
@@ -357,12 +376,13 @@ PHP_METHOD(Phalcon_Support_Registry, init)
  */
 PHP_METHOD(Phalcon_Support_Registry, jsonSerialize)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, NULL, 0, __func__);
 
 	ZEPHIR_RETURN_CALL_PARENT_CACHED(phalcon_support_registry_ce, getThis(), "jsonSerialize", &_zephir_call_cache[0]);
 	zephir_check_call_status();
@@ -374,6 +394,8 @@ PHP_METHOD(Phalcon_Support_Registry, jsonSerialize)
  */
 PHP_METHOD(Phalcon_Support_Registry, offsetExists)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *element, element_sub;
@@ -383,8 +405,8 @@ PHP_METHOD(Phalcon_Support_Registry, offsetExists)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(element)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 1, 0, &element);
 	ZEPHIR_RETURN_CALL_PARENT_CACHED(phalcon_support_registry_ce, getThis(), "has", &_zephir_call_cache[0], element);
 	zephir_check_call_status();
@@ -396,6 +418,8 @@ PHP_METHOD(Phalcon_Support_Registry, offsetExists)
  */
 PHP_METHOD(Phalcon_Support_Registry, offsetGet)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *element, element_sub;
@@ -405,8 +429,8 @@ PHP_METHOD(Phalcon_Support_Registry, offsetGet)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(element)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 1, 0, &element);
 	ZEPHIR_RETURN_CALL_PARENT_CACHED(phalcon_support_registry_ce, getThis(), "get", &_zephir_call_cache[0], element);
 	zephir_check_call_status();
@@ -418,6 +442,8 @@ PHP_METHOD(Phalcon_Support_Registry, offsetGet)
  */
 PHP_METHOD(Phalcon_Support_Registry, offsetSet)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *element, element_sub, *value, value_sub;
@@ -429,8 +455,8 @@ PHP_METHOD(Phalcon_Support_Registry, offsetSet)
 		Z_PARAM_ZVAL(element)
 		Z_PARAM_ZVAL(value)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_fetch_params(1, 2, 0, &element, &value);
 	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_support_registry_ce, getThis(), "set", &_zephir_call_cache[0], element, value);
 	zephir_check_call_status();
@@ -442,6 +468,8 @@ PHP_METHOD(Phalcon_Support_Registry, offsetSet)
  */
 PHP_METHOD(Phalcon_Support_Registry, offsetUnset)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *element, element_sub;
@@ -451,8 +479,8 @@ PHP_METHOD(Phalcon_Support_Registry, offsetUnset)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(element)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 1, 0, &element);
 	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_support_registry_ce, getThis(), "remove", &_zephir_call_cache[0], element);
 	zephir_check_call_status();
@@ -464,6 +492,8 @@ PHP_METHOD(Phalcon_Support_Registry, offsetUnset)
  */
 PHP_METHOD(Phalcon_Support_Registry, remove)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval element_zv;
@@ -474,8 +504,8 @@ PHP_METHOD(Phalcon_Support_Registry, remove)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(element)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&element_zv);
 	ZVAL_STR_COPY(&element_zv, element);
 	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_support_registry_ce, getThis(), "remove", &_zephir_call_cache[0], &element_zv);
@@ -488,12 +518,13 @@ PHP_METHOD(Phalcon_Support_Registry, remove)
  */
 PHP_METHOD(Phalcon_Support_Registry, serialize)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, NULL, 0, __func__);
 
 	ZEPHIR_RETURN_CALL_PARENT_CACHED(phalcon_support_registry_ce, getThis(), "serialize", &_zephir_call_cache[0]);
 	zephir_check_call_status();
@@ -505,6 +536,8 @@ PHP_METHOD(Phalcon_Support_Registry, serialize)
  */
 PHP_METHOD(Phalcon_Support_Registry, set)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval element_zv, *value, value_sub;
@@ -517,8 +550,8 @@ PHP_METHOD(Phalcon_Support_Registry, set)
 		Z_PARAM_STR(element)
 		Z_PARAM_ZVAL(value)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	value = ZEND_CALL_ARG(execute_data, 2);
 	zephir_memory_observe(&element_zv);
 	ZVAL_STR_COPY(&element_zv, element);
@@ -532,12 +565,13 @@ PHP_METHOD(Phalcon_Support_Registry, set)
  */
 PHP_METHOD(Phalcon_Support_Registry, toArray)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, NULL, 0, __func__);
 
 	ZEPHIR_RETURN_CALL_PARENT_CACHED(phalcon_support_registry_ce, getThis(), "toArray", &_zephir_call_cache[0]);
 	zephir_check_call_status();
@@ -554,6 +588,8 @@ PHP_METHOD(Phalcon_Support_Registry, toArray)
  */
 PHP_METHOD(Phalcon_Support_Registry, toJson)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *options_param = NULL, _0;
 	zend_long options = 4194383, ZEPHIR_LAST_CALL_STATUS;
@@ -564,8 +600,8 @@ PHP_METHOD(Phalcon_Support_Registry, toJson)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG(options)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 0, 1, &options_param);
 	ZVAL_LONG(&_0, options);
 	ZEPHIR_RETURN_CALL_PARENT_CACHED(phalcon_support_registry_ce, getThis(), "toJson", &_zephir_call_cache[0], &_0);
@@ -578,6 +614,8 @@ PHP_METHOD(Phalcon_Support_Registry, toJson)
  */
 PHP_METHOD(Phalcon_Support_Registry, unserialize)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval data_zv;
@@ -588,8 +626,8 @@ PHP_METHOD(Phalcon_Support_Registry, unserialize)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(data)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&data_zv);
 	ZVAL_STR_COPY(&data_zv, data);
 	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_support_registry_ce, getThis(), "unserialize", &_zephir_call_cache[0], &data_zv);

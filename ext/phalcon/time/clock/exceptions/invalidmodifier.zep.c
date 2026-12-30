@@ -40,6 +40,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Time_Clock_Exceptions_InvalidModifier)
 
 PHP_METHOD(Phalcon_Time_Clock_Exceptions_InvalidModifier, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zval _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -58,8 +60,8 @@ PHP_METHOD(Phalcon_Time_Clock_Exceptions_InvalidModifier, __construct)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_OBJECT_OF_CLASS_OR_NULL(ex, zend_ce_throwable)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		ex = ZEND_CALL_ARG(execute_data, 2);
 	}

@@ -28,6 +28,8 @@ ZEPHIR_INIT_CLASS(phalcon_80__closure)
 
 PHP_METHOD(phalcon_80__closure, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval escaper, response;
@@ -35,13 +37,14 @@ PHP_METHOD(phalcon_80__closure, __invoke)
 
 	ZVAL_UNDEF(&escaper);
 	ZVAL_UNDEF(&response);
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_memory_observe(&response);
-	zephir_read_property(&response, this_ptr, SL("response"), PH_NOISY_CC);
+	zephir_read_property_fast(&response, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "response"), PH_NOISY_CC);
 	zephir_memory_observe(&escaper);
-	zephir_read_property(&escaper, this_ptr, SL("escaper"), PH_NOISY_CC);
+	zephir_read_property_fast(&escaper, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "escaper"), PH_NOISY_CC);
 
 	object_init_ex(return_value, phalcon_html_helper_preload_ce);
 	zephir_constructor_start(return_value);

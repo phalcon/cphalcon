@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "271d8a470584fd98d311aa35119b595b",
+    "content-hash": "723dfcf439348d7f7cd46018ce9e86dc",
     "packages": [],
     "packages-dev": [
         {
@@ -1120,16 +1120,16 @@
         },
         {
             "name": "danog/advanced-json-rpc",
-            "version": "v3.2.4",
+            "version": "v3.2.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/danog/php-advanced-json-rpc.git",
-                "reference": "df7d984da5d17baccb7e685cfcc40f4c0dc86984"
+                "reference": "3a0ee766a68810aa2c3d5f0c0c3886d6bf9a5751"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/danog/php-advanced-json-rpc/zipball/df7d984da5d17baccb7e685cfcc40f4c0dc86984",
-                "reference": "df7d984da5d17baccb7e685cfcc40f4c0dc86984",
+                "url": "https://api.github.com/repos/danog/php-advanced-json-rpc/zipball/3a0ee766a68810aa2c3d5f0c0c3886d6bf9a5751",
+                "reference": "3a0ee766a68810aa2c3d5f0c0c3886d6bf9a5751",
                 "shasum": ""
             },
             "require": {
@@ -1141,7 +1141,8 @@
                 "felixfbecker/php-advanced-json-rpc": "^3"
             },
             "require-dev": {
-                "phpunit/phpunit": "^9"
+                "phpunit/phpunit": "^9",
+                "rector/rector": "^2"
             },
             "type": "library",
             "autoload": {
@@ -1166,10 +1167,10 @@
             "description": "A more advanced JSONRPC implementation",
             "support": {
                 "issues": "https://github.com/danog/php-advanced-json-rpc/issues",
-                "source": "https://github.com/danog/php-advanced-json-rpc/tree/v3.2.4"
+                "source": "https://github.com/danog/php-advanced-json-rpc/tree/v3.2.6"
             },
-            "time": "2026-12-19T13:54:27+00:00",
-            "published-time": "2026-12-19T15:00:09+00:00"
+            "time": "2026-12-25T12:55:57+00:00",
+            "published-time": "2026-12-25T12:56:13+00:00"
         },
         {
             "name": "daverandom/libdns",
@@ -2206,16 +2207,16 @@
         },
         {
             "name": "masterminds/html5",
-            "version": "2.13.0",
+            "version": "2.15.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Masterminds/html5-php.git",
-                "reference": "a0d4fa584963d60c6abef6606e1f11ad91df07fd"
+                "reference": "22508b6c6e2c2755476053289eb98a7241717519"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/a0d4fa584963d60c6abef6606e1f11ad91df07fd",
-                "reference": "a0d4fa584963d60c6abef6606e1f11ad91df07fd",
+                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/22508b6c6e2c2755476053289eb98a7241717519",
+                "reference": "22508b6c6e2c2755476053289eb98a7241717519",
                 "shasum": ""
             },
             "require": {
@@ -2268,10 +2269,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Masterminds/html5-php/issues",
-                "source": "https://github.com/Masterminds/html5-php/tree/2.13.0"
+                "source": "https://github.com/Masterminds/html5-php/tree/2.15.1"
             },
-            "time": "2026-12-08T21:56:46+00:00",
-            "published-time": "2026-12-08T21:57:45+00:00"
+            "time": "2026-12-28T19:30:37+00:00",
+            "published-time": "2026-12-28T19:32:46+00:00"
         },
         {
             "name": "monolog/monolog",
@@ -2808,16 +2809,16 @@
         },
         {
             "name": "phalcon/ide-stubs",
-            "version": "v5.24.0",
+            "version": "v5.25.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phalcon/ide-stubs.git",
-                "reference": "fabc2ff668b0a260ce81fda3e9888da3c16aab31"
+                "reference": "716cebbdbc6bd7095133264eb93fb78e233482e0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phalcon/ide-stubs/zipball/fabc2ff668b0a260ce81fda3e9888da3c16aab31",
-                "reference": "fabc2ff668b0a260ce81fda3e9888da3c16aab31",
+                "url": "https://api.github.com/repos/phalcon/ide-stubs/zipball/716cebbdbc6bd7095133264eb93fb78e233482e0",
+                "reference": "716cebbdbc6bd7095133264eb93fb78e233482e0",
                 "shasum": ""
             },
             "require": {
@@ -2873,8 +2874,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-11-28T18:01:22+00:00",
-            "published-time": "2026-11-28T18:01:45+00:00"
+            "time": "2026-12-25T16:49:28+00:00",
+            "published-time": "2026-12-25T16:49:47+00:00"
         },
         {
             "name": "phalcon/quill",
@@ -3028,16 +3029,16 @@
         },
         {
             "name": "phalcon/zephir",
-            "version": "1.11.0",
+            "version": "1.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/zephir-lang/zephir.git",
-                "reference": "9695bd8e4cbb9f24c8a7352053b91e4cf4d66108"
+                "reference": "f55329a2b4548d58646ece033b85d6bc31c9bc68"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/zephir-lang/zephir/zipball/9695bd8e4cbb9f24c8a7352053b91e4cf4d66108",
-                "reference": "9695bd8e4cbb9f24c8a7352053b91e4cf4d66108",
+                "url": "https://api.github.com/repos/zephir-lang/zephir/zipball/f55329a2b4548d58646ece033b85d6bc31c9bc68",
+                "reference": "f55329a2b4548d58646ece033b85d6bc31c9bc68",
                 "shasum": ""
             },
             "require": {
@@ -3113,8 +3114,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-28T16:23:06+00:00",
-            "published-time": "2026-11-28T16:33:33+00:00"
+            "time": "2026-12-24T16:57:47+00:00",
+            "published-time": "2026-12-24T16:58:47+00:00"
         },
         {
             "name": "phar-io/manifest",
@@ -3514,16 +3515,16 @@
         },
         {
             "name": "phpdocumentor/type-resolver",
-            "version": "2.1.0",
+            "version": "2.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpDocumentor/TypeResolver.git",
-                "reference": "dbe2133bb23e2e33a6834f4ed417f24a1b167769"
+                "reference": "9c80abdc54a571f4d7ab5edd7a9e54115a2568f6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpDocumentor/TypeResolver/zipball/dbe2133bb23e2e33a6834f4ed417f24a1b167769",
-                "reference": "dbe2133bb23e2e33a6834f4ed417f24a1b167769",
+                "url": "https://api.github.com/repos/phpDocumentor/TypeResolver/zipball/9c80abdc54a571f4d7ab5edd7a9e54115a2568f6",
+                "reference": "9c80abdc54a571f4d7ab5edd7a9e54115a2568f6",
                 "shasum": ""
             },
             "require": {
@@ -3566,10 +3567,10 @@
             "description": "A PSR-5 based resolver of Class names, Types and Structural Element Names",
             "support": {
                 "issues": "https://github.com/phpDocumentor/TypeResolver/issues",
-                "source": "https://github.com/phpDocumentor/TypeResolver/tree/2.1.0"
+                "source": "https://github.com/phpDocumentor/TypeResolver/tree/2.1.1"
             },
-            "time": "2026-09-27T19:32:54+00:00",
-            "published-time": "2026-09-28T18:39:55+00:00"
+            "time": "2026-12-26T11:57:00+00:00",
+            "published-time": "2026-12-26T11:58:31+00:00"
         },
         {
             "name": "phpoption/phpoption",
@@ -4182,16 +4183,16 @@
         },
         {
             "name": "predis/predis",
-            "version": "v3.8.2",
+            "version": "v3.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/predis/predis.git",
-                "reference": "8ff5e849413ea5891fe64582dcb070467adfb748"
+                "reference": "96e4f89bcf20ddb516b124d77f7138b8e9a8e330"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/predis/predis/zipball/8ff5e849413ea5891fe64582dcb070467adfb748",
-                "reference": "8ff5e849413ea5891fe64582dcb070467adfb748",
+                "url": "https://api.github.com/repos/predis/predis/zipball/96e4f89bcf20ddb516b124d77f7138b8e9a8e330",
+                "reference": "96e4f89bcf20ddb516b124d77f7138b8e9a8e330",
                 "shasum": ""
             },
             "require": {
@@ -4205,7 +4206,8 @@
                 "phpunit/phpunit": "^8.0 || ^9.6"
             },
             "suggest": {
-                "ext-relay": "Faster connection with in-memory caching (>=0.6.2)"
+                "ext-relay": "Faster connection with in-memory caching (>=0.6.2)",
+                "open-telemetry/api": "Export client metrics using OpenTelemetry (>=1.1, requires PHP >=8.1)"
             },
             "type": "library",
             "autoload": {
@@ -4233,7 +4235,7 @@
             ],
             "support": {
                 "issues": "https://github.com/predis/predis/issues",
-                "source": "https://github.com/predis/predis/tree/v3.8.2"
+                "source": "https://github.com/predis/predis/tree/v3.9.0"
             },
             "funding": [
                 {
@@ -4241,8 +4243,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-18T20:46:59+00:00",
-            "published-time": "2026-12-18T20:52:01+00:00"
+            "time": "2026-12-28T18:40:13+00:00",
+            "published-time": "2026-12-28T18:41:27+00:00"
         },
         {
             "name": "psr/cache",
@@ -6197,16 +6199,16 @@
         },
         {
             "name": "spatie/array-to-xml",
-            "version": "3.4.10",
+            "version": "3.4.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/array-to-xml.git",
-                "reference": "7c65e288dca42a37ee70a3a8e35fd6fa7da98a94"
+                "reference": "8a7a958e2789d2c283879a4d49da4b479a7f82a6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/array-to-xml/zipball/7c65e288dca42a37ee70a3a8e35fd6fa7da98a94",
-                "reference": "7c65e288dca42a37ee70a3a8e35fd6fa7da98a94",
+                "url": "https://api.github.com/repos/spatie/array-to-xml/zipball/8a7a958e2789d2c283879a4d49da4b479a7f82a6",
+                "reference": "8a7a958e2789d2c283879a4d49da4b479a7f82a6",
                 "shasum": ""
             },
             "require": {
@@ -6249,7 +6251,7 @@
                 "xml"
             ],
             "support": {
-                "source": "https://github.com/spatie/array-to-xml/tree/3.4.10"
+                "source": "https://github.com/spatie/array-to-xml/tree/3.4.11"
             },
             "funding": [
                 {
@@ -6261,8 +6263,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-17T09:39:01+00:00",
-            "published-time": "2026-12-17T09:43:20+00:00"
+            "time": "2026-12-23T10:10:31+00:00",
+            "published-time": "2026-12-23T10:13:05+00:00"
         },
         {
             "name": "squizlabs/php_codesniffer",
@@ -8521,16 +8523,16 @@
         },
         {
             "name": "vimeo/psalm",
-            "version": "6.21.5",
+            "version": "6.24.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/vimeo/psalm.git",
-                "reference": "50b1ef4fdac7d0a092a1fcea2e46bf4974b932bf"
+                "reference": "f914be2ac0667ebaf1c3a4b1eee958627da16d0c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vimeo/psalm/zipball/50b1ef4fdac7d0a092a1fcea2e46bf4974b932bf",
-                "reference": "50b1ef4fdac7d0a092a1fcea2e46bf4974b932bf",
+                "url": "https://api.github.com/repos/vimeo/psalm/zipball/f914be2ac0667ebaf1c3a4b1eee958627da16d0c",
+                "reference": "f914be2ac0667ebaf1c3a4b1eee958627da16d0c",
                 "shasum": ""
             },
             "require": {
@@ -8575,7 +8577,7 @@
                 "php-parallel-lint/php-parallel-lint": "^1.2",
                 "phpstan/phpdoc-parser": "^1.6",
                 "phpunit/phpunit": "^9.6",
-                "psalm/plugin-mockery": "^1.1",
+                "psalm/plugin-mockery": "^1.1 <1.4",
                 "psalm/plugin-phpunit": "^0.19",
                 "slevomat/coding-standard": "^8.4",
                 "squizlabs/php_codesniffer": "^3.6",
@@ -8635,8 +8637,8 @@
                 "issues": "https://github.com/vimeo/psalm/issues",
                 "source": "https://github.com/vimeo/psalm"
             },
-            "time": "2026-12-12T21:08:00+00:00",
-            "published-time": "2026-12-12T22:28:55+00:00"
+            "time": "2026-12-27T19:30:15+00:00",
+            "published-time": "2026-12-28T01:06:26+00:00"
         },
         {
             "name": "vlucas/phpdotenv",

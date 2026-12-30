@@ -36,6 +36,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Image_Exceptions_ImageTooLarge)
 
 PHP_METHOD(Phalcon_Image_Exceptions_ImageTooLarge, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zval _2;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *pixels_param = NULL, *maxPixels_param = NULL, _0, _1;
@@ -49,8 +51,8 @@ PHP_METHOD(Phalcon_Image_Exceptions_ImageTooLarge, __construct)
 		Z_PARAM_LONG(pixels)
 		Z_PARAM_LONG(maxPixels)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_fetch_params(1, 2, 0, &pixels_param, &maxPixels_param);
 	ZEPHIR_INIT_VAR(&_0);
 	ZVAL_LONG(&_0, pixels);

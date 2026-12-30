@@ -39,6 +39,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Mvc_View_Engine_Volt_Exceptions_InvalidStatement)
 
 PHP_METHOD(Phalcon_Mvc_View_Engine_Volt_Exceptions_InvalidStatement, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zval _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval statement;
@@ -56,8 +58,8 @@ PHP_METHOD(Phalcon_Mvc_View_Engine_Volt_Exceptions_InvalidStatement, __construct
 		Z_PARAM_LONG(line)
 		ZEPHIR_Z_PARAM_ARRAY(statement, statement_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	line_param = ZEND_CALL_ARG(execute_data, 2);
 	statement_param = ZEND_CALL_ARG(execute_data, 3);
 	zephir_memory_observe(&file_zv);

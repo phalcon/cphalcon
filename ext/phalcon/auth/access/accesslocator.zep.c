@@ -59,6 +59,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Auth_Access_AccessLocator)
  */
 PHP_METHOD(Phalcon_Auth_Access_AccessLocator, newInstance)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval name_zv, _0, _1, _2;
@@ -69,20 +71,17 @@ PHP_METHOD(Phalcon_Auth_Access_AccessLocator, newInstance)
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_2);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("container", 9, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(name)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_memory_observe(&name_zv);
 	ZVAL_STR_COPY(&name_zv, name);
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 446, PH_NOISY_CC | PH_READONLY);
+	zephir_memory_observe(&_1);
+	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "container"), 449, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -118,10 +117,11 @@ PHP_METHOD(Phalcon_Auth_Access_AccessLocator, getInterfaceClass)
 PHP_METHOD(Phalcon_Auth_Access_AccessLocator, getServices)
 {
 
+	ZEND_TLS zend_string *_zephir_interned[3];
 	zephir_create_array(return_value, 3, 0);
-	add_assoc_stringl_ex(return_value, SL("acl"), SL("Phalcon\\Auth\\Access\\Acl"));
-	add_assoc_stringl_ex(return_value, SL("auth"), SL("Phalcon\\Auth\\Access\\Auth"));
-	add_assoc_stringl_ex(return_value, SL("guest"), SL("Phalcon\\Auth\\Access\\Guest"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[0], "acl"), SL("Phalcon\\Auth\\Access\\Acl"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[1], "auth"), SL("Phalcon\\Auth\\Access\\Auth"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[2], "guest"), SL("Phalcon\\Auth\\Access\\Guest"));
 	return;
 }
 

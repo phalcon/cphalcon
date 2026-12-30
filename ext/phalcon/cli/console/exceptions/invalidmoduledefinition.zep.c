@@ -36,6 +36,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Cli_Console_Exceptions_InvalidModuleDefinition)
 
 PHP_METHOD(Phalcon_Cli_Console_Exceptions_InvalidModuleDefinition, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zval _0$$3, _1$$4;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -54,16 +56,16 @@ PHP_METHOD(Phalcon_Cli_Console_Exceptions_InvalidModuleDefinition, __construct)
 		Z_PARAM_STR_OR_NULL(name)
 		Z_PARAM_STR_OR_NULL(reason)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	if (!name) {
-		ZEPHIR_INIT_VAR(&name_zv);
+		ZVAL_NULL(&name_zv);
 	} else {
 		zephir_memory_observe(&name_zv);
 	ZVAL_STR_COPY(&name_zv, name);
 	}
 	if (!reason) {
-		ZEPHIR_INIT_VAR(&reason_zv);
+		ZVAL_NULL(&reason_zv);
 	} else {
 		zephir_memory_observe(&reason_zv);
 	ZVAL_STR_COPY(&reason_zv, reason);

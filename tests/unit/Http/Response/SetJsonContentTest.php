@@ -15,9 +15,11 @@ namespace Phalcon\Tests\Unit\Http\Response;
 
 use InvalidArgumentException;
 use Phalcon\Http\Response;
+use Phalcon\Support\Helper\Json\Exceptions\JsonEncodeError;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Support\Page\Http;
 
+use function fopen;
 use function json_encode;
 
 use const JSON_HEX_TAG;
@@ -68,5 +70,18 @@ final class SetJsonContentTest extends AbstractUnitTestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('json_encode error');
         $response->setJsonContent(NAN);
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17866
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-29
+     */
+    public function testHttpResponseSetJsonContentResource(): void
+    {
+        $this->expectException(JsonEncodeError::class);
+        $this->expectExceptionMessage('json_encode error: Type is not supported');
+
+        (new Response())->setJsonContent(fopen('php://memory', 'r'));
     }
 }

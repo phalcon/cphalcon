@@ -45,6 +45,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Helper_Arr_Blacklist)
  */
 PHP_METHOD(Phalcon_Support_Helper_Arr_Blacklist, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *collection_param = NULL, *blackList_param = NULL, blackListed, _0, _1;
@@ -61,14 +63,14 @@ PHP_METHOD(Phalcon_Support_Helper_Arr_Blacklist, __invoke)
 		ZEPHIR_Z_PARAM_ARRAY(collection, collection_param)
 		ZEPHIR_Z_PARAM_ARRAY(blackList, blackList_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	zephir_fetch_params(1, 2, 0, &collection_param, &blackList_param);
 	zephir_get_arrval(&collection, collection_param);
 	zephir_get_arrval(&blackList, blackList_param);
 	ZEPHIR_INIT_VAR(&_0);
 	ZEPHIR_INIT_NVAR(&_0);
-	zephir_create_closure_ex(&_0, NULL, phalcon_100__closure_ce, SL("__invoke"));
+	zephir_create_closure_ex(&_0, NULL, phalcon_97__closure_ce, SL("__invoke"));
 	ZEPHIR_CALL_METHOD_CACHED(&blackListed, this_ptr, "toFilter", &_zephir_call_cache[0], &blackList, &_0);
 	zephir_check_call_status();
 	ZEPHIR_CALL_FUNCTION(&_1, "array_flip", NULL, 79, &blackListed);

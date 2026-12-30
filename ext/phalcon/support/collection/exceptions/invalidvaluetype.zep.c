@@ -36,6 +36,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Collection_Exceptions_InvalidValueType)
 
 PHP_METHOD(Phalcon_Support_Collection_Exceptions_InvalidValueType, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval type_zv, *value, value_sub, _0, _1;
@@ -50,12 +52,12 @@ PHP_METHOD(Phalcon_Support_Collection_Exceptions_InvalidValueType, __construct)
 		Z_PARAM_STR(type)
 		Z_PARAM_ZVAL(value)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	value = ZEND_CALL_ARG(execute_data, 2);
 	zephir_memory_observe(&type_zv);
 	ZVAL_STR_COPY(&type_zv, type);
-	ZEPHIR_CALL_FUNCTION(&_0, "get_debug_type", NULL, 110, value);
+	ZEPHIR_CALL_FUNCTION(&_0, "get_debug_type", NULL, 111, value);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_1);
 	ZEPHIR_CONCAT_SVSVS(&_1, "Value must be of type '", &type_zv, "', '", &_0, "' given");

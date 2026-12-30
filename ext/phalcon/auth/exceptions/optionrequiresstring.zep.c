@@ -41,6 +41,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Auth_Exceptions_OptionRequiresString)
 
 PHP_METHOD(Phalcon_Auth_Exceptions_OptionRequiresString, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zval _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -55,8 +57,8 @@ PHP_METHOD(Phalcon_Auth_Exceptions_OptionRequiresString, __construct)
 		Z_PARAM_STR(context)
 		Z_PARAM_STR(key)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_memory_observe(&context_zv);
 	ZVAL_STR_COPY(&context_zv, context);
 	zephir_memory_observe(&key_zv);

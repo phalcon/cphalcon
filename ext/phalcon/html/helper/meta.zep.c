@@ -50,6 +50,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Html_Helper_Meta)
  */
 PHP_METHOD(Phalcon_Html_Helper_Meta, add)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[6];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long position = -1, ZEPHIR_LAST_CALL_STATUS;
 	zval *attributes_param = NULL, *position_param = NULL, _1, _3, _4;
@@ -68,8 +70,8 @@ PHP_METHOD(Phalcon_Html_Helper_Meta, add)
 		ZEPHIR_Z_PARAM_ARRAY(attributes, attributes_param)
 		Z_PARAM_LONG(position)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 	zephir_fetch_params(1, 0, 2, &attributes_param, &position_param);
 	if (!attributes_param) {
 		ZEPHIR_INIT_VAR(&attributes);
@@ -100,6 +102,8 @@ PHP_METHOD(Phalcon_Html_Helper_Meta, add)
 
 PHP_METHOD(Phalcon_Html_Helper_Meta, addHttp)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long position = -1, ZEPHIR_LAST_CALL_STATUS;
 	zval httpEquiv_zv, content_zv, *position_param = NULL, _0, _1;
@@ -117,8 +121,8 @@ PHP_METHOD(Phalcon_Html_Helper_Meta, addHttp)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG(position)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	if (ZEND_NUM_ARGS() > 2) {
 		position_param = ZEND_CALL_ARG(execute_data, 3);
 	}
@@ -136,6 +140,8 @@ PHP_METHOD(Phalcon_Html_Helper_Meta, addHttp)
 
 PHP_METHOD(Phalcon_Html_Helper_Meta, addName)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long position = -1, ZEPHIR_LAST_CALL_STATUS;
 	zval name_zv, content_zv, *position_param = NULL, _0, _1;
@@ -153,8 +159,8 @@ PHP_METHOD(Phalcon_Html_Helper_Meta, addName)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG(position)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	if (ZEND_NUM_ARGS() > 2) {
 		position_param = ZEND_CALL_ARG(execute_data, 3);
 	}
@@ -172,6 +178,8 @@ PHP_METHOD(Phalcon_Html_Helper_Meta, addName)
 
 PHP_METHOD(Phalcon_Html_Helper_Meta, addProperty)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long position = -1, ZEPHIR_LAST_CALL_STATUS;
 	zval name_zv, content_zv, *position_param = NULL, _0, _1;
@@ -189,8 +197,8 @@ PHP_METHOD(Phalcon_Html_Helper_Meta, addProperty)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG(position)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	if (ZEND_NUM_ARGS() > 2) {
 		position_param = ZEND_CALL_ARG(execute_data, 3);
 	}
@@ -214,6 +222,8 @@ PHP_METHOD(Phalcon_Html_Helper_Meta, getTag)
 
 PHP_METHOD(Phalcon_Html_Helper_Meta, addElement)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zval attributes;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long position = -1, ZEPHIR_LAST_CALL_STATUS;
@@ -226,6 +236,7 @@ PHP_METHOD(Phalcon_Html_Helper_Meta, addElement)
 	ZVAL_UNDEF(&content_zv);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&attributes);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
 	ZEND_PARSE_PARAMETERS_START(3, 4)
 		Z_PARAM_STR(element)
@@ -234,8 +245,8 @@ PHP_METHOD(Phalcon_Html_Helper_Meta, addElement)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG(position)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	if (ZEND_NUM_ARGS() > 3) {
 		position_param = ZEND_CALL_ARG(execute_data, 4);
 	}
@@ -248,7 +259,7 @@ PHP_METHOD(Phalcon_Html_Helper_Meta, addElement)
 	ZEPHIR_INIT_VAR(&attributes);
 	zephir_create_array(&attributes, 2, 0);
 	zephir_array_update_zval(&attributes, &element_zv, &value_zv, PH_COPY);
-	zephir_array_update_string(&attributes, SL("content"), &content_zv, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&attributes, ZEPHIR_INTERNED(_zephir_interned[0], "content"), &content_zv, PH_COPY | PH_SEPARATE);
 	ZVAL_LONG(&_0, position);
 	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "add", &_zephir_call_cache[0], &attributes, &_0);
 	zephir_check_call_status();

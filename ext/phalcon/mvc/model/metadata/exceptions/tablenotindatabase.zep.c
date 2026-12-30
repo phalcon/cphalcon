@@ -35,6 +35,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Mvc_Model_MetaData_Exceptions_TableNotInDatabase)
 
 PHP_METHOD(Phalcon_Mvc_Model_MetaData_Exceptions_TableNotInDatabase, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zval _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -49,8 +51,8 @@ PHP_METHOD(Phalcon_Mvc_Model_MetaData_Exceptions_TableNotInDatabase, __construct
 		Z_PARAM_STR(completeTable)
 		Z_PARAM_STR(className)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_memory_observe(&completeTable_zv);
 	ZVAL_STR_COPY(&completeTable_zv, completeTable);
 	zephir_memory_observe(&className_zv);

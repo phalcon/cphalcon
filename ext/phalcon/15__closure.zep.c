@@ -28,6 +28,8 @@ ZEPHIR_INIT_CLASS(phalcon_15__closure)
 
 PHP_METHOD(phalcon_15__closure, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval ioc, __$zephir_this, id, _0;
@@ -37,19 +39,18 @@ PHP_METHOD(phalcon_15__closure, __invoke)
 	ZVAL_UNDEF(&__$zephir_this);
 	ZVAL_UNDEF(&id);
 	ZVAL_UNDEF(&_0);
+	ZEND_TLS zend_string *_zephir_interned[3];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("id", 2, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
-	zephir_read_property(&__$zephir_this, this_ptr, SL("__$zephir_this"), PH_NOISY_CC | PH_READONLY);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
+	zephir_read_property_fast(&__$zephir_this, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "__$zephir_this"), PH_NOISY_CC | PH_READONLY);
 	zephir_memory_observe(&ioc);
-	zephir_read_property(&ioc, this_ptr, SL("ioc"), PH_NOISY_CC);
+	zephir_read_property_fast(&ioc, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "ioc"), PH_NOISY_CC);
 	this_ptr = &__$zephir_this;
 
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 1419, PH_NOISY_CC | PH_READONLY);
+	ZEPHIR_RESOLVE_METHOD_CACHED(this_ptr, "resolveArgument", &_zephir_call_cache[0]);
+	zephir_check_call_status();
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "id"), 1412, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

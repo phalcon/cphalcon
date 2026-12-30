@@ -12,9 +12,9 @@
 #include <Zend/zend_interfaces.h>
 
 #include "kernel/main.h"
-#include "kernel/memory.h"
 #include "kernel/fcall.h"
 #include "kernel/object.h"
+#include "kernel/memory.h"
 
 
 /**
@@ -37,6 +37,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Helper_Str_Lower)
 
 PHP_METHOD(Phalcon_Support_Helper_Str_Lower, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval text_zv, encoding_zv;
@@ -45,19 +47,19 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Lower, __invoke)
 
 	ZVAL_UNDEF(&text_zv);
 	ZVAL_UNDEF(&encoding_zv);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
 	ZEND_PARSE_PARAMETERS_START(1, 2)
 		Z_PARAM_STR(text)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_STR(encoding)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_memory_observe(&text_zv);
 	ZVAL_STR_COPY(&text_zv, text);
 	if (!encoding) {
-		encoding = zend_string_init(ZEND_STRL("UTF-8"), 0);
-		zephir_memory_observe(&encoding_zv);
+		encoding = ZEPHIR_INTERNED(_zephir_interned[0], "UTF-8");
 		ZVAL_STR(&encoding_zv, encoding);
 	} else {
 		zephir_memory_observe(&encoding_zv);

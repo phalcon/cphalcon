@@ -47,12 +47,13 @@ ZEPHIR_INIT_CLASS(Phalcon_Encryption_Security_Uuid)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid, v1)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, NULL, 0, __func__);
 
 	object_init_ex(return_value, phalcon_encryption_security_uuid_version1_ce);
 	zephir_constructor_start(return_value);
@@ -67,6 +68,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid, v1)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid, v3)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval namespaceName_zv, name_zv;
@@ -79,8 +82,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid, v3)
 		Z_PARAM_STR(namespaceName)
 		Z_PARAM_STR(name)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_memory_observe(&namespaceName_zv);
 	ZVAL_STR_COPY(&namespaceName_zv, namespaceName);
 	zephir_memory_observe(&name_zv);
@@ -98,12 +101,13 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid, v3)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid, v4)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, NULL, 0, __func__);
 
 	object_init_ex(return_value, phalcon_encryption_security_uuid_version4_ce);
 	zephir_constructor_start(return_value);
@@ -118,6 +122,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid, v4)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid, v5)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval namespaceName_zv, name_zv;
@@ -130,8 +136,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid, v5)
 		Z_PARAM_STR(namespaceName)
 		Z_PARAM_STR(name)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_memory_observe(&namespaceName_zv);
 	ZVAL_STR_COPY(&namespaceName_zv, namespaceName);
 	zephir_memory_observe(&name_zv);
@@ -149,12 +155,13 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid, v5)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid, v6)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, NULL, 0, __func__);
 
 	object_init_ex(return_value, phalcon_encryption_security_uuid_version6_ce);
 	zephir_constructor_start(return_value);
@@ -169,12 +176,13 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid, v6)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid, v7)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, NULL, 0, __func__);
 
 	object_init_ex(return_value, phalcon_encryption_security_uuid_version7_ce);
 	zephir_constructor_start(return_value);

@@ -12,12 +12,12 @@
 #include <Zend/zend_interfaces.h>
 
 #include "kernel/main.h"
-#include "kernel/memory.h"
 #include "kernel/object.h"
 #include "kernel/fcall.h"
+#include "kernel/memory.h"
 #include "kernel/array.h"
 #include "kernel/operators.h"
-#include "kernel/string.h"
+#include "kernel/iterator.h"
 #include "kernel/exception.h"
 
 
@@ -130,6 +130,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Http_Response_Cookies)
  */
 PHP_METHOD(Phalcon_Http_Response_Cookies, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zend_string *signKey = NULL;
@@ -140,37 +142,33 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, __construct)
 	ZVAL_UNDEF(&signKey_zv);
 	ZVAL_BOOL(&__$true, 1);
 	ZVAL_BOOL(&__$false, 0);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("useEncryption", 13, 1);
-	}
-
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(0, 2)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_BOOL(useEncryption)
 		Z_PARAM_STR_OR_NULL(signKey)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	if (ZEND_NUM_ARGS() > 0) {
 		useEncryption_param = ZEND_CALL_ARG(execute_data, 1);
 	}
 	if (!signKey) {
-		ZEPHIR_INIT_VAR(&signKey_zv);
+		ZVAL_NULL(&signKey_zv);
 	} else {
 		zephir_memory_observe(&signKey_zv);
 	ZVAL_STR_COPY(&signKey_zv, signKey);
 	}
 	if (useEncryption) {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 930, &__$true);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "useEncryption"), 935, &__$true);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	} else {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 930, &__$false);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "useEncryption"), 935, &__$false);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -187,6 +185,8 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, __construct)
  */
 PHP_METHOD(Phalcon_Http_Response_Cookies, delete)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
 	zend_bool _1, _2$$3;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -201,26 +201,18 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, delete)
 	ZVAL_UNDEF(&_3$$3);
 	ZVAL_UNDEF(&_4$$3);
 	ZVAL_UNDEF(&_5$$5);
+	ZEND_TLS zend_string *_zephir_interned[3];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("cookies", 7, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("container", 9, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(name)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
-	zephir_get_global(&_COOKIE, SL("_COOKIE"));
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
+	zephir_get_global_fast(&_COOKIE, ZEPHIR_INTERNED(_zephir_interned[2], "_COOKIE"));
 	zephir_memory_observe(&name_zv);
 	ZVAL_STR_COPY(&name_zv, name);
 	zephir_memory_observe(&cookie);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 931, PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "cookies"), 936, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -247,13 +239,15 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, delete)
 		zephir_constructor_finish(&_3$$3);
 		ZEPHIR_CPY_WRT(&cookie, &_3$$3);
 		ZEPHIR_INIT_NVAR(&_3$$3);
-		zephir_read_property_cached(&_4$$3, this_ptr, _zephir_prop_1, 932, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_4$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "container"), 937, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 		if (Z_TYPE_P(&_4$$3) != IS_NULL) {
-			zephir_read_property_cached(&_5$$5, this_ptr, _zephir_prop_1, 932, PH_NOISY_CC | PH_READONLY);
+			ZEPHIR_RESOLVE_METHOD_CACHED(&cookie, "setDi", &_zephir_call_cache[1]);
+			zephir_check_call_status();
+			zephir_read_property_cached(&_5$$5, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "container"), 937, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -272,6 +266,8 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, delete)
  */
 PHP_METHOD(Phalcon_Http_Response_Cookies, get)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[9];
 	zval _3;
 	zend_bool _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
@@ -289,29 +285,17 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, get)
 	ZVAL_UNDEF(&_4);
 	ZVAL_UNDEF(&_5$$4);
 	ZVAL_UNDEF(&_3);
+	ZEND_TLS zend_string *_zephir_interned[3];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[5];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("cookies", 7, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("useEncryption", 13, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("signKey", 7, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(name)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 9, __func__);
 	zephir_memory_observe(&name_zv);
 	ZVAL_STR_COPY(&name_zv, name);
 	zephir_memory_observe(&cookie);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 931, PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "cookies"), 936, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -326,6 +310,8 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, get)
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&container, this_ptr, "checkGetContainer", &_zephir_call_cache[0]);
 	zephir_check_call_status();
+	ZEPHIR_RESOLVE_METHOD_CACHED(&container, "get", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_3);
 	zephir_create_array(&_3, 1, 0);
 	zephir_array_fast_append(&_3, &name_zv);
@@ -337,7 +323,7 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, get)
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &cookie, "setDi", &_zephir_call_cache[2], &container);
 	zephir_check_call_status();
 	zephir_memory_observe(&encryption);
-	zephir_read_property_cached(&encryption, this_ptr, _zephir_prop_1, 930, PH_NOISY_CC);
+	zephir_read_property_cached(&encryption, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "useEncryption"), 935, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -345,7 +331,9 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, get)
 	if (zephir_is_true(&encryption)) {
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &cookie, "useEncryption", &_zephir_call_cache[3], &encryption);
 		zephir_check_call_status();
-		zephir_read_property_cached(&_5$$4, this_ptr, _zephir_prop_2, 933, PH_NOISY_CC | PH_READONLY);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&cookie, "setSignKey", &_zephir_call_cache[4]);
+		zephir_check_call_status();
+		zephir_read_property_cached(&_5$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "signKey"), 938, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -381,17 +369,13 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, has)
 	ZVAL_UNDEF(&name_zv);
 	ZVAL_UNDEF(&_COOKIE);
 	ZVAL_UNDEF(&_0);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("cookies", 7, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(name)
 	ZEND_PARSE_PARAMETERS_END();
-	zephir_get_global(&_COOKIE, SL("_COOKIE"));
+	zephir_get_global_fast(&_COOKIE, ZEPHIR_INTERNED(_zephir_interned[1], "_COOKIE"));
 	ZVAL_STR(&name_zv, name);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 931, PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "cookies"), 936, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -424,21 +408,20 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, isSent)
  */
 PHP_METHOD(Phalcon_Http_Response_Cookies, reset)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zval _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&_0);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("cookies", 7, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEND_TLS zend_string *_zephir_interned[1];
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 
 	ZEPHIR_INIT_VAR(&_0);
 	array_init(&_0);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 931, &_0);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "cookies"), 936, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -452,9 +435,13 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, reset)
  */
 PHP_METHOD(Phalcon_Http_Response_Cookies, send)
 {
-	zend_bool _1, _8;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
+	zephir_foreach_cursor _7;
+	HashPosition _5;
+	zend_bool _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zval __$true, __$false, cookie, _0, _2, _3, *_4, _5, *_6, _7;
+	zval __$true, __$false, cookie, _0, _2, _3, _4, *_6;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *this_ptr = getThis();
 
@@ -464,19 +451,11 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, send)
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_3);
-	ZVAL_UNDEF(&_5);
-	ZVAL_UNDEF(&_7);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[7];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("cookies", 7, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("isSent", 6, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZVAL_UNDEF(&_4);
+	ZEND_TLS zend_string *_zephir_interned[2];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 
 	ZEPHIR_CALL_FUNCTION(&_0, "headers_sent", NULL, 73);
 	zephir_check_call_status();
@@ -489,57 +468,41 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, send)
 	if (_1) {
 		RETURN_MM_BOOL(0);
 	}
-	zephir_read_property_cached(&_3, this_ptr, _zephir_prop_0, 931, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "cookies"), 936, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	if (Z_TYPE_P(&_3) == IS_STRING) {
-		ZEPHIR_INIT_VAR(&_5);
-		zephir_string_to_char_array(&_5, &_3);
-		_4 = &_5;
-	} else {
-		_4 = &_3;
+	ZEPHIR_INIT_NVAR(&_4);
+	_5 = zephir_foreach_init(&_4, &_3, 0);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
 	}
-	zephir_is_iterable(_4, 0, "phalcon/Http/Response/Cookies.zep", 226);
-	if (Z_TYPE_P(_4) == IS_ARRAY) {
-		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_4), _6)
-		{
-			ZEPHIR_INIT_NVAR(&cookie);
-			ZVAL_COPY(&cookie, _6);
+	_7 = zephir_foreach_cursor_at(&_4, _5, 0);
+	while (1) {
+		_6 = zephir_foreach_next(&_4, &_7, 0, NULL);
+		if (!_6) {
+			break;
+		}
+		ZEPHIR_INIT_NVAR(&cookie);
+		ZVAL_COPY_DEREF(&cookie, _6);
 			ZEPHIR_CALL_METHOD_CACHED(NULL, &cookie, "send", &_zephir_call_cache[1]);
 			zephir_check_call_status();
-		} ZEND_HASH_FOREACH_END();
-	} else {
-		ZEPHIR_CALL_METHOD_CACHED(NULL, _4, "rewind", &_zephir_call_cache[2]);
-		zephir_check_call_status();
-		_8 = 1;
-		while (1) {
-			if (_8) {
-				_8 = 0;
-			} else {
-				ZEPHIR_CALL_METHOD_CACHED(NULL, _4, "next", &_zephir_call_cache[3]);
-				zephir_check_call_status();
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&_7, _4, "valid", &_zephir_call_cache[4]);
-			zephir_check_call_status();
-			if (!zend_is_true(&_7)) {
-				break;
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&cookie, _4, "current", &_zephir_call_cache[5]);
-			zephir_check_call_status();
-				ZEPHIR_CALL_METHOD_CACHED(NULL, &cookie, "send", &_zephir_call_cache[6]);
-				zephir_check_call_status();
-		}
+	}
+	ZEPHIR_INIT_NVAR(&_4);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
 	}
 	if (1) {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 934, &__$true);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "isSent"), 939, &__$true);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	} else {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 934, &__$false);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "isSent"), 939, &__$false);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -571,6 +534,8 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, send)
  */
 PHP_METHOD(Phalcon_Http_Response_Cookies, set)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[21];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval options, _4$$3;
 	zend_bool secure = 0, httpOnly = 0, _1;
@@ -603,28 +568,8 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, set)
 	ZVAL_UNDEF(&_12$$6);
 	ZVAL_UNDEF(&options);
 	ZVAL_UNDEF(&_4$$3);
+	ZEND_TLS zend_string *_zephir_interned[7];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[15];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	static zend_string *_zephir_prop_3 = NULL;
-	static zend_string *_zephir_prop_4 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("useEncryption", 13, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("cookies", 7, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("container", 9, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_3)) {
-		_zephir_prop_3 = zend_string_init("signKey", 7, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_4)) {
-		_zephir_prop_4 = zend_string_init("isRegistered", 12, 1);
-	}
-
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(1, 8)
 		Z_PARAM_STR(name)
@@ -637,8 +582,8 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, set)
 		Z_PARAM_BOOL(httpOnly)
 		ZEPHIR_Z_PARAM_ARRAY(options, options_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 21, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		value = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -661,16 +606,14 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, set)
 		value = &__$null;
 	}
 	if (!path) {
-		path = zend_string_init(ZEND_STRL("/"), 0);
-		zephir_memory_observe(&path_zv);
+		path = ZEPHIR_INTERNED(_zephir_interned[5], "/");
 		ZVAL_STR(&path_zv, path);
 	} else {
 		zephir_memory_observe(&path_zv);
 	ZVAL_STR_COPY(&path_zv, path);
 	}
 	if (!domain) {
-		domain = zend_string_init(ZEND_STRL(""), 0);
-		zephir_memory_observe(&domain_zv);
+		domain = ZEPHIR_INTERNED(_zephir_interned[6], "");
 		ZVAL_STR(&domain_zv, domain);
 	} else {
 		zephir_memory_observe(&domain_zv);
@@ -683,13 +626,13 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, set)
 		zephir_get_arrval(&options, options_param);
 	}
 	zephir_memory_observe(&encryption);
-	zephir_read_property_cached(&encryption, this_ptr, _zephir_prop_0, 930, PH_NOISY_CC);
+	zephir_read_property_cached(&encryption, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "useEncryption"), 935, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&cookie);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_1, 931, PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "cookies"), 936, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -700,11 +643,14 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, set)
 		return;
 	}
 	if (!(_1)) {
-		zephir_read_property_cached(&_2$$3, this_ptr, _zephir_prop_2, 932, PH_NOISY_CC | PH_READONLY);
+		zephir_memory_observe(&_2$$3);
+		zephir_read_property_cached(&_2$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "container"), 937, PH_NOISY_CC);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
+		ZEPHIR_RESOLVE_METHOD_CACHED(&_2$$3, "get", &_zephir_call_cache[0]);
+		zephir_check_call_status();
 		ZEPHIR_INIT_VAR(&_4$$3);
 		zephir_create_array(&_4$$3, 8, 0);
 		zephir_array_fast_append(&_4$$3, &name_zv);
@@ -724,9 +670,12 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, set)
 		ZEPHIR_INIT_NVAR(&_5$$3);
 		ZVAL_STRING(&_5$$3, "Phalcon\\Http\\Cookie");
 		ZEPHIR_CALL_METHOD_CACHED(&_3$$3, &_2$$3, "get", &_zephir_call_cache[0], &_5$$3, &_4$$3);
+		ZEPHIR_INIT_NVAR(&_2$$3);
 		zephir_check_call_status();
 		ZEPHIR_CPY_WRT(&cookie, &_3$$3);
-		zephir_read_property_cached(&_6$$3, this_ptr, _zephir_prop_2, 932, PH_NOISY_CC | PH_READONLY);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&cookie, "setDi", &_zephir_call_cache[1]);
+		zephir_check_call_status();
+		zephir_read_property_cached(&_6$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "container"), 937, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -736,7 +685,9 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, set)
 		if (zephir_is_true(&encryption)) {
 			ZEPHIR_CALL_METHOD_CACHED(NULL, &cookie, "useEncryption", &_zephir_call_cache[2], &encryption);
 			zephir_check_call_status();
-			zephir_read_property_cached(&_7$$4, this_ptr, _zephir_prop_3, 933, PH_NOISY_CC | PH_READONLY);
+			ZEPHIR_RESOLVE_METHOD_CACHED(&cookie, "setSignKey", &_zephir_call_cache[3]);
+			zephir_check_call_status();
+			zephir_read_property_cached(&_7$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "signKey"), 938, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -744,7 +695,7 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, set)
 			ZEPHIR_CALL_METHOD_CACHED(NULL, &cookie, "setSignKey", &_zephir_call_cache[3], &_7$$4);
 			zephir_check_call_status();
 		}
-		zephir_update_property_array(this_ptr, SL("cookies"), &name_zv, &cookie);
+		zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "cookies"), 936, &name_zv, &cookie);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -775,7 +726,9 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, set)
 		zephir_check_call_status();
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &cookie, "setOptions", &_zephir_call_cache[10], &options);
 		zephir_check_call_status();
-		zephir_read_property_cached(&_10$$5, this_ptr, _zephir_prop_3, 933, PH_NOISY_CC | PH_READONLY);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&cookie, "setSignKey", &_zephir_call_cache[11]);
+		zephir_check_call_status();
+		zephir_read_property_cached(&_10$$5, this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "signKey"), 938, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -783,7 +736,7 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, set)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &cookie, "setSignKey", &_zephir_call_cache[11], &_10$$5);
 		zephir_check_call_status();
 	}
-	zephir_read_property_cached(&_11, this_ptr, _zephir_prop_4, 935, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_11, this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "isRegistered"), 940, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -798,13 +751,13 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, set)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &response, "setCookies", &_zephir_call_cache[14], this_ptr);
 		zephir_check_call_status();
 		if (1) {
-			zephir_update_property_zval_cached(this_ptr, _zephir_prop_4, 935, &__$true);
+			zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "isRegistered"), 940, &__$true);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
 		} else {
-			zephir_update_property_zval_cached(this_ptr, _zephir_prop_4, 935, &__$false);
+			zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "isRegistered"), 940, &__$false);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -826,36 +779,27 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, set)
  */
 PHP_METHOD(Phalcon_Http_Response_Cookies, setSignKey)
 {
-	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval signKey_zv;
 	zend_string *signKey = NULL;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&signKey_zv);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("signKey", 7, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(0, 1)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_STR_OR_NULL(signKey)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 	if (!signKey) {
-		ZEPHIR_INIT_VAR(&signKey_zv);
+		ZVAL_NULL(&signKey_zv);
 	} else {
-		zephir_memory_observe(&signKey_zv);
-	ZVAL_STR_COPY(&signKey_zv, signKey);
+		ZVAL_STR(&signKey_zv, signKey);
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 933, &signKey_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "signKey"), 938, &signKey_zv);
 	if (UNEXPECTED(EG(exception))) {
-		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	RETURN_THIS();
+	RETURN_THISW();
 }
 
 /**
@@ -869,22 +813,18 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, useEncryption)
 
 	ZVAL_BOOL(&__$true, 1);
 	ZVAL_BOOL(&__$false, 0);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("useEncryption", 13, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_BOOL(useEncryption)
 	ZEND_PARSE_PARAMETERS_END();
 	zephir_fetch_params_without_memory_grow(1, 0, &useEncryption_param);
 	if (useEncryption) {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 930, &__$true);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "useEncryption"), 935, &__$true);
 		if (UNEXPECTED(EG(exception))) {
 			return;
 		}
 	} else {
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 930, &__$false);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "useEncryption"), 935, &__$false);
 		if (UNEXPECTED(EG(exception))) {
 			return;
 		}
@@ -894,6 +834,8 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, useEncryption)
 
 PHP_METHOD(Phalcon_Http_Response_Cookies, checkGetContainer)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zval container, _0, _1$$3;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -902,15 +844,12 @@ PHP_METHOD(Phalcon_Http_Response_Cookies, checkGetContainer)
 	ZVAL_UNDEF(&container);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1$$3);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("container", 9, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 932, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "container"), 937, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

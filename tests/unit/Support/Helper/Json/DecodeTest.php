@@ -17,6 +17,7 @@ use InvalidArgumentException;
 use Phalcon\Support\Helper\Json\Decode;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
+use const JSON_BIGINT_AS_STRING;
 use const JSON_THROW_ON_ERROR;
 
 final class DecodeTest extends AbstractUnitTestCase
@@ -63,5 +64,24 @@ final class DecodeTest extends AbstractUnitTestCase
 
         $data = '{"one"';
         (new Decode())($data, false, 512, JSON_THROW_ON_ERROR);
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17866
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-29
+     */
+    public function testSupportHelperJsonDecodeLargeInteger(): void
+    {
+        $object = new Decode();
+        $data   = '{"id":12345678901234567890}';
+
+        $expected = ['id' => 1.2345678901234567e19];
+        $actual   = $object($data, true);
+        $this->assertSame($expected, $actual);
+
+        $expected = ['id' => '12345678901234567890'];
+        $actual   = $object($data, true, 512, JSON_BIGINT_AS_STRING);
+        $this->assertSame($expected, $actual);
     }
 }

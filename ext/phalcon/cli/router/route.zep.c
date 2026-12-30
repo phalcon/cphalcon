@@ -126,10 +126,12 @@ ZEPHIR_INIT_CLASS(Phalcon_Cli_Router_Route)
  */
 PHP_METHOD(Phalcon_Cli_Router_Route, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[8];
 	zval _2;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval pattern_zv, *paths = NULL, paths_sub, __$null, routeId, uniqueId, _0, _1, _3, _4;
+	zval pattern_zv, *paths = NULL, paths_sub, __$null, routeId, uniqueId, _0, _1, _3;
 	zend_string *pattern = NULL;
 	zval *this_ptr = getThis();
 
@@ -141,27 +143,18 @@ PHP_METHOD(Phalcon_Cli_Router_Route, __construct)
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_3);
-	ZVAL_UNDEF(&_4);
 	ZVAL_UNDEF(&_2);
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_TLS zephir_static_property_cache _zephir_sprop_cache[3];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("delimiter", 9, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("routeId", 7, 1);
-	}
-
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(1, 2)
 		Z_PARAM_STR(pattern)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(paths)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 8, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		paths = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -177,7 +170,7 @@ PHP_METHOD(Phalcon_Cli_Router_Route, __construct)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 531, &_0);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "delimiter"), 534, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -197,20 +190,18 @@ PHP_METHOD(Phalcon_Cli_Router_Route, __construct)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 532, &_2);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "routeId"), 535, &_2);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_INIT_VAR(&_3);
-	ZVAL_LONG(&_3, 1);
-	ZEPHIR_INIT_VAR(&_4);
-	zephir_add_function(&_4, &uniqueId, &_3);
+	zephir_add_zval_long(&_3, &uniqueId, 1);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_static_property_cached(phalcon_cli_router_route_ce, phalcon_cli_router_route_ce, SL("uniqueId"), &_zephir_sprop_cache[2], &_4);
+	zephir_update_static_property_cached(phalcon_cli_router_route_ce, phalcon_cli_router_route_ce, SL("uniqueId"), &_zephir_sprop_cache[2], &_3);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -229,7 +220,6 @@ PHP_METHOD(Phalcon_Cli_Router_Route, __construct)
  */
 PHP_METHOD(Phalcon_Cli_Router_Route, delimiter)
 {
-	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval delimiter_zv;
 	zend_string *delimiter = NULL;
 
@@ -240,20 +230,15 @@ PHP_METHOD(Phalcon_Cli_Router_Route, delimiter)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_STR_OR_NULL(delimiter)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
 	if (!delimiter) {
-		ZEPHIR_INIT_VAR(&delimiter_zv);
+		ZVAL_NULL(&delimiter_zv);
 	} else {
-		zephir_memory_observe(&delimiter_zv);
-	ZVAL_STR_COPY(&delimiter_zv, delimiter);
+		ZVAL_STR(&delimiter_zv, delimiter);
 	}
 	zephir_update_static_property_cached(phalcon_cli_router_route_ce, phalcon_cli_router_route_ce, SL("delimiterPath"), &_zephir_sprop_cache[0], &delimiter_zv);
 	if (UNEXPECTED(EG(exception))) {
-		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_MM_RESTORE();
 }
 
 /**
@@ -302,6 +287,8 @@ PHP_METHOD(Phalcon_Cli_Router_Route, reset)
  */
 PHP_METHOD(Phalcon_Cli_Router_Route, beforeMatch)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *callback, callback_sub, _0$$3, _1$$3;
@@ -310,27 +297,19 @@ PHP_METHOD(Phalcon_Cli_Router_Route, beforeMatch)
 	ZVAL_UNDEF(&callback_sub);
 	ZVAL_UNDEF(&_0$$3);
 	ZVAL_UNDEF(&_1$$3);
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("pattern", 7, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("beforeMatch", 11, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(callback)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_fetch_params(1, 1, 0, &callback);
 	if (UNEXPECTED(!(zephir_is_callable(callback)))) {
 		ZEPHIR_INIT_VAR(&_0$$3);
 		object_init_ex(&_0$$3, phalcon_cli_router_exceptions_beforematchnotcallable_ce);
 		zephir_constructor_start(&_0$$3);
-		zephir_read_property_cached(&_1$$3, this_ptr, _zephir_prop_0, 533, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_1$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "pattern"), 536, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -342,7 +321,7 @@ PHP_METHOD(Phalcon_Cli_Router_Route, beforeMatch)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 534, callback);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "beforeMatch"), 537, callback);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -356,6 +335,8 @@ PHP_METHOD(Phalcon_Cli_Router_Route, beforeMatch)
  */
 PHP_METHOD(Phalcon_Cli_Router_Route, compilePattern)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[23];
 	zend_bool _20;
 	zval map;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
@@ -387,20 +368,16 @@ PHP_METHOD(Phalcon_Cli_Router_Route, compilePattern)
 	ZVAL_UNDEF(&_18$$3);
 	ZVAL_UNDEF(&_19$$3);
 	ZVAL_UNDEF(&map);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("delimiter", 9, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(pattern_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 23, __func__);
 	zephir_fetch_params(1, 1, 0, &pattern_param);
 	zephir_get_strval(&pattern, pattern_param);
 	if (zephir_memnstr_str(&pattern, SL(":"), "phalcon/Cli/Router/Route.zep", 141)) {
-		zephir_read_property_cached(&_0$$3, this_ptr, _zephir_prop_0, 531, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_0$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "delimiter"), 534, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -414,13 +391,13 @@ PHP_METHOD(Phalcon_Cli_Router_Route, compilePattern)
 		ZEPHIR_INIT_VAR(&map);
 		zephir_create_array(&map, 7, 0);
 		zephir_memory_observe(&_1$$3);
-		zephir_read_property_cached(&_1$$3, this_ptr, _zephir_prop_0, 531, PH_NOISY_CC);
+		zephir_read_property_cached(&_1$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "delimiter"), 534, PH_NOISY_CC);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_array_update_string(&map, SL(":delimiter"), &_1$$3, PH_COPY | PH_SEPARATE);
-		zephir_read_property_cached(&_2$$3, this_ptr, _zephir_prop_0, 531, PH_NOISY_CC | PH_READONLY);
+		zephir_array_update_key(&map, ZEPHIR_INTERNED(_zephir_interned[1], ":delimiter"), &_1$$3, PH_COPY | PH_SEPARATE);
+		zephir_read_property_cached(&_2$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "delimiter"), 534, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -436,7 +413,7 @@ PHP_METHOD(Phalcon_Cli_Router_Route, compilePattern)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_4$$3, this_ptr, _zephir_prop_0, 531, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_4$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "delimiter"), 534, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -452,7 +429,7 @@ PHP_METHOD(Phalcon_Cli_Router_Route, compilePattern)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_6$$3, this_ptr, _zephir_prop_0, 531, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_6$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "delimiter"), 534, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -468,7 +445,7 @@ PHP_METHOD(Phalcon_Cli_Router_Route, compilePattern)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_8$$3, this_ptr, _zephir_prop_0, 531, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_8$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "delimiter"), 534, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -484,7 +461,7 @@ PHP_METHOD(Phalcon_Cli_Router_Route, compilePattern)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_10$$3, this_ptr, _zephir_prop_0, 531, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_10$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "delimiter"), 534, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -495,7 +472,7 @@ PHP_METHOD(Phalcon_Cli_Router_Route, compilePattern)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_12$$3, this_ptr, _zephir_prop_0, 531, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_12$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "delimiter"), 534, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -511,7 +488,7 @@ PHP_METHOD(Phalcon_Cli_Router_Route, compilePattern)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_14$$3, this_ptr, _zephir_prop_0, 531, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_14$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "delimiter"), 534, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -522,7 +499,7 @@ PHP_METHOD(Phalcon_Cli_Router_Route, compilePattern)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_15$$3, this_ptr, _zephir_prop_0, 531, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_15$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "delimiter"), 534, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -579,13 +556,14 @@ PHP_METHOD(Phalcon_Cli_Router_Route, convert)
 
 	ZVAL_UNDEF(&name_zv);
 	ZVAL_UNDEF(&converter_sub);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_STR(name)
 		Z_PARAM_ZVAL(converter)
 	ZEND_PARSE_PARAMETERS_END();
 	converter = ZEND_CALL_ARG(execute_data, 2);
 	ZVAL_STR(&name_zv, name);
-	zephir_update_property_array(this_ptr, SL("converters"), &name_zv, converter);
+	zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "converters"), 538, &name_zv, converter);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -599,14 +577,16 @@ PHP_METHOD(Phalcon_Cli_Router_Route, convert)
  */
 PHP_METHOD(Phalcon_Cli_Router_Route, extractNamedParams)
 {
-	zend_long _0, _5$$10, _26$$18;
-	zval route, item, variable, regexp, _4$$10, _21$$15, _24$$15, _27$$25, _30$$28;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[21];
+	zend_long _0, _5$$10, _25$$18;
+	zval route, item, variable, regexp, _4$$10, _20$$15, _23$$15, _26$$25, _29$$28;
 	zend_long cursor = 0, cursorVar = 0, marker = 0, bracketCount, parenthesesCount, foundPattern, intermediate, numberMatches;
-	zend_bool notValid = 0, _6$$11, _7$$11, _8$$11, _9$$11, _10$$11, _11$$11, _12$$11, _13$$11, _14$$11, _15$$11, _16$$11, _17$$11, _25$$17;
+	zend_bool notValid = 0, _6$$11, _7$$11, _8$$11, _9$$11, _10$$11, _11$$11, _12$$11, _13$$11, _14$$11, _15$$11, _16$$11, _17$$11, _24$$17;
 	zval matches;
 	char ch = 0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zval pattern_zv, tmp, _1$$10, _2$$10, _3$$10, _18$$15, _19$$15, _20$$15, _22$$15, _23$$15, _28$$27, _29$$27;
+	zval pattern_zv, tmp, _1$$10, _2$$10, _3$$10, _18$$15, _19$$15, _21$$15, _22$$15, _27$$27, _28$$27;
 	zend_string *pattern = NULL;
 	zval *this_ptr = getThis();
 
@@ -617,31 +597,26 @@ PHP_METHOD(Phalcon_Cli_Router_Route, extractNamedParams)
 	ZVAL_UNDEF(&_3$$10);
 	ZVAL_UNDEF(&_18$$15);
 	ZVAL_UNDEF(&_19$$15);
-	ZVAL_UNDEF(&_20$$15);
+	ZVAL_UNDEF(&_21$$15);
 	ZVAL_UNDEF(&_22$$15);
-	ZVAL_UNDEF(&_23$$15);
+	ZVAL_UNDEF(&_27$$27);
 	ZVAL_UNDEF(&_28$$27);
-	ZVAL_UNDEF(&_29$$27);
 	ZVAL_UNDEF(&matches);
 	ZVAL_UNDEF(&route);
 	ZVAL_UNDEF(&item);
 	ZVAL_UNDEF(&variable);
 	ZVAL_UNDEF(&regexp);
 	ZVAL_UNDEF(&_4$$10);
-	ZVAL_UNDEF(&_21$$15);
-	ZVAL_UNDEF(&_24$$15);
-	ZVAL_UNDEF(&_27$$25);
-	ZVAL_UNDEF(&_30$$28);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("delimiter", 9, 1);
-	}
-
+	ZVAL_UNDEF(&_20$$15);
+	ZVAL_UNDEF(&_23$$15);
+	ZVAL_UNDEF(&_26$$25);
+	ZVAL_UNDEF(&_29$$28);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(pattern)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 21, __func__);
 	zephir_memory_observe(&pattern_zv);
 	ZVAL_STR_COPY(&pattern_zv, pattern);
 	bracketCount = 0;
@@ -744,25 +719,24 @@ PHP_METHOD(Phalcon_Cli_Router_Route, extractNamedParams)
 							}
 							if (_17$$11) {
 								if (ch == ':') {
-									ZVAL_LONG(&_18$$15, 0);
-									ZVAL_LONG(&_19$$15, cursorVar);
-									ZEPHIR_INIT_NVAR(&_20$$15);
-									zephir_substr(&_20$$15, &item, 0 , zephir_get_intval(&_19$$15), 0);
-									zephir_cast_to_string(&_21$$15, &_20$$15);
+									ZVAL_LONG(&_18$$15, cursorVar);
+									ZEPHIR_INIT_NVAR(&_19$$15);
+									zephir_substr(&_19$$15, &item, 0 , zephir_get_intval(&_18$$15), 0);
+									zephir_cast_to_string(&_20$$15, &_19$$15);
 									if (UNEXPECTED(EG(exception))) {
 										ZEPHIR_MM_RESTORE();
 										return;
 									}
-									ZEPHIR_CPY_WRT(&variable, &_21$$15);
-									ZVAL_LONG(&_22$$15, (cursorVar + 1));
-									ZEPHIR_INIT_NVAR(&_23$$15);
-									zephir_substr(&_23$$15, &item, zephir_get_intval(&_22$$15), 0, ZEPHIR_SUBSTR_NO_LENGTH);
-									zephir_cast_to_string(&_24$$15, &_23$$15);
+									ZEPHIR_CPY_WRT(&variable, &_20$$15);
+									ZVAL_LONG(&_21$$15, (cursorVar + 1));
+									ZEPHIR_INIT_NVAR(&_22$$15);
+									zephir_substr(&_22$$15, &item, zephir_get_intval(&_21$$15), 0, ZEPHIR_SUBSTR_NO_LENGTH);
+									zephir_cast_to_string(&_23$$15, &_22$$15);
 									if (UNEXPECTED(EG(exception))) {
 										ZEPHIR_MM_RESTORE();
 										return;
 									}
-									ZEPHIR_CPY_WRT(&regexp, &_24$$15);
+									ZEPHIR_CPY_WRT(&regexp, &_23$$15);
 									break;
 								}
 							} else {
@@ -773,14 +747,14 @@ PHP_METHOD(Phalcon_Cli_Router_Route, extractNamedParams)
 						if (!(notValid)) {
 							ZEPHIR_INIT_NVAR(&tmp);
 							ZVAL_LONG(&tmp, numberMatches);
-							_25$$17 = zephir_is_true(&variable);
-							if (_25$$17) {
-								_25$$17 = zephir_is_true(&regexp);
+							_24$$17 = zephir_is_true(&variable);
+							if (_24$$17) {
+								_24$$17 = zephir_is_true(&regexp);
 							}
-							if (_25$$17) {
+							if (_24$$17) {
 								foundPattern = 0;
-								for (_26$$18 = 0; _26$$18 < Z_STRLEN_P(&regexp); _26$$18++) {
-									ch = ZEPHIR_STRING_OFFSET(&regexp, _26$$18);
+								for (_25$$18 = 0; _25$$18 < Z_STRLEN_P(&regexp); _25$$18++) {
+									ch = ZEPHIR_STRING_OFFSET(&regexp, _25$$18);
 									if (ch == '\0') {
 										break;
 									}
@@ -796,13 +770,13 @@ PHP_METHOD(Phalcon_Cli_Router_Route, extractNamedParams)
 									}
 								}
 								if (foundPattern != 2) {
-									ZEPHIR_INIT_NVAR(&_27$$25);
-									ZEPHIR_CONCAT_SVS(&_27$$25, "(", &regexp, ")");
+									ZEPHIR_INIT_NVAR(&_26$$25);
+									ZEPHIR_CONCAT_SVS(&_26$$25, "(", &regexp, ")");
 									if (UNEXPECTED(EG(exception))) {
 										ZEPHIR_MM_RESTORE();
 										return;
 									}
-									zephir_concat_self(&route, &_27$$25);
+									zephir_concat_self(&route, &_26$$25);
 									if (UNEXPECTED(EG(exception))) {
 										ZEPHIR_MM_RESTORE();
 										return;
@@ -820,18 +794,18 @@ PHP_METHOD(Phalcon_Cli_Router_Route, extractNamedParams)
 									return;
 								}
 							} else {
-								zephir_read_property_cached(&_28$$27, this_ptr, _zephir_prop_0, 531, PH_NOISY_CC | PH_READONLY);
+								zephir_read_property_cached(&_27$$27, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "delimiter"), 534, PH_NOISY_CC | PH_READONLY);
 								if (UNEXPECTED(EG(exception))) {
 									ZEPHIR_MM_RESTORE();
 									return;
 								}
-								ZEPHIR_INIT_NVAR(&_29$$27);
-								ZEPHIR_CONCAT_SVS(&_29$$27, "([^", &_28$$27, "]*)");
+								ZEPHIR_INIT_NVAR(&_28$$27);
+								ZEPHIR_CONCAT_SVS(&_28$$27, "([^", &_27$$27, "]*)");
 								if (UNEXPECTED(EG(exception))) {
 									ZEPHIR_MM_RESTORE();
 									return;
 								}
-								zephir_concat_self(&route, &_29$$27);
+								zephir_concat_self(&route, &_28$$27);
 								if (UNEXPECTED(EG(exception))) {
 									ZEPHIR_MM_RESTORE();
 									return;
@@ -843,13 +817,13 @@ PHP_METHOD(Phalcon_Cli_Router_Route, extractNamedParams)
 								}
 							}
 						} else {
-							ZEPHIR_INIT_NVAR(&_30$$28);
-							ZEPHIR_CONCAT_SVS(&_30$$28, "{", &item, "}");
+							ZEPHIR_INIT_NVAR(&_29$$28);
+							ZEPHIR_CONCAT_SVS(&_29$$28, "{", &item, "}");
 							if (UNEXPECTED(EG(exception))) {
 								ZEPHIR_MM_RESTORE();
 								return;
 							}
-							zephir_concat_self(&route, &_30$$28);
+							zephir_concat_self(&route, &_29$$28);
 							if (UNEXPECTED(EG(exception))) {
 								ZEPHIR_MM_RESTORE();
 								return;
@@ -960,20 +934,19 @@ PHP_METHOD(Phalcon_Cli_Router_Route, getPattern)
  */
 PHP_METHOD(Phalcon_Cli_Router_Route, getReversedPaths)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zval _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&_0);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("paths", 5, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEND_TLS zend_string *_zephir_interned[1];
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 535, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "paths"), 539, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -999,6 +972,8 @@ PHP_METHOD(Phalcon_Cli_Router_Route, getRouteId)
  */
 PHP_METHOD(Phalcon_Cli_Router_Route, reConfigure)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[20];
 	zend_bool _1$$10;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS, _0$$4;
@@ -1027,32 +1002,16 @@ PHP_METHOD(Phalcon_Cli_Router_Route, reConfigure)
 	ZVAL_UNDEF(&_7$$21);
 	ZVAL_UNDEF(&_8$$21);
 	ZVAL_UNDEF(&_9$$21);
+	ZEND_TLS zend_string *_zephir_interned[8];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[4];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	static zend_string *_zephir_prop_3 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("delimiter", 9, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("pattern", 7, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("compiledPattern", 15, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_3)) {
-		_zephir_prop_3 = zend_string_init("paths", 5, 1);
-	}
-
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(1, 2)
 		Z_PARAM_ZVAL(pattern_param)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(paths)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 20, __func__);
 	zephir_fetch_params(1, 1, 1, &pattern_param, &paths);
 	zephir_get_strval(&pattern, pattern_param);
 	if (!paths) {
@@ -1130,7 +1089,7 @@ PHP_METHOD(Phalcon_Cli_Router_Route, reConfigure)
 		ZEPHIR_INIT_VAR(&routePaths);
 		array_init(&routePaths);
 		if (Z_TYPE_P(&moduleName) != IS_NULL) {
-			zephir_array_update_string(&routePaths, SL("module"), &moduleName, PH_COPY | PH_SEPARATE);
+			zephir_array_update_key(&routePaths, ZEPHIR_INTERNED(_zephir_interned[0], "module"), &moduleName, PH_COPY | PH_SEPARATE);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -1158,7 +1117,7 @@ PHP_METHOD(Phalcon_Cli_Router_Route, reConfigure)
 					return;
 				}
 				if (zephir_is_true(&namespaceName)) {
-					zephir_array_update_string(&routePaths, SL("namespace"), &namespaceName, PH_COPY | PH_SEPARATE);
+					zephir_array_update_key(&routePaths, ZEPHIR_INTERNED(_zephir_interned[1], "namespace"), &namespaceName, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -1169,14 +1128,14 @@ PHP_METHOD(Phalcon_Cli_Router_Route, reConfigure)
 			}
 			ZEPHIR_INIT_VAR(&_3$$9);
 			zephir_uncamelize(&_3$$9, &realClassName, NULL );
-			zephir_array_update_string(&routePaths, SL("task"), &_3$$9, PH_COPY | PH_SEPARATE);
+			zephir_array_update_key(&routePaths, ZEPHIR_INTERNED(_zephir_interned[2], "task"), &_3$$9, PH_COPY | PH_SEPARATE);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
 		}
 		if (Z_TYPE_P(&actionName) != IS_NULL) {
-			zephir_array_update_string(&routePaths, SL("action"), &actionName, PH_COPY | PH_SEPARATE);
+			zephir_array_update_key(&routePaths, ZEPHIR_INTERNED(_zephir_interned[3], "action"), &actionName, PH_COPY | PH_SEPARATE);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -1223,7 +1182,7 @@ PHP_METHOD(Phalcon_Cli_Router_Route, reConfigure)
 	} else {
 		if (zephir_memnstr_str(&pattern, SL(":delimiter"), "phalcon/Cli/Router/Route.zep", 508)) {
 			ZEPHIR_INIT_VAR(&_7$$21);
-			zephir_read_property_cached(&_8$$21, this_ptr, _zephir_prop_0, 531, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_8$$21, this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "delimiter"), 534, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -1239,17 +1198,17 @@ PHP_METHOD(Phalcon_Cli_Router_Route, reConfigure)
 		}
 		ZEPHIR_CPY_WRT(&compiledPattern, &pattern);
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 533, &pattern);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[5], "pattern"), 536, &pattern);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 536, &compiledPattern);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[6], "compiledPattern"), 540, &compiledPattern);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_3, 535, &routePaths);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[7], "paths"), 539, &routePaths);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1267,16 +1226,12 @@ PHP_METHOD(Phalcon_Cli_Router_Route, setDescription)
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&description_zv);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("description", 11, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(description)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&description_zv, description);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 537, &description_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "description"), 541, &description_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -1302,16 +1257,12 @@ PHP_METHOD(Phalcon_Cli_Router_Route, setName)
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&name_zv);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("name", 4, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(name)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&name_zv, name);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 538, &name_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "name"), 542, &name_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}

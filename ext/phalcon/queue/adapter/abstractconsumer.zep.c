@@ -13,8 +13,8 @@
 
 #include "kernel/main.h"
 #include "kernel/object.h"
-#include "kernel/memory.h"
 #include "kernel/operators.h"
+#include "kernel/memory.h"
 #include "kernel/time.h"
 #include "kernel/fcall.h"
 
@@ -93,10 +93,12 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractConsumer, getQueue)
  */
 PHP_METHOD(Phalcon_Queue_Adapter_AbstractConsumer, receive)
 {
-	zend_bool _5$$3;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[8];
+	zend_bool _4$$3;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zephir_fcall_cache_entry *_10 = NULL;
-	zval *timeout_param = NULL, __$true, message, _0, _1, _2, _3, _4, _6$$3, _7$$3, _8$$3, _9$$3;
+	zephir_fcall_cache_entry *_8 = NULL;
+	zval *timeout_param = NULL, __$true, message, _0, _1, _2, _3, _5$$3, _6$$3, _7$$3;
 	zend_long timeout = 0, ZEPHIR_LAST_CALL_STATUS, startTime = 0, sleep = 0;
 	zval *this_ptr = getThis();
 
@@ -106,74 +108,62 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractConsumer, receive)
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_3);
-	ZVAL_UNDEF(&_4);
+	ZVAL_UNDEF(&_5$$3);
 	ZVAL_UNDEF(&_6$$3);
 	ZVAL_UNDEF(&_7$$3);
-	ZVAL_UNDEF(&_8$$3);
-	ZVAL_UNDEF(&_9$$3);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("pollInterval", 12, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(0, 1)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG(timeout)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 8, __func__);
 	zephir_fetch_params(1, 0, 1, &timeout_param);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 91, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "pollInterval"), 93, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_INIT_VAR(&_1);
-	ZVAL_LONG(&_1, 1000);
+	zephir_mul_zval_long(&_1, &_0, 1000);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	sleep = zephir_get_intval(&_1);
 	ZEPHIR_INIT_VAR(&_2);
-	mul_function(&_2, &_0, &_1);
-	if (UNEXPECTED(EG(exception))) {
-		ZEPHIR_MM_RESTORE();
-		return;
-	}
-	sleep = zephir_get_intval(&_2);
+	zephir_microtime(&_2, &__$true);
 	ZEPHIR_INIT_VAR(&_3);
-	zephir_microtime(&_3, &__$true);
-	ZEPHIR_INIT_NVAR(&_1);
-	ZVAL_LONG(&_1, 1000);
-	ZEPHIR_INIT_VAR(&_4);
-	mul_function(&_4, &_3, &_1);
+	zephir_mul_zval_long(&_3, &_2, 1000);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	startTime = zephir_get_intval(&_4);
+	startTime = zephir_get_intval(&_3);
 	while (1) {
 		ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "receiveNoWait", &_zephir_call_cache[0]);
 		zephir_check_call_status();
 		if (Z_TYPE_P(&message) != IS_NULL) {
 			RETURN_CCTOR(&message);
 		}
-		_5$$3 = timeout > 0;
-		if (_5$$3) {
+		_4$$3 = timeout > 0;
+		if (_4$$3) {
+			ZEPHIR_INIT_NVAR(&_5$$3);
+			zephir_microtime(&_5$$3, &__$true);
 			ZEPHIR_INIT_NVAR(&_6$$3);
-			zephir_microtime(&_6$$3, &__$true);
-			ZEPHIR_INIT_NVAR(&_7$$3);
-			ZVAL_LONG(&_7$$3, 1000);
-			ZEPHIR_INIT_NVAR(&_8$$3);
-			mul_function(&_8$$3, &_6$$3, &_7$$3);
+			zephir_mul_zval_long(&_6$$3, &_5$$3, 1000);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			_5$$3 = ((zephir_get_intval(&_8$$3) - startTime)) >= timeout;
+			_4$$3 = ((zephir_get_intval(&_6$$3) - startTime)) >= timeout;
 		}
-		if (_5$$3) {
+		if (_4$$3) {
 			RETURN_MM_NULL();
 		}
-		ZVAL_LONG(&_9$$3, sleep);
-		ZEPHIR_CALL_FUNCTION(NULL, "usleep", &_10, 33, &_9$$3);
+		ZVAL_LONG(&_7$$3, sleep);
+		ZEPHIR_CALL_FUNCTION(NULL, "usleep", &_8, 33, &_7$$3);
 		zephir_check_call_status();
 	}
 	RETURN_MM_NULL();
@@ -203,18 +193,14 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractConsumer, setPollInterval)
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&_0);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("pollInterval", 12, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_LONG(pollInterval)
 	ZEND_PARSE_PARAMETERS_END();
 	zephir_fetch_params_without_memory_grow(1, 0, &pollInterval_param);
 	ZVAL_UNDEF(&_0);
 	ZVAL_LONG(&_0, pollInterval);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 91, &_0);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "pollInterval"), 93, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}

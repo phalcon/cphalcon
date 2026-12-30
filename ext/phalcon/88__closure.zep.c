@@ -27,6 +27,8 @@ ZEPHIR_INIT_CLASS(phalcon_88__closure)
 
 PHP_METHOD(phalcon_88__closure, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *matches, matches_sub, _0, _1, _2;
@@ -38,8 +40,8 @@ PHP_METHOD(phalcon_88__closure, __invoke)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(matches)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 1, 0, &matches);
 	zephir_memory_observe(&_0);
 	zephir_array_fetch_long(&_0, matches, 0, PH_NOISY, "phalcon/Logger/Formatter/Line.zep", 70);
@@ -47,7 +49,7 @@ PHP_METHOD(phalcon_88__closure, __invoke)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_CALL_FUNCTION(&_1, "ord", NULL, 135, &_0);
+	ZEPHIR_CALL_FUNCTION(&_1, "ord", NULL, 136, &_0);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "\\x%02X");

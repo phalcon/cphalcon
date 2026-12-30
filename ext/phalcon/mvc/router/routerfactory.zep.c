@@ -65,6 +65,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Mvc_Router_RouterFactory)
  */
 PHP_METHOD(Phalcon_Mvc_Router_RouterFactory, load)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
 	zend_bool defaultRoutes = 0, _3;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -78,12 +80,13 @@ PHP_METHOD(Phalcon_Mvc_Router_RouterFactory, load)
 	ZVAL_UNDEF(&_1$$3);
 	ZVAL_UNDEF(&_2$$5);
 	ZVAL_UNDEF(&_4$$6);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[5];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(config)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	zephir_fetch_params(1, 1, 0, &config);
 	ZEPHIR_SEPARATE_PARAM(config);
 	if (Z_TYPE_P(config) == IS_OBJECT) {
@@ -114,14 +117,14 @@ PHP_METHOD(Phalcon_Mvc_Router_RouterFactory, load)
 		return;
 	}
 	defaultRoutes = 1;
-	_3 = zephir_array_isset_value_string(config, SL("defaultRoutes"));
+	_3 = zephir_array_isset_value_key(config, ZEPHIR_INTERNED(_zephir_interned[0], "defaultRoutes"));
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	if (_3) {
 		zephir_memory_observe(&_4$$6);
-		zephir_array_fetch_string(&_4$$6, config, SL("defaultRoutes"), PH_NOISY, "phalcon/Mvc/Router/RouterFactory.zep", 65);
+		zephir_array_fetch_key(&_4$$6, config, ZEPHIR_INTERNED(_zephir_interned[0], "defaultRoutes"), PH_NOISY, "phalcon/Mvc/Router/RouterFactory.zep", 65);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -149,6 +152,8 @@ PHP_METHOD(Phalcon_Mvc_Router_RouterFactory, load)
  */
 PHP_METHOD(Phalcon_Mvc_Router_RouterFactory, newInstance)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *defaultRoutes_param = NULL, _0;
@@ -160,8 +165,8 @@ PHP_METHOD(Phalcon_Mvc_Router_RouterFactory, newInstance)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_BOOL(defaultRoutes)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 0, 1, &defaultRoutes_param);
 	object_init_ex(return_value, phalcon_mvc_router_ce);
 	zephir_constructor_start(return_value);

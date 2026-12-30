@@ -16,7 +16,7 @@
 #include "kernel/object.h"
 #include "kernel/fcall.h"
 #include "kernel/exception.h"
-#include "kernel/string.h"
+#include "kernel/iterator.h"
 #include "kernel/array.h"
 #include "kernel/operators.h"
 #include "kernel/concat.h"
@@ -46,12 +46,13 @@ ZEPHIR_INIT_CLASS(Phalcon_Mvc_Model_MetaData_Strategy_Introspection)
  */
 PHP_METHOD(Phalcon_Mvc_Model_MetaData_Strategy_Introspection, getColumnMaps)
 {
-	zend_bool _7$$3;
-	zend_string *_5$$3;
-	zend_ulong _4$$3;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[10];
+	zephir_foreach_cursor _5$$3;
+	HashPosition _2$$3;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *model, model_sub, *container, container_sub, orderedColumnMap, userColumnMap, reversedColumnMap, name, userName, _0$$4, *_1$$3, _2$$3, *_3$$3, _6$$3;
+	zval *model, model_sub, *container, container_sub, orderedColumnMap, userColumnMap, reversedColumnMap, name, userName, _0$$4, _1$$3, *_3$$3, _4$$3;
 
 	ZVAL_UNDEF(&model_sub);
 	ZVAL_UNDEF(&container_sub);
@@ -61,15 +62,15 @@ PHP_METHOD(Phalcon_Mvc_Model_MetaData_Strategy_Introspection, getColumnMaps)
 	ZVAL_UNDEF(&name);
 	ZVAL_UNDEF(&userName);
 	ZVAL_UNDEF(&_0$$4);
-	ZVAL_UNDEF(&_2$$3);
-	ZVAL_UNDEF(&_6$$3);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[7];
+	ZVAL_UNDEF(&_1$$3);
+	ZVAL_UNDEF(&_4$$3);
+	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJECT_OF_CLASS(model, phalcon_mvc_modelinterface_ce)
 		Z_PARAM_OBJECT_OF_CLASS(container, phalcon_di_diinterface_ce)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 10, __func__);
 	zephir_fetch_params(1, 2, 0, &model, &container);
 	ZEPHIR_INIT_VAR(&orderedColumnMap);
 	ZVAL_NULL(&orderedColumnMap);
@@ -92,57 +93,32 @@ PHP_METHOD(Phalcon_Mvc_Model_MetaData_Strategy_Introspection, getColumnMaps)
 		ZEPHIR_INIT_NVAR(&reversedColumnMap);
 		array_init(&reversedColumnMap);
 		ZEPHIR_CPY_WRT(&orderedColumnMap, &userColumnMap);
-		if (Z_TYPE_P(&userColumnMap) == IS_STRING) {
-			ZEPHIR_INIT_VAR(&_2$$3);
-			zephir_string_to_char_array(&_2$$3, &userColumnMap);
-			_1$$3 = &_2$$3;
-		} else {
-			_1$$3 = &userColumnMap;
+		ZEPHIR_INIT_NVAR(&_1$$3);
+		_2$$3 = zephir_foreach_init(&_1$$3, &userColumnMap, 0);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
 		}
-		zephir_is_iterable(_1$$3, 0, "phalcon/Mvc/Model/MetaData/Strategy/Introspection.zep", 52);
-		if (Z_TYPE_P(_1$$3) == IS_ARRAY) {
-			ZEND_HASH_FOREACH_KEY_VAL(Z_ARRVAL_P(_1$$3), _4$$3, _5$$3, _3$$3)
-			{
-				ZEPHIR_INIT_NVAR(&name);
-				if (_5$$3 != NULL) { 
-					ZVAL_STR_COPY(&name, _5$$3);
-				} else {
-					ZVAL_LONG(&name, _4$$3);
-				}
-				ZEPHIR_INIT_NVAR(&userName);
-				ZVAL_COPY(&userName, _3$$3);
+		_5$$3 = zephir_foreach_cursor_at(&_1$$3, _2$$3, 0);
+		while (1) {
+			_3$$3 = zephir_foreach_next(&_1$$3, &_5$$3, 0, &_4$$3);
+			if (!_3$$3) {
+				break;
+			}
+			ZEPHIR_INIT_NVAR(&userName);
+			ZVAL_COPY_DEREF(&userName, _3$$3);
+			ZEPHIR_INIT_NVAR(&name);
+			ZVAL_COPY_VALUE(&name, &_4$$3);
 				zephir_array_update_zval(&reversedColumnMap, &userName, &name, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-			} ZEND_HASH_FOREACH_END();
-		} else {
-			ZEPHIR_CALL_METHOD_CACHED(NULL, _1$$3, "rewind", &_zephir_call_cache[2]);
-			zephir_check_call_status();
-			_7$$3 = 1;
-			while (1) {
-				if (_7$$3) {
-					_7$$3 = 0;
-				} else {
-					ZEPHIR_CALL_METHOD_CACHED(NULL, _1$$3, "next", &_zephir_call_cache[3]);
-					zephir_check_call_status();
-				}
-				ZEPHIR_CALL_METHOD_CACHED(&_6$$3, _1$$3, "valid", &_zephir_call_cache[4]);
-				zephir_check_call_status();
-				if (!zend_is_true(&_6$$3)) {
-					break;
-				}
-				ZEPHIR_CALL_METHOD_CACHED(&name, _1$$3, "key", &_zephir_call_cache[5]);
-				zephir_check_call_status();
-				ZEPHIR_CALL_METHOD_CACHED(&userName, _1$$3, "current", &_zephir_call_cache[6]);
-				zephir_check_call_status();
-					zephir_array_update_zval(&reversedColumnMap, &userName, &name, PH_COPY | PH_SEPARATE);
-					if (UNEXPECTED(EG(exception))) {
-						ZEPHIR_MM_RESTORE();
-						return;
-					}
-			}
+		}
+		ZEPHIR_INIT_NVAR(&_1$$3);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
 		}
 	}
 	zephir_create_array(return_value, 2, 0);
@@ -156,11 +132,15 @@ PHP_METHOD(Phalcon_Mvc_Model_MetaData_Strategy_Introspection, getColumnMaps)
  */
 PHP_METHOD(Phalcon_Mvc_Model_MetaData_Strategy_Introspection, getMetaData)
 {
-	zend_bool _20, _16$$9, _27$$17;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[37];
+	zend_bool _17$$9;
+	zephir_foreach_cursor _10;
+	HashPosition _8;
 	zval completeTable;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *model, model_sub, *container, container_sub, __$true, schema, table, readConnection, columns, attributes, primaryKeys, nonPrimaryKeys, numericTyped, notNull, fieldTypes, automaticDefault, identityField, fieldBindTypes, defaultValues, column, fieldName, defaultValue, emptyStringValues, _0, *_7, _8, *_9, _19, _1$$4, _2$$3, _3$$3, _4$$7, _5$$6, _6$$6, _10$$9, _11$$9, _12$$9, _13$$9, _14$$9, _15$$9, _17$$9, _18$$15, _21$$17, _22$$17, _23$$17, _24$$17, _25$$17, _26$$17, _28$$17, _29$$23;
+	zval *model, model_sub, *container, container_sub, __$true, schema, table, readConnection, columns, attributes, primaryKeys, nonPrimaryKeys, numericTyped, notNull, fieldTypes, automaticDefault, identityField, fieldBindTypes, defaultValues, column, fieldName, defaultValue, emptyStringValues, _0, _7, *_9, _1$$4, _2$$3, _3$$3, _4$$7, _5$$6, _6$$6, _11$$9, _12$$9, _13$$9, _14$$9, _15$$9, _16$$9, _18$$9, _19$$15;
 
 	ZVAL_UNDEF(&model_sub);
 	ZVAL_UNDEF(&container_sub);
@@ -184,38 +164,29 @@ PHP_METHOD(Phalcon_Mvc_Model_MetaData_Strategy_Introspection, getMetaData)
 	ZVAL_UNDEF(&defaultValue);
 	ZVAL_UNDEF(&emptyStringValues);
 	ZVAL_UNDEF(&_0);
-	ZVAL_UNDEF(&_8);
-	ZVAL_UNDEF(&_19);
+	ZVAL_UNDEF(&_7);
 	ZVAL_UNDEF(&_1$$4);
 	ZVAL_UNDEF(&_2$$3);
 	ZVAL_UNDEF(&_3$$3);
 	ZVAL_UNDEF(&_4$$7);
 	ZVAL_UNDEF(&_5$$6);
 	ZVAL_UNDEF(&_6$$6);
-	ZVAL_UNDEF(&_10$$9);
 	ZVAL_UNDEF(&_11$$9);
 	ZVAL_UNDEF(&_12$$9);
 	ZVAL_UNDEF(&_13$$9);
 	ZVAL_UNDEF(&_14$$9);
 	ZVAL_UNDEF(&_15$$9);
-	ZVAL_UNDEF(&_17$$9);
-	ZVAL_UNDEF(&_18$$15);
-	ZVAL_UNDEF(&_21$$17);
-	ZVAL_UNDEF(&_22$$17);
-	ZVAL_UNDEF(&_23$$17);
-	ZVAL_UNDEF(&_24$$17);
-	ZVAL_UNDEF(&_25$$17);
-	ZVAL_UNDEF(&_26$$17);
-	ZVAL_UNDEF(&_28$$17);
-	ZVAL_UNDEF(&_29$$23);
+	ZVAL_UNDEF(&_16$$9);
+	ZVAL_UNDEF(&_18$$9);
+	ZVAL_UNDEF(&_19$$15);
 	ZVAL_UNDEF(&completeTable);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[31];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[17];
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJECT_OF_CLASS(model, phalcon_mvc_modelinterface_ce)
 		Z_PARAM_OBJECT_OF_CLASS(container, phalcon_di_diinterface_ce)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 37, __func__);
 	zephir_fetch_params(1, 2, 0, &model, &container);
 	ZEPHIR_CALL_METHOD_CACHED(&schema, model, "getSchema", &_zephir_call_cache[0]);
 	zephir_check_call_status();
@@ -313,19 +284,20 @@ PHP_METHOD(Phalcon_Mvc_Model_MetaData_Strategy_Introspection, getMetaData)
 	array_init(&defaultValues);
 	ZEPHIR_INIT_VAR(&emptyStringValues);
 	array_init(&emptyStringValues);
-	if (Z_TYPE_P(&columns) == IS_STRING) {
-		ZEPHIR_INIT_VAR(&_8);
-		zephir_string_to_char_array(&_8, &columns);
-		_7 = &_8;
-	} else {
-		_7 = &columns;
+	ZEPHIR_INIT_NVAR(&_7);
+	_8 = zephir_foreach_init(&_7, &columns, 0);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
 	}
-	zephir_is_iterable(_7, 0, "phalcon/Mvc/Model/MetaData/Strategy/Introspection.zep", 184);
-	if (Z_TYPE_P(_7) == IS_ARRAY) {
-		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_7), _9)
-		{
-			ZEPHIR_INIT_NVAR(&column);
-			ZVAL_COPY(&column, _9);
+	_10 = zephir_foreach_cursor_at(&_7, _8, 0);
+	while (1) {
+		_9 = zephir_foreach_next(&_7, &_10, 0, NULL);
+		if (!_9) {
+			break;
+		}
+		ZEPHIR_INIT_NVAR(&column);
+		ZVAL_COPY_DEREF(&column, _9);
 			ZEPHIR_CALL_METHOD_CACHED(&fieldName, &column, "getName", &_zephir_call_cache[7]);
 			zephir_check_call_status();
 			zephir_array_append(&attributes, &fieldName, PH_SEPARATE, "phalcon/Mvc/Model/MetaData/Strategy/Introspection.zep", 127);
@@ -333,9 +305,9 @@ PHP_METHOD(Phalcon_Mvc_Model_MetaData_Strategy_Introspection, getMetaData)
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			ZEPHIR_CALL_METHOD_CACHED(&_10$$9, &column, "isPrimary", &_zephir_call_cache[8]);
+			ZEPHIR_CALL_METHOD_CACHED(&_11$$9, &column, "isPrimary", &_zephir_call_cache[8]);
 			zephir_check_call_status();
-			if (zephir_is_true(&_10$$9)) {
+			if (zephir_is_true(&_11$$9)) {
 				zephir_array_append(&primaryKeys, &fieldName, PH_SEPARATE, "phalcon/Mvc/Model/MetaData/Strategy/Introspection.zep", 133);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
@@ -348,55 +320,55 @@ PHP_METHOD(Phalcon_Mvc_Model_MetaData_Strategy_Introspection, getMetaData)
 					return;
 				}
 			}
-			ZEPHIR_CALL_METHOD_CACHED(&_11$$9, &column, "isNumeric", &_zephir_call_cache[9]);
+			ZEPHIR_CALL_METHOD_CACHED(&_12$$9, &column, "isNumeric", &_zephir_call_cache[9]);
 			zephir_check_call_status();
-			if (zephir_is_true(&_11$$9)) {
+			if (zephir_is_true(&_12$$9)) {
 				zephir_array_update_zval(&numericTyped, &fieldName, &__$true, PH_COPY | PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
 			}
-			ZEPHIR_CALL_METHOD_CACHED(&_12$$9, &column, "isNotNull", &_zephir_call_cache[10]);
+			ZEPHIR_CALL_METHOD_CACHED(&_13$$9, &column, "isNotNull", &_zephir_call_cache[10]);
 			zephir_check_call_status();
-			if (zephir_is_true(&_12$$9)) {
+			if (zephir_is_true(&_13$$9)) {
 				zephir_array_append(&notNull, &fieldName, PH_SEPARATE, "phalcon/Mvc/Model/MetaData/Strategy/Introspection.zep", 149);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
 			}
-			ZEPHIR_CALL_METHOD_CACHED(&_13$$9, &column, "isAutoIncrement", &_zephir_call_cache[11]);
+			ZEPHIR_CALL_METHOD_CACHED(&_14$$9, &column, "isAutoIncrement", &_zephir_call_cache[11]);
 			zephir_check_call_status();
-			if (zephir_is_true(&_13$$9)) {
+			if (zephir_is_true(&_14$$9)) {
 				ZEPHIR_CPY_WRT(&identityField, &fieldName);
 			}
-			ZEPHIR_CALL_METHOD_CACHED(&_14$$9, &column, "getType", &_zephir_call_cache[12]);
+			ZEPHIR_CALL_METHOD_CACHED(&_15$$9, &column, "getType", &_zephir_call_cache[12]);
 			zephir_check_call_status();
-			zephir_array_update_zval(&fieldTypes, &fieldName, &_14$$9, PH_COPY | PH_SEPARATE);
+			zephir_array_update_zval(&fieldTypes, &fieldName, &_15$$9, PH_COPY | PH_SEPARATE);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			ZEPHIR_CALL_METHOD_CACHED(&_15$$9, &column, "getBindType", &_zephir_call_cache[13]);
+			ZEPHIR_CALL_METHOD_CACHED(&_16$$9, &column, "getBindType", &_zephir_call_cache[13]);
 			zephir_check_call_status();
-			zephir_array_update_zval(&fieldBindTypes, &fieldName, &_15$$9, PH_COPY | PH_SEPARATE);
+			zephir_array_update_zval(&fieldBindTypes, &fieldName, &_16$$9, PH_COPY | PH_SEPARATE);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
 			ZEPHIR_CALL_METHOD_CACHED(&defaultValue, &column, "getDefault", &_zephir_call_cache[14]);
 			zephir_check_call_status();
-			_16$$9 = Z_TYPE_P(&defaultValue) != IS_NULL;
-			if (!(_16$$9)) {
-				ZEPHIR_CALL_METHOD_CACHED(&_17$$9, &column, "isNotNull", &_zephir_call_cache[15]);
+			_17$$9 = Z_TYPE_P(&defaultValue) != IS_NULL;
+			if (!(_17$$9)) {
+				ZEPHIR_CALL_METHOD_CACHED(&_18$$9, &column, "isNotNull", &_zephir_call_cache[15]);
 				zephir_check_call_status();
-				_16$$9 = !zephir_is_true(&_17$$9);
+				_17$$9 = !zephir_is_true(&_18$$9);
 			}
-			if (_16$$9) {
-				ZEPHIR_CALL_METHOD_CACHED(&_18$$15, &column, "isAutoIncrement", &_zephir_call_cache[16]);
+			if (_17$$9) {
+				ZEPHIR_CALL_METHOD_CACHED(&_19$$15, &column, "isAutoIncrement", &_zephir_call_cache[16]);
 				zephir_check_call_status();
-				if (!(zephir_is_true(&_18$$15))) {
+				if (!(zephir_is_true(&_19$$15))) {
 					zephir_array_update_zval(&defaultValues, &fieldName, &defaultValue, PH_COPY | PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
@@ -404,104 +376,11 @@ PHP_METHOD(Phalcon_Mvc_Model_MetaData_Strategy_Introspection, getMetaData)
 					}
 				}
 			}
-		} ZEND_HASH_FOREACH_END();
-	} else {
-		ZEPHIR_CALL_METHOD_CACHED(NULL, _7, "rewind", &_zephir_call_cache[17]);
-		zephir_check_call_status();
-		_20 = 1;
-		while (1) {
-			if (_20) {
-				_20 = 0;
-			} else {
-				ZEPHIR_CALL_METHOD_CACHED(NULL, _7, "next", &_zephir_call_cache[18]);
-				zephir_check_call_status();
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&_19, _7, "valid", &_zephir_call_cache[19]);
-			zephir_check_call_status();
-			if (!zend_is_true(&_19)) {
-				break;
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&column, _7, "current", &_zephir_call_cache[20]);
-			zephir_check_call_status();
-				ZEPHIR_CALL_METHOD_CACHED(&fieldName, &column, "getName", &_zephir_call_cache[21]);
-				zephir_check_call_status();
-				zephir_array_append(&attributes, &fieldName, PH_SEPARATE, "phalcon/Mvc/Model/MetaData/Strategy/Introspection.zep", 127);
-				if (UNEXPECTED(EG(exception))) {
-					ZEPHIR_MM_RESTORE();
-					return;
-				}
-				ZEPHIR_CALL_METHOD_CACHED(&_21$$17, &column, "isPrimary", &_zephir_call_cache[22]);
-				zephir_check_call_status();
-				if (zephir_is_true(&_21$$17)) {
-					zephir_array_append(&primaryKeys, &fieldName, PH_SEPARATE, "phalcon/Mvc/Model/MetaData/Strategy/Introspection.zep", 133);
-					if (UNEXPECTED(EG(exception))) {
-						ZEPHIR_MM_RESTORE();
-						return;
-					}
-				} else {
-					zephir_array_append(&nonPrimaryKeys, &fieldName, PH_SEPARATE, "phalcon/Mvc/Model/MetaData/Strategy/Introspection.zep", 135);
-					if (UNEXPECTED(EG(exception))) {
-						ZEPHIR_MM_RESTORE();
-						return;
-					}
-				}
-				ZEPHIR_CALL_METHOD_CACHED(&_22$$17, &column, "isNumeric", &_zephir_call_cache[23]);
-				zephir_check_call_status();
-				if (zephir_is_true(&_22$$17)) {
-					zephir_array_update_zval(&numericTyped, &fieldName, &__$true, PH_COPY | PH_SEPARATE);
-					if (UNEXPECTED(EG(exception))) {
-						ZEPHIR_MM_RESTORE();
-						return;
-					}
-				}
-				ZEPHIR_CALL_METHOD_CACHED(&_23$$17, &column, "isNotNull", &_zephir_call_cache[24]);
-				zephir_check_call_status();
-				if (zephir_is_true(&_23$$17)) {
-					zephir_array_append(&notNull, &fieldName, PH_SEPARATE, "phalcon/Mvc/Model/MetaData/Strategy/Introspection.zep", 149);
-					if (UNEXPECTED(EG(exception))) {
-						ZEPHIR_MM_RESTORE();
-						return;
-					}
-				}
-				ZEPHIR_CALL_METHOD_CACHED(&_24$$17, &column, "isAutoIncrement", &_zephir_call_cache[25]);
-				zephir_check_call_status();
-				if (zephir_is_true(&_24$$17)) {
-					ZEPHIR_CPY_WRT(&identityField, &fieldName);
-				}
-				ZEPHIR_CALL_METHOD_CACHED(&_25$$17, &column, "getType", &_zephir_call_cache[26]);
-				zephir_check_call_status();
-				zephir_array_update_zval(&fieldTypes, &fieldName, &_25$$17, PH_COPY | PH_SEPARATE);
-				if (UNEXPECTED(EG(exception))) {
-					ZEPHIR_MM_RESTORE();
-					return;
-				}
-				ZEPHIR_CALL_METHOD_CACHED(&_26$$17, &column, "getBindType", &_zephir_call_cache[27]);
-				zephir_check_call_status();
-				zephir_array_update_zval(&fieldBindTypes, &fieldName, &_26$$17, PH_COPY | PH_SEPARATE);
-				if (UNEXPECTED(EG(exception))) {
-					ZEPHIR_MM_RESTORE();
-					return;
-				}
-				ZEPHIR_CALL_METHOD_CACHED(&defaultValue, &column, "getDefault", &_zephir_call_cache[28]);
-				zephir_check_call_status();
-				_27$$17 = Z_TYPE_P(&defaultValue) != IS_NULL;
-				if (!(_27$$17)) {
-					ZEPHIR_CALL_METHOD_CACHED(&_28$$17, &column, "isNotNull", &_zephir_call_cache[29]);
-					zephir_check_call_status();
-					_27$$17 = !zephir_is_true(&_28$$17);
-				}
-				if (_27$$17) {
-					ZEPHIR_CALL_METHOD_CACHED(&_29$$23, &column, "isAutoIncrement", &_zephir_call_cache[30]);
-					zephir_check_call_status();
-					if (!(zephir_is_true(&_29$$23))) {
-						zephir_array_update_zval(&defaultValues, &fieldName, &defaultValue, PH_COPY | PH_SEPARATE);
-						if (UNEXPECTED(EG(exception))) {
-							ZEPHIR_MM_RESTORE();
-							return;
-						}
-					}
-				}
-		}
+	}
+	ZEPHIR_INIT_NVAR(&_7);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
 	}
 	zephir_create_array(return_value, 12, 0);
 	zephir_array_update_long(return_value, 0, &attributes, PH_COPY ZEPHIR_DEBUG_PARAMS_DUMMY);

@@ -37,6 +37,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Storage_Serializer_Msgpack)
  */
 PHP_METHOD(Phalcon_Storage_Serializer_Msgpack, doSerialize)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *value, value_sub;
@@ -47,8 +49,8 @@ PHP_METHOD(Phalcon_Storage_Serializer_Msgpack, doSerialize)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(value)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 1, 0, &value);
 	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "phpMsgpackPack", &_zephir_call_cache[0], value);
 	zephir_check_call_status();
@@ -60,6 +62,8 @@ PHP_METHOD(Phalcon_Storage_Serializer_Msgpack, doSerialize)
  */
 PHP_METHOD(Phalcon_Storage_Serializer_Msgpack, doUnserialize)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *value, value_sub;
@@ -70,8 +74,8 @@ PHP_METHOD(Phalcon_Storage_Serializer_Msgpack, doUnserialize)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(value)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 1, 0, &value);
 	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "phpMsgpackUnpack", &_zephir_call_cache[0], value);
 	zephir_check_call_status();
@@ -87,6 +91,8 @@ PHP_METHOD(Phalcon_Storage_Serializer_Msgpack, doUnserialize)
  */
 PHP_METHOD(Phalcon_Storage_Serializer_Msgpack, phpMsgpackPack)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *value, value_sub;
@@ -95,10 +101,10 @@ PHP_METHOD(Phalcon_Storage_Serializer_Msgpack, phpMsgpackPack)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(value)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 1, 0, &value);
-	ZEPHIR_RETURN_CALL_FUNCTION("msgpack_pack", NULL, 262, value);
+	ZEPHIR_RETURN_CALL_FUNCTION("msgpack_pack", NULL, 263, value);
 	zephir_check_call_status();
 	RETURN_MM();
 }
@@ -112,6 +118,8 @@ PHP_METHOD(Phalcon_Storage_Serializer_Msgpack, phpMsgpackPack)
  */
 PHP_METHOD(Phalcon_Storage_Serializer_Msgpack, phpMsgpackUnpack)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *value, value_sub;
@@ -120,10 +128,10 @@ PHP_METHOD(Phalcon_Storage_Serializer_Msgpack, phpMsgpackUnpack)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(value)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 1, 0, &value);
-	ZEPHIR_RETURN_CALL_FUNCTION("msgpack_unpack", NULL, 263, value);
+	ZEPHIR_RETURN_CALL_FUNCTION("msgpack_unpack", NULL, 264, value);
 	zephir_check_call_status();
 	RETURN_MM();
 }

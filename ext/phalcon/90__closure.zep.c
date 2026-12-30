@@ -26,19 +26,22 @@ ZEPHIR_INIT_CLASS(phalcon_90__closure)
 
 PHP_METHOD(phalcon_90__closure, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval rawValue, *matches, matches_sub;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&rawValue);
 	ZVAL_UNDEF(&matches_sub);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(matches)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_memory_observe(&rawValue);
-	zephir_read_property(&rawValue, this_ptr, SL("rawValue"), PH_NOISY_CC);
+	zephir_read_property_fast(&rawValue, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "rawValue"), PH_NOISY_CC);
 	zephir_fetch_params(1, 1, 0, &matches);
 	RETVAL_ZVAL(&rawValue, 1, 0);
 	RETURN_MM();

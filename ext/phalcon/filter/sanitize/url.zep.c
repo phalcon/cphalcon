@@ -46,6 +46,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Filter_Sanitize_Url)
  */
 PHP_METHOD(Phalcon_Filter_Sanitize_Url, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[12];
 	zval _7;
 	zend_bool _5, _9;
 	zval _2, _4;
@@ -68,11 +70,11 @@ PHP_METHOD(Phalcon_Filter_Sanitize_Url, __invoke)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(input)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 12, __func__);
 	zephir_fetch_params(1, 1, 0, &input);
 	ZVAL_LONG(&_0, 518);
-	ZEPHIR_CALL_FUNCTION(&_1, "filter_var", NULL, 150, input, &_0);
+	ZEPHIR_CALL_FUNCTION(&_1, "filter_var", NULL, 151, input, &_0);
 	zephir_check_call_status();
 	zephir_cast_to_string(&_2, &_1);
 	if (UNEXPECTED(EG(exception))) {
@@ -81,10 +83,10 @@ PHP_METHOD(Phalcon_Filter_Sanitize_Url, __invoke)
 	}
 	ZEPHIR_CPY_WRT(&sanitized, &_2);
 	ZVAL_LONG(&_0, (3 | 48));
-	ZEPHIR_CALL_FUNCTION(&_3, "html_entity_decode", NULL, 154, &sanitized, &_0);
+	ZEPHIR_CALL_FUNCTION(&_3, "html_entity_decode", NULL, 155, &sanitized, &_0);
 	zephir_check_call_status();
 	ZVAL_LONG(&_0, 0);
-	ZEPHIR_CALL_FUNCTION(&parsed, "parse_url", NULL, 155, &_3, &_0);
+	ZEPHIR_CALL_FUNCTION(&parsed, "parse_url", NULL, 156, &_3, &_0);
 	zephir_check_call_status();
 	if (ZEPHIR_IS_FALSE_IDENTICAL(&parsed)) {
 		RETURN_MM_STRING("");

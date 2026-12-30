@@ -12,7 +12,6 @@
 #include <Zend/zend_interfaces.h>
 
 #include "kernel/main.h"
-#include "kernel/memory.h"
 #include "kernel/string.h"
 #include "kernel/object.h"
 
@@ -43,30 +42,25 @@ ZEPHIR_INIT_CLASS(Phalcon_Traits_Support_Helper_Str_UncamelizeTrait)
  */
 PHP_METHOD(Phalcon_Traits_Support_Helper_Str_UncamelizeTrait, toUncamelize)
 {
-	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval text_zv, delimiter_zv;
 	zend_string *text = NULL, *delimiter = NULL;
 
 	ZVAL_UNDEF(&text_zv);
 	ZVAL_UNDEF(&delimiter_zv);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 2)
 		Z_PARAM_STR(text)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_STR(delimiter)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
-	zephir_memory_observe(&text_zv);
-	ZVAL_STR_COPY(&text_zv, text);
+	ZVAL_STR(&text_zv, text);
 	if (!delimiter) {
-		delimiter = zend_string_init(ZEND_STRL("_"), 0);
-		zephir_memory_observe(&delimiter_zv);
+		delimiter = ZEPHIR_INTERNED(_zephir_interned[0], "_");
 		ZVAL_STR(&delimiter_zv, delimiter);
 	} else {
-		zephir_memory_observe(&delimiter_zv);
-	ZVAL_STR_COPY(&delimiter_zv, delimiter);
+		ZVAL_STR(&delimiter_zv, delimiter);
 	}
 	zephir_uncamelize(return_value, &text_zv, &delimiter_zv);
-	RETURN_MM();
+	return;
 }
 

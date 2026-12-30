@@ -9,6 +9,9 @@
  * following url: https://docs.zephir-lang.com/en/latest/license
  */
 
+#ifndef ZEPHIR_KERNEL_ARRAY_H
+#define ZEPHIR_KERNEL_ARRAY_H
+
 #define ZEPHIR_MAX_ARRAY_LEVELS 16
 
 #include <php.h>
@@ -142,6 +145,73 @@ void zephir_array_apply_op(zval *var_ptr, zval *value, binary_op_type op);
 /** `container[dim] = value` (`[]` for a NULL dim) on a container slot the caller resolved */
 int zephir_array_assign_dim(zval *container, zval *dim, zval *value);
 
+/*
+ * The same operations with a literal key the generated code made once for
+ * the process (see ZEPHIR_INTERNED in kernel/main.h): hashed already, never
+ * refcounted, and the same pointer at every site that spells it.
+ *
+ * Each takes the path a string zval key takes, which is PHP's literal key
+ * exactly: a numeric string such as "3" is the integer key 3, as php-src
+ * folds it while it compiles, decided by the zend_long of the PHP that runs;
+ * an ArrayAccess object still gets the string, as it does in PHP (php
+ * #63217); every other container gets PHP's diagnostic. The ones a plain
+ * array reaches most look it up directly (see kernel/array.c), the others box
+ * the key in a zval of their own. The `*_string` functions above stay for C
+ * written by hand.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2794
+ */
+int zephir_array_fetch_key(zval *return_value, zval *arr, zend_string *key, int flags ZEPHIR_DEBUG_PARAMS);
+int zephir_array_isset_key_fetch(zval *fetched, const zval *arr, zend_string *key, int readonly);
+int ZEPHIR_FASTCALL zephir_array_isset_value_key(const zval *arr, zend_string *key);
+int zephir_array_update_key(zval *arr, zend_string *key, zval *value, int flags);
+
+static zend_always_inline int zephir_isempty_dim_key(zval *container, zend_string *key)
+{
+	zval index;
+
+	ZVAL_STR(&index, key);
+
+	return zephir_isempty_dim(container, &index);
+}
+
+static zend_always_inline int zephir_array_unset_key(zval *arr, zend_string *key, int flags)
+{
+	zval index;
+
+	ZVAL_STR(&index, key);
+
+	return zephir_array_unset(arr, &index, flags);
+}
+
+/*
+ * An element of an array literal the code just created, as add_assoc_*_ex()
+ * adds it: through the symbol table functions, so "3" is the integer key 3.
+ */
+static zend_always_inline void zephir_array_add_key_long(zval *arr, zend_string *key, zend_long value)
+{
+	zval element;
+
+	ZVAL_LONG(&element, value);
+	zend_symtable_update(Z_ARRVAL_P(arr), key, &element);
+}
+
+static zend_always_inline void zephir_array_add_key_double(zval *arr, zend_string *key, double value)
+{
+	zval element;
+
+	ZVAL_DOUBLE(&element, value);
+	zend_symtable_update(Z_ARRVAL_P(arr), key, &element);
+}
+
+static zend_always_inline void zephir_array_add_key_stringl(zval *arr, zend_string *key, const char *value, size_t length)
+{
+	zval element;
+
+	ZVAL_STRINGL(&element, value, length);
+	zend_symtable_update(Z_ARRVAL_P(arr), key, &element);
+}
+
 /** Fast Array Merge */
 void zephir_fast_array_merge(zval *return_value, zval *array1, zval *array2);
 
@@ -153,3 +223,5 @@ int zephir_fast_in_array(zval *needle, zval *haystack);
 		Z_TRY_ADDREF_P(value); \
 		zend_hash_next_index_insert(Z_ARRVAL_P(arr), value); \
 	} while (0)
+
+#endif
