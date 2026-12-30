@@ -45,6 +45,7 @@
  * @phpstan-type logger_factory_config array{
  *     name: string,
  *     timezone?: DateTimeZone,
+ *     clock?: Clock,
  *     options?: array{
  *         adapters?: array<array-key, logger_adapter_config>,
  *     },

@@ -13,14 +13,23 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Logger\LoggerFactory;
 
+use DateTimeImmutable;
+use DateTimeZone;
+use Phalcon\Config\Config;
 use Phalcon\Logger\Adapter\Stream;
 use Phalcon\Logger\AdapterFactory;
 use Phalcon\Logger\Exception as LoggerException;
+use Phalcon\Logger\Formatter\Line;
 use Phalcon\Logger\Logger;
 use Phalcon\Logger\LoggerFactory;
 use Phalcon\Logger\LoggerInterface;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+use Phalcon\Talon\Talon;
 use Phalcon\Tests\Support\Traits\FactoryTrait;
+use Phalcon\Time\Clock\FrozenClock;
+use PHPUnit\Framework\Attributes\DataProvider;
+
+use function file_get_contents;
 
 final class LoadTest extends AbstractUnitTestCase
 {
@@ -29,6 +38,23 @@ final class LoadTest extends AbstractUnitTestCase
     public function setUp(): void
     {
         $this->init();
+    }
+
+    /**
+     * @return array<string, array{array<string, mixed>|Config}>
+     */
+    public static function clockConfigProvider(): array
+    {
+        $config = [
+            'name'     => 'my-logger',
+            'timezone' => new DateTimeZone('America/New_York'),
+            'clock'    => new FrozenClock(new DateTimeImmutable('2026-01-02 03:04:05 UTC')),
+        ];
+
+        return [
+            'array'  => [$config],
+            'config' => [new Config($config)],
+        ];
     }
 
     /**
@@ -139,5 +165,69 @@ final class LoadTest extends AbstractUnitTestCase
         $class  = Stream::class;
         $actual = $logger->getAdapter('admin');
         $this->assertInstanceOf($class, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17881
+     */
+    #[DataProvider('clockConfigProvider')]
+    public function testLoggerLoggerFactoryLoadWithClock(array | Config $config): void
+    {
+        $fileName   = $this->getNewFileName('log', 'log');
+        $outputPath = Talon::settings()->outputPath('tests/logs/' . $fileName);
+        $adapter    = new Stream($outputPath);
+        $adapter->setFormatter(new Line('[%date%] %message%', 'Y-m-d H:i:s e'));
+
+        $factory = new LoggerFactory(new AdapterFactory());
+        $logger  = $factory->load($config);
+        $logger->addAdapter('one', $adapter);
+
+        $logger->info('clock test');
+
+        $contents = file_get_contents($outputPath);
+        $this->assertStringContainsString(
+            '[2026-01-02 03:04:05 UTC] clock test',
+            $contents
+        );
+
+        $adapter->close();
+        $this->safeDeleteFile($outputPath);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17881
+     */
+    public function testLoggerLoggerFactoryLoadWithTimezone(): void
+    {
+        $fileName   = $this->getNewFileName('log', 'log');
+        $outputPath = Talon::settings()->outputPath('tests/logs/' . $fileName);
+        $adapter    = new Stream($outputPath);
+        $adapter->setFormatter(new Line('[%date%] %message%', 'e'));
+
+        $factory = new LoggerFactory(new AdapterFactory());
+        $logger  = $factory->load(
+            [
+                'name'     => 'my-logger',
+                'timezone' => new DateTimeZone('America/New_York'),
+            ]
+        );
+        $logger->addAdapter('one', $adapter);
+
+        $logger->info('timezone test');
+
+        $contents = file_get_contents($outputPath);
+        $this->assertStringContainsString(
+            '[America/New_York] timezone test',
+            $contents
+        );
+
+        $adapter->close();
+        $this->safeDeleteFile($outputPath);
     }
 }

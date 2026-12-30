@@ -14,6 +14,7 @@ use DateTimeZone;
 use Exception as BaseException;
 use Phalcon\Config\ConfigInterface;
 use Phalcon\Contracts\Logger\LoggerTypes;
+use Phalcon\Contracts\Time\Clock\Clock;
 use Phalcon\Factory\AbstractConfigFactory;
 use Phalcon\Traits\Support\Helper\Arr\GetTrait;
 
@@ -41,7 +42,9 @@ class LoggerFactory extends AbstractConfigFactory
     /**
      * Factory to create an instance from a Config object
      *
-     * The adapter list lives under `options`, not at the top level.
+     * The adapter list lives under `options`, not at the top level. The
+     * optional `timezone` and `clock` keys are at the top level, see
+     * `newInstance()`.
      *
      * @phpstan-param ConfigInterface|logger_factory_config $config
      *
@@ -65,13 +68,14 @@ class LoggerFactory extends AbstractConfigFactory
     public function load(var config) -> <Logger>
     {
         var adapter, adapterClass, adapterFileName, adapterName, adapterOptions,
-            adapters, name, timezone, options;
+            adapters, clock, name, timezone, options;
         array data = [];
 
         let config   = this->checkConfig(config),
             config   = this->checkConfigElement(config, "name"),
             name     = config["name"],
             timezone = this->getArrVal(config, "timezone"),
+            clock    = this->getArrVal(config, "clock"),
             options  = this->getArrVal(config, "options", []),
             adapters = this->getArrVal(options, "adapters", []);
 
@@ -89,20 +93,24 @@ class LoggerFactory extends AbstractConfigFactory
             );
         }
 
-        return this->newInstance(name, data, timezone);
+        return this->newInstance(name, data, timezone, clock);
     }
 
     /**
      * Returns a Logger object
+     *
+     * The time zone is for the default clock. When a clock is given, the clock
+     * sets the time zone.
      *
      * @phpstan-param logger_adapters $adapters
      */
     public function newInstance(
         string name,
         array adapters = [],
-        <DateTimeZone> timezone = null
+        <DateTimeZone> timezone = null,
+        <Clock> clock = null
     ) -> <Logger> {
-        return new Logger(name, adapters, timezone);
+        return new Logger(name, adapters, timezone, clock);
     }
 
     /**
