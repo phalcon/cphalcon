@@ -18,10 +18,8 @@ use Phalcon\Traits\Support\Helper\Json\DecodeTrait;
  * Decodes a string using `json_decode` and throws an exception if the
  * JSON data cannot be decoded
  *
- * The following options are used if none specified for json_encode
- *
- * JSON_HEX_TAG, JSON_HEX_APOS, JSON_HEX_AMP, JSON_HEX_QUOT,
- * JSON_UNESCAPED_SLASHES
+ * The default options do not include JSON_BIGINT_AS_STRING: an integer that is
+ * too large for PHP becomes a float.
  *
  * If JSON_THROW_ON_ERROR is defined in the options a JsonException will be
  * thrown in the case of an error. Otherwise, any error will throw
@@ -41,7 +39,7 @@ class Decode
         string data,
         bool associative = false,
         int depth = 512,
-        int options = 79
+        int options = 77
     ) {
         var ex;
 
