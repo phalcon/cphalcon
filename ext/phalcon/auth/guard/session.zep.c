@@ -42,7 +42,7 @@ ZEPHIR_INIT_CLASS(Phalcon_Auth_Guard_Session)
 	{
 		zval _zc0;
 		ZVAL_UNDEF(&_zc0);
-		zephir_declare_typed_property(phalcon_auth_guard_session_ce, SL("clock"), &_zc0, ZEND_ACC_PROTECTED, 0, SL("Phalcon\\Time\\Clock\\ClockInterface"));
+		zephir_declare_typed_property(phalcon_auth_guard_session_ce, SL("clock"), &_zc0, ZEND_ACC_PROTECTED, 0, SL("Phalcon\\Contracts\\Time\\Clock\\Clock"));
 	}
 
 	{
@@ -101,7 +101,7 @@ PHP_METHOD(Phalcon_Auth_Guard_Session, __construct)
 		Z_PARAM_OBJECT_OF_CLASS(session, phalcon_session_managerinterface_ce)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_OBJECT_OF_CLASS_OR_NULL(config, phalcon_auth_guard_config_sessionguardconfig_ce)
-		Z_PARAM_OBJECT_OF_CLASS_OR_NULL(clock, phalcon_time_clock_clockinterface_ce)
+		Z_PARAM_OBJECT_OF_CLASS_OR_NULL(clock, phalcon_contracts_time_clock_clock_ce)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);

@@ -635,3 +635,46 @@ PHP_METHOD(Phalcon_Support_Registry, unserialize)
 	ZEPHIR_MM_RESTORE();
 }
 
+/**
+ * Builds a new registry with the given data. It clones the object, because
+ * the constructor accepts only the data and not the other arguments of the
+ * parent constructor.
+ *
+ * @param array<int|string, mixed> $data
+ */
+PHP_METHOD(Phalcon_Support_Registry, cloneEmpty)
+{
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
+	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
+	zend_long ZEPHIR_LAST_CALL_STATUS;
+	zval *data_param = NULL, copy;
+	zval data;
+	zval *this_ptr = getThis();
+
+	ZVAL_UNDEF(&data);
+	ZVAL_UNDEF(&copy);
+	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
+	ZEND_PARSE_PARAMETERS_START(0, 1)
+		Z_PARAM_OPTIONAL
+		ZEPHIR_Z_PARAM_ARRAY(data, data_param)
+	ZEND_PARSE_PARAMETERS_END();
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
+	zephir_fetch_params(1, 0, 1, &data_param);
+	if (!data_param) {
+		ZEPHIR_INIT_VAR(&data);
+		array_init(&data);
+	} else {
+		zephir_get_arrval(&data, data_param);
+	}
+	ZEPHIR_INIT_VAR(&copy);
+	if (zephir_clone(&copy, this_ptr) == FAILURE) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	ZEPHIR_CALL_METHOD_CACHED(NULL, &copy, "replace", &_zephir_call_cache[0], &data);
+	zephir_check_call_status();
+	RETURN_CCTOR(&copy);
+}
+
