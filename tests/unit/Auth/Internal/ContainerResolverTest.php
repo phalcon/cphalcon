@@ -18,6 +18,7 @@ use Phalcon\Auth\Internal\ContainerResolver;
 use Phalcon\Container\Container;
 use Phalcon\Container\Exceptions\Exception as ContainerException;
 use Phalcon\Di\Di;
+use Phalcon\Http\RequestInterface;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Unit\Auth\Fake\FakeRequest;
 use stdClass;
@@ -124,6 +125,112 @@ final class ContainerResolverTest extends AbstractUnitTestCase
         $this->assertNotSame(
             ContainerResolver::resolveFresh($container, AuthGate::class),
             ContainerResolver::resolveFresh($container, AuthGate::class)
+        );
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17882
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testResolveOptionalHonorsOverride(): void
+    {
+        $named     = new FakeRequest();
+        $container = new Container();
+        $container->set(RequestInterface::class, fn () => new FakeRequest());
+        $container->set('my_request', fn () => $named);
+
+        $actual = ContainerResolver::resolveOptional(
+            $container,
+            ['services' => ['request' => 'my_request']],
+            'request',
+            RequestInterface::class,
+            'Session guard'
+        );
+
+        $this->assertSame($named, $actual);
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17882
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testResolveOptionalRejectsForeignObject(): void
+    {
+        $this->expectException(TypeError::class);
+
+        ContainerResolver::resolveOptional(
+            new stdClass(),
+            [],
+            'request',
+            RequestInterface::class,
+            'Session guard'
+        );
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17882
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testResolveOptionalResolvesInterface(): void
+    {
+        $request   = new FakeRequest();
+        $container = new Container();
+        $container->set(RequestInterface::class, fn () => $request);
+
+        $actual = ContainerResolver::resolveOptional(
+            $container,
+            [],
+            'request',
+            RequestInterface::class,
+            'Session guard'
+        );
+
+        $this->assertSame($request, $actual);
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17882
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testResolveOptionalReturnsNullWhenNotBound(): void
+    {
+        $actual = ContainerResolver::resolveOptional(
+            new Container(),
+            [],
+            'request',
+            RequestInterface::class,
+            'Session guard'
+        );
+
+        $this->assertNull($actual);
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17882
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testResolveOptionalThrowsWhenOverrideNotBound(): void
+    {
+        $container = new Container();
+        $container->set(RequestInterface::class, fn () => new FakeRequest());
+
+        $this->expectException(ContainerException::class);
+        $this->expectExceptionMessage(
+            'Auth Session guard requires service. None of the following are '
+            . 'bound in the container: my_request'
+        );
+
+        ContainerResolver::resolveOptional(
+            $container,
+            ['services' => ['request' => 'my_request']],
+            'request',
+            RequestInterface::class,
+            'Session guard'
         );
     }
 

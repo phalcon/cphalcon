@@ -182,6 +182,37 @@ final class ContainerResolver
     }
 
     /**
+     * Resolves a service that the container does not have to provide, as a
+     * shared instance: the service that options['services'][key] names, or
+     * the interface FQN. Returns null when the options do not name a service
+     * and the interface is not bound. A named service must be bound.
+     *
+     * @param array<string, mixed> $options
+     *
+     * @throws ContainerException
+     */
+    public static function resolveOptional(
+        var container,
+        array options,
+        string key,
+        string fqn,
+        string context
+    ) -> object | null {
+        var candidates, name;
+
+        self::ensureContainer(container);
+
+        let candidates = self::serviceCandidates(options, key, fqn, fqn),
+            name       = candidates[0];
+
+        if (name === fqn && true !== container->has(fqn)) {
+            return null;
+        }
+
+        return self::requireService(container, [name], context);
+    }
+
+    /**
      * Builds the ordered candidate list for a framework service:
      * an explicit override from options['services'][key] if present,
      * otherwise the interface FQN followed by the conventional short name.
