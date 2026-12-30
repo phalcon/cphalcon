@@ -54,6 +54,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Queue_Adapter_AbstractContext)
  */
 PHP_METHOD(Phalcon_Queue_Adapter_AbstractContext, createQueue)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval queueName_zv;
@@ -64,8 +66,8 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractContext, createQueue)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(queueName)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&queueName_zv);
 	ZVAL_STR_COPY(&queueName_zv, queueName);
 	object_init_ex(return_value, phalcon_queue_adapter_genericqueue_ce);
@@ -81,6 +83,8 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractContext, createQueue)
  */
 PHP_METHOD(Phalcon_Queue_Adapter_AbstractContext, createTemporaryQueue)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval __$true, _0, _1;
@@ -89,8 +93,8 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractContext, createTemporaryQueue)
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 
 	object_init_ex(return_value, phalcon_queue_adapter_genericqueue_ce);
 	zephir_constructor_start(return_value);
@@ -109,6 +113,8 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractContext, createTemporaryQueue)
  */
 PHP_METHOD(Phalcon_Queue_Adapter_AbstractContext, createTopic)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval topicName_zv;
@@ -119,8 +125,8 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractContext, createTopic)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(topicName)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&topicName_zv);
 	ZVAL_STR_COPY(&topicName_zv, topicName);
 	object_init_ex(return_value, phalcon_queue_adapter_generictopic_ce);

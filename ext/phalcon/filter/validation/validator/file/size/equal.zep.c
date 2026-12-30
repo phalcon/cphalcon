@@ -96,6 +96,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Filter_Validation_Validator_File_Size_Equal)
  */
 PHP_METHOD(Phalcon_Filter_Validation_Validator_File_Size_Equal, validate)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[19];
 	zend_bool included = 0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -121,13 +123,14 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File_Size_Equal, validate)
 	ZVAL_UNDEF(&_9);
 	ZVAL_UNDEF(&_10);
 	ZVAL_UNDEF(&_11$$4);
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[10];
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJECT_OF_CLASS(validation, phalcon_filter_validation_ce)
 		Z_PARAM_ZVAL(field)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 19, __func__);
 	zephir_fetch_params(1, 2, 0, &validation, &field);
 	ZEPHIR_CALL_METHOD_CACHED(&_0, this_ptr, "checkUpload", &_zephir_call_cache[0], validation, field);
 	zephir_check_call_status();
@@ -148,7 +151,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File_Size_Equal, validate)
 	ZEPHIR_INIT_VAR(&bytes);
 	zephir_round(&bytes, &_3, &_4, NULL);
 	zephir_memory_observe(&_5);
-	zephir_array_fetch_string(&_5, &value, SL("size"), PH_NOISY, "phalcon/Filter/Validation/Validator/File/Size/Equal.zep", 92);
+	zephir_array_fetch_key(&_5, &value, ZEPHIR_INTERNED(_zephir_interned[0], "size"), PH_NOISY, "phalcon/Filter/Validation/Validator/File/Size/Equal.zep", 92);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -176,10 +179,12 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File_Size_Equal, validate)
 	if (ZEPHIR_IS_TRUE_IDENTICAL(&_8)) {
 		ZEPHIR_INIT_VAR(&replacePairs);
 		zephir_create_array(&replacePairs, 1, 0);
-		zephir_array_update_string(&replacePairs, SL(":size"), &size, PH_COPY | PH_SEPARATE);
-		ZEPHIR_CALL_METHOD_CACHED(&_11$$4, this_ptr, "messageFactory", &_zephir_call_cache[8], validation, field, &replacePairs);
+		zephir_array_update_key(&replacePairs, ZEPHIR_INTERNED(_zephir_interned[1], ":size"), &size, PH_COPY | PH_SEPARATE);
+		ZEPHIR_RESOLVE_METHOD_CACHED(validation, "appendMessage", &_zephir_call_cache[8]);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(NULL, validation, "appendMessage", &_zephir_call_cache[9], &_11$$4);
+		ZEPHIR_CALL_METHOD_CACHED(&_11$$4, this_ptr, "messageFactory", &_zephir_call_cache[9], validation, field, &replacePairs);
+		zephir_check_call_status();
+		ZEPHIR_CALL_METHOD_CACHED(NULL, validation, "appendMessage", &_zephir_call_cache[8], &_11$$4);
 		zephir_check_call_status();
 		RETURN_MM_BOOL(0);
 	}

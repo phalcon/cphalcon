@@ -29,16 +29,32 @@
 #include "kernel/fcall.h"
 #include "kernel/array.h"
 #include "kernel/operators.h"
+#include "kernel/static.h"
 
+/**
+ * The class PHP's `instanceof` and `catch` look for: one that is already
+ * loaded, or NULL. Nothing is autoloaded, and a class that is not loaded has
+ * no instances, so it is no error.
+ *
+ * zend_fetch_class() is no substitute: from PHP 8.1 it reports a missing class
+ * with ZEND_FETCH_CLASS_NO_AUTOLOAD too.
+ */
+static zend_class_entry *zephir_lookup_loaded_class(zend_string *class_name)
+{
+	return zend_lookup_class_ex(class_name, NULL, ZEND_FETCH_CLASS_NO_AUTOLOAD);
+}
+
+/**
+ * `object instanceof ce`: false for a value that is not an object, and for a
+ * class that is not loaded (NULL).
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/822
+ */
 int zephir_instance_of_ev(zval *object, const zend_class_entry *ce)
 {
 	zval *z = Z_ISREF_P(object) ? Z_REFVAL_P(object) : object;
-	if (Z_TYPE_P(z) != IS_OBJECT) {
-		php_error_docref(NULL, E_WARNING, "instanceof expects an object instance");
-		return 0;
-	}
 
-	return instanceof_function(Z_OBJCE_P(z), ce);
+	return Z_TYPE_P(z) == IS_OBJECT && ce && instanceof_function(Z_OBJCE_P(z), ce);
 }
 
 /**
@@ -47,6 +63,7 @@ int zephir_instance_of_ev(zval *object, const zend_class_entry *ce)
 int zephir_is_instance_of(zval *object, const char *class_name, unsigned int class_length)
 {
 	zend_class_entry *ce, *temp_ce;
+	zend_string *name;
 	zval *z = Z_ISREF_P(object) ? Z_REFVAL_P(object) : object;
 
 	if (Z_TYPE_P(z) == IS_OBJECT) {
@@ -58,10 +75,11 @@ int zephir_is_instance_of(zval *object, const char *class_name, unsigned int cla
 			}
 		}
 
-		temp_ce = zephir_fetch_class_str_ex(class_name, class_length, ZEND_FETCH_CLASS_DEFAULT);
-		if (temp_ce) {
-			return instanceof_function(ce, temp_ce);
-		}
+		name = zend_string_init(class_name, class_length, 0);
+		temp_ce = zephir_lookup_loaded_class(name);
+		zend_string_release(name);
+
+		return temp_ce && instanceof_function(ce, temp_ce);
 	}
 
 	return 0;
@@ -105,6 +123,24 @@ void zephir_get_called_class(zval *return_value)
 
 	if (!zend_get_executed_scope())  {
 		php_error_docref(NULL, E_WARNING, "zephir_get_called_class() called from outside a class");
+	}
+}
+
+/**
+ * The name of the class `self` stands for in the running code, which
+ * `self::class` and `__CLASS__` name in a method of a trait: the class that
+ * uses the trait is only known when the method runs, as in PHP.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2785
+ */
+void zephir_get_self_class(zval *return_value)
+{
+	zend_class_entry *scope = zephir_get_calling_scope();
+
+	if (scope) {
+		ZVAL_STR_COPY(return_value, scope->name);
+	} else {
+		ZVAL_EMPTY_STRING(return_value);
 	}
 }
 
@@ -175,13 +211,15 @@ zend_class_entry *zephir_fetch_class_str_ex(const char *class_name, size_t lengt
 }
 
 /**
- * Fetches the class of `{className}::method()` from a zval, as PHP's
- * ZEND_FETCH_CLASS does for `$className::method()`: an object stands for its
- * class, a string is looked up (autoloading, no `self`/`static`/`parent`
- * keywords), and an unknown class throws a catchable Error. Anything else
- * throws as well. Returns NULL whenever it threw.
+ * Fetches the class of `{className}::method()` or `new {className}()` from a
+ * zval, as PHP's ZEND_FETCH_CLASS does for `$className::method()` and
+ * `new $className()`: an object stands for its class, a string is looked up
+ * (autoloading, no `self`/`static`/`parent` keywords), and an unknown class
+ * throws a catchable Error. Anything else throws as well. Returns NULL
+ * whenever it threw.
  *
  * @see https://github.com/zephir-lang/zephir/issues/2723
+ * @see https://github.com/zephir-lang/zephir/issues/2848
  */
 zend_class_entry *zephir_fetch_class(zval *class_name)
 {
@@ -193,6 +231,30 @@ zend_class_entry *zephir_fetch_class(zval *class_name)
 
 	if (Z_TYPE_P(z) == IS_STRING) {
 		return zend_fetch_class(Z_STR_P(z), ZEND_FETCH_CLASS_DEFAULT | ZEND_FETCH_CLASS_EXCEPTION);
+	}
+
+	zend_throw_error(NULL, "Class name must be a valid object or a string");
+
+	return NULL;
+}
+
+/**
+ * The class on the right of `instanceof` when it is only known at run time:
+ * an object stands for its class, a string is looked up as written, and any
+ * other value throws. NULL for a class that is not loaded, or after a throw.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/822
+ */
+zend_class_entry *zephir_fetch_class_no_autoload(zval *class_name)
+{
+	zval *z = Z_ISREF_P(class_name) ? Z_REFVAL_P(class_name) : class_name;
+
+	if (Z_TYPE_P(z) == IS_OBJECT) {
+		return Z_OBJCE_P(z);
+	}
+
+	if (Z_TYPE_P(z) == IS_STRING) {
+		return zephir_lookup_loaded_class(Z_STR_P(z));
 	}
 
 	zend_throw_error(NULL, "Class name must be a valid object or a string");
@@ -424,17 +486,39 @@ int zephir_clone(zval *destination, zval *obj)
 }
 
 /**
+ * The inline cache record of a property access site, from the per-request
+ * zeroed module globals. Site 0 is uncached: NULL makes the engine resolve
+ * the property every time. A zeroed record is a safe miss, the engine's
+ * `ce == slot[0]` check fails against NULL and it fills the record.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/1884
+ */
+static void **zephir_property_cache(zend_ulong cache_slot)
+{
+	zend_zephir_globals_def *zephir_globals_ptr;
+
+	if (!cache_slot) {
+		return NULL;
+	}
+
+	zephir_globals_ptr = ZEPHIR_VGLOBAL;
+
+	return &zephir_globals_ptr->pcache[cache_slot * ZEPHIR_PROPERTY_CACHE_SLOT_SIZE];
+}
+
+/**
  * PHP's `ZEND_ISSET_ISEMPTY_PROP_OBJ`: `check` is ZEND_PROPERTY_ISSET for
  * isset(), which is true when the property exists and is not null, and
  * ZEND_PROPERTY_NOT_EMPTY for empty(), which answers the negation. The
  * object's has_property handler decides, so `__isset()` is asked first and
  * `__get()` only for empty() once `__isset()` said yes, and an inaccessible
  * or uninitialized property is not set. A non-object is not set and empty.
+ * `cache` is the site's inline cache record, or NULL.
  *
  * @see https://github.com/zephir-lang/zephir/issues/2385
  * @see https://github.com/zephir-lang/zephir/issues/2831
  */
-static int zephir_property_isset_isempty(zval *object, zend_string *name, int check)
+static int zephir_property_isset_isempty(zval *object, zend_string *name, void **cache, int check)
 {
 	int empty = check == ZEND_PROPERTY_NOT_EMPTY;
 
@@ -442,7 +526,7 @@ static int zephir_property_isset_isempty(zval *object, zend_string *name, int ch
 		return empty;
 	}
 
-	return empty ^ Z_OBJ_HT_P(object)->has_property(Z_OBJ_P(object), name, check, NULL);
+	return empty ^ Z_OBJ_HT_P(object)->has_property(Z_OBJ_P(object), name, check, cache);
 }
 
 /**
@@ -465,7 +549,7 @@ static int zephir_property_isset_isempty_zval(zval *object, const zval *property
 		return 0;
 	}
 
-	result = zephir_property_isset_isempty(object, name, check);
+	result = zephir_property_isset_isempty(object, name, NULL, check);
 	zend_tmp_string_release(tmp_name);
 
 	return result;
@@ -481,7 +565,7 @@ int zephir_isset_property_value(zval *object, const char *property_name, unsigne
 	}
 
 	name   = zend_string_init(property_name, property_length, 0);
-	result = zephir_property_isset_isempty(object, name, ZEND_PROPERTY_ISSET);
+	result = zephir_property_isset_isempty(object, name, NULL, ZEND_PROPERTY_ISSET);
 	zend_string_release(name);
 
 	return result;
@@ -494,12 +578,29 @@ int zephir_isset_property_value_zval(zval *object, const zval *property)
 
 int zephir_isset_property_value_fast(zval *object, zend_string *property_name)
 {
-	return zephir_property_isset_isempty(object, property_name, ZEND_PROPERTY_ISSET);
+	return zephir_isset_property_cached(object, property_name, 0);
 }
 
 int zephir_isempty_property_fast(zval *object, zend_string *property_name)
 {
-	return zephir_property_isset_isempty(object, property_name, ZEND_PROPERTY_NOT_EMPTY);
+	return zephir_isempty_property_cached(object, property_name, 0);
+}
+
+/**
+ * isset() and empty() of a property named in the code, with the inline
+ * cache slot of the access (0 for none), as PHP hands its opcode's slot to
+ * has_property().
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2796
+ */
+int zephir_isset_property_cached(zval *object, zend_string *name, zend_ulong cache_slot)
+{
+	return zephir_property_isset_isempty(object, name, zephir_property_cache(cache_slot), ZEND_PROPERTY_ISSET);
+}
+
+int zephir_isempty_property_cached(zval *object, zend_string *name, zend_ulong cache_slot)
+{
+	return zephir_property_isset_isempty(object, name, zephir_property_cache(cache_slot), ZEND_PROPERTY_NOT_EMPTY);
 }
 
 int zephir_isempty_property_zval(zval *object, const zval *property)
@@ -591,27 +692,6 @@ static void zephir_throw_non_object_error(const zval *object, const char *name, 
 }
 
 /**
- * The inline cache record of a property access site, from the per-request
- * zeroed module globals. Site 0 is uncached: NULL makes the engine resolve
- * the property every time. A zeroed record is a safe miss, the engine's
- * `ce == slot[0]` check fails against NULL and it fills the record.
- *
- * @see https://github.com/zephir-lang/zephir/issues/1884
- */
-static void **zephir_property_cache(zend_ulong cache_slot)
-{
-	zend_zephir_globals_def *zephir_globals_ptr;
-
-	if (!cache_slot) {
-		return NULL;
-	}
-
-	zephir_globals_ptr = ZEPHIR_VGLOBAL;
-
-	return &zephir_globals_ptr->pcache[cache_slot * ZEPHIR_PROPERTY_CACHE_SLOT_SIZE];
-}
-
-/**
  * Hands a property read to the caller. A value the handler built in `rv`,
  * such as what __get() returned, becomes the caller's. With `deref`, as
  * ZEND_FETCH_OBJ_R does, a property PHP code holds by reference is read as
@@ -684,6 +764,39 @@ int zephir_read_property_ex(
 }
 
 /**
+ * The same with a property name the generated code made once for the
+ * process (see ZEPHIR_INTERNED in kernel/main.h).
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2794
+ */
+int zephir_read_property_ex_fast(zval *result, zval *object, zend_string *name, int flags)
+{
+	const zend_class_entry *scope;
+	int retval;
+
+	if (Z_TYPE_P(object) == IS_OBJECT) {
+		zend_class_entry *ce;
+
+		scope = zephir_get_scope(0);
+		ce = Z_OBJCE_P(object);
+
+		if (ce->parent) {
+			ce = zephir_lookup_class_ce(ce, ZSTR_VAL(name), ZSTR_LEN(name));
+		}
+
+		zephir_set_scope(ce);
+	}
+
+	retval = zephir_read_property_fast(result, object, name, flags);
+
+	if (Z_TYPE_P(object) == IS_OBJECT) {
+		zephir_set_scope(scope);
+	}
+
+	return retval;
+}
+
+/**
  * Checks whether obj is an object and reads a property from this object, as
  * it is: a property holding a reference is handed over as the reference,
  * which a closure's capture carrier and the kernel helpers that write
@@ -697,14 +810,28 @@ int zephir_read_property(
 	uint32_t property_length,
 	int flags
 ) {
-	zval property, tmp;
+	zend_string *name = zend_string_init(property_name, property_length, 0);
+	int status        = zephir_read_property_fast(result, object, name, flags);
+
+	zend_string_release(name);
+
+	return status;
+}
+
+/**
+ * The same with a property name made once for the process, such as a
+ * closure's capture (#2794).
+ */
+int zephir_read_property_fast(zval *result, zval *object, zend_string *name, int flags)
+{
+	zval tmp;
 	zval *res;
 
 	ZVAL_UNDEF(&tmp);
 
 	if (Z_TYPE_P(object) != IS_OBJECT) {
 		if ((flags & PH_NOISY) == PH_NOISY) {
-			zephir_wrong_property_read(object, property_name);
+			zephir_wrong_property_read(object, ZSTR_VAL(name));
 		}
 
 		ZVAL_NULL(result);
@@ -712,17 +839,14 @@ int zephir_read_property(
 	}
 
 	if (!Z_OBJ_HT_P(object)->read_property) {
-		zend_error(E_CORE_ERROR, "Property %s of class %s cannot be read", property_name, ZSTR_VAL(Z_OBJCE_P(object)->name));
+		zend_error(E_CORE_ERROR, "Property %s of class %s cannot be read", ZSTR_VAL(name), ZSTR_VAL(Z_OBJCE_P(object)->name));
 	}
 
-	ZVAL_STRINGL(&property, property_name, property_length);
-	res = Z_OBJ_HT_P(object)->read_property(Z_OBJ_P(object), Z_STR(property),
+	res = Z_OBJ_HT_P(object)->read_property(Z_OBJ_P(object), name,
 											zephir_property_read_type(flags),
 											NULL, &tmp);
 
 	zephir_property_read_result(result, res, &tmp, flags, 0);
-
-	zval_ptr_dtor(&property);
 
 	return SUCCESS;
 }
@@ -731,8 +855,8 @@ int zephir_read_property(
  * Fast object-property read for compile-time-known names.
  *
  * Identical semantics to zephir_read_property(), but the name is a
- * pre-interned zend_string (the codegen emits a method-static slot,
- * skipping the per-call zend_string_init/dtor) and an optional inline
+ * zend_string made once for the process (see ZEPHIR_INTERNED in
+ * kernel/main.h), skipping the per-call zend_string_init/dtor, and an optional inline
  * cache slot index may be supplied. cache_slot == 0 means "uncached"
  * (a NULL cache_slot is handed to the engine, i.e. today's behavior).
  * See https://github.com/zephir-lang/zephir/issues/1884 (property access).
@@ -797,11 +921,15 @@ int zephir_read_property_cached(
  * plain write would create or initialize it. BP_VAR_UNSET is the fetch of
  * `unset($o->x[k])`, whose caller leaves a non-object alone first.
  *
+ * `cache` is the inline cache record of the access, or NULL, handed to both
+ * handlers as `zend_fetch_property_address()` hands them its opcode's.
+ *
  * @see https://github.com/zephir-lang/zephir/issues/2691
  * @see https://github.com/zephir-lang/zephir/issues/2747
  * @see https://github.com/zephir-lang/zephir/issues/2784
+ * @see https://github.com/zephir-lang/zephir/issues/2796
  */
-static zval *zephir_fetch_property_slot(zval *object, zend_string *name, zval *fallback, int type)
+static zval *zephir_fetch_property_slot(zval *object, zend_string *name, void **cache, zval *fallback, int type)
 {
 	zval tmp;
 	zval *res;
@@ -816,7 +944,7 @@ static zval *zephir_fetch_property_slot(zval *object, zend_string *name, zval *f
 	}
 
 	if (EXPECTED(Z_OBJ_HT_P(object)->get_property_ptr_ptr != NULL)) {
-		res = Z_OBJ_HT_P(object)->get_property_ptr_ptr(Z_OBJ_P(object), name, type, NULL);
+		res = Z_OBJ_HT_P(object)->get_property_ptr_ptr(Z_OBJ_P(object), name, type, cache);
 
 		if (EXPECTED(res != NULL && res != &EG(error_zval))) {
 			return res;
@@ -836,7 +964,7 @@ static zval *zephir_fetch_property_slot(zval *object, zend_string *name, zval *f
 	}
 
 	ZVAL_UNDEF(&tmp);
-	res = Z_OBJ_HT_P(object)->read_property(Z_OBJ_P(object), name, type, NULL, &tmp);
+	res = Z_OBJ_HT_P(object)->read_property(Z_OBJ_P(object), name, type, cache, &tmp);
 
 	/* A getter builds its result in `tmp` and hands over what it owns, while a
 	 * real slot stays the object's and has to be addref'd. */
@@ -851,7 +979,17 @@ static zval *zephir_fetch_property_slot(zval *object, zend_string *name, zval *f
 
 zval *zephir_fetch_property_write(zval *object, zend_string *name, zval *fallback)
 {
-	return zephir_fetch_property_slot(object, name, fallback, BP_VAR_W);
+	return zephir_fetch_property_write_cached(object, name, 0, fallback);
+}
+
+/**
+ * The same with the inline cache slot of the access (0 for none).
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2796
+ */
+zval *zephir_fetch_property_write_cached(zval *object, zend_string *name, zend_ulong cache_slot, zval *fallback)
+{
+	return zephir_fetch_property_slot(object, name, zephir_property_cache(cache_slot), fallback, BP_VAR_W);
 }
 
 /**
@@ -919,9 +1057,9 @@ static zend_property_info *zephir_property_info_for_slot(zend_object *obj, zval 
  * @see https://github.com/zephir-lang/zephir/issues/2747
  * @see https://github.com/zephir-lang/zephir/issues/2808
  */
-static zval *zephir_fetch_property_dim(zval *object, zend_string *name, zval *fallback, int type)
+static zval *zephir_fetch_property_dim(zval *object, zend_string *name, void **cache, zval *fallback, int type)
 {
-	zval *slot = zephir_fetch_property_slot(object, name, fallback, type);
+	zval *slot = zephir_fetch_property_slot(object, name, cache, fallback, type);
 
 	if (UNEXPECTED(EG(exception))) {
 		return NULL;
@@ -938,7 +1076,12 @@ static zval *zephir_fetch_property_dim(zval *object, zend_string *name, zval *fa
 
 zval *zephir_fetch_property_rw(zval *object, zend_string *name, zval *fallback)
 {
-	zval *slot = zephir_fetch_property_dim(object, name, fallback, BP_VAR_RW);
+	return zephir_fetch_property_rw_cached(object, name, 0, fallback);
+}
+
+zval *zephir_fetch_property_rw_cached(zval *object, zend_string *name, zend_ulong cache_slot, zval *fallback)
+{
+	zval *slot = zephir_fetch_property_dim(object, name, zephir_property_cache(cache_slot), fallback, BP_VAR_RW);
 
 	return slot != NULL ? slot : fallback;
 }
@@ -1026,6 +1169,22 @@ int zephir_fetch_property(zval *result, zval *object, const char *property_name,
 	zend_string_release(name);
 
 	return found;
+}
+
+/**
+ * The same with a property name the generated code made once for the
+ * process (see ZEPHIR_INTERNED in kernel/main.h).
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2794
+ */
+int zephir_fetch_property_fast(zval *result, zval *object, zend_string *name, int silent)
+{
+	if (Z_TYPE_P(object) != IS_OBJECT) {
+		ZVAL_NULL(result);
+		return 0;
+	}
+
+	return zephir_fetch_property_named(result, object, name);
 }
 
 /**
@@ -1142,7 +1301,48 @@ int zephir_update_property_zval_ex(
 }
 
 /**
- * Checks whether obj is an object and updates property with another zval
+ * The same with a property name made once for the process (#2794).
+ */
+int zephir_update_property_zval_ex_fast(zval *object, zend_string *name, zval *value)
+{
+	const zend_class_entry *scope;
+	int retval;
+
+	if (Z_TYPE_P(object) == IS_OBJECT) {
+		zend_class_entry *ce;
+
+		scope = zephir_get_scope(0);
+		ce = Z_OBJCE_P(object);
+
+		if (ce->parent) {
+			ce = zephir_lookup_class_ce(ce, ZSTR_VAL(name), ZSTR_LEN(name));
+		}
+
+		zephir_set_scope(ce);
+	}
+
+	retval = zephir_update_property_zval_cached(object, name, 0, value);
+
+	if (Z_TYPE_P(object) == IS_OBJECT) {
+		zephir_set_scope(scope);
+	}
+
+	return retval;
+}
+
+/**
+ * `object->property = value`, PHP's ZEND_ASSIGN_OBJ.
+ *
+ * The value is read as PHP reads the operand, through a reference, and
+ * write_property() takes a reference to it: an array is shared, not copied,
+ * and the first write through any of its holders separates it. Every kernel
+ * write to an array separates first, and the emitter hands a write only a
+ * container that owns its value (see zephir_array_write_container()).
+ *
+ * The array used to be copied here, a 2019 workaround (#1855) for separating
+ * a value the caller only borrowed.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2795
  */
 int zephir_update_property_zval(
 	zval *object,
@@ -1150,7 +1350,7 @@ int zephir_update_property_zval(
 	unsigned int property_length,
 	zval *value
 ) {
-	zval property, sep_value;
+	zval property;
 
 	if (Z_TYPE_P(object) != IS_OBJECT) {
 		zephir_throw_non_object_error(object, property_name, "assign");
@@ -1162,19 +1362,9 @@ int zephir_update_property_zval(
 	}
 
 	ZVAL_STRINGL(&property, property_name, property_length);
-	ZVAL_COPY_VALUE(&sep_value, value);
-	if (Z_TYPE(sep_value) == IS_ARRAY) {
-		ZVAL_ARR(&sep_value, zend_array_dup(Z_ARR(sep_value)));
-		if (EXPECTED(!(GC_FLAGS(Z_ARRVAL(sep_value)) & IS_ARRAY_IMMUTABLE))) {
-			if (UNEXPECTED(GC_REFCOUNT(Z_ARR(sep_value)) > 0)) {
-				GC_DELREF(Z_ARR(sep_value));
-			}
-		}
-	}
+	ZVAL_DEREF(value);
 
-	/* write_property will add 1 to refcount,
-	   so no Z_TRY_ADDREF_P(value) is necessary */
-	Z_OBJ_HT_P(object)->write_property(Z_OBJ_P(object), Z_STR(property), &sep_value, 0);
+	Z_OBJ_HT_P(object)->write_property(Z_OBJ_P(object), Z_STR(property), value, 0);
 
 	zval_ptr_dtor(&property);
 
@@ -1189,7 +1379,7 @@ int zephir_update_property_zval(
  * Fast object-property write for compile-time-known names.
  *
  * Identical semantics to zephir_update_property_zval(), but the name is a
- * pre-interned zend_string and an optional inline cache slot index may be
+ * zend_string made once for the process and an optional inline cache slot index may be
  * supplied. cache_slot == 0 means "uncached" (NULL cache_slot to the engine).
  * See https://github.com/zephir-lang/zephir/issues/1884 (property access).
  */
@@ -1199,7 +1389,6 @@ int zephir_update_property_zval_cached(
 	zend_ulong cache_slot,
 	zval *value
 ) {
-	zval sep_value;
 	void **slot = zephir_property_cache(cache_slot);
 
 	if (Z_TYPE_P(object) != IS_OBJECT) {
@@ -1211,19 +1400,9 @@ int zephir_update_property_zval_cached(
 		zend_error(E_CORE_ERROR, "Property %s of class %s cannot be updated", ZSTR_VAL(name), ZSTR_VAL(Z_OBJCE_P(object)->name));
 	}
 
-	ZVAL_COPY_VALUE(&sep_value, value);
-	if (Z_TYPE(sep_value) == IS_ARRAY) {
-		ZVAL_ARR(&sep_value, zend_array_dup(Z_ARR(sep_value)));
-		if (EXPECTED(!(GC_FLAGS(Z_ARRVAL(sep_value)) & IS_ARRAY_IMMUTABLE))) {
-			if (UNEXPECTED(GC_REFCOUNT(Z_ARR(sep_value)) > 0)) {
-				GC_DELREF(Z_ARR(sep_value));
-			}
-		}
-	}
+	ZVAL_DEREF(value);
 
-	/* write_property will add 1 to refcount,
-	   so no Z_TRY_ADDREF_P(value) is necessary */
-	Z_OBJ_HT_P(object)->write_property(Z_OBJ_P(object), name, &sep_value, slot);
+	Z_OBJ_HT_P(object)->write_property(Z_OBJ_P(object), name, value, slot);
 
 	if (UNEXPECTED(EG(exception))) {
 		return FAILURE;
@@ -1278,11 +1457,28 @@ int zephir_update_property_zval_zval(zval *object, zval *property, zval *value)
 int zephir_update_property_array(zval *object, const char *property, uint32_t property_length, const zval *index, zval *value)
 {
 	zend_string *name = zend_string_init(property, property_length, 0);
+	int status        = zephir_update_property_array_cached(object, name, 0, index, value);
+
+	zend_string_release(name);
+
+	return status;
+}
+
+/**
+ * The same with a property name the generated code made once for the
+ * process (see ZEPHIR_INTERNED in kernel/main.h) and the inline cache slot
+ * of the access (0 for none), so no call makes the name again or looks the
+ * property up by it. A NULL `index` appends.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2794
+ * @see https://github.com/zephir-lang/zephir/issues/2796
+ */
+int zephir_update_property_array_cached(zval *object, zend_string *name, zend_ulong cache_slot, const zval *index, zval *value)
+{
 	zval fallback, *slot;
 	int status = FAILURE;
 
-	slot = zephir_fetch_property_dim(object, name, &fallback, BP_VAR_W);
-	zend_string_release(name);
+	slot = zephir_fetch_property_dim(object, name, zephir_property_cache(cache_slot), &fallback, BP_VAR_W);
 
 	if (slot != NULL) {
 		status = zephir_array_assign_dim(slot, (zval *) index, value);
@@ -1301,27 +1497,54 @@ int zephir_update_property_array_append(zval *object, char *property, unsigned i
 	return zephir_update_property_array(object, property, property_length, NULL, value);
 }
 
+int zephir_update_property_array_append_cached(zval *object, zend_string *name, zend_ulong cache_slot, zval *value)
+{
+	return zephir_update_property_array_cached(object, name, cache_slot, NULL, value);
+}
+
+static int zephir_update_property_array_multi_va(zval *object, zend_string *name, void **cache, zval *value, const char *types, int types_length, int types_count, va_list ap)
+{
+	zval fallback, *slot;
+
+	slot = zephir_fetch_property_dim(object, name, cache, &fallback, BP_VAR_W);
+
+	if (slot != NULL) {
+		zephir_array_update_multi_ex(slot, value, types, types_length, types_count, ap);
+	}
+
+	zval_ptr_dtor(&fallback);
+
+	return EG(exception) ? FAILURE : SUCCESS;
+}
+
 /**
  * `object->property[a][b][] = value`. See zephir_update_property_array().
  */
 int zephir_update_property_array_multi(zval *object, const char *property, uint32_t property_length, zval *value, const char *types, int types_length, int types_count, ...)
 {
 	zend_string *name = zend_string_init(property, property_length, 0);
-	zval fallback, *slot;
+	int status;
 	va_list ap;
 
-	slot = zephir_fetch_property_dim(object, name, &fallback, BP_VAR_W);
+	va_start(ap, types_count);
+	status = zephir_update_property_array_multi_va(object, name, NULL, value, types, types_length, types_count, ap);
+	va_end(ap);
+
 	zend_string_release(name);
 
-	if (slot != NULL) {
-		va_start(ap, types_count);
-		zephir_array_update_multi_ex(slot, value, types, types_length, types_count, ap);
-		va_end(ap);
-	}
+	return status;
+}
 
-	zval_ptr_dtor(&fallback);
+int zephir_update_property_array_multi_cached(zval *object, zend_string *name, zend_ulong cache_slot, zval *value, const char *types, int types_length, int types_count, ...)
+{
+	int status;
+	va_list ap;
 
-	return EG(exception) ? FAILURE : SUCCESS;
+	va_start(ap, types_count);
+	status = zephir_update_property_array_multi_va(object, name, zephir_property_cache(cache_slot), value, types, types_length, types_count, ap);
+	va_end(ap);
+
+	return status;
 }
 
 /**
@@ -1335,14 +1558,33 @@ int zephir_update_property_array_multi(zval *object, const char *property, uint3
 int zephir_unset_property(zval* object, const char* name)
 {
 	zend_string *member;
+	int status;
 
 	if (Z_TYPE_P(object) != IS_OBJECT) {
 		return FAILURE;
 	}
 
 	member = zend_string_init(name, strlen(name), 0);
-	Z_OBJ_HT_P(object)->unset_property(Z_OBJ_P(object), member, NULL);
+	status = zephir_unset_property_cached(object, member, 0);
 	zend_string_release(member);
+
+	return status;
+}
+
+/**
+ * The same with a property name made once for the process and the inline
+ * cache slot of the access (0 for none), as PHP hands its opcode's slot to
+ * unset_property().
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2796
+ */
+int zephir_unset_property_cached(zval *object, zend_string *name, zend_ulong cache_slot)
+{
+	if (Z_TYPE_P(object) != IS_OBJECT) {
+		return FAILURE;
+	}
+
+	Z_OBJ_HT_P(object)->unset_property(Z_OBJ_P(object), name, zephir_property_cache(cache_slot));
 
 	return SUCCESS;
 }
@@ -1381,6 +1623,24 @@ int zephir_unset_property_zval(zval *object, const zval *name)
 int zephir_unset_property_array(zval *object, char *property, unsigned int property_length, zval *index)
 {
 	zend_string *name;
+
+	if (Z_TYPE_P(object) != IS_OBJECT) {
+		return SUCCESS;
+	}
+
+	name = zend_string_init(property, property_length, 0);
+	zephir_unset_property_array_cached(object, name, 0, index);
+	zend_string_release(name);
+
+	return SUCCESS;
+}
+
+/**
+ * The same with a property name made once for the process (#2794) and the
+ * inline cache slot of the access, 0 for none (#2796).
+ */
+int zephir_unset_property_array_cached(zval *object, zend_string *name, zend_ulong cache_slot, zval *index)
+{
 	zval fallback;
 	zval *slot;
 
@@ -1388,9 +1648,7 @@ int zephir_unset_property_array(zval *object, char *property, unsigned int prope
 		return SUCCESS;
 	}
 
-	name = zend_string_init(property, property_length, 0);
-	slot = zephir_fetch_property_slot(object, name, &fallback, BP_VAR_UNSET);
-	zend_string_release(name);
+	slot = zephir_fetch_property_slot(object, name, zephir_property_cache(cache_slot), &fallback, BP_VAR_UNSET);
 
 	if (!EG(exception)) {
 		zephir_array_unset(slot, index, PH_SEPARATE);
@@ -1404,6 +1662,7 @@ int zephir_unset_property_array(zval *object, char *property, unsigned int prope
 int zephir_method_exists_ex(zval *object, const char *method_name, unsigned int method_len)
 {
 	zend_class_entry *ce;
+	zend_object *obj;
 	union _zend_function *func = NULL;
 	zend_string *method;
 
@@ -1419,11 +1678,15 @@ int zephir_method_exists_ex(zval *object, const char *method_name, unsigned int 
 		return SUCCESS;
 	}
 
+	/* A handler may answer for the object it forwards calls to, writing that
+	 * object back through the pointer it gets: hand it a copy, as PHP's
+	 * method_exists() does, not the caller's zval (#2786). */
+	obj    = Z_TYPE_P(object) == IS_OBJECT ? Z_OBJ_P(object) : NULL;
 	method = zend_string_init(method_name, method_len, 0);
 	if (
-		   Z_TYPE_P(object) == IS_OBJECT
-		&& Z_OBJ_HT_P(object)->get_method
-		&& (func = Z_OBJ_HT_P(object)->get_method(&Z_OBJ_P(object), method, NULL))
+		   obj
+		&& obj->handlers->get_method
+		&& (func = obj->handlers->get_method(&obj, method, NULL))
 	) {
 		if (func->common.fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE) {
 			int status = (func->common.scope == zend_ce_closure && zend_string_equals_literal(method, ZEND_INVOKE_FUNC_NAME));
@@ -1656,71 +1919,6 @@ int zephir_update_static_property_cached(
 	}
 
 	return zephir_assign_static_property_slot(slot, prop_info, value);
-}
-
-/**
- * `+=` and `-=` on a static property: one read-write lookup, as
- * ZEND_ASSIGN_STATIC_PROP_OP makes.
- */
-static int zephir_static_property_add_sub(
-	zend_class_entry *ce,
-	zend_class_entry *scope,
-	const char *property,
-	uint32_t property_length,
-	zephir_static_property_cache *site,
-	zval *value,
-	zend_bool subtract
-) {
-	zend_property_info *prop_info;
-	zval *slot = zephir_static_property_slot(ce, scope, property, property_length, BP_VAR_RW, site, &prop_info);
-	zval *current, new_value;
-	int status;
-
-	if (slot == NULL) {
-		return FAILURE;
-	}
-
-	current = slot;
-	ZVAL_DEREF(current);
-	ZVAL_UNDEF(&new_value);
-
-	status = subtract
-		? zephir_sub_function(&new_value, current, value)
-		: zephir_add_function(&new_value, current, value);
-
-	/* A failed operator leaves the property untouched, as in PHP */
-	if (status == FAILURE) {
-		zval_ptr_dtor(&new_value);
-		return FAILURE;
-	}
-
-	/* The assignment takes its own reference */
-	status = zephir_assign_static_property_slot(slot, prop_info, &new_value);
-	zval_ptr_dtor(&new_value);
-
-	return status;
-}
-
-int zephir_add_static_property_cached(
-	zend_class_entry *ce,
-	zend_class_entry *scope,
-	const char *property,
-	uint32_t property_length,
-	zephir_static_property_cache *site,
-	zval *value
-) {
-	return zephir_static_property_add_sub(ce, scope, property, property_length, site, value, 0);
-}
-
-int zephir_sub_static_property_cached(
-	zend_class_entry *ce,
-	zend_class_entry *scope,
-	const char *property,
-	uint32_t property_length,
-	zephir_static_property_cache *site,
-	zval *value
-) {
-	return zephir_static_property_add_sub(ce, scope, property, property_length, site, value, 1);
 }
 
 /**
@@ -2004,6 +2202,68 @@ void zephir_property_assign_op_zval(zval *object, zval *property, zval *value, b
 }
 
 /**
+ * `X::$p op= v`, PHP's ZEND_ASSIGN_STATIC_PROP_OP (Zend/zend_vm_def.h).
+ *
+ * The property is fetched once, read-write, and the operator applies to it in
+ * place, as zephir_property_assign_op() applies it to `o->x`: `.=` extends the
+ * string the property owns and `+=` adds to its array. Reading the value out
+ * first, as this used to, left it shared, so the operator copied it whole. A
+ * reference is operated on through, with the types it is bound to checked,
+ * and a typed property takes the result only if its type accepts it.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2797
+ */
+int zephir_static_property_assign_op(
+	zend_class_entry *ce,
+	zend_class_entry *scope,
+	const char *property,
+	uint32_t property_length,
+	zephir_static_property_cache *site,
+	zval *value,
+	binary_op_type op
+) {
+	zend_property_info *prop_info;
+	zval *slot = zephir_static_property_slot(ce, scope, property, property_length, BP_VAR_RW, site, &prop_info);
+
+	if (slot == NULL) {
+		return FAILURE;
+	}
+
+	if (UNEXPECTED(Z_ISREF_P(slot))) {
+		zephir_array_apply_op(slot, value, op);
+	} else {
+		zephir_property_apply_op(ZEND_TYPE_IS_SET(prop_info->type) ? prop_info : NULL, slot, value, op);
+	}
+
+	return EG(exception) ? FAILURE : SUCCESS;
+}
+
+/*
+ * `X::$p += v` and `X::$p -= v` as code generated before #2797 calls them.
+ */
+int zephir_add_static_property_cached(
+	zend_class_entry *ce,
+	zend_class_entry *scope,
+	const char *property,
+	uint32_t property_length,
+	zephir_static_property_cache *site,
+	zval *value
+) {
+	return zephir_static_property_assign_op(ce, scope, property, property_length, site, value, add_function);
+}
+
+int zephir_sub_static_property_cached(
+	zend_class_entry *ce,
+	zend_class_entry *scope,
+	const char *property,
+	uint32_t property_length,
+	zephir_static_property_cache *site,
+	zval *value
+) {
+	return zephir_static_property_assign_op(ce, scope, property, property_length, site, value, sub_function);
+}
+
+/**
  * `zend_throw_incdec_prop_error()`, an integer property past the range of its
  * type, and the value it is left with.
  */
@@ -2235,17 +2495,28 @@ void zephir_property_incdec(zval *object, zend_string *name, zend_ulong cache_sl
  */
 int zephir_update_property_reference(zval *object, const char *property_name, uint32_t property_length, zval *value)
 {
-	zend_string *property;
+	zend_string *property = zend_string_init(property_name, property_length, 0);
+	int status            = zephir_update_property_reference_fast(object, property, value);
+
+	zend_string_release(property);
+
+	return status;
+}
+
+/**
+ * The same with a property name made once for the process, such as a
+ * closure's capture (#2794).
+ */
+int zephir_update_property_reference_fast(zval *object, zend_string *property, zval *value)
+{
 	zval *slot;
 
 	if (Z_TYPE_P(object) != IS_OBJECT) {
-		php_error_docref(NULL, E_WARNING, "Attempt to assign property '%s' of non-object", property_name);
+		php_error_docref(NULL, E_WARNING, "Attempt to assign property '%s' of non-object", ZSTR_VAL(property));
 		return FAILURE;
 	}
 
-	property = zend_string_init(property_name, property_length, 0);
-	slot     = zend_std_get_property_ptr_ptr(Z_OBJ_P(object), property, BP_VAR_W, NULL);
-	zend_string_release(property);
+	slot = zend_std_get_property_ptr_ptr(Z_OBJ_P(object), property, BP_VAR_W, NULL);
 
 	if (slot == NULL) {
 		return FAILURE;
@@ -2310,6 +2581,9 @@ static int zephir_closure_handlers_ready = 0;
 
 static zend_object *(*zephir_closure_std_clone)(zend_object *object) = NULL;
 
+static zend_object *zephir_closure_copy_carrier(zend_object *carrier);
+static void zephir_closure_attach_carrier(zval *closure, zend_object *carrier);
+
 static zend_function *zephir_closure_bind_to_fn = NULL;
 
 static zif_handler zephir_closure_std_bind_to = NULL;
@@ -2360,18 +2634,37 @@ static void zephir_closure_delegate_plain(zval *rebound)
 
 /**
  * A clone keeps whichever tag its source carried, so `clone $closure` followed
- * by a rebind still finds the carrier.
+ * by a rebind still finds the carrier. It gets a carrier of its own: PHP
+ * copies the captures and the static variables of a closure it clones.
  */
 static zend_object *zephir_closure_clone_obj(zend_object *object)
 {
 	const zend_object_handlers *handlers = object->handlers;
 	zend_object *clone = zephir_closure_std_clone(object);
+	zend_object *carrier;
+	zval closure;
 
-	if (clone != NULL) {
-		clone->handlers = handlers;
+	if (clone == NULL) {
+		return NULL;
 	}
 
-	return clone;
+	clone->handlers = handlers;
+
+	if (handlers != &zephir_closure_carrier_handlers) {
+		return clone;
+	}
+
+	ZVAL_OBJ(&closure, object);
+	carrier = zephir_closure_bound_object(&closure);
+
+	if (carrier == NULL) {
+		return clone;
+	}
+
+	ZVAL_OBJ(&closure, clone);
+	zephir_closure_attach_carrier(&closure, zephir_closure_copy_carrier(carrier));
+
+	return Z_OBJ(closure);
 }
 
 /**
@@ -2424,6 +2717,11 @@ static HashTable *zephir_closure_get_debug_info(zend_object *object, int *is_tem
 			continue;
 		}
 
+		/* A static variable the body has not reached yet. */
+		if ((info->flags & ZEND_ACC_PRIVATE) && !zephir_static_has_value(slot)) {
+			continue;
+		}
+
 		if (zend_string_equals_literal(name, ZEPHIR_CLOSURE_BOUND_THIS)) {
 			if (Z_TYPE_P(slot) == IS_OBJECT) {
 				ZVAL_COPY(&value, slot);
@@ -2447,12 +2745,11 @@ static HashTable *zephir_closure_get_debug_info(zend_object *object, int *is_tem
 }
 
 /**
- * Copies a capture carrier for a closure that is about to be rebound, and
- * points the copy's enclosing `$this` at the new object.
+ * Copies a capture carrier for a closure that is cloned or rebound.
  */
-static zend_object *zephir_closure_copy_carrier(zend_object *carrier, zval *new_this)
+static zend_object *zephir_closure_copy_carrier(zend_object *carrier)
 {
-	zval carrier_zv, bound;
+	zval carrier_zv;
 	zend_object *copy;
 	uint32_t i;
 
@@ -2491,37 +2788,50 @@ static zend_object *zephir_closure_copy_carrier(zend_object *carrier, zval *new_
 		}
 	}
 
-	if (zend_hash_str_exists(&carrier->ce->properties_info, ZEND_STRL(ZEPHIR_CLOSURE_BOUND_THIS))) {
-		if (new_this != NULL && Z_TYPE_P(new_this) == IS_OBJECT) {
-			ZVAL_COPY_VALUE(&bound, new_this);
-		} else {
-			ZVAL_NULL(&bound);
-		}
-
-		zephir_update_property_zval(&carrier_zv, ZEND_STRL(ZEPHIR_CLOSURE_BOUND_THIS), &bound);
-	}
-
 	return copy;
 }
 
 /**
- * Re-points a closure the engine has just built at a copy of `source`'s
- * carrier, so it keeps the captures the rebind would otherwise have dropped.
+ * Closure::call() runs the closure itself on another `$this`, so what the body
+ * writes to a capture by reference or a static variable stays in the closure:
+ * the copy it runs on refers to the same values. A static variable without a
+ * value is shared as well, for the copy to give it one.
  */
-static void zephir_closure_adopt_carrier(zval *rebound, zval *source, zval *new_this)
+static void zephir_closure_share_references(zend_object *carrier, zend_object *copy)
 {
-	zend_object *carrier = zephir_closure_bound_object(source);
+	uint32_t i;
+
+	for (i = 0; i < (uint32_t) carrier->ce->default_properties_count; i++) {
+		zval *source = &carrier->properties_table[i];
+		zval *target = &copy->properties_table[i];
+
+		/* The compiler declares a static variable, and nothing else, private. */
+		if (!Z_ISREF_P(source) && (carrier->ce->properties_info_table[i]->flags & ZEND_ACC_PRIVATE)) {
+			zval no_value;
+
+			ZVAL_UNDEF(&no_value);
+			ZVAL_NEW_REF(source, &no_value);
+		}
+
+		if (Z_ISREF_P(source)) {
+			zval_ptr_dtor(target);
+			ZVAL_COPY(target, source);
+		}
+	}
+}
+
+/**
+ * Re-points a closure the engine has just built at `carrier`, whose reference
+ * it takes over.
+ */
+static void zephir_closure_attach_carrier(zval *closure, zend_object *carrier)
+{
 #if PHP_VERSION_ID >= 80600
 	zend_class_entry *called_scope;
-	zend_function *rebound_func;
+	zend_function *bound_func;
 	zend_function *invoke;
-	zend_object *rebound_this;
-	zend_object *copy;
+	zend_object *bound_this;
 	zval fresh;
-
-	if (carrier == NULL) {
-		return;
-	}
 
 	/**
 	 * PHP 8.6 no longer hands out the `$this` slot, so the closure is built
@@ -2534,35 +2844,59 @@ static void zephir_closure_adopt_carrier(zval *rebound, zval *source, zval *new_
 	invoke = zend_hash_str_find_ptr(&carrier->ce->function_table, ZEND_STRL(ZEND_INVOKE_FUNC_NAME));
 
 	if (invoke == NULL
-		|| Z_OBJ_HT_P(rebound)->get_closure(Z_OBJ_P(rebound), &called_scope, &rebound_func, &rebound_this, 1) == FAILURE) {
+		|| Z_OBJ_HT_P(closure)->get_closure(Z_OBJ_P(closure), &called_scope, &bound_func, &bound_this, 1) == FAILURE) {
+		OBJ_RELEASE(carrier);
 		return;
 	}
 
-	copy = zephir_closure_copy_carrier(carrier, new_this);
-	zend_create_closure(&fresh, invoke, rebound_func->common.scope, called_scope, copy);
-	OBJ_RELEASE(copy);
+	zend_create_closure(&fresh, invoke, bound_func->common.scope, called_scope, carrier);
+	OBJ_RELEASE(carrier);
 
-	zval_ptr_dtor(rebound);
-	ZVAL_COPY_VALUE(rebound, &fresh);
+	zval_ptr_dtor(closure);
+	ZVAL_COPY_VALUE(closure, &fresh);
 #else
-	zval *slot;
-
-	if (carrier == NULL) {
-		return;
-	}
-
-	slot = zend_get_closure_this_ptr(rebound);
+	zval *slot = zend_get_closure_this_ptr(closure);
 
 	if (slot == NULL) {
+		OBJ_RELEASE(carrier);
 		return;
 	}
 
 	/* Releases the `$this` the engine bound; safe on the IS_UNDEF an unbind leaves. */
 	zval_ptr_dtor(slot);
-	ZVAL_OBJ(slot, zephir_closure_copy_carrier(carrier, new_this));
+	ZVAL_OBJ(slot, carrier);
 #endif
 
-	Z_OBJ_P(rebound)->handlers = &zephir_closure_carrier_handlers;
+	Z_OBJ_P(closure)->handlers = &zephir_closure_carrier_handlers;
+}
+
+/**
+ * Gives a closure the engine has just rebound a copy of `source`'s carrier,
+ * so it keeps the captures the rebind would otherwise have dropped, and
+ * points the copy's enclosing `$this` at the new object.
+ */
+static void zephir_closure_adopt_carrier(zval *rebound, zval *source, zval *new_this)
+{
+	zend_object *carrier = zephir_closure_bound_object(source);
+	zval copy, bound;
+
+	if (carrier == NULL) {
+		return;
+	}
+
+	ZVAL_OBJ(&copy, zephir_closure_copy_carrier(carrier));
+
+	if (zend_hash_str_exists(&carrier->ce->properties_info, ZEND_STRL(ZEPHIR_CLOSURE_BOUND_THIS))) {
+		if (new_this != NULL && Z_TYPE_P(new_this) == IS_OBJECT) {
+			ZVAL_COPY_VALUE(&bound, new_this);
+		} else {
+			ZVAL_NULL(&bound);
+		}
+
+		zephir_update_property_zval(&copy, ZEND_STRL(ZEPHIR_CLOSURE_BOUND_THIS), &bound);
+	}
+
+	zephir_closure_attach_carrier(rebound, Z_OBJ(copy));
 }
 
 /**
@@ -2705,6 +3039,8 @@ static ZEND_NAMED_FUNCTION(zephir_closure_call)
 		zval_ptr_dtor(&rebound);
 		RETURN_NULL();
 	}
+
+	zephir_closure_share_references(zephir_closure_bound_object(closure), zephir_closure_bound_object(&rebound));
 
 	ZVAL_UNDEF(&retval);
 

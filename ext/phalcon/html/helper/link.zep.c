@@ -50,6 +50,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Html_Helper_Link)
  */
 PHP_METHOD(Phalcon_Html_Helper_Link, add)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long position = -1, ZEPHIR_LAST_CALL_STATUS;
 	zval attributes, _0, _2;
@@ -71,8 +73,8 @@ PHP_METHOD(Phalcon_Html_Helper_Link, add)
 		ZEPHIR_Z_PARAM_ARRAY(attributes, attributes_param)
 		Z_PARAM_LONG(position)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		attributes_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -122,6 +124,8 @@ PHP_METHOD(Phalcon_Html_Helper_Link, add)
  */
 PHP_METHOD(Phalcon_Html_Helper_Link, getAttributes)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval attributes, required;
 	zval url_zv, *attributes_param = NULL;
@@ -130,20 +134,21 @@ PHP_METHOD(Phalcon_Html_Helper_Link, getAttributes)
 	ZVAL_UNDEF(&url_zv);
 	ZVAL_UNDEF(&attributes);
 	ZVAL_UNDEF(&required);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_STR(url)
 		ZEPHIR_Z_PARAM_ARRAY(attributes, attributes_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	attributes_param = ZEND_CALL_ARG(execute_data, 2);
 	zephir_memory_observe(&url_zv);
 	ZVAL_STR_COPY(&url_zv, url);
 	zephir_get_arrval(&attributes, attributes_param);
 	ZEPHIR_INIT_VAR(&required);
 	zephir_create_array(&required, 1, 0);
-	zephir_array_update_string(&required, SL("href"), &url_zv, PH_COPY | PH_SEPARATE);
-	zephir_array_unset_string(&attributes, SL("href"), PH_SEPARATE);
+	zephir_array_update_key(&required, ZEPHIR_INTERNED(_zephir_interned[0], "href"), &url_zv, PH_COPY | PH_SEPARATE);
+	zephir_array_unset_key(&attributes, ZEPHIR_INTERNED(_zephir_interned[0], "href"), PH_SEPARATE);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

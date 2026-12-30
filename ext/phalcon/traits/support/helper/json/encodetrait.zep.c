@@ -12,11 +12,10 @@
 #include <Zend/zend_interfaces.h>
 
 #include "kernel/main.h"
-#include "kernel/string.h"
-#include "kernel/memory.h"
-#include "kernel/operators.h"
 #include "kernel/fcall.h"
+#include "kernel/operators.h"
 #include "kernel/exception.h"
+#include "kernel/memory.h"
 #include "kernel/object.h"
 
 
@@ -54,19 +53,21 @@ ZEPHIR_INIT_CLASS(Phalcon_Traits_Support_Helper_Json_EncodeTrait)
  */
 PHP_METHOD(Phalcon_Traits_Support_Helper_Json_EncodeTrait, toEncode)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[8];
 	zval _4;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
+	zephir_fcall_cache_entry *_0 = NULL;
 	zend_long options = 79, depth = 512, ZEPHIR_LAST_CALL_STATUS;
-	zval *data, data_sub, *options_param = NULL, *depth_param = NULL, __$null, encoded, error, message, _0, _1, _2$$3, _3$$3;
+	zval *data, data_sub, *options_param = NULL, *depth_param = NULL, __$null, encoded, error, message, _1, _2, _3$$3;
 
 	ZVAL_UNDEF(&data_sub);
 	ZVAL_NULL(&__$null);
 	ZVAL_UNDEF(&encoded);
 	ZVAL_UNDEF(&error);
 	ZVAL_UNDEF(&message);
-	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
-	ZVAL_UNDEF(&_2$$3);
+	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_3$$3);
 	ZVAL_UNDEF(&_4);
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
@@ -76,22 +77,22 @@ PHP_METHOD(Phalcon_Traits_Support_Helper_Json_EncodeTrait, toEncode)
 		Z_PARAM_LONG(options)
 		Z_PARAM_LONG(depth)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 8, __func__);
 	zephir_fetch_params(1, 1, 2, &data, &options_param, &depth_param);
-	ZEPHIR_INIT_VAR(&encoded);
-	zephir_json_encode(&encoded, &__$null, 0 );
-	ZVAL_LONG(&_0, options);
-	ZVAL_LONG(&_1, depth);
-	ZEPHIR_INIT_NVAR(&encoded);
-	zephir_json_encode(&encoded, data, zephir_get_intval(&_0) );
-	ZEPHIR_CALL_FUNCTION(&error, "json_last_error", NULL, 225);
+	ZEPHIR_CALL_FUNCTION(&encoded, "json_encode", &_0, 103, &__$null);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&message, "json_last_error_msg", NULL, 226);
+	ZVAL_LONG(&_1, options);
+	ZVAL_LONG(&_2, depth);
+	ZEPHIR_CALL_FUNCTION(&encoded, "json_encode", &_0, 103, data, &_1, &_2);
+	zephir_check_call_status();
+	ZEPHIR_CALL_FUNCTION(&error, "json_last_error", NULL, 226);
+	zephir_check_call_status();
+	ZEPHIR_CALL_FUNCTION(&message, "json_last_error_msg", NULL, 227);
 	zephir_check_call_status();
 	if (!ZEPHIR_IS_LONG_IDENTICAL(&error, 0)) {
-		ZEPHIR_INIT_VAR(&_2$$3);
-		zephir_json_encode(&_2$$3, &__$null, 0 );
+		ZEPHIR_CALL_FUNCTION(NULL, "json_encode", &_0, 103, &__$null);
+		zephir_check_call_status();
 		ZEPHIR_INIT_VAR(&_3$$3);
 		object_init_ex(&_3$$3, zephir_get_internal_ce(SL("jsonexception")));
 		zephir_constructor_start(&_3$$3);

@@ -9,7 +9,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	fi
 
 	AC_DEFINE(HAVE_PHALCON, 1, [Whether you have Phalcon])
-	phalcon_sources="phalcon.c kernel/main.c kernel/memory.c kernel/exception.c kernel/debug.c kernel/backtrace.c kernel/object.c kernel/array.c kernel/string.c kernel/fcall.c kernel/require.c kernel/file.c kernel/operators.c kernel/math.c kernel/concat.c kernel/variables.c kernel/filter.c kernel/iterator.c kernel/time.c kernel/exit.c kernel/generator.c kernel/buffer.c phalcon/mvc/model/exception.zep.c
+	phalcon_sources="phalcon.c kernel/main.c kernel/memory.c kernel/exception.c kernel/debug.c kernel/backtrace.c kernel/object.c kernel/array.c kernel/string.c kernel/fcall.c kernel/require.c kernel/file.c kernel/operators.c kernel/math.c kernel/concat.c kernel/variables.c kernel/filter.c kernel/iterator.c kernel/time.c kernel/exit.c kernel/generator.c kernel/buffer.c kernel/static.c phalcon/mvc/model/exception.zep.c
 	phalcon/db/exception.zep.c
 	phalcon/contracts/events/eventsaware.zep.c
 	phalcon/di/injectionawareinterface.zep.c
@@ -1617,10 +1617,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/96__closure.zep.c
 	phalcon/97__closure.zep.c
 	phalcon/98__closure.zep.c
-	phalcon/99__closure.zep.c
-	phalcon/100__closure.zep.c
-	phalcon/101__closure.zep.c
-	phalcon/102__closure.zep.c phalcon/annotations/scanner.c
+	phalcon/99__closure.zep.c phalcon/annotations/scanner.c
 	phalcon/annotations/parser.c
 	phalcon/mvc/model/orm.c
 	phalcon/mvc/model/query/scanner.c
@@ -1655,16 +1652,12 @@ if test "$PHP_PHALCON" = "yes"; then
 		[[#include "php_config.h"]]
 	)
 
-	dnl php-src stopped declaring HAVE_JSON in php_config.h in 8.4, so probing
-	dnl for it left ZEPHIR_USE_PHP_JSON undefined on 8.4 and 8.5 even though
-	dnl ext/json has been built in unconditionally since 8.0 -- which quietly
-	dnl demoted zephir_json_encode() to calling the userland json_encode()
-	dnl function. Probe for the header, which is what the code actually needs.
+	dnl kernel/buffer.c uses ext/json, built in unconditionally since PHP 8.0.
+	dnl Probe for its header: php-src stopped declaring HAVE_JSON in 8.4.
 	AC_CHECK_HEADERS(
 		[ext/json/php_json.h],
 		[
 			PHP_ADD_EXTENSION_DEP([phalcon], [json])
-			AC_DEFINE([ZEPHIR_USE_PHP_JSON], [1], [Whether PHP json extension is present at compile time])
 		],
 		,
 		[[#include "main/php.h"]]

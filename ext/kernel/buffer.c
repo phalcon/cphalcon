@@ -36,8 +36,7 @@ void zephir_buffer_module_init(void) {}
 /* Unconditional on purpose. ext/json cannot be disabled in PHP 8, and gating
  * JsonSerializable on a build-time probe would mean json_encode() silently
  * emitting `{}` and dropping every element wherever the probe happened to
- * fail. kernel/string.c's ZEPHIR_USE_PHP_JSON gate is about an optional
- * *optimisation*; this is about not losing data. */
+ * fail. */
 #include <ext/json/php_json.h>
 
 /* zend_object_count_elements_t returned `int` up to PHP 8.1 and `zend_result`

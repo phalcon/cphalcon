@@ -40,5 +40,6 @@ PHP_METHOD(phalcon_99__closure, __invoke)
 	ZEND_PARSE_PARAMETERS_END();
 	zephir_fetch_params_without_memory_grow(4, 0, &number, &message, &file, &line);
 	ZEPHIR_GLOBAL(warning).enable = zend_is_true(&__$true);
+	zephir_ini_mark_modified(&ZEPHIR_GLOBAL(warning).zephir_ini_enable, SL("phalcon.warning.enable"));
 }
 

@@ -12,9 +12,9 @@
 #include <Zend/zend_interfaces.h>
 
 #include "kernel/main.h"
-#include "kernel/memory.h"
 #include "kernel/fcall.h"
 #include "kernel/concat.h"
+#include "kernel/memory.h"
 #include "kernel/object.h"
 
 
@@ -41,6 +41,8 @@ ZEPHIR_INIT_CLASS(Phalcon_ADR_Exceptions_NotAnAction)
 
 PHP_METHOD(Phalcon_ADR_Exceptions_NotAnAction, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zval _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -49,16 +51,16 @@ PHP_METHOD(Phalcon_ADR_Exceptions_NotAnAction, __construct)
 
 	ZVAL_UNDEF(&className_zv);
 	ZVAL_UNDEF(&_0);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
 	ZEND_PARSE_PARAMETERS_START(0, 1)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_STR(className)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	if (!className) {
-		className = zend_string_init(ZEND_STRL(""), 0);
-		zephir_memory_observe(&className_zv);
+		className = ZEPHIR_INTERNED(_zephir_interned[0], "");
 		ZVAL_STR(&className_zv, className);
 	} else {
 		zephir_memory_observe(&className_zv);

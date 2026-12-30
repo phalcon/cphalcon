@@ -48,6 +48,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Html_Link_EvolvableLink)
  */
 PHP_METHOD(Phalcon_Html_Link_EvolvableLink, withAttribute)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *attribute, attribute_sub, *value, value_sub;
@@ -60,8 +62,8 @@ PHP_METHOD(Phalcon_Html_Link_EvolvableLink, withAttribute)
 		Z_PARAM_ZVAL(attribute)
 		Z_PARAM_ZVAL(value)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_fetch_params(1, 2, 0, &attribute, &value);
 	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "doWithAttribute", &_zephir_call_cache[0], attribute, value);
 	zephir_check_call_status();
@@ -85,6 +87,8 @@ PHP_METHOD(Phalcon_Html_Link_EvolvableLink, withAttribute)
  */
 PHP_METHOD(Phalcon_Html_Link_EvolvableLink, withHref)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval href_zv;
@@ -96,8 +100,8 @@ PHP_METHOD(Phalcon_Html_Link_EvolvableLink, withHref)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(href)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&href_zv);
 	ZVAL_STR_COPY(&href_zv, href);
 	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "doWithHref", &_zephir_call_cache[0], &href_zv);
@@ -113,6 +117,8 @@ PHP_METHOD(Phalcon_Html_Link_EvolvableLink, withHref)
  */
 PHP_METHOD(Phalcon_Html_Link_EvolvableLink, withoutAttribute)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval attribute_zv;
@@ -124,8 +130,8 @@ PHP_METHOD(Phalcon_Html_Link_EvolvableLink, withoutAttribute)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(attribute)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&attribute_zv);
 	ZVAL_STR_COPY(&attribute_zv, attribute);
 	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "doWithoutAttribute", &_zephir_call_cache[0], &attribute_zv);
@@ -141,6 +147,8 @@ PHP_METHOD(Phalcon_Html_Link_EvolvableLink, withoutAttribute)
  */
 PHP_METHOD(Phalcon_Html_Link_EvolvableLink, withoutRel)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval rel_zv;
@@ -152,8 +160,8 @@ PHP_METHOD(Phalcon_Html_Link_EvolvableLink, withoutRel)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(rel)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&rel_zv);
 	ZVAL_STR_COPY(&rel_zv, rel);
 	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "doWithoutRel", &_zephir_call_cache[0], &rel_zv);
@@ -169,6 +177,8 @@ PHP_METHOD(Phalcon_Html_Link_EvolvableLink, withoutRel)
  */
 PHP_METHOD(Phalcon_Html_Link_EvolvableLink, withRel)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval rel_zv;
@@ -180,8 +190,8 @@ PHP_METHOD(Phalcon_Html_Link_EvolvableLink, withRel)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(rel)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&rel_zv);
 	ZVAL_STR_COPY(&rel_zv, rel);
 	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "doWithRel", &_zephir_call_cache[0], &rel_zv);

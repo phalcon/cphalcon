@@ -45,6 +45,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Filter_Sanitize_Regex)
  */
 PHP_METHOD(Phalcon_Filter_Sanitize_Regex, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *input, input_sub, *pattern, pattern_sub, *replace, replace_sub;
@@ -57,8 +59,8 @@ PHP_METHOD(Phalcon_Filter_Sanitize_Regex, __invoke)
 		Z_PARAM_ZVAL(pattern)
 		Z_PARAM_ZVAL(replace)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_fetch_params(1, 3, 0, &input, &pattern, &replace);
 	ZEPHIR_RETURN_CALL_FUNCTION("preg_replace", NULL, 2, pattern, replace, input);
 	zephir_check_call_status();

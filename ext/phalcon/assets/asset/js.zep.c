@@ -12,8 +12,8 @@
 #include <Zend/zend_interfaces.h>
 
 #include "kernel/main.h"
-#include "kernel/memory.h"
 #include "kernel/fcall.h"
+#include "kernel/memory.h"
 #include "kernel/operators.h"
 #include "kernel/object.h"
 
@@ -41,6 +41,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Assets_Asset_Js)
  */
 PHP_METHOD(Phalcon_Assets_Asset_Js, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval attributes;
@@ -66,8 +68,8 @@ PHP_METHOD(Phalcon_Assets_Asset_Js, __construct)
 		Z_PARAM_STR_OR_NULL(version)
 		Z_PARAM_BOOL(autoVersion)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		local_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -89,7 +91,7 @@ PHP_METHOD(Phalcon_Assets_Asset_Js, __construct)
 		zephir_get_arrval(&attributes, attributes_param);
 	}
 	if (!version) {
-		ZEPHIR_INIT_VAR(&version_zv);
+		ZVAL_NULL(&version_zv);
 	} else {
 		zephir_memory_observe(&version_zv);
 	ZVAL_STR_COPY(&version_zv, version);

@@ -36,6 +36,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Cli_Router_Exceptions_InvalidRoutePaths)
 
 PHP_METHOD(Phalcon_Cli_Router_Exceptions_InvalidRoutePaths, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zval _0$$3;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -45,16 +47,16 @@ PHP_METHOD(Phalcon_Cli_Router_Exceptions_InvalidRoutePaths, __construct)
 	ZVAL_UNDEF(&route_zv);
 	ZVAL_UNDEF(&message);
 	ZVAL_UNDEF(&_0$$3);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
 	ZEND_PARSE_PARAMETERS_START(0, 1)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_STR(route)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	if (!route) {
-		route = zend_string_init(ZEND_STRL(""), 0);
-		zephir_memory_observe(&route_zv);
+		route = ZEPHIR_INTERNED(_zephir_interned[0], "");
 		ZVAL_STR(&route_zv, route);
 	} else {
 		zephir_memory_observe(&route_zv);

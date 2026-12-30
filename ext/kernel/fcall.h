@@ -34,8 +34,8 @@ typedef enum _zephir_call_type {
  * The class whose code is running, which PHP reads from `EX(func)->op_array.scope`
  * to decide visibility and what `self` means.
  *
- * A C-to-C internal call and a generator step run on a frame that is not
- * their own, so they declare their class in EG(fake_scope). Everything else
+ * A C-to-C internal call and a generator step run on a frame Zephir sets up
+ * for them, and declare their class in EG(fake_scope) too. Everything else
  * runs on its own frame. Frames are not walked: a function has no class,
  * which PHP calls the global scope, where zend_get_executed_scope() would
  * answer with the class of the caller.
@@ -59,6 +59,19 @@ static zend_always_inline zend_class_entry *zephir_get_calling_scope(void)
 	 * as a stand-in scope. PHP's own closure there has no scope at all. A
 	 * function body runs in the same stand-in (ZEPHIR_RUN_FUNCTION_BODY). */
 	return scope == zend_ce_closure ? NULL : scope;
+}
+
+/**
+ * Whether the object's class looks its methods up the standard way. A class
+ * that replaces the get_method handler, such as Closure, the SPL iterators,
+ * PDO or XMLReader, may answer a method call with another method than its
+ * method table holds, or refuse it.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2786
+ */
+static zend_always_inline bool zephir_has_std_get_method(const zval *object)
+{
+	return Z_OBJ_HT_P(object)->get_method == zend_std_get_method;
 }
 
 /**
@@ -88,9 +101,10 @@ static zend_always_inline zend_class_entry *zephir_get_called_scope(zend_execute
 }
 
 /**
- * Whether a C-to-C call of a method's copy (`internal-call-transformation`)
+ * Whether a C-to-C call of a method's copy (`internal-call-transformation`),
+ * or a call of an internal function that skips zend_call_function() (#2792),
  * may run here instead of PHP's call. From PHP 8.6 zend_call_function() throws
- * once the stack limit is reached; the copy then leaves the call to it.
+ * once the stack limit is reached; such a call then leaves the call to it.
  *
  * @see https://github.com/zephir-lang/zephir/issues/2791
  */
@@ -104,15 +118,32 @@ static zend_always_inline bool zephir_has_stack_for_direct_call(void)
 }
 
 /**
+ * Whether a call site's cache holds the method `obj->m()` runs on `object`: one
+ * filled in this request, for the object's class, from the class calling now.
+ * Such a call is known to be possible, which the resolve step before the
+ * arguments then need not ask again (#2788).
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2790
+ */
+static zend_always_inline bool zephir_method_cache_holds(const zephir_method_cache *site, const zval *object)
+{
+	return Z_TYPE_P(object) == IS_OBJECT
+		&& site->ce == Z_OBJCE_P(object)
+		&& site->request == ZEPHIR_GLOBAL(request_number)
+		&& site->scope == zephir_get_calling_scope();
+}
+
+/**
  * Whether the method PHP calls on `object` at this call site is the Zephir
  * method whose handler is `handler`, declared in `scope`, so that its C copy
  * can run instead (`internal-call-transformation`).
  *
  * The site's inline cache holds the method resolved for the object's class
  * from the calling class, visibility and private methods of the calling class
- * included, and is only ever filled by PHP's call. Comparing the handler tells
- * an override apart, in Zephir or in PHP, and comparing the class tells apart
- * a PHP class that copied the method from a Zephir trait.
+ * included, and is only ever filled by the resolution of PHP's call, made by
+ * the call or by the resolve step before its arguments (#2788). Comparing the
+ * handler tells an override apart, in Zephir or in PHP, and comparing the
+ * class tells apart a PHP class that copied the method from a Zephir trait.
  *
  * @see https://github.com/zephir-lang/zephir/issues/2791
  */
@@ -120,11 +151,7 @@ static zend_always_inline bool zephir_cached_method_is(const zephir_method_cache
 {
 	const zend_function *func;
 
-	if (Z_TYPE_P(object) != IS_OBJECT || site->ce != Z_OBJCE_P(object)) {
-		return 0;
-	}
-
-	if (site->request != ZEPHIR_GLOBAL(request_number) || site->scope != zephir_get_calling_scope()) {
+	if (!zephir_method_cache_holds(site, object)) {
 		return 0;
 	}
 
@@ -284,6 +311,17 @@ void zephir_init_internal_frame(zend_internal_function *frame, zend_class_entry 
 	do { \
 		zval *params_[] = {ZEPHIR_FETCH_VA_ARGS __VA_ARGS__}; \
 		ZEPHIR_LAST_CALL_STATUS = zephir_call_class_method_aparams(return_value_ptr, Z_TYPE_P(object) == IS_OBJECT ? Z_OBJCE_P(object) : NULL, zephir_fcall_method, object, method, strlen(method), cache, cache_slot, ZEPHIR_CALL_NUM_PARAMS(params_), ZEPHIR_PASS_CALL_PARAMS(params_)); \
+	} while (0)
+
+/**
+ * ZEPHIR_CALL_METHOD_CACHED for the kernel's own calls whose return value is
+ * not observed: `cache` is a record of the kernel function making the call
+ * (#2793).
+ */
+#define ZEPHIR_CALL_METHOD_CACHED_WITHOUT_OBSERVE(return_value_ptr, object, method, cache, ...) \
+	do { \
+		zval *params_[] = {ZEPHIR_FETCH_VA_ARGS __VA_ARGS__}; \
+		ZEPHIR_LAST_CALL_STATUS = zephir_call_class_method_cached(return_value_ptr, Z_TYPE_P(object) == IS_OBJECT ? Z_OBJCE_P(object) : NULL, zephir_fcall_method, object, method, strlen(method), cache, ZEPHIR_CALL_NUM_PARAMS(params_), ZEPHIR_PASS_CALL_PARAMS(params_)); \
 	} while (0)
 
 #define ZEPHIR_CALL_METHOD(return_value_ptr, object, method, cache, cache_slot, ...) \
@@ -647,9 +685,174 @@ void zephir_init_internal_frame(zend_internal_function *frame, zend_class_entry 
 		ZEPHIR_LAST_CALL_STATUS = zephir_call_user_func_array_noex(return_value, handler, params); \
 	} while (0)
 
+/**
+ * The resolve step a call site runs before evaluating arguments that can be
+ * observed: PHP looks the method or function up first, so a call it cannot
+ * make throws before any of them runs. Each mirrors the call macro of the same
+ * name, without the return value and the arguments; the call that follows
+ * stays as it was. A failure leaves PHP's Error in ZEPHIR_LAST_CALL_STATUS.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2788
+ */
+#define ZEPHIR_RESOLVE_METHOD_CACHED(object, method, cache) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_method_cache_holds(cache, object) \
+			? SUCCESS \
+			: zephir_resolve_class_method(Z_TYPE_P(object) == IS_OBJECT ? Z_OBJCE_P(object) : NULL, zephir_fcall_method, object, method, strlen(method), cache); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_PARENT_CACHED(class_entry, this_ptr, method, cache) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method(class_entry, zephir_fcall_parent, this_ptr, method, strlen(method), cache); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_SELF_CACHED(method, cache) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method(zephir_get_calling_scope(), zephir_fcall_self, getThis(), method, strlen(method), cache); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_STATIC_CACHED(method, cache) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method(zephir_get_called_scope(EG(current_execute_data)), zephir_fcall_static, getThis(), method, strlen(method), cache); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_CE_STATIC_CACHED(class_entry, method, cache) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method(class_entry, zephir_fcall_ce, NULL, method, strlen(method), cache); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_CE_STATIC_THIS_CACHED(class_entry, this_ptr, method, cache) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method(class_entry, zephir_fcall_ce, this_ptr, method, strlen(method), cache); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_SELF_THIS_CACHED(this_ptr, method, cache) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method(zephir_get_calling_scope(), zephir_fcall_self, this_ptr, method, strlen(method), cache); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_STATIC_THIS_CACHED(this_ptr, method, cache) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method(zephir_get_called_scope(EG(current_execute_data)), zephir_fcall_static, this_ptr, method, strlen(method), cache); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_METHOD_ZVAL(object, method, cache, cache_slot) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method_zval(Z_TYPE_P(object) == IS_OBJECT ? Z_OBJCE_P(object) : NULL, zephir_fcall_method, object, method); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_CE_STATIC_ZVAL(class_entry, method, cache, cache_slot) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method_zval(class_entry, zephir_fcall_ce, getThis(), method); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_SELF_ZVAL(class_entry, method, cache, cache_slot) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method_zval(class_entry, zephir_fcall_self, getThis(), method); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_PARENT_ZVAL(class_entry, this_ptr, method, cache, cache_slot) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method_zval(class_entry, zephir_fcall_parent, this_ptr, method); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_STATIC_ZVAL(method, cache, cache_slot) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method_zval(zephir_get_called_scope(EG(current_execute_data)), zephir_fcall_static, getThis(), method); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_SELF_THIS_ZVAL(class_entry, this_ptr, method, cache, cache_slot) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method_zval(class_entry, zephir_fcall_self, this_ptr, method); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_STATIC_THIS_ZVAL(this_ptr, method, cache, cache_slot) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method_zval(zephir_get_called_scope(EG(current_execute_data)), zephir_fcall_static, this_ptr, method); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_CE_STATIC_THIS_ZVAL(class_entry, this_ptr, method, cache, cache_slot) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method_zval(class_entry, zephir_fcall_ce, this_ptr, method); \
+	} while (0)
+
+/* The calls with named arguments, ZEPHIR_CALL_CLASS_METHOD[_ZVAL]_NAMED. */
+#define ZEPHIR_RESOLVE_CLASS_METHOD(type, class_entry, object, method) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method(class_entry, type, object, method, strlen(method), NULL); \
+	} while (0)
+
+/* The resolve step of ZEPHIR_CALL_CLASS_METHOD_NAMED_CACHED (#2793). */
+#define ZEPHIR_RESOLVE_CLASS_METHOD_CACHED(type, class_entry, object, method, cache) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method(class_entry, type, object, method, strlen(method), cache); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_CLASS_METHOD_ZVAL(type, class_entry, object, method) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_class_method_zval(class_entry, type, object, method); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_FUNCTION(func_name, cache, cache_slot) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_function(func_name, strlen(func_name), cache, cache_slot); \
+	} while (0)
+
+#define ZEPHIR_RESOLVE_ZVAL_FUNCTION(func_name, cache, cache_slot) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_zval_function(func_name); \
+	} while (0)
+
+/* `\call_user_func()` and `\call_user_func_array()` written fully qualified. */
+#define ZEPHIR_RESOLVE_USER_FUNC(caller, handler) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_resolve_user_func(caller, handler); \
+	} while (0)
+
+/**
+ * The check that a named argument binds, made right after it is evaluated
+ * when an argument after it can be observed (#2847). Each takes the leading
+ * arguments of the *_NAMED call it comes before, then the number of
+ * arguments passed by position and the name.
+ */
+#define ZEPHIR_BIND_NAMED_CLASS_METHOD(type, class_entry, object, method, positional, name) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_bind_named_class_method(class_entry, type, object, method, strlen(method), positional, name); \
+	} while (0)
+
+#define ZEPHIR_BIND_NAMED_CLASS_METHOD_CACHED(type, class_entry, object, method, cache, positional, name) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_bind_named_class_method_cached(class_entry, type, object, method, strlen(method), cache, positional, name); \
+	} while (0)
+
+#define ZEPHIR_BIND_NAMED_CLASS_METHOD_ZVAL(type, class_entry, object, method, positional, name) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_bind_named_class_method_zval(class_entry, type, object, method, positional, name); \
+	} while (0)
+
+#define ZEPHIR_BIND_NAMED_FUNCTION(func_name, positional, name) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_bind_named_function(func_name, strlen(func_name), positional, name); \
+	} while (0)
+
+#define ZEPHIR_BIND_NAMED_ZVAL_FUNCTION(func_name, positional, name) \
+	do { \
+		ZEPHIR_LAST_CALL_STATUS = zephir_bind_named_zval_function(func_name, positional, name); \
+	} while (0)
+
+/* Decides at MINIT whether internal functions may be called without zend_call_function() (#2792). */
+void zephir_fcall_module_init(void);
+
+/* Frees what zephir_fcall_module_init() allocated (#2793). */
+void zephir_fcall_module_shutdown(void);
+
 int zephir_call_func_aparams(zval *return_value_ptr, const char *func_name, uint32_t func_length,
 	zephir_fcall_cache_entry **cache_entry, int cache_slot,
 	uint32_t param_count, zval **params);
+
+/* A kernel call of a function PHP or an extension provides, kept in `cache` (#2793). */
+int zephir_call_builtin_func_aparams(zval *return_value_ptr, const char *func_name, uint32_t func_length,
+	zephir_builtin_function_cache *cache, uint32_t param_count, zval **params);
 
 /**
  * The calls with named arguments: `params` are the positional ones and
@@ -673,6 +876,23 @@ int zephir_call_class_method_named(
 	zval *object,
 	const char *method_name,
 	uint32_t method_len,
+	HashTable *named_params,
+	uint32_t param_count,
+	zval **params) ZEPHIR_ATTR_WARN_UNUSED_RESULT;
+
+/**
+ * zephir_call_class_method_named() through the call site's inline cache, for
+ * a method name known at compile time. The site's record keeps the method
+ * name, so no call makes it again (#2793).
+ */
+int zephir_call_class_method_named_cached(
+	zval *return_value_ptr,
+	zend_class_entry *ce,
+	zephir_call_type type,
+	zval *object,
+	const char *method_name,
+	uint32_t method_len,
+	zephir_method_cache *cache,
 	HashTable *named_params,
 	uint32_t param_count,
 	zval **params) ZEPHIR_ATTR_WARN_UNUSED_RESULT;
@@ -746,6 +966,25 @@ static zend_always_inline int zephir_return_call_end(zval *return_value, int sta
 		zval *params_[] = {ZEPHIR_FETCH_VA_ARGS __VA_ARGS__}; \
 		zephir_return_call_begin(return_value); \
 		ZEPHIR_LAST_CALL_STATUS = zephir_return_call_end(return_value, zephir_call_class_method_named(return_value, class_entry, type, object, method, strlen(method), named, ZEPHIR_CALL_NUM_PARAMS(params_), ZEPHIR_PASS_CALL_PARAMS(params_))); \
+	} while (0)
+
+/**
+ * The `_CACHED` forms of the two above, for a method name known at compile
+ * time: `cache` is the call site's record, which its resolve step and the
+ * binding check of each named argument share with it (#2793).
+ */
+#define ZEPHIR_CALL_CLASS_METHOD_NAMED_CACHED(return_value_ptr, type, class_entry, object, method, cache, named, ...) \
+	do { \
+		zval *params_[] = {ZEPHIR_FETCH_VA_ARGS __VA_ARGS__}; \
+		ZEPHIR_OBSERVE_OR_NULLIFY_PPZV(return_value_ptr); \
+		ZEPHIR_LAST_CALL_STATUS = zephir_call_class_method_named_cached(return_value_ptr, class_entry, type, object, method, strlen(method), cache, named, ZEPHIR_CALL_NUM_PARAMS(params_), ZEPHIR_PASS_CALL_PARAMS(params_)); \
+	} while (0)
+
+#define ZEPHIR_RETURN_CALL_CLASS_METHOD_NAMED_CACHED(type, class_entry, object, method, cache, named, ...) \
+	do { \
+		zval *params_[] = {ZEPHIR_FETCH_VA_ARGS __VA_ARGS__}; \
+		zephir_return_call_begin(return_value); \
+		ZEPHIR_LAST_CALL_STATUS = zephir_return_call_end(return_value, zephir_call_class_method_named_cached(return_value, class_entry, type, object, method, strlen(method), cache, named, ZEPHIR_CALL_NUM_PARAMS(params_), ZEPHIR_PASS_CALL_PARAMS(params_))); \
 	} while (0)
 
 #define ZEPHIR_CALL_CLASS_METHOD_ZVAL_NAMED(return_value_ptr, type, class_entry, object, method, named, ...) \
@@ -1008,6 +1247,16 @@ ZEPHIR_ATTR_WARN_UNUSED_RESULT static inline int zephir_return_call_class_method
 }
 
 /** Fast call_user_func_array/call_user_func */
+int zephir_resolve_class_method(zend_class_entry *ce, zephir_call_type type, zval *object, const char *method_name, uint32_t method_len, zephir_method_cache *site) ZEPHIR_ATTR_WARN_UNUSED_RESULT;
+int zephir_resolve_class_method_zval(zend_class_entry *ce, zephir_call_type type, zval *object, zval *method) ZEPHIR_ATTR_WARN_UNUSED_RESULT;
+int zephir_resolve_function(const char *func_name, uint32_t func_length, zephir_fcall_cache_entry **cache_entry, int cache_slot) ZEPHIR_ATTR_WARN_UNUSED_RESULT;
+int zephir_resolve_zval_function(zval *func_name) ZEPHIR_ATTR_WARN_UNUSED_RESULT;
+int zephir_resolve_user_func(const char *caller, zval *handler) ZEPHIR_ATTR_WARN_UNUSED_RESULT;
+int zephir_bind_named_class_method(zend_class_entry *ce, zephir_call_type type, zval *object, const char *method_name, uint32_t method_len, uint32_t positional, const char *name) ZEPHIR_ATTR_WARN_UNUSED_RESULT;
+int zephir_bind_named_class_method_cached(zend_class_entry *ce, zephir_call_type type, zval *object, const char *method_name, uint32_t method_len, zephir_method_cache *cache, uint32_t positional, const char *name) ZEPHIR_ATTR_WARN_UNUSED_RESULT;
+int zephir_bind_named_class_method_zval(zend_class_entry *ce, zephir_call_type type, zval *object, zval *method, uint32_t positional, const char *name) ZEPHIR_ATTR_WARN_UNUSED_RESULT;
+int zephir_bind_named_function(const char *func_name, uint32_t func_length, uint32_t positional, const char *name) ZEPHIR_ATTR_WARN_UNUSED_RESULT;
+int zephir_bind_named_zval_function(zval *func_name, uint32_t positional, const char *name) ZEPHIR_ATTR_WARN_UNUSED_RESULT;
 int zephir_call_user_func(zval *return_value, const char *caller, zval *handler, zval *params) ZEPHIR_ATTR_WARN_UNUSED_RESULT;
 int zephir_call_user_func_array_noex(zval *return_value, zval *handler, zval *params) ZEPHIR_ATTR_WARN_UNUSED_RESULT;
 

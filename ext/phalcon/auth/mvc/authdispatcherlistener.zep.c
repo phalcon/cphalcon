@@ -50,6 +50,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Auth_Mvc_AuthDispatcherListener)
  */
 PHP_METHOD(Phalcon_Auth_Mvc_AuthDispatcherListener, beforeExecuteRoute)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[8];
 	zval _2;
 	zval _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
@@ -65,13 +67,14 @@ PHP_METHOD(Phalcon_Auth_Mvc_AuthDispatcherListener, beforeExecuteRoute)
 	ZVAL_UNDEF(&_5);
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_2);
+	ZEND_TLS zend_string *_zephir_interned[4];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[5];
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJECT_OF_CLASS(event, phalcon_events_event_ce)
 		Z_PARAM_OBJECT_OF_CLASS(dispatcher, phalcon_mvc_dispatcher_ce)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 8, __func__);
 	zephir_fetch_params(1, 2, 0, &event, &dispatcher);
 	ZEPHIR_CALL_METHOD_CACHED(&_0, dispatcher, "getActionName", &_zephir_call_cache[0]);
 	zephir_check_call_status();
@@ -84,16 +87,16 @@ PHP_METHOD(Phalcon_Auth_Mvc_AuthDispatcherListener, beforeExecuteRoute)
 	zephir_create_array(&_2, 3, 0);
 	ZEPHIR_CALL_METHOD_CACHED(&_3, dispatcher, "getControllerName", &_zephir_call_cache[1]);
 	zephir_check_call_status();
-	zephir_array_update_string(&_2, SL("handler"), &_3, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&_2, ZEPHIR_INTERNED(_zephir_interned[0], "handler"), &_3, PH_COPY | PH_SEPARATE);
 	ZEPHIR_CALL_METHOD_CACHED(&_3, dispatcher, "getModuleName", &_zephir_call_cache[2]);
 	zephir_check_call_status();
-	zephir_array_update_string(&_2, SL("module"), &_3, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&_2, ZEPHIR_INTERNED(_zephir_interned[1], "module"), &_3, PH_COPY | PH_SEPARATE);
 	ZEPHIR_CALL_METHOD_CACHED(&_3, dispatcher, "getParams", &_zephir_call_cache[3]);
 	zephir_check_call_status();
-	zephir_array_update_string(&_2, SL("params"), &_3, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&_2, ZEPHIR_INTERNED(_zephir_interned[2], "params"), &_3, PH_COPY | PH_SEPARATE);
 	ZEPHIR_INIT_VAR(&_4);
 	object_init_ex(&_4, phalcon_6__closure_ce);
-	zephir_update_property_zval(&_4, SL("dispatcher"), dispatcher);
+	zephir_update_property_zval_cached(&_4, ZEPHIR_INTERNED(_zephir_interned[3], "dispatcher"), 0, dispatcher);
 	ZEPHIR_INIT_VAR(&_5);
 	ZEPHIR_INIT_NVAR(&_5);
 	zephir_create_closure_bound(&_5, &_4, NULL, phalcon_6__closure_ce, SL("__invoke"));

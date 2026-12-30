@@ -90,6 +90,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Image_Adapter_Imagick)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[38];
 	zend_bool _24$$8;
 	zval _6$$3;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
@@ -136,40 +138,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 	ZVAL_UNDEF(&_25$$9);
 	ZVAL_UNDEF(&_26$$9);
 	ZVAL_UNDEF(&_6$$3);
+	ZEND_TLS zend_string *_zephir_interned[8];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[26];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	static zend_string *_zephir_prop_3 = NULL;
-	static zend_string *_zephir_prop_4 = NULL;
-	static zend_string *_zephir_prop_5 = NULL;
-	static zend_string *_zephir_prop_6 = NULL;
-	static zend_string *_zephir_prop_7 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("file", 4, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("image", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("maxPixels", 9, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_3)) {
-		_zephir_prop_3 = zend_string_init("realpath", 8, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_4)) {
-		_zephir_prop_4 = zend_string_init("type", 4, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_5)) {
-		_zephir_prop_5 = zend_string_init("width", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_6)) {
-		_zephir_prop_6 = zend_string_init("height", 6, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_7)) {
-		_zephir_prop_7 = zend_string_init("mime", 4, 1);
-	}
-
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(1, 4)
 		Z_PARAM_STR(file)
@@ -178,8 +148,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 		Z_PARAM_LONG_OR_NULL(height, is_null_true)
 		Z_PARAM_LONG(maxPixels)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 38, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		width_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -201,12 +171,12 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 	zephir_constructor_finish(&_0);
 	ZEPHIR_CPY_WRT(&image, &_0);
 	ZEPHIR_INIT_NVAR(&_0);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 946, &file_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "file"), 951, &file_zv);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 947, &image);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "image"), 952, &image);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -219,12 +189,12 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 		ZEPHIR_INIT_NVAR(&_1);
 		ZVAL_LONG(&_1, 50000000);
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 948, &_1);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "maxPixels"), 953, &_1);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_read_property_cached(&_3, this_ptr, _zephir_prop_0, 946, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "file"), 951, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -232,7 +202,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 	ZEPHIR_CALL_METHOD_CACHED(&_2, this_ptr, "phpFileExists", &_zephir_call_cache[2], &_3);
 	zephir_check_call_status();
 	if (ZEPHIR_IS_TRUE_IDENTICAL(&_2)) {
-		zephir_read_property_cached(&_4$$3, this_ptr, _zephir_prop_0, 946, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_4$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "file"), 951, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -244,12 +214,14 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_3, 949, &_6$$3);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "realpath"), 954, &_6$$3);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_8$$3, this_ptr, _zephir_prop_3, 949, PH_NOISY_CC | PH_READONLY);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&image, "pingImage", &_zephir_call_cache[3]);
+		zephir_check_call_status();
+		zephir_read_property_cached(&_8$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "realpath"), 954, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -268,7 +240,9 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 			ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "clear", &_zephir_call_cache[7]);
 			zephir_check_call_status();
 		}
-		zephir_read_property_cached(&_14$$3, this_ptr, _zephir_prop_3, 949, PH_NOISY_CC | PH_READONLY);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&image, "readImage", &_zephir_call_cache[8]);
+		zephir_check_call_status();
+		zephir_read_property_cached(&_14$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "realpath"), 954, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -279,7 +253,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 			ZEPHIR_INIT_VAR(&_15$$5);
 			object_init_ex(&_15$$5, phalcon_image_exceptions_imageloadfailed_ce);
 			zephir_constructor_start(&_15$$5);
-			zephir_read_property_cached(&_16$$5, this_ptr, _zephir_prop_0, 946, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_16$$5, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "file"), 951, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -294,6 +268,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 		ZEPHIR_CALL_METHOD_CACHED(&_17$$3, &image, "getImageAlphaChannel", &_zephir_call_cache[10]);
 		zephir_check_call_status();
 		if (!zephir_is_true(&_17$$3)) {
+			ZEPHIR_RESOLVE_METHOD_CACHED(&image, "setImageAlphaChannel", &_zephir_call_cache[11]);
+			zephir_check_call_status();
 			ZEPHIR_INIT_VAR(&_18$$6);
 			ZVAL_STRING(&_18$$6, "Imagick::ALPHACHANNEL_SET");
 			ZEPHIR_CALL_FUNCTION(&_19$$6, "constant", NULL, 40, &_18$$6);
@@ -303,7 +279,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 		}
 		ZEPHIR_CALL_METHOD_CACHED(&_20$$3, &image, "getImageType", &_zephir_call_cache[12]);
 		zephir_check_call_status();
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_4, 950, &_20$$3);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "type"), 955, &_20$$3);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -322,7 +298,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 			ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "destroy", &_zephir_call_cache[16]);
 			zephir_check_call_status();
 			ZEPHIR_CPY_WRT(&image, &coalesced);
-			zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 947, &image);
+			zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "image"), 952, &image);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -337,7 +313,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 			ZEPHIR_INIT_VAR(&_25$$9);
 			object_init_ex(&_25$$9, phalcon_image_exceptions_imageloadfailed_ce);
 			zephir_constructor_start(&_25$$9);
-			zephir_read_property_cached(&_26$$9, this_ptr, _zephir_prop_0, 946, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_26$$9, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "file"), 951, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -349,17 +325,19 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
+		ZEPHIR_RESOLVE_METHOD_CACHED(&image, "newImage", &_zephir_call_cache[18]);
+		zephir_check_call_status();
 		ZEPHIR_INIT_VAR(&_27$$8);
 		object_init_ex(&_27$$8, zephir_get_internal_ce(SL("imagickpixel")));
 		zephir_constructor_start(&_27$$8);
 		ZEPHIR_INIT_VAR(&_28$$8);
 		ZVAL_STRING(&_28$$8, "transparent");
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &_27$$8, "__construct", &_zephir_call_cache[18], &_28$$8);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &_27$$8, "__construct", &_zephir_call_cache[19], &_28$$8);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_27$$8);
 		ZVAL_LONG(&_29$$8, width);
 		ZVAL_LONG(&_30$$8, height);
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "newImage", &_zephir_call_cache[19], &_29$$8, &_30$$8, &_27$$8);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "newImage", &_zephir_call_cache[18], &_29$$8, &_30$$8, &_27$$8);
 		zephir_check_call_status();
 		ZEPHIR_INIT_NVAR(&_28$$8);
 		ZVAL_STRING(&_28$$8, "png");
@@ -369,12 +347,12 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 		ZVAL_STRING(&_28$$8, "png");
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "setImageFormat", &_zephir_call_cache[21], &_28$$8);
 		zephir_check_call_status();
-		zephir_read_property_cached(&_29$$8, this_ptr, _zephir_prop_0, 946, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_29$$8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "file"), 951, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_3, 949, &_29$$8);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "realpath"), 954, &_29$$8);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -382,21 +360,21 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&_31, &image, "getImageWidth", &_zephir_call_cache[22]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_5, 951, &_31);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[5], "width"), 956, &_31);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&_32, &image, "getImageHeight", &_zephir_call_cache[23]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_6, 952, &_32);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[6], "height"), 957, &_32);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&_33, &image, "getImageType", &_zephir_call_cache[24]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_4, 950, &_33);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "type"), 955, &_33);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -409,7 +387,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_7, 953, &_35);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[7], "mime"), 958, &_35);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -422,6 +400,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __construct)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, __destruct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zval _0, _1$$3, _2$$3;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -430,29 +410,26 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __destruct)
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1$$3);
 	ZVAL_UNDEF(&_2$$3);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("image", 5, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 
 	zephir_memory_observe(&_0);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	if (zephir_is_instance_of(&_0, SL("Imagick"))) {
-		zephir_read_property_cached(&_1$$3, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_1$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_1$$3, "clear", &_zephir_call_cache[0]);
 		zephir_check_call_status();
-		zephir_read_property_cached(&_2$$3, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_2$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -473,6 +450,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, __destruct)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, create)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *width_param = NULL, *height_param = NULL, _0, _1, _2;
 	zend_long width, height, ZEPHIR_LAST_CALL_STATUS;
@@ -485,8 +464,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, create)
 		Z_PARAM_LONG(width)
 		Z_PARAM_LONG(height)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_fetch_params(1, 2, 0, &width_param, &height_param);
 	object_init_ex(return_value, phalcon_image_adapter_imagick_ce);
 	zephir_constructor_start(return_value);
@@ -510,6 +489,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, create)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, liquidRescale)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[11];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *width_param = NULL, *height_param = NULL, *deltaX_param = NULL, *rigidity_param = NULL, image, result, _0, _7, _8, _1$$3, _2$$3, _3$$3, _4$$3, _6$$3, _5$$4;
 	zend_long width, height, deltaX = 0, rigidity = 0, ZEPHIR_LAST_CALL_STATUS;
@@ -526,20 +507,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, liquidRescale)
 	ZVAL_UNDEF(&_4$$3);
 	ZVAL_UNDEF(&_6$$3);
 	ZVAL_UNDEF(&_5$$4);
+	ZEND_TLS zend_string *_zephir_interned[3];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[6];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("image", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("width", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("height", 6, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(2, 4)
 		Z_PARAM_LONG(width)
 		Z_PARAM_LONG(height)
@@ -547,10 +516,10 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, liquidRescale)
 		Z_PARAM_LONG(deltaX)
 		Z_PARAM_LONG(rigidity)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 11, __func__);
 	zephir_fetch_params(1, 2, 2, &width_param, &height_param, &deltaX_param, &rigidity_param);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -588,14 +557,14 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, liquidRescale)
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&_7, &image, "getImageWidth", &_zephir_call_cache[4]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 951, &_7);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 956, &_7);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&_8, &image, "getImageHeight", &_zephir_call_cache[5]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 952, &_8);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "height"), 957, &_8);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -613,6 +582,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, liquidRescale)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, setResourceLimit)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zend_bool _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *type_param = NULL, *limit_param = NULL, image, _0, _2$$3, _3$$3, _4$$4;
@@ -624,20 +595,16 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, setResourceLimit)
 	ZVAL_UNDEF(&_2$$3);
 	ZVAL_UNDEF(&_3$$3);
 	ZVAL_UNDEF(&_4$$4);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("image", 5, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_LONG(type)
 		Z_PARAM_LONG(limit)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	zephir_fetch_params(1, 2, 0, &type_param, &limit_param);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -675,6 +642,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, setResourceLimit)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, processBackground)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[27];
 	double localOpacity = 0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_10 = NULL;
@@ -709,28 +678,16 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processBackground)
 	ZVAL_UNDEF(&_8$$5);
 	ZVAL_UNDEF(&_9$$5);
 	ZVAL_UNDEF(&_20$$8);
+	ZEND_TLS zend_string *_zephir_interned[3];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[16];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("image", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("width", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("height", 6, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(4, 4)
 		Z_PARAM_LONG(red)
 		Z_PARAM_LONG(green)
 		Z_PARAM_LONG(blue)
 		Z_PARAM_LONG(opacity)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 27, __func__);
 	zephir_fetch_params(1, 4, 0, &red_param, &green_param, &blue_param, &opacity_param);
 	localOpacity =  (zephir_safe_div_double_long((double) opacity, 100));
 	ZEPHIR_INIT_VAR(&_0);
@@ -766,7 +723,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processBackground)
 	zephir_constructor_finish(&_0);
 	ZEPHIR_CPY_WRT(&background, &_0);
 	ZEPHIR_INIT_NVAR(&_0);
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -779,12 +736,14 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processBackground)
 		if (!(1)) {
 			break;
 		}
-		zephir_read_property_cached(&_5$$3, this_ptr, _zephir_prop_1, 951, PH_NOISY_CC | PH_READONLY);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&background, "newImage", &_zephir_call_cache[4]);
+		zephir_check_call_status();
+		zephir_read_property_cached(&_5$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 956, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_6$$3, this_ptr, _zephir_prop_2, 952, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_6$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "height"), 957, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -797,6 +756,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processBackground)
 			ZEPHIR_CALL_METHOD_CACHED(&_7$$4, &background, "getImageAlphaChannel", &_zephir_call_cache[5]);
 			zephir_check_call_status_or_jump(try_end_1);
 			if (!ZEPHIR_IS_TRUE_IDENTICAL(&_7$$4)) {
+				ZEPHIR_RESOLVE_METHOD_CACHED(&background, "setImageAlphaChannel", &_zephir_call_cache[6]);
+				zephir_check_call_status_or_jump(try_end_1);
 				ZEPHIR_INIT_NVAR(&_8$$5);
 				ZVAL_STRING(&_8$$5, "Imagick::ALPHACHANNEL_SET");
 				ZEPHIR_CALL_FUNCTION(&_9$$5, "constant", &_10, 40, &_8$$5);
@@ -824,6 +785,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processBackground)
 		}
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &background, "setImageBackgroundColor", &_zephir_call_cache[7], &pixel2);
 		zephir_check_call_status();
+		ZEPHIR_RESOLVE_METHOD_CACHED(&background, "evaluateImage", &_zephir_call_cache[8]);
+		zephir_check_call_status();
 		ZEPHIR_INIT_NVAR(&_13$$3);
 		ZVAL_STRING(&_13$$3, "Imagick::EVALUATE_MULTIPLY");
 		ZEPHIR_CALL_FUNCTION(&_14$$3, "constant", &_10, 40, &_13$$3);
@@ -835,9 +798,13 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processBackground)
 		ZVAL_DOUBLE(&_16$$3, localOpacity);
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &background, "evaluateImage", &_zephir_call_cache[8], &_14$$3, &_16$$3, &_15$$3);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(&_17$$3, &image, "getColorspace", &_zephir_call_cache[9]);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&background, "setColorspace", &_zephir_call_cache[9]);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &background, "setColorspace", &_zephir_call_cache[10], &_17$$3);
+		ZEPHIR_CALL_METHOD_CACHED(&_17$$3, &image, "getColorspace", &_zephir_call_cache[10]);
+		zephir_check_call_status();
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &background, "setColorspace", &_zephir_call_cache[9], &_17$$3);
+		zephir_check_call_status();
+		ZEPHIR_RESOLVE_METHOD_CACHED(&background, "compositeImage", &_zephir_call_cache[11]);
 		zephir_check_call_status();
 		ZEPHIR_INIT_NVAR(&_13$$3);
 		ZVAL_STRING(&_13$$3, "Imagick::COMPOSITE_DISSOLVE");
@@ -868,7 +835,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processBackground)
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "destroy", &_zephir_call_cache[15]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 947, &background);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, &background);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -883,6 +850,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processBackground)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, processBlur)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *radius_param = NULL, image, _0, _1$$3, _2$$3, _3$$3;
 	zend_long radius, ZEPHIR_LAST_CALL_STATUS;
@@ -893,19 +862,15 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processBlur)
 	ZVAL_UNDEF(&_1$$3);
 	ZVAL_UNDEF(&_2$$3);
 	ZVAL_UNDEF(&_3$$3);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("image", 5, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_LONG(radius)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	zephir_fetch_params(1, 1, 0, &radius_param);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -938,6 +903,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processBlur)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, processCrop)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[9];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *width_param = NULL, *height_param = NULL, *offsetX_param = NULL, *offsetY_param = NULL, image, _0, _6, _7, _1$$3, _2$$3, _3$$3, _4$$3, _5$$3;
 	zend_long width, height, offsetX, offsetY, ZEPHIR_LAST_CALL_STATUS;
@@ -952,30 +919,18 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processCrop)
 	ZVAL_UNDEF(&_3$$3);
 	ZVAL_UNDEF(&_4$$3);
 	ZVAL_UNDEF(&_5$$3);
+	ZEND_TLS zend_string *_zephir_interned[3];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[6];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("image", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("width", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("height", 6, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(4, 4)
 		Z_PARAM_LONG(width)
 		Z_PARAM_LONG(height)
 		Z_PARAM_LONG(offsetX)
 		Z_PARAM_LONG(offsetY)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 9, __func__);
 	zephir_fetch_params(1, 4, 0, &width_param, &height_param, &offsetX_param, &offsetY_param);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1008,14 +963,14 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processCrop)
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&_6, &image, "getImageWidth", &_zephir_call_cache[4]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 951, &_6);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 956, &_6);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&_7, &image, "getImageHeight", &_zephir_call_cache[5]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 952, &_7);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "height"), 957, &_7);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1030,6 +985,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processCrop)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, processFlip)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *direction_param = NULL, image, method, _0, _1$$3;
 	zend_long direction, ZEPHIR_LAST_CALL_STATUS;
@@ -1039,17 +996,13 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processFlip)
 	ZVAL_UNDEF(&method);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1$$3);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("image", 5, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_LONG(direction)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 1, 0, &direction_param);
 	if (direction == 11) {
 		ZEPHIR_INIT_VAR(&method);
@@ -1058,7 +1011,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processFlip)
 		ZEPHIR_INIT_NVAR(&method);
 		ZVAL_STRING(&method, "flopImage");
 	}
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1090,6 +1043,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processFlip)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, processMask)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[13];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_6 = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -1109,17 +1064,13 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processMask)
 	ZVAL_UNDEF(&_7$$3);
 	ZVAL_UNDEF(&_9$$3);
 	ZVAL_UNDEF(&_8$$4);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[10];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("image", 5, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_OBJECT_OF_CLASS(mask, phalcon_image_adapter_adapterinterface_ce)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 13, __func__);
 	zephir_fetch_params(1, 1, 0, &mask);
 	ZEPHIR_INIT_VAR(&_0);
 	object_init_ex(&_0, zephir_get_internal_ce(SL("imagick")));
@@ -1130,14 +1081,16 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processMask)
 	ZEPHIR_CPY_WRT(&image, &_0);
 	ZEPHIR_INIT_NVAR(&_0);
 	zephir_memory_observe(&current);
-	zephir_read_property_cached(&current, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC);
+	zephir_read_property_cached(&current, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_CALL_METHOD_CACHED(&_1, mask, "render", &_zephir_call_cache[1]);
+	ZEPHIR_RESOLVE_METHOD_CACHED(&image, "readImageBlob", &_zephir_call_cache[1]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "readImageBlob", &_zephir_call_cache[2], &_1);
+	ZEPHIR_CALL_METHOD_CACHED(&_1, mask, "render", &_zephir_call_cache[2]);
+	zephir_check_call_status();
+	ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "readImageBlob", &_zephir_call_cache[1], &_1);
 	zephir_check_call_status();
 	ZVAL_LONG(&_2, 0);
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &current, "setIteratorIndex", &_zephir_call_cache[3], &_2);
@@ -1148,6 +1101,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processMask)
 		}
 		ZVAL_BOOL(&_3$$3, 1);
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &current, "setImageMatte", &_zephir_call_cache[4], &_3$$3);
+		zephir_check_call_status();
+		ZEPHIR_RESOLVE_METHOD_CACHED(&current, "compositeImage", &_zephir_call_cache[5]);
 		zephir_check_call_status();
 		ZEPHIR_INIT_NVAR(&_4$$3);
 		ZVAL_STRING(&_4$$3, "Imagick::COMPOSITE_DSTIN");
@@ -1188,6 +1143,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processMask)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, processPixelate)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *amount_param = NULL, image, _0, _1, _2, _3$$3, _4$$3, _5$$3;
 	zend_long amount, ZEPHIR_LAST_CALL_STATUS, height = 0, width = 0;
@@ -1200,27 +1157,15 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processPixelate)
 	ZVAL_UNDEF(&_3$$3);
 	ZVAL_UNDEF(&_4$$3);
 	ZVAL_UNDEF(&_5$$3);
+	ZEND_TLS zend_string *_zephir_interned[3];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[4];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("width", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("height", 6, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("image", 5, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_LONG(amount)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	zephir_fetch_params(1, 1, 0, &amount_param);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 951, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 956, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1232,7 +1177,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processPixelate)
 		return;
 	}
 	width = zephir_get_intval(&_1);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_1, 952, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 957, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1244,7 +1189,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processPixelate)
 		return;
 	}
 	height = zephir_get_intval(&_2);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_2, 947, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "image"), 952, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1261,12 +1206,14 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processPixelate)
 		ZVAL_LONG(&_4$$3, height);
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "scaleImage", &_zephir_call_cache[1], &_3$$3, &_4$$3);
 		zephir_check_call_status();
-		zephir_read_property_cached(&_3$$3, this_ptr, _zephir_prop_0, 951, PH_NOISY_CC | PH_READONLY);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&image, "scaleImage", &_zephir_call_cache[2]);
+		zephir_check_call_status();
+		zephir_read_property_cached(&_3$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 956, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_4$$3, this_ptr, _zephir_prop_1, 952, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_4$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 957, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1290,11 +1237,13 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processPixelate)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, processReflection)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[46];
 	double fadeOpacity = 0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_13 = NULL;
-	zend_bool fadeIn, _38$$13;
-	zval *height_param = NULL, *opacity_param = NULL, *fadeIn_param = NULL, current, fade, hasNext, image, pixel, pseudo, reflection, result, _0, _2, _8, _9, _10, _19, _20, _21, _40, _1$$4, _3$$5, _4$$5, _5$$5, _6$$5, _7$$5, _11$$7, _12$$7, _14$$7, _15$$7, _17$$7, _18$$7, _16$$8, _22$$10, _23$$10, _24$$10, _25$$10, _26$$10, _27$$10, _28$$10, _29$$10, _31$$10, _30$$11, _32$$13, _33$$13, _34$$13, _35$$13, _37$$13, _39$$13, _36$$14;
+	zend_bool fadeIn, _37$$13;
+	zval *height_param = NULL, *opacity_param = NULL, *fadeIn_param = NULL, current, fade, hasNext, image, pixel, pseudo, reflection, result, _0, _2, _8, _9, _10, _19, _20, _39, _1$$4, _3$$5, _4$$5, _5$$5, _6$$5, _7$$5, _11$$7, _12$$7, _14$$7, _15$$7, _17$$7, _18$$7, _16$$8, _21$$10, _22$$10, _23$$10, _24$$10, _25$$10, _26$$10, _27$$10, _28$$10, _30$$10, _29$$11, _31$$13, _32$$13, _33$$13, _34$$13, _36$$13, _38$$13, _35$$14;
 	zend_long height, opacity, ZEPHIR_LAST_CALL_STATUS;
 	zval *this_ptr = getThis();
 
@@ -1313,8 +1262,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processReflection)
 	ZVAL_UNDEF(&_10);
 	ZVAL_UNDEF(&_19);
 	ZVAL_UNDEF(&_20);
-	ZVAL_UNDEF(&_21);
-	ZVAL_UNDEF(&_40);
+	ZVAL_UNDEF(&_39);
 	ZVAL_UNDEF(&_1$$4);
 	ZVAL_UNDEF(&_3$$5);
 	ZVAL_UNDEF(&_4$$5);
@@ -1328,6 +1276,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processReflection)
 	ZVAL_UNDEF(&_17$$7);
 	ZVAL_UNDEF(&_18$$7);
 	ZVAL_UNDEF(&_16$$8);
+	ZVAL_UNDEF(&_21$$10);
 	ZVAL_UNDEF(&_22$$10);
 	ZVAL_UNDEF(&_23$$10);
 	ZVAL_UNDEF(&_24$$10);
@@ -1335,49 +1284,32 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processReflection)
 	ZVAL_UNDEF(&_26$$10);
 	ZVAL_UNDEF(&_27$$10);
 	ZVAL_UNDEF(&_28$$10);
-	ZVAL_UNDEF(&_29$$10);
-	ZVAL_UNDEF(&_31$$10);
-	ZVAL_UNDEF(&_30$$11);
+	ZVAL_UNDEF(&_30$$10);
+	ZVAL_UNDEF(&_29$$11);
+	ZVAL_UNDEF(&_31$$13);
 	ZVAL_UNDEF(&_32$$13);
 	ZVAL_UNDEF(&_33$$13);
 	ZVAL_UNDEF(&_34$$13);
-	ZVAL_UNDEF(&_35$$13);
-	ZVAL_UNDEF(&_37$$13);
-	ZVAL_UNDEF(&_39$$13);
-	ZVAL_UNDEF(&_36$$14);
+	ZVAL_UNDEF(&_36$$13);
+	ZVAL_UNDEF(&_38$$13);
+	ZVAL_UNDEF(&_35$$14);
+	ZEND_TLS zend_string *_zephir_interned[4];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[42];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	static zend_string *_zephir_prop_3 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("image", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("version", 7, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("width", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_3)) {
-		_zephir_prop_3 = zend_string_init("height", 6, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_LONG(height)
 		Z_PARAM_LONG(opacity)
 		Z_PARAM_BOOL(fadeIn)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 46, __func__);
 	zephir_fetch_params(1, 3, 0, &height_param, &opacity_param, &fadeIn_param);
 	zephir_memory_observe(&current);
-	zephir_read_property_cached(&current, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC);
+	zephir_read_property_cached(&current, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_1, 954, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "version"), 959, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1405,19 +1337,23 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processReflection)
 		}
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &reflection, "flipImage", &_zephir_call_cache[2]);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(&_3$$5, &reflection, "getImageWidth", &_zephir_call_cache[3]);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&reflection, "cropImage", &_zephir_call_cache[3]);
+		zephir_check_call_status();
+		ZEPHIR_CALL_METHOD_CACHED(&_3$$5, &reflection, "getImageWidth", &_zephir_call_cache[4]);
 		zephir_check_call_status();
 		ZVAL_LONG(&_4$$5, height);
 		ZVAL_LONG(&_5$$5, 0);
 		ZVAL_LONG(&_6$$5, 0);
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &reflection, "cropImage", &_zephir_call_cache[4], &_3$$5, &_4$$5, &_5$$5, &_6$$5);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &reflection, "cropImage", &_zephir_call_cache[3], &_3$$5, &_4$$5, &_5$$5, &_6$$5);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(&_7$$5, &reflection, "getImageWidth", &_zephir_call_cache[5]);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&reflection, "setImagePage", &_zephir_call_cache[5]);
+		zephir_check_call_status();
+		ZEPHIR_CALL_METHOD_CACHED(&_7$$5, &reflection, "getImageWidth", &_zephir_call_cache[6]);
 		zephir_check_call_status();
 		ZVAL_LONG(&_4$$5, height);
 		ZVAL_LONG(&_5$$5, 0);
 		ZVAL_LONG(&_6$$5, 0);
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &reflection, "setImagePage", &_zephir_call_cache[6], &_7$$5, &_4$$5, &_5$$5, &_6$$5);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &reflection, "setImagePage", &_zephir_call_cache[5], &_7$$5, &_4$$5, &_5$$5, &_6$$5);
 		zephir_check_call_status();
 		ZEPHIR_CALL_METHOD_CACHED(&hasNext, &reflection, "nextImage", &_zephir_call_cache[7]);
 		zephir_check_call_status();
@@ -1440,11 +1376,13 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processReflection)
 	zephir_constructor_finish(&_8);
 	ZEPHIR_CPY_WRT(&fade, &_8);
 	ZEPHIR_INIT_NVAR(&_8);
-	ZEPHIR_CALL_METHOD_CACHED(&_9, &reflection, "getImageWidth", &_zephir_call_cache[9]);
+	ZEPHIR_RESOLVE_METHOD_CACHED(&fade, "newPseudoImage", &_zephir_call_cache[9]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(&_10, &reflection, "getImageHeight", &_zephir_call_cache[10]);
+	ZEPHIR_CALL_METHOD_CACHED(&_9, &reflection, "getImageWidth", &_zephir_call_cache[10]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(NULL, &fade, "newPseudoImage", &_zephir_call_cache[11], &_9, &_10, &pseudo);
+	ZEPHIR_CALL_METHOD_CACHED(&_10, &reflection, "getImageHeight", &_zephir_call_cache[11]);
+	zephir_check_call_status();
+	ZEPHIR_CALL_METHOD_CACHED(NULL, &fade, "newPseudoImage", &_zephir_call_cache[9], &_9, &_10, &pseudo);
 	zephir_check_call_status();
 	fadeOpacity =  (zephir_safe_div_double_long((double) opacity, 100));
 	ZVAL_LONG(&_2, 0);
@@ -1454,6 +1392,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processReflection)
 		if (!(1)) {
 			break;
 		}
+		ZEPHIR_RESOLVE_METHOD_CACHED(&reflection, "compositeImage", &_zephir_call_cache[13]);
+		zephir_check_call_status();
 		ZEPHIR_INIT_NVAR(&_11$$7);
 		ZVAL_STRING(&_11$$7, "Imagick::COMPOSITE_DSTOUT");
 		ZEPHIR_CALL_FUNCTION(&_12$$7, "constant", &_13, 40, &_11$$7);
@@ -1473,6 +1413,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processReflection)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
+		ZEPHIR_RESOLVE_METHOD_CACHED(&reflection, "evaluateImage", &_zephir_call_cache[15]);
+		zephir_check_call_status();
 		ZEPHIR_INIT_NVAR(&_11$$7);
 		ZVAL_STRING(&_11$$7, "Imagick::EVALUATE_MULTIPLY");
 		ZEPHIR_CALL_FUNCTION(&_17$$7, "constant", &_13, 40, &_11$$7);
@@ -1514,62 +1456,70 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processReflection)
 	ZEPHIR_CALL_METHOD_CACHED(&_19, &current, "getImageHeight", &_zephir_call_cache[21]);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_20);
-	ZVAL_LONG(&_20, height);
-	ZEPHIR_INIT_VAR(&_21);
-	zephir_add_function(&_21, &_19, &_20);
+	zephir_add_zval_long(&_20, &_19, height);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	height = zephir_get_intval(&_21);
+	height = zephir_get_intval(&_20);
 	while (1) {
 		if (!(1)) {
 			break;
 		}
-		zephir_read_property_cached(&_22$$10, this_ptr, _zephir_prop_2, 951, PH_NOISY_CC | PH_READONLY);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&image, "newImage", &_zephir_call_cache[22]);
+		zephir_check_call_status();
+		zephir_read_property_cached(&_21$$10, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "width"), 956, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		ZVAL_LONG(&_23$$10, height);
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "newImage", &_zephir_call_cache[22], &_22$$10, &_23$$10, &pixel);
+		ZVAL_LONG(&_22$$10, height);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "newImage", &_zephir_call_cache[22], &_21$$10, &_22$$10, &pixel);
 		zephir_check_call_status();
-		ZEPHIR_INIT_NVAR(&_24$$10);
-		ZVAL_STRING(&_24$$10, "Imagick::ALPHACHANNEL_SET");
-		ZEPHIR_CALL_FUNCTION(&_25$$10, "constant", &_13, 40, &_24$$10);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&image, "setImageAlphaChannel", &_zephir_call_cache[23]);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "setImageAlphaChannel", &_zephir_call_cache[23], &_25$$10);
+		ZEPHIR_INIT_NVAR(&_23$$10);
+		ZVAL_STRING(&_23$$10, "Imagick::ALPHACHANNEL_SET");
+		ZEPHIR_CALL_FUNCTION(&_24$$10, "constant", &_13, 40, &_23$$10);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(&_26$$10, &current, "getColorspace", &_zephir_call_cache[24]);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "setImageAlphaChannel", &_zephir_call_cache[23], &_24$$10);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "setColorspace", &_zephir_call_cache[25], &_26$$10);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&image, "setColorspace", &_zephir_call_cache[24]);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(&_27$$10, &current, "getImageDelay", &_zephir_call_cache[26]);
+		ZEPHIR_CALL_METHOD_CACHED(&_25$$10, &current, "getColorspace", &_zephir_call_cache[25]);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "setImageDelay", &_zephir_call_cache[27], &_27$$10);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "setColorspace", &_zephir_call_cache[24], &_25$$10);
 		zephir_check_call_status();
-		ZEPHIR_INIT_NVAR(&_24$$10);
-		ZVAL_STRING(&_24$$10, "Imagick::COMPOSITE_SRC");
-		ZEPHIR_CALL_FUNCTION(&_28$$10, "constant", &_13, 40, &_24$$10);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&image, "setImageDelay", &_zephir_call_cache[26]);
 		zephir_check_call_status();
-		ZVAL_LONG(&_23$$10, 0);
-		ZVAL_LONG(&_29$$10, 0);
-		ZEPHIR_CALL_METHOD_CACHED(&result, &image, "compositeImage", &_zephir_call_cache[28], &current, &_28$$10, &_23$$10, &_29$$10);
+		ZEPHIR_CALL_METHOD_CACHED(&_26$$10, &current, "getImageDelay", &_zephir_call_cache[27]);
+		zephir_check_call_status();
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "setImageDelay", &_zephir_call_cache[26], &_26$$10);
+		zephir_check_call_status();
+		ZEPHIR_RESOLVE_METHOD_CACHED(&image, "compositeImage", &_zephir_call_cache[28]);
+		zephir_check_call_status();
+		ZEPHIR_INIT_NVAR(&_23$$10);
+		ZVAL_STRING(&_23$$10, "Imagick::COMPOSITE_SRC");
+		ZEPHIR_CALL_FUNCTION(&_27$$10, "constant", &_13, 40, &_23$$10);
+		zephir_check_call_status();
+		ZVAL_LONG(&_22$$10, 0);
+		ZVAL_LONG(&_28$$10, 0);
+		ZEPHIR_CALL_METHOD_CACHED(&result, &image, "compositeImage", &_zephir_call_cache[28], &current, &_27$$10, &_22$$10, &_28$$10);
 		zephir_check_call_status();
 		if (!ZEPHIR_IS_TRUE_IDENTICAL(&result)) {
-			ZEPHIR_INIT_NVAR(&_30$$11);
-			object_init_ex(&_30$$11, phalcon_image_exceptions_compositefailed_ce);
-			zephir_constructor_start(&_30$$11);
-			ZEPHIR_CALL_METHOD_CACHED(NULL, &_30$$11, "__construct", &_zephir_call_cache[29]);
+			ZEPHIR_INIT_NVAR(&_29$$11);
+			object_init_ex(&_29$$11, phalcon_image_exceptions_compositefailed_ce);
+			zephir_constructor_start(&_29$$11);
+			ZEPHIR_CALL_METHOD_CACHED(NULL, &_29$$11, "__construct", &_zephir_call_cache[29]);
 			zephir_check_call_status();
-			zephir_constructor_finish(&_30$$11);
-			zephir_throw_exception_debug(&_30$$11, "phalcon/Image/Adapter/Imagick.zep", 589);
+			zephir_constructor_finish(&_29$$11);
+			zephir_throw_exception_debug(&_29$$11, "phalcon/Image/Adapter/Imagick.zep", 589);
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		ZEPHIR_CALL_METHOD_CACHED(&_31$$10, &current, "nextImage", &_zephir_call_cache[30]);
+		ZEPHIR_CALL_METHOD_CACHED(&_30$$10, &current, "nextImage", &_zephir_call_cache[30]);
 		zephir_check_call_status();
-		if (!ZEPHIR_IS_TRUE_IDENTICAL(&_31$$10)) {
+		if (!ZEPHIR_IS_TRUE_IDENTICAL(&_30$$10)) {
 			break;
 		}
 	}
@@ -1583,38 +1533,40 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processReflection)
 		if (!(1)) {
 			break;
 		}
-		ZEPHIR_INIT_NVAR(&_32$$13);
-		ZVAL_STRING(&_32$$13, "Imagick::COMPOSITE_OVER");
-		ZEPHIR_CALL_FUNCTION(&_33$$13, "constant", &_13, 40, &_32$$13);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&image, "compositeImage", &_zephir_call_cache[33]);
 		zephir_check_call_status();
-		zephir_read_property_cached(&_34$$13, this_ptr, _zephir_prop_3, 952, PH_NOISY_CC | PH_READONLY);
+		ZEPHIR_INIT_NVAR(&_31$$13);
+		ZVAL_STRING(&_31$$13, "Imagick::COMPOSITE_OVER");
+		ZEPHIR_CALL_FUNCTION(&_32$$13, "constant", &_13, 40, &_31$$13);
+		zephir_check_call_status();
+		zephir_read_property_cached(&_33$$13, this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "height"), 957, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		ZVAL_LONG(&_35$$13, 0);
-		ZEPHIR_CALL_METHOD_CACHED(&result, &image, "compositeImage", &_zephir_call_cache[33], &reflection, &_33$$13, &_35$$13, &_34$$13);
+		ZVAL_LONG(&_34$$13, 0);
+		ZEPHIR_CALL_METHOD_CACHED(&result, &image, "compositeImage", &_zephir_call_cache[33], &reflection, &_32$$13, &_34$$13, &_33$$13);
 		zephir_check_call_status();
 		if (!ZEPHIR_IS_TRUE_IDENTICAL(&result)) {
-			ZEPHIR_INIT_NVAR(&_36$$14);
-			object_init_ex(&_36$$14, phalcon_image_exceptions_compositefailed_ce);
-			zephir_constructor_start(&_36$$14);
-			ZEPHIR_CALL_METHOD_CACHED(NULL, &_36$$14, "__construct", &_zephir_call_cache[34]);
+			ZEPHIR_INIT_NVAR(&_35$$14);
+			object_init_ex(&_35$$14, phalcon_image_exceptions_compositefailed_ce);
+			zephir_constructor_start(&_35$$14);
+			ZEPHIR_CALL_METHOD_CACHED(NULL, &_35$$14, "__construct", &_zephir_call_cache[34]);
 			zephir_check_call_status();
-			zephir_constructor_finish(&_36$$14);
-			zephir_throw_exception_debug(&_36$$14, "phalcon/Image/Adapter/Imagick.zep", 609);
+			zephir_constructor_finish(&_35$$14);
+			zephir_throw_exception_debug(&_35$$14, "phalcon/Image/Adapter/Imagick.zep", 609);
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		ZEPHIR_CALL_METHOD_CACHED(&_37$$13, &image, "nextImage", &_zephir_call_cache[35]);
+		ZEPHIR_CALL_METHOD_CACHED(&_36$$13, &image, "nextImage", &_zephir_call_cache[35]);
 		zephir_check_call_status();
-		_38$$13 = !ZEPHIR_IS_TRUE_IDENTICAL(&_37$$13);
-		if (!(_38$$13)) {
-			ZEPHIR_CALL_METHOD_CACHED(&_39$$13, &reflection, "nextImage", &_zephir_call_cache[36]);
+		_37$$13 = !ZEPHIR_IS_TRUE_IDENTICAL(&_36$$13);
+		if (!(_37$$13)) {
+			ZEPHIR_CALL_METHOD_CACHED(&_38$$13, &reflection, "nextImage", &_zephir_call_cache[36]);
 			zephir_check_call_status();
-			_38$$13 = !ZEPHIR_IS_TRUE_IDENTICAL(&_39$$13);
+			_37$$13 = !ZEPHIR_IS_TRUE_IDENTICAL(&_38$$13);
 		}
-		if (_38$$13) {
+		if (_37$$13) {
 			break;
 		}
 	}
@@ -1624,21 +1576,21 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processReflection)
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &current, "destroy", &_zephir_call_cache[39]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 947, &image);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, &image);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&_19, &image, "getImageWidth", &_zephir_call_cache[40]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 951, &_19);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "width"), 956, &_19);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_CALL_METHOD_CACHED(&_40, &image, "getImageHeight", &_zephir_call_cache[41]);
+	ZEPHIR_CALL_METHOD_CACHED(&_39, &image, "getImageHeight", &_zephir_call_cache[41]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_3, 952, &_40);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "height"), 957, &_39);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1653,6 +1605,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processReflection)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, processRender)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[10];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long quality, ZEPHIR_LAST_CALL_STATUS;
 	zval *extension_param = NULL, *quality_param = NULL, image, _0, _1, _2, _3, _4, _5$$4, _6$$4, _7$$4;
@@ -1669,29 +1623,17 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processRender)
 	ZVAL_UNDEF(&_5$$4);
 	ZVAL_UNDEF(&_6$$4);
 	ZVAL_UNDEF(&_7$$4);
+	ZEND_TLS zend_string *_zephir_interned[3];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[11];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("image", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("type", 4, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("mime", 4, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_ZVAL(extension_param)
 		Z_PARAM_LONG(quality)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 10, __func__);
 	zephir_fetch_params(1, 2, 0, &extension_param, &quality_param);
 	zephir_get_strval(&extension, extension_param);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1705,7 +1647,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processRender)
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &image, "getImageType", &_zephir_call_cache[3]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 950, &_1);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "type"), 955, &_1);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1718,7 +1660,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processRender)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 953, &_3);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "mime"), 958, &_3);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1744,6 +1686,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processRender)
 		RETURN_MM();
 	zephir_switch_0_clause_1: ;
 	zephir_switch_0_clause_2: ;
+		ZEPHIR_RESOLVE_METHOD_CACHED(&image, "setImageCompression", &_zephir_call_cache[8]);
+		zephir_check_call_status();
 		ZEPHIR_INIT_VAR(&_5$$4);
 		ZVAL_STRING(&_5$$4, "Imagick::COMPRESSION_JPEG");
 		ZEPHIR_CALL_FUNCTION(&_6$$4, "constant", NULL, 40, &_5$$4);
@@ -1767,6 +1711,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processRender)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, processResize)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *width_param = NULL, *height_param = NULL, image, _0, _4, _5, _1$$3, _2$$3, _3$$3;
 	zend_long width, height, ZEPHIR_LAST_CALL_STATUS;
@@ -1779,28 +1725,16 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processResize)
 	ZVAL_UNDEF(&_1$$3);
 	ZVAL_UNDEF(&_2$$3);
 	ZVAL_UNDEF(&_3$$3);
+	ZEND_TLS zend_string *_zephir_interned[3];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[5];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("image", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("width", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("height", 6, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_LONG(width)
 		Z_PARAM_LONG(height)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	zephir_fetch_params(1, 2, 0, &width_param, &height_param);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1825,14 +1759,14 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processResize)
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&_4, &image, "getImageWidth", &_zephir_call_cache[3]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 951, &_4);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 956, &_4);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&_5, &image, "getImageHeight", &_zephir_call_cache[4]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 952, &_5);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "height"), 957, &_5);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1847,6 +1781,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processResize)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, processRotate)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[11];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *degrees_param = NULL, image, pixel, _0, _1, _7, _8, _2$$3, _3$$3, _4$$3, _5$$3, _6$$3;
 	zend_long degrees, ZEPHIR_LAST_CALL_STATUS;
@@ -1863,27 +1799,15 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processRotate)
 	ZVAL_UNDEF(&_4$$3);
 	ZVAL_UNDEF(&_5$$3);
 	ZVAL_UNDEF(&_6$$3);
+	ZEND_TLS zend_string *_zephir_interned[3];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[7];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("image", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("width", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("height", 6, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_LONG(degrees)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 11, __func__);
 	zephir_fetch_params(1, 1, 0, &degrees_param);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1907,12 +1831,14 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processRotate)
 		ZVAL_LONG(&_2$$3, degrees);
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "rotateImage", &_zephir_call_cache[2], &pixel, &_2$$3);
 		zephir_check_call_status();
-		zephir_read_property_cached(&_2$$3, this_ptr, _zephir_prop_1, 951, PH_NOISY_CC | PH_READONLY);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&image, "setImagePage", &_zephir_call_cache[3]);
+		zephir_check_call_status();
+		zephir_read_property_cached(&_2$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 956, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_3$$3, this_ptr, _zephir_prop_2, 952, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_3$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "height"), 957, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1929,14 +1855,14 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processRotate)
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&_7, &image, "getImageWidth", &_zephir_call_cache[5]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 951, &_7);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 956, &_7);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&_8, &image, "getImageHeight", &_zephir_call_cache[6]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 952, &_8);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "height"), 957, &_8);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1951,9 +1877,12 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processRotate)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, processSave)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[15];
+	zend_bool _5, _6, _7;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long quality, ZEPHIR_LAST_CALL_STATUS;
-	zval file_zv, *quality_param = NULL, extension, fp, image, _0, _1, _2, _3, _4, _5$$3, _6$$4, _7$$4, _8$$5, _9$$5, _10$$5;
+	zval file_zv, *quality_param = NULL, extension, fp, image, _0, _1, _2, _3, _4, _8$$3, _9$$4, _10$$4, _11$$5, _12$$5, _13$$5;
 	zend_string *file = NULL;
 	zval *this_ptr = getThis();
 
@@ -1966,36 +1895,24 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processSave)
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&_4);
-	ZVAL_UNDEF(&_5$$3);
-	ZVAL_UNDEF(&_6$$4);
-	ZVAL_UNDEF(&_7$$4);
-	ZVAL_UNDEF(&_8$$5);
-	ZVAL_UNDEF(&_9$$5);
-	ZVAL_UNDEF(&_10$$5);
+	ZVAL_UNDEF(&_8$$3);
+	ZVAL_UNDEF(&_9$$4);
+	ZVAL_UNDEF(&_10$$4);
+	ZVAL_UNDEF(&_11$$5);
+	ZVAL_UNDEF(&_12$$5);
+	ZVAL_UNDEF(&_13$$5);
+	ZEND_TLS zend_string *_zephir_interned[3];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[13];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("image", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("type", 4, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("mime", 4, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_STR(file)
 		Z_PARAM_LONG(quality)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 15, __func__);
 	quality_param = ZEND_CALL_ARG(execute_data, 2);
 	zephir_memory_observe(&file_zv);
 	ZVAL_STR_COPY(&file_zv, file);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -2010,7 +1927,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processSave)
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(&_1, &image, "getImageType", &_zephir_call_cache[2]);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 950, &_1);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "type"), 955, &_1);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -2023,7 +1940,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processSave)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 953, &_3);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "mime"), 958, &_3);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -2031,18 +1948,33 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processSave)
 	ZEPHIR_INIT_VAR(&_4);
 	zephir_fast_strtolower(&_4, &extension);
 	ZEPHIR_CPY_WRT(&extension, &_4);
-	if (ZEPHIR_IS_STRING(&extension, "gif")) { goto zephir_switch_0_clause_0; }
-	if (ZEPHIR_IS_STRING(&extension, "jpg")) { goto zephir_switch_0_clause_1; }
-	if (ZEPHIR_IS_STRING(&extension, "jpeg")) { goto zephir_switch_0_clause_2; }
+	_5 = ZEPHIR_IS_STRING(&extension, "gif");
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	if (_5) { goto zephir_switch_0_clause_0; }
+	_6 = ZEPHIR_IS_STRING(&extension, "jpg");
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	if (_6) { goto zephir_switch_0_clause_1; }
+	_7 = ZEPHIR_IS_STRING(&extension, "jpeg");
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	if (_7) { goto zephir_switch_0_clause_2; }
 	goto zephir_switch_0_end;
 	zephir_switch_0_clause_0: ;
 		ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "setFramesFormat", &_zephir_call_cache[4], &image, &extension);
 		zephir_check_call_status();
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "optimizeImageLayers", &_zephir_call_cache[5]);
 		zephir_check_call_status();
-		ZEPHIR_INIT_VAR(&_5$$3);
-		ZVAL_STRING(&_5$$3, "w");
-		ZEPHIR_CALL_METHOD_CACHED(&fp, this_ptr, "phpFopen", &_zephir_call_cache[6], &file_zv, &_5$$3);
+		ZEPHIR_INIT_VAR(&_8$$3);
+		ZVAL_STRING(&_8$$3, "w");
+		ZEPHIR_CALL_METHOD_CACHED(&fp, this_ptr, "phpFopen", &_zephir_call_cache[6], &file_zv, &_8$$3);
 		zephir_check_call_status();
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "writeImagesFile", &_zephir_call_cache[7], &fp);
 		zephir_check_call_status();
@@ -2051,22 +1983,24 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processSave)
 		RETURN_MM_BOOL(1);
 	zephir_switch_0_clause_1: ;
 	zephir_switch_0_clause_2: ;
-		ZEPHIR_INIT_VAR(&_6$$4);
-		ZVAL_STRING(&_6$$4, "Imagick::COMPRESSION_JPEG");
-		ZEPHIR_CALL_FUNCTION(&_7$$4, "constant", NULL, 40, &_6$$4);
+		ZEPHIR_RESOLVE_METHOD_CACHED(&image, "setImageCompression", &_zephir_call_cache[9]);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "setImageCompression", &_zephir_call_cache[9], &_7$$4);
+		ZEPHIR_INIT_VAR(&_9$$4);
+		ZVAL_STRING(&_9$$4, "Imagick::COMPRESSION_JPEG");
+		ZEPHIR_CALL_FUNCTION(&_10$$4, "constant", NULL, 40, &_9$$4);
+		zephir_check_call_status();
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "setImageCompression", &_zephir_call_cache[9], &_10$$4);
 		zephir_check_call_status();
 	zephir_switch_0_end: ;
 
 	if (quality >= 0) {
-		ZVAL_LONG(&_9$$5, quality);
-		ZVAL_LONG(&_10$$5, 1);
-		ZEPHIR_CALL_METHOD_CACHED(&_8$$5, this_ptr, "checkHighLow", &_zephir_call_cache[10], &_9$$5, &_10$$5);
+		ZVAL_LONG(&_12$$5, quality);
+		ZVAL_LONG(&_13$$5, 1);
+		ZEPHIR_CALL_METHOD_CACHED(&_11$$5, this_ptr, "checkHighLow", &_zephir_call_cache[10], &_12$$5, &_13$$5);
 		zephir_check_call_status();
-		quality = zephir_get_intval(&_8$$5);
-		ZVAL_LONG(&_9$$5, quality);
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "setImageCompressionQuality", &_zephir_call_cache[11], &_9$$5);
+		quality = zephir_get_intval(&_11$$5);
+		ZVAL_LONG(&_12$$5, quality);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "setImageCompressionQuality", &_zephir_call_cache[11], &_12$$5);
 		zephir_check_call_status();
 	}
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "writeImage", &_zephir_call_cache[12], &file_zv);
@@ -2081,6 +2015,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processSave)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, processSharpen)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[6];
 	double sigma = 0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *amount_param = NULL, image, _0, _1, _2$$3, _3$$3, _4$$3;
@@ -2093,17 +2029,13 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processSharpen)
 	ZVAL_UNDEF(&_2$$3);
 	ZVAL_UNDEF(&_3$$3);
 	ZVAL_UNDEF(&_4$$3);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("image", 5, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_LONG(amount)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 	zephir_fetch_params(1, 1, 0, &amount_param);
 	ZEPHIR_INIT_VAR(&_0);
 	if (amount < 5) {
@@ -2115,7 +2047,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processSharpen)
 	}
 	amount = zephir_get_intval(&_0);
 	sigma =  (zephir_safe_div_double_long(((double) amount * 3.0), 100));
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -2150,11 +2082,13 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processSharpen)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, processText)
 {
-	zend_bool _7$$8, _9$$8, _10$$8, _11$$8, _13$$11, _15$$11, _16$$11, _17$$11;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[22];
+	zend_bool _7$$8, _9$$8, _10$$8, _11$$8, _12$$11, _14$$11, _15$$11, _16$$11;
 	double textOpacity = 0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zend_long opacity, red, green, blue, size, ZEPHIR_LAST_CALL_STATUS, _21, _22;
-	zval text_zv, *offsetX = NULL, offsetX_sub, *offsetY = NULL, offsetY_sub, *opacity_param = NULL, *red_param = NULL, *green_param = NULL, *blue_param = NULL, *size_param = NULL, fontFile_zv, color, draw, gravity, image, x, y, _0, _1, _2, _3, _4$$4, _5$$5, _6$$7, _8$$8, _12$$8, _14$$11, _18$$11, _19$$12, _20$$12, _23$$14, _24$$14;
+	zend_long opacity, red, green, blue, size, ZEPHIR_LAST_CALL_STATUS, _18, _19;
+	zval text_zv, *offsetX = NULL, offsetX_sub, *offsetY = NULL, offsetY_sub, *opacity_param = NULL, *red_param = NULL, *green_param = NULL, *blue_param = NULL, *size_param = NULL, fontFile_zv, color, draw, gravity, image, x, y, _0, _1, _2, _3, _4$$4, _5$$5, _6$$7, _8$$8, _13$$11, _17$$12, _20$$14, _21$$14;
 	zend_string *text = NULL, *fontFile = NULL;
 	zval *this_ptr = getThis();
 
@@ -2176,19 +2110,12 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processText)
 	ZVAL_UNDEF(&_5$$5);
 	ZVAL_UNDEF(&_6$$7);
 	ZVAL_UNDEF(&_8$$8);
-	ZVAL_UNDEF(&_12$$8);
-	ZVAL_UNDEF(&_14$$11);
-	ZVAL_UNDEF(&_18$$11);
-	ZVAL_UNDEF(&_19$$12);
-	ZVAL_UNDEF(&_20$$12);
-	ZVAL_UNDEF(&_23$$14);
-	ZVAL_UNDEF(&_24$$14);
+	ZVAL_UNDEF(&_13$$11);
+	ZVAL_UNDEF(&_17$$12);
+	ZVAL_UNDEF(&_20$$14);
+	ZVAL_UNDEF(&_21$$14);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[11];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("image", 5, 1);
-	}
-
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(8, 9)
 		Z_PARAM_STR(text)
@@ -2202,8 +2129,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processText)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_STR_OR_NULL(fontFile)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 22, __func__);
 	offsetX = ZEND_CALL_ARG(execute_data, 2);
 	offsetY = ZEND_CALL_ARG(execute_data, 3);
 	opacity_param = ZEND_CALL_ARG(execute_data, 4);
@@ -2216,7 +2143,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processText)
 	ZEPHIR_SEPARATE_PARAM(offsetX);
 	ZEPHIR_SEPARATE_PARAM(offsetY);
 	if (!fontFile) {
-		ZEPHIR_INIT_VAR(&fontFile_zv);
+		ZVAL_NULL(&fontFile_zv);
 	} else {
 		zephir_memory_observe(&fontFile_zv);
 	ZVAL_STR_COPY(&fontFile_zv, fontFile);
@@ -2237,13 +2164,15 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processText)
 	ZVAL_LONG(&_3, blue);
 	ZEPHIR_CALL_FUNCTION(&color, "sprintf", NULL, 38, &_0, &_1, &_2, &_3);
 	zephir_check_call_status();
+	ZEPHIR_RESOLVE_METHOD_CACHED(&draw, "setFillColor", &_zephir_call_cache[1]);
+	zephir_check_call_status();
 	ZEPHIR_INIT_NVAR(&_0);
 	object_init_ex(&_0, zephir_get_internal_ce(SL("imagickpixel")));
 	zephir_constructor_start(&_0);
-	ZEPHIR_CALL_METHOD_CACHED(NULL, &_0, "__construct", &_zephir_call_cache[1], &color);
+	ZEPHIR_CALL_METHOD_CACHED(NULL, &_0, "__construct", &_zephir_call_cache[2], &color);
 	zephir_check_call_status();
 	zephir_constructor_finish(&_0);
-	ZEPHIR_CALL_METHOD_CACHED(NULL, &draw, "setFillColor", &_zephir_call_cache[2], &_0);
+	ZEPHIR_CALL_METHOD_CACHED(NULL, &draw, "setFillColor", &_zephir_call_cache[1], &_0);
 	zephir_check_call_status();
 	if (Z_TYPE_P(&fontFile_zv) != IS_NULL) {
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &draw, "setFont", &_zephir_call_cache[3], &fontFile_zv);
@@ -2254,7 +2183,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processText)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &draw, "setFontSize", &_zephir_call_cache[4], &_4$$4);
 		zephir_check_call_status();
 	}
-	if (textOpacity) {
+	if (zephir_is_true_double(textOpacity)) {
 		ZVAL_DOUBLE(&_5$$5, textOpacity);
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &draw, "setfillopacity", &_zephir_call_cache[5], &_5$$5);
 		zephir_check_call_status();
@@ -2321,10 +2250,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processText)
 			ZEPHIR_INIT_NVAR(offsetX);
 			ZVAL_LONG(offsetX, 0);
 			if (ZEPHIR_LT_LONG(&y, 0)) {
-				ZEPHIR_INIT_VAR(&_12$$8);
-				ZVAL_LONG(&_12$$8, -1);
 				ZEPHIR_INIT_NVAR(offsetY);
-				mul_function(offsetY, &y, &_12$$8);
+				zephir_mul_zval_long(offsetY, &y, -1);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -2337,57 +2264,55 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processText)
 		ZVAL_LONG(&x, zephir_get_intval(offsetX));
 		if (zephir_is_true(offsetX)) {
 			if (((Z_TYPE_P(offsetY) == IS_TRUE || Z_TYPE_P(offsetY) == IS_FALSE) == 1)) {
-				_13$$11 = ZEPHIR_IS_TRUE_IDENTICAL(offsetY);
-				if (_13$$11) {
-					_13$$11 = ZEPHIR_LT_LONG(&x, 0);
+				_12$$11 = ZEPHIR_IS_TRUE_IDENTICAL(offsetY);
+				if (_12$$11) {
+					_12$$11 = ZEPHIR_LT_LONG(&x, 0);
 				}
-				if (_13$$11) {
-					ZEPHIR_INIT_VAR(&_14$$11);
-					ZVAL_STRING(&_14$$11, "Imagick::GRAVITY_SOUTHEAST");
-					ZEPHIR_CALL_FUNCTION(&gravity, "constant", NULL, 40, &_14$$11);
+				if (_12$$11) {
+					ZEPHIR_INIT_VAR(&_13$$11);
+					ZVAL_STRING(&_13$$11, "Imagick::GRAVITY_SOUTHEAST");
+					ZEPHIR_CALL_FUNCTION(&gravity, "constant", NULL, 40, &_13$$11);
 					zephir_check_call_status();
 				} else {
 				}
-				_15$$11 = ZEPHIR_IS_TRUE_IDENTICAL(offsetY);
+				_14$$11 = ZEPHIR_IS_TRUE_IDENTICAL(offsetY);
+				if (_14$$11) {
+					_14$$11 = ZEPHIR_GE_LONG(&x, 0);
+				}
+				if (_14$$11) {
+					ZEPHIR_INIT_NVAR(&_13$$11);
+					ZVAL_STRING(&_13$$11, "Imagick::GRAVITY_SOUTH");
+					ZEPHIR_CALL_FUNCTION(&gravity, "constant", NULL, 40, &_13$$11);
+					zephir_check_call_status();
+				} else {
+				}
+				_15$$11 = !ZEPHIR_IS_TRUE_IDENTICAL(offsetY);
 				if (_15$$11) {
-					_15$$11 = ZEPHIR_GE_LONG(&x, 0);
+					_15$$11 = ZEPHIR_LT_LONG(&x, 0);
 				}
 				if (_15$$11) {
-					ZEPHIR_INIT_NVAR(&_14$$11);
-					ZVAL_STRING(&_14$$11, "Imagick::GRAVITY_SOUTH");
-					ZEPHIR_CALL_FUNCTION(&gravity, "constant", NULL, 40, &_14$$11);
+					ZEPHIR_INIT_NVAR(&_13$$11);
+					ZVAL_STRING(&_13$$11, "Imagick::GRAVITY_EAST");
+					ZEPHIR_CALL_FUNCTION(&gravity, "constant", NULL, 40, &_13$$11);
 					zephir_check_call_status();
 				} else {
 				}
 				_16$$11 = !ZEPHIR_IS_TRUE_IDENTICAL(offsetY);
 				if (_16$$11) {
-					_16$$11 = ZEPHIR_LT_LONG(&x, 0);
+					_16$$11 = ZEPHIR_GE_LONG(&x, 0);
 				}
 				if (_16$$11) {
-					ZEPHIR_INIT_NVAR(&_14$$11);
-					ZVAL_STRING(&_14$$11, "Imagick::GRAVITY_EAST");
-					ZEPHIR_CALL_FUNCTION(&gravity, "constant", NULL, 40, &_14$$11);
-					zephir_check_call_status();
-				} else {
-				}
-				_17$$11 = !ZEPHIR_IS_TRUE_IDENTICAL(offsetY);
-				if (_17$$11) {
-					_17$$11 = ZEPHIR_GE_LONG(&x, 0);
-				}
-				if (_17$$11) {
-					ZEPHIR_INIT_NVAR(&_14$$11);
-					ZVAL_STRING(&_14$$11, "Imagick::GRAVITY_WEST");
-					ZEPHIR_CALL_FUNCTION(&gravity, "constant", NULL, 40, &_14$$11);
+					ZEPHIR_INIT_NVAR(&_13$$11);
+					ZVAL_STRING(&_13$$11, "Imagick::GRAVITY_WEST");
+					ZEPHIR_CALL_FUNCTION(&gravity, "constant", NULL, 40, &_13$$11);
 					zephir_check_call_status();
 				} else {
 				}
 				ZEPHIR_INIT_NVAR(offsetY);
 				ZVAL_LONG(offsetY, 0);
 				if (ZEPHIR_LT_LONG(&x, 0)) {
-					ZEPHIR_INIT_VAR(&_18$$11);
-					ZVAL_LONG(&_18$$11, -1);
 					ZEPHIR_INIT_NVAR(offsetX);
-					mul_function(offsetX, &x, &_18$$11);
+					zephir_mul_zval_long(offsetX, &x, -1);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -2398,10 +2323,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processText)
 				ZEPHIR_INIT_NVAR(&y);
 				ZVAL_LONG(&y, zephir_get_intval(offsetY));
 				if (ZEPHIR_LT_LONG(&x, 0)) {
-					ZEPHIR_INIT_VAR(&_19$$12);
-					ZVAL_LONG(&_19$$12, -1);
 					ZEPHIR_INIT_NVAR(offsetX);
-					mul_function(offsetX, &x, &_19$$12);
+					zephir_mul_zval_long(offsetX, &x, -1);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -2411,10 +2334,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processText)
 					ZVAL_LONG(offsetX, 0);
 				}
 				if (ZEPHIR_LT_LONG(&y, 0)) {
-					ZEPHIR_INIT_NVAR(&_19$$12);
-					ZVAL_LONG(&_19$$12, -1);
 					ZEPHIR_INIT_NVAR(offsetY);
-					mul_function(offsetY, &y, &_19$$12);
+					zephir_mul_zval_long(offsetY, &y, -1);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -2422,16 +2343,16 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processText)
 				} else {
 				}
 				if (ZEPHIR_LT_LONG(&y, 0)) {
-					ZEPHIR_INIT_VAR(&_20$$12);
-					ZVAL_STRING(&_20$$12, "Imagick::GRAVITY_SOUTHEAST");
-					ZEPHIR_CALL_FUNCTION(&gravity, "constant", NULL, 40, &_20$$12);
+					ZEPHIR_INIT_VAR(&_17$$12);
+					ZVAL_STRING(&_17$$12, "Imagick::GRAVITY_SOUTHEAST");
+					ZEPHIR_CALL_FUNCTION(&gravity, "constant", NULL, 40, &_17$$12);
 					zephir_check_call_status();
 				} else {
 				}
 				if (ZEPHIR_GE_LONG(&y, 0)) {
-					ZEPHIR_INIT_NVAR(&_20$$12);
-					ZVAL_STRING(&_20$$12, "Imagick::GRAVITY_NORTHEAST");
-					ZEPHIR_CALL_FUNCTION(&gravity, "constant", NULL, 40, &_20$$12);
+					ZEPHIR_INIT_NVAR(&_17$$12);
+					ZVAL_STRING(&_17$$12, "Imagick::GRAVITY_NORTHEAST");
+					ZEPHIR_CALL_FUNCTION(&gravity, "constant", NULL, 40, &_17$$12);
 					zephir_check_call_status();
 				} else {
 				}
@@ -2442,13 +2363,13 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processText)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &draw, "setGravity", &_zephir_call_cache[6], &gravity);
 		zephir_check_call_status();
 	}
-	_21 = zephir_get_intval(offsetX);
+	_18 = zephir_get_intval(offsetX);
 	ZEPHIR_INIT_NVAR(offsetX);
-	ZVAL_LONG(offsetX, _21);
-	_22 = zephir_get_intval(offsetY);
+	ZVAL_LONG(offsetX, _18);
+	_19 = zephir_get_intval(offsetY);
 	ZEPHIR_INIT_NVAR(offsetY);
-	ZVAL_LONG(offsetY, _22);
-	zephir_read_property_cached(&_1, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC | PH_READONLY);
+	ZVAL_LONG(offsetY, _19);
+	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -2461,12 +2382,12 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processText)
 		if (!(1)) {
 			break;
 		}
-		ZVAL_LONG(&_23$$14, 0);
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "annotateImage", &_zephir_call_cache[8], &draw, offsetX, offsetY, &_23$$14, &text_zv);
+		ZVAL_LONG(&_20$$14, 0);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "annotateImage", &_zephir_call_cache[8], &draw, offsetX, offsetY, &_20$$14, &text_zv);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(&_24$$14, &image, "nextImage", &_zephir_call_cache[9]);
+		ZEPHIR_CALL_METHOD_CACHED(&_21$$14, &image, "nextImage", &_zephir_call_cache[9]);
 		zephir_check_call_status();
-		if (!ZEPHIR_IS_TRUE_IDENTICAL(&_24$$14)) {
+		if (!ZEPHIR_IS_TRUE_IDENTICAL(&_21$$14)) {
 			break;
 		}
 	}
@@ -2483,6 +2404,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processText)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, processWatermark)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[15];
 	double watermarkOpacity = 0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_3 = NULL;
@@ -2505,20 +2428,16 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processWatermark)
 	ZVAL_UNDEF(&_9$$3);
 	ZVAL_UNDEF(&_11$$3);
 	ZVAL_UNDEF(&_10$$4);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[10];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("image", 5, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(4, 4)
 		Z_PARAM_OBJECT_OF_CLASS(watermark, phalcon_image_adapter_adapterinterface_ce)
 		Z_PARAM_LONG(offsetX)
 		Z_PARAM_LONG(offsetY)
 		Z_PARAM_LONG(opacity)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 15, __func__);
 	zephir_fetch_params(1, 4, 0, &watermark, &offsetX_param, &offsetY_param, &opacity_param);
 	watermarkOpacity =  (zephir_safe_div_double_long((double) opacity, 100));
 	ZEPHIR_INIT_VAR(&_0);
@@ -2529,9 +2448,13 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processWatermark)
 	zephir_constructor_finish(&_0);
 	ZEPHIR_CPY_WRT(&image, &_0);
 	ZEPHIR_INIT_NVAR(&_0);
-	ZEPHIR_CALL_METHOD_CACHED(&_1, watermark, "render", &_zephir_call_cache[1]);
+	ZEPHIR_RESOLVE_METHOD_CACHED(&image, "readImageBlob", &_zephir_call_cache[1]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "readImageBlob", &_zephir_call_cache[2], &_1);
+	ZEPHIR_CALL_METHOD_CACHED(&_1, watermark, "render", &_zephir_call_cache[2]);
+	zephir_check_call_status();
+	ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "readImageBlob", &_zephir_call_cache[1], &_1);
+	zephir_check_call_status();
+	ZEPHIR_RESOLVE_METHOD_CACHED(&image, "evaluateImage", &_zephir_call_cache[3]);
 	zephir_check_call_status();
 	ZEPHIR_INIT_NVAR(&_0);
 	ZVAL_STRING(&_0, "Imagick::EVALUATE_MULTIPLY");
@@ -2545,7 +2468,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processWatermark)
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &image, "evaluateImage", &_zephir_call_cache[3], &_2, &_5, &_4);
 	zephir_check_call_status();
 	zephir_memory_observe(&current);
-	zephir_read_property_cached(&current, this_ptr, _zephir_prop_0, 947, PH_NOISY_CC);
+	zephir_read_property_cached(&current, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "image"), 952, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -2557,6 +2480,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processWatermark)
 		if (!(1)) {
 			break;
 		}
+		ZEPHIR_RESOLVE_METHOD_CACHED(&current, "compositeImage", &_zephir_call_cache[5]);
+		zephir_check_call_status();
 		ZEPHIR_INIT_NVAR(&_6$$3);
 		ZVAL_STRING(&_6$$3, "Imagick::COMPOSITE_OVER");
 		ZEPHIR_CALL_FUNCTION(&_7$$3, "constant", &_3, 40, &_6$$3);
@@ -2596,6 +2521,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, processWatermark)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, check)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zval _0, _1, _2, _3$$4, _4$$4;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -2606,12 +2533,9 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, check)
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_3$$4);
 	ZVAL_UNDEF(&_4$$4);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("version", 7, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEND_TLS zend_string *_zephir_interned[1];
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 
 	ZEPHIR_INIT_VAR(&_0);
 	ZVAL_STRING(&_0, "imagick");
@@ -2628,7 +2552,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, check)
 		ZVAL_STRING(&_3$$4, "Imagick::IMAGICK_EXTNUM");
 		ZEPHIR_CALL_FUNCTION(&_4$$4, "constant", NULL, 40, &_3$$4);
 		zephir_check_call_status();
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 954, &_4$$4);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "version"), 959, &_4$$4);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -2647,6 +2571,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, check)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, setFramesFormat)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zend_string *extension = NULL;
@@ -2661,8 +2587,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, setFramesFormat)
 		Z_PARAM_ZVAL(image)
 		Z_PARAM_STR(extension)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	image = ZEND_CALL_ARG(execute_data, 1);
 	zephir_memory_observe(&extension_zv);
 	ZVAL_STR_COPY(&extension_zv, extension);
@@ -2722,6 +2648,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFclose)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFgetCsv)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_string *separator = NULL;
 	zend_long length = 0, ZEPHIR_LAST_CALL_STATUS;
@@ -2733,6 +2661,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFgetCsv)
 	ZVAL_UNDEF(&escape_sub);
 	ZVAL_NULL(&__$null);
 	ZVAL_UNDEF(&_0);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(1, 5)
 		Z_PARAM_ZVAL(stream)
@@ -2742,8 +2671,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFgetCsv)
 		Z_PARAM_ZVAL_OR_NULL(enclosure)
 		Z_PARAM_ZVAL_OR_NULL(escape)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	stream = ZEND_CALL_ARG(execute_data, 1);
 	if (ZEND_NUM_ARGS() > 1) {
 		length_param = ZEND_CALL_ARG(execute_data, 2);
@@ -2755,8 +2684,7 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFgetCsv)
 		escape = ZEND_CALL_ARG(execute_data, 5);
 	}
 	if (!separator) {
-		separator = zend_string_init(ZEND_STRL(","), 0);
-		zephir_memory_observe(&separator_zv);
+		separator = ZEPHIR_INTERNED(_zephir_interned[0], ",");
 		ZVAL_STR(&separator_zv, separator);
 	} else {
 		zephir_memory_observe(&separator_zv);
@@ -2821,6 +2749,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFileExists)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFileGetContents)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_2 = NULL;
 	zend_long offset = 0, length = 0, ZEPHIR_LAST_CALL_STATUS;
@@ -2845,8 +2775,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFileGetContents)
 		Z_PARAM_LONG(offset)
 		Z_PARAM_LONG_OR_NULL(length, is_null_true)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		useIncludePath_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -2892,6 +2822,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFileGetContents)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFilePutContents)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long flags = 0, ZEPHIR_LAST_CALL_STATUS;
 	zval filename_zv, *data, data_sub, *flags_param = NULL, *context = NULL, context_sub, __$null, _0;
@@ -2910,8 +2842,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFilePutContents)
 		Z_PARAM_LONG(flags)
 		Z_PARAM_ZVAL_OR_NULL(context)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	data = ZEND_CALL_ARG(execute_data, 2);
 	if (ZEND_NUM_ARGS() > 2) {
 		flags_param = ZEND_CALL_ARG(execute_data, 3);
@@ -2943,6 +2875,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFilePutContents)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFopen)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zend_bool useIncludePath = 0;
@@ -2962,8 +2896,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFopen)
 		Z_PARAM_BOOL(useIncludePath)
 		Z_PARAM_ZVAL_OR_NULL(context)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	if (ZEND_NUM_ARGS() > 2) {
 		useIncludePath_param = ZEND_CALL_ARG(execute_data, 3);
 	}
@@ -2997,6 +2931,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFopen)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFwrite)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_1 = NULL;
 	zend_long length = 0, ZEPHIR_LAST_CALL_STATUS;
@@ -3013,8 +2949,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFwrite)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG_OR_NULL(length, is_null_true)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	handle = ZEND_CALL_ARG(execute_data, 1);
 	if (ZEND_NUM_ARGS() > 2) {
 		length_param = ZEND_CALL_ARG(execute_data, 3);
@@ -3042,6 +2978,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFwrite)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpIsDir)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval filename_zv;
@@ -3051,8 +2989,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpIsDir)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(filename)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&filename_zv);
 	ZVAL_STR_COPY(&filename_zv, filename);
 	ZEPHIR_RETURN_CALL_FUNCTION("is_dir", NULL, 49, &filename_zv);
@@ -3071,6 +3009,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpIsDir)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpIsWritable)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval filename_zv;
@@ -3080,8 +3020,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpIsWritable)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(filename)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&filename_zv);
 	ZVAL_STR_COPY(&filename_zv, filename);
 	ZEPHIR_RETURN_CALL_FUNCTION("is_writable", NULL, 50, &filename_zv);
@@ -3103,6 +3043,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpIsWritable)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpMkdir)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_bool recursive = 0;
 	zend_long permissions = 0777, ZEPHIR_LAST_CALL_STATUS;
@@ -3122,8 +3064,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpMkdir)
 		Z_PARAM_BOOL(recursive)
 		Z_PARAM_ZVAL_OR_NULL(context)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		permissions_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -3156,6 +3098,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpMkdir)
  */
 PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpUnlink)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval filename_zv, *context = NULL, context_sub, __$null;
@@ -3170,8 +3114,8 @@ PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpUnlink)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(context)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		context = ZEND_CALL_ARG(execute_data, 2);
 	}

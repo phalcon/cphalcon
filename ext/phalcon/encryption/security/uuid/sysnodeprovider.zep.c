@@ -16,6 +16,7 @@
 #include "kernel/operators.h"
 #include "kernel/memory.h"
 #include "kernel/fcall.h"
+#include "kernel/iterator.h"
 #include "kernel/string.h"
 #include "kernel/array.h"
 #include "kernel/file.h"
@@ -67,10 +68,14 @@ ZEPHIR_INIT_CLASS(Phalcon_Encryption_Security_Uuid_SysNodeProvider)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, getNode)
 {
-	zend_bool _25, _36, _45, _53, _17$$7;
-	zval cached, addresses, address, matches, output, node, _0, _1, _2, _4, _26, _37, _46, _54, _56, _3$$4, _5$$6, *_6$$7, _7$$7, *_8$$7, _16$$7, _9$$8, _10$$8, _11$$8, _12$$8, _13$$8, _14$$8, _15$$8, _18$$11, _19$$11, _20$$11, _21$$11, _22$$11, _23$$11, _24$$11, _28$$14, _31$$14, _32$$14, _33$$15, _34$$15, _35$$15, _38$$16, _39$$16, _40$$16, _41$$17, _42$$17, _43$$17, _44$$17, _47$$18, _48$$18, _49$$18, _50$$19, _51$$19, _52$$19, _55$$20, _57$$21, _58$$21;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[44];
+	zephir_foreach_cursor _9$$7;
+	HashPosition _7$$7;
+	zend_bool _17, _27, _35, _42;
+	zval cached, addresses, address, matches, output, node, _0, _1, _2, _4, _18, _28, _36, _43, _45, _3$$4, _5$$6, _6$$7, *_8$$7, _10$$8, _11$$8, _12$$8, _13$$8, _14$$8, _15$$8, _16$$8, _20$$11, _23$$11, _24$$12, _25$$12, _26$$12, _29$$13, _30$$13, _31$$14, _32$$14, _33$$14, _34$$14, _37$$15, _38$$15, _39$$16, _40$$16, _41$$16, _44$$17, _46$$18, _47$$18;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zephir_fcall_cache_entry *_27 = NULL, *_29 = NULL, *_30 = NULL;
+	zephir_fcall_cache_entry *_19 = NULL, *_21 = NULL, *_22 = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *this_ptr = getThis();
 
@@ -84,60 +89,46 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, getNode)
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_4);
-	ZVAL_UNDEF(&_26);
-	ZVAL_UNDEF(&_37);
-	ZVAL_UNDEF(&_46);
-	ZVAL_UNDEF(&_54);
-	ZVAL_UNDEF(&_56);
+	ZVAL_UNDEF(&_18);
+	ZVAL_UNDEF(&_28);
+	ZVAL_UNDEF(&_36);
+	ZVAL_UNDEF(&_43);
+	ZVAL_UNDEF(&_45);
 	ZVAL_UNDEF(&_3$$4);
 	ZVAL_UNDEF(&_5$$6);
-	ZVAL_UNDEF(&_7$$7);
-	ZVAL_UNDEF(&_16$$7);
-	ZVAL_UNDEF(&_9$$8);
+	ZVAL_UNDEF(&_6$$7);
 	ZVAL_UNDEF(&_10$$8);
 	ZVAL_UNDEF(&_11$$8);
 	ZVAL_UNDEF(&_12$$8);
 	ZVAL_UNDEF(&_13$$8);
 	ZVAL_UNDEF(&_14$$8);
 	ZVAL_UNDEF(&_15$$8);
-	ZVAL_UNDEF(&_18$$11);
-	ZVAL_UNDEF(&_19$$11);
+	ZVAL_UNDEF(&_16$$8);
 	ZVAL_UNDEF(&_20$$11);
-	ZVAL_UNDEF(&_21$$11);
-	ZVAL_UNDEF(&_22$$11);
 	ZVAL_UNDEF(&_23$$11);
-	ZVAL_UNDEF(&_24$$11);
-	ZVAL_UNDEF(&_28$$14);
+	ZVAL_UNDEF(&_24$$12);
+	ZVAL_UNDEF(&_25$$12);
+	ZVAL_UNDEF(&_26$$12);
+	ZVAL_UNDEF(&_29$$13);
+	ZVAL_UNDEF(&_30$$13);
 	ZVAL_UNDEF(&_31$$14);
 	ZVAL_UNDEF(&_32$$14);
-	ZVAL_UNDEF(&_33$$15);
-	ZVAL_UNDEF(&_34$$15);
-	ZVAL_UNDEF(&_35$$15);
-	ZVAL_UNDEF(&_38$$16);
+	ZVAL_UNDEF(&_33$$14);
+	ZVAL_UNDEF(&_34$$14);
+	ZVAL_UNDEF(&_37$$15);
+	ZVAL_UNDEF(&_38$$15);
 	ZVAL_UNDEF(&_39$$16);
 	ZVAL_UNDEF(&_40$$16);
-	ZVAL_UNDEF(&_41$$17);
-	ZVAL_UNDEF(&_42$$17);
-	ZVAL_UNDEF(&_43$$17);
+	ZVAL_UNDEF(&_41$$16);
 	ZVAL_UNDEF(&_44$$17);
+	ZVAL_UNDEF(&_46$$18);
 	ZVAL_UNDEF(&_47$$18);
-	ZVAL_UNDEF(&_48$$18);
-	ZVAL_UNDEF(&_49$$18);
-	ZVAL_UNDEF(&_50$$19);
-	ZVAL_UNDEF(&_51$$19);
-	ZVAL_UNDEF(&_52$$19);
-	ZVAL_UNDEF(&_55$$20);
-	ZVAL_UNDEF(&_57$$21);
-	ZVAL_UNDEF(&_58$$21);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[13];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("node", 4, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEND_TLS zend_string *_zephir_interned[4];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[7];
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 44, __func__);
 
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 741, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "node"), 749, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -155,7 +146,7 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, getNode)
 		ZEPHIR_CALL_FUNCTION(&cached, "apcu_fetch", NULL, 87, &_3$$4);
 		zephir_check_call_status();
 		if (!ZEPHIR_IS_FALSE_IDENTICAL(&cached)) {
-			zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 741, &cached);
+			zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "node"), 749, &cached);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -170,242 +161,209 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, getNode)
 	if (ZEPHIR_IS_STRING_IDENTICAL(&_4, "Linux")) {
 		ZEPHIR_INIT_VAR(&_5$$6);
 		ZVAL_STRING(&_5$$6, "/sys/class/net/*/address");
-		ZEPHIR_CALL_FUNCTION(&addresses, "glob", NULL, 141, &_5$$6);
+		ZEPHIR_CALL_FUNCTION(&addresses, "glob", NULL, 142, &_5$$6);
 		zephir_check_call_status();
 		if (Z_TYPE_P(&addresses) == IS_ARRAY) {
-			if (Z_TYPE_P(&addresses) == IS_STRING) {
-				ZEPHIR_INIT_VAR(&_7$$7);
-				zephir_string_to_char_array(&_7$$7, &addresses);
-				_6$$7 = &_7$$7;
-			} else {
-				_6$$7 = &addresses;
+			ZEPHIR_INIT_NVAR(&_6$$7);
+			_7$$7 = zephir_foreach_init(&_6$$7, &addresses, 0);
+			if (UNEXPECTED(EG(exception))) {
+				ZEPHIR_MM_RESTORE();
+				return;
 			}
-			zephir_is_iterable(_6$$7, 0, "phalcon/Encryption/Security/Uuid/SysNodeProvider.zep", 78);
-			if (Z_TYPE_P(_6$$7) == IS_ARRAY) {
-				ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_6$$7), _8$$7)
-				{
-					ZEPHIR_INIT_NVAR(&address);
-					ZVAL_COPY(&address, _8$$7);
-					ZEPHIR_INIT_NVAR(&_9$$8);
-					ZVAL_STRING(&_9$$8, "/lo/");
+			_9$$7 = zephir_foreach_cursor_at(&_6$$7, _7$$7, 0);
+			while (1) {
+				_8$$7 = zephir_foreach_next(&_6$$7, &_9$$7, 0, NULL);
+				if (!_8$$7) {
+					break;
+				}
+				ZEPHIR_INIT_NVAR(&address);
+				ZVAL_COPY_DEREF(&address, _8$$7);
 					ZEPHIR_INIT_NVAR(&_10$$8);
-					zephir_fast_strpos(&_10$$8, &address, &_9$$8, 0 );
-					if (!ZEPHIR_IS_FALSE_IDENTICAL(&_10$$8)) {
+					ZVAL_STRING(&_10$$8, "/lo/");
+					ZEPHIR_INIT_NVAR(&_11$$8);
+					zephir_fast_strpos(&_11$$8, &address, &_10$$8, 0 );
+					if (!ZEPHIR_IS_FALSE_IDENTICAL(&_11$$8)) {
 						continue;
 					}
-					ZEPHIR_CALL_METHOD_CACHED(&_11$$8, this_ptr, "phpFileGetContents", &_zephir_call_cache[1], &address);
+					ZEPHIR_CALL_METHOD_CACHED(&_12$$8, this_ptr, "phpFileGetContents", &_zephir_call_cache[1], &address);
 					zephir_check_call_status();
 					ZEPHIR_INIT_NVAR(&node);
-					zephir_fast_trim(&node, &_11$$8, NULL , ZEPHIR_TRIM_BOTH);
-					ZEPHIR_INIT_NVAR(&_12$$8);
+					zephir_fast_trim(&node, &_12$$8, NULL , ZEPHIR_TRIM_BOTH);
 					ZEPHIR_INIT_NVAR(&_13$$8);
-					ZVAL_STRING(&_13$$8, ":");
 					ZEPHIR_INIT_NVAR(&_14$$8);
-					ZVAL_STRING(&_14$$8, "");
-					zephir_fast_str_replace(&_12$$8, &_13$$8, &_14$$8, &node);
-					ZEPHIR_CPY_WRT(&node, &_12$$8);
-					ZEPHIR_CALL_METHOD_CACHED(&_15$$8, this_ptr, "isValidNode", &_zephir_call_cache[2], &node);
+					ZVAL_STRING(&_14$$8, ":");
+					ZEPHIR_INIT_NVAR(&_15$$8);
+					ZVAL_STRING(&_15$$8, "");
+					zephir_fast_str_replace(&_13$$8, &_14$$8, &_15$$8, &node);
+					ZEPHIR_CPY_WRT(&node, &_13$$8);
+					ZEPHIR_CALL_METHOD_CACHED(&_16$$8, this_ptr, "isValidNode", &_zephir_call_cache[2], &node);
 					zephir_check_call_status();
-					if (zephir_is_true(&_15$$8)) {
+					if (zephir_is_true(&_16$$8)) {
 						break;
 					}
 					ZEPHIR_INIT_NVAR(&node);
 					ZVAL_NULL(&node);
-				} ZEND_HASH_FOREACH_END();
-			} else {
-				ZEPHIR_CALL_METHOD_CACHED(NULL, _6$$7, "rewind", &_zephir_call_cache[3]);
-				zephir_check_call_status();
-				_17$$7 = 1;
-				while (1) {
-					if (_17$$7) {
-						_17$$7 = 0;
-					} else {
-						ZEPHIR_CALL_METHOD_CACHED(NULL, _6$$7, "next", &_zephir_call_cache[4]);
-						zephir_check_call_status();
-					}
-					ZEPHIR_CALL_METHOD_CACHED(&_16$$7, _6$$7, "valid", &_zephir_call_cache[5]);
-					zephir_check_call_status();
-					if (!zend_is_true(&_16$$7)) {
-						break;
-					}
-					ZEPHIR_CALL_METHOD_CACHED(&address, _6$$7, "current", &_zephir_call_cache[6]);
-					zephir_check_call_status();
-						ZEPHIR_INIT_NVAR(&_18$$11);
-						ZVAL_STRING(&_18$$11, "/lo/");
-						ZEPHIR_INIT_NVAR(&_19$$11);
-						zephir_fast_strpos(&_19$$11, &address, &_18$$11, 0 );
-						if (!ZEPHIR_IS_FALSE_IDENTICAL(&_19$$11)) {
-							continue;
-						}
-						ZEPHIR_CALL_METHOD_CACHED(&_20$$11, this_ptr, "phpFileGetContents", &_zephir_call_cache[7], &address);
-						zephir_check_call_status();
-						ZEPHIR_INIT_NVAR(&node);
-						zephir_fast_trim(&node, &_20$$11, NULL , ZEPHIR_TRIM_BOTH);
-						ZEPHIR_INIT_NVAR(&_21$$11);
-						ZEPHIR_INIT_NVAR(&_22$$11);
-						ZVAL_STRING(&_22$$11, ":");
-						ZEPHIR_INIT_NVAR(&_23$$11);
-						ZVAL_STRING(&_23$$11, "");
-						zephir_fast_str_replace(&_21$$11, &_22$$11, &_23$$11, &node);
-						ZEPHIR_CPY_WRT(&node, &_21$$11);
-						ZEPHIR_CALL_METHOD_CACHED(&_24$$11, this_ptr, "isValidNode", &_zephir_call_cache[8], &node);
-						zephir_check_call_status();
-						if (zephir_is_true(&_24$$11)) {
-							break;
-						}
-						ZEPHIR_INIT_NVAR(&node);
-						ZVAL_NULL(&node);
-				}
 			}
-		}
-	}
-	_25 = Z_TYPE_P(&node) == IS_NULL;
-	if (_25) {
-		ZEPHIR_INIT_VAR(&_26);
-		ZVAL_STRING(&_26, "Linux");
-		_25 = ZEPHIR_IS_STRING_IDENTICAL(&_26, "Darwin");
-	}
-	if (_25) {
-		ZEPHIR_CALL_FUNCTION(NULL, "ob_start", &_27, 142);
-		zephir_check_call_status();
-		ZEPHIR_INIT_VAR(&_28$$14);
-		ZVAL_STRING(&_28$$14, "ifconfig 2>&1");
-		ZEPHIR_CALL_FUNCTION(NULL, "passthru", &_29, 143, &_28$$14);
-		zephir_check_call_status();
-		ZEPHIR_CALL_FUNCTION(&output, "ob_get_clean", &_30, 144);
-		zephir_check_call_status();
-		ZEPHIR_INIT_NVAR(&_28$$14);
-		ZVAL_STRING(&_28$$14, "/ether\\s+([0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2})/i");
-		ZEPHIR_INIT_VAR(&_31$$14);
-		ZEPHIR_INIT_VAR(&_32$$14);
-		ZVAL_STRING(&_32$$14, "/ether\\s+([0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2})/i");
-		zephir_preg_match(&_31$$14, &_32$$14, &output, &matches, 0, 0 , 0 );
-		if (zephir_is_true(&_31$$14)) {
-			zephir_memory_observe(&_33$$15);
-			zephir_array_fetch_long(&_33$$15, &matches, 1, PH_NOISY, "phalcon/Encryption/Security/Uuid/SysNodeProvider.zep", 87);
+			ZEPHIR_INIT_NVAR(&_6$$7);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			ZEPHIR_INIT_VAR(&_34$$15);
-			ZVAL_STRING(&_34$$15, ":");
-			ZEPHIR_INIT_VAR(&_35$$15);
-			ZVAL_STRING(&_35$$15, "");
-			ZEPHIR_INIT_NVAR(&node);
-			zephir_fast_str_replace(&node, &_34$$15, &_35$$15, &_33$$15);
 		}
 	}
-	_36 = Z_TYPE_P(&node) == IS_NULL;
-	if (_36) {
-		ZEPHIR_INIT_VAR(&_37);
-		ZVAL_STRING(&_37, "Linux");
-		_36 = ZEPHIR_IS_STRING_IDENTICAL(&_37, "Windows");
+	_17 = Z_TYPE_P(&node) == IS_NULL;
+	if (_17) {
+		ZEPHIR_INIT_VAR(&_18);
+		ZVAL_STRING(&_18, "Linux");
+		_17 = ZEPHIR_IS_STRING_IDENTICAL(&_18, "Darwin");
 	}
-	if (_36) {
-		ZEPHIR_CALL_FUNCTION(NULL, "ob_start", &_27, 142);
+	if (_17) {
+		ZEPHIR_CALL_FUNCTION(NULL, "ob_start", &_19, 143);
 		zephir_check_call_status();
-		ZEPHIR_INIT_VAR(&_38$$16);
-		ZVAL_STRING(&_38$$16, "ipconfig /all 2>&1");
-		ZEPHIR_CALL_FUNCTION(NULL, "passthru", &_29, 143, &_38$$16);
+		ZEPHIR_INIT_VAR(&_20$$11);
+		ZVAL_STRING(&_20$$11, "ifconfig 2>&1");
+		ZEPHIR_CALL_FUNCTION(NULL, "passthru", &_21, 144, &_20$$11);
 		zephir_check_call_status();
-		ZEPHIR_CALL_FUNCTION(&output, "ob_get_clean", &_30, 144);
+		ZEPHIR_CALL_FUNCTION(&output, "ob_get_clean", &_22, 145);
 		zephir_check_call_status();
-		ZEPHIR_INIT_NVAR(&_38$$16);
-		ZVAL_STRING(&_38$$16, "/Physical Address[^:]*:\\s+([0-9a-f]{2}-[0-9a-f]{2}-[0-9a-f]{2}-[0-9a-f]{2}-[0-9a-f]{2}-[0-9a-f]{2})/i");
-		ZEPHIR_INIT_VAR(&_39$$16);
-		ZEPHIR_INIT_VAR(&_40$$16);
-		ZVAL_STRING(&_40$$16, "/Physical Address[^:]*:\\s+([0-9a-f]{2}-[0-9a-f]{2}-[0-9a-f]{2}-[0-9a-f]{2}-[0-9a-f]{2}-[0-9a-f]{2})/i");
-		zephir_preg_match(&_39$$16, &_40$$16, &output, &matches, 0, 0 , 0 );
-		if (zephir_is_true(&_39$$16)) {
-			ZEPHIR_INIT_VAR(&_41$$17);
-			zephir_memory_observe(&_42$$17);
-			zephir_array_fetch_long(&_42$$17, &matches, 1, PH_NOISY, "phalcon/Encryption/Security/Uuid/SysNodeProvider.zep", 97);
+		ZEPHIR_INIT_NVAR(&_20$$11);
+		ZEPHIR_INIT_VAR(&_23$$11);
+		ZVAL_INTERNED_STR(&_23$$11, ZEPHIR_INTERNED(_zephir_interned[1], "/ether\\s+([0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2})/i"));
+		zephir_preg_match(&_20$$11, &_23$$11, &output, &matches, 0, NULL, NULL);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
+		}
+		if (zephir_is_true(&_20$$11)) {
+			zephir_memory_observe(&_24$$12);
+			zephir_array_fetch_long(&_24$$12, &matches, 1, PH_NOISY, "phalcon/Encryption/Security/Uuid/SysNodeProvider.zep", 87);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			ZEPHIR_INIT_VAR(&_43$$17);
-			ZVAL_STRING(&_43$$17, "-");
-			ZEPHIR_INIT_VAR(&_44$$17);
-			ZVAL_STRING(&_44$$17, "");
-			zephir_fast_str_replace(&_41$$17, &_43$$17, &_44$$17, &_42$$17);
+			ZEPHIR_INIT_VAR(&_25$$12);
+			ZVAL_STRING(&_25$$12, ":");
+			ZEPHIR_INIT_VAR(&_26$$12);
+			ZVAL_STRING(&_26$$12, "");
 			ZEPHIR_INIT_NVAR(&node);
-			zephir_fast_strtolower(&node, &_41$$17);
+			zephir_fast_str_replace(&node, &_25$$12, &_26$$12, &_24$$12);
 		}
 	}
-	_45 = Z_TYPE_P(&node) == IS_NULL;
-	if (_45) {
-		ZEPHIR_INIT_VAR(&_46);
-		ZVAL_STRING(&_46, "Linux");
-		_45 = ZEPHIR_IS_STRING_IDENTICAL(&_46, "BSD");
+	_27 = Z_TYPE_P(&node) == IS_NULL;
+	if (_27) {
+		ZEPHIR_INIT_VAR(&_28);
+		ZVAL_STRING(&_28, "Linux");
+		_27 = ZEPHIR_IS_STRING_IDENTICAL(&_28, "Windows");
 	}
-	if (_45) {
-		ZEPHIR_CALL_FUNCTION(NULL, "ob_start", &_27, 142);
+	if (_27) {
+		ZEPHIR_CALL_FUNCTION(NULL, "ob_start", &_19, 143);
 		zephir_check_call_status();
-		ZEPHIR_INIT_VAR(&_47$$18);
-		ZVAL_STRING(&_47$$18, "netstat -i -f link 2>&1");
-		ZEPHIR_CALL_FUNCTION(NULL, "passthru", &_29, 143, &_47$$18);
+		ZEPHIR_INIT_VAR(&_29$$13);
+		ZVAL_STRING(&_29$$13, "ipconfig /all 2>&1");
+		ZEPHIR_CALL_FUNCTION(NULL, "passthru", &_21, 144, &_29$$13);
 		zephir_check_call_status();
-		ZEPHIR_CALL_FUNCTION(&output, "ob_get_clean", &_30, 144);
+		ZEPHIR_CALL_FUNCTION(&output, "ob_get_clean", &_22, 145);
 		zephir_check_call_status();
-		ZEPHIR_INIT_NVAR(&_47$$18);
-		ZVAL_STRING(&_47$$18, "/([0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2})/i");
-		ZEPHIR_INIT_VAR(&_48$$18);
-		ZEPHIR_INIT_VAR(&_49$$18);
-		ZVAL_STRING(&_49$$18, "/([0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2})/i");
-		zephir_preg_match(&_48$$18, &_49$$18, &output, &matches, 0, 0 , 0 );
-		if (zephir_is_true(&_48$$18)) {
-			zephir_memory_observe(&_50$$19);
-			zephir_array_fetch_long(&_50$$19, &matches, 1, PH_NOISY, "phalcon/Encryption/Security/Uuid/SysNodeProvider.zep", 107);
+		ZEPHIR_INIT_NVAR(&_29$$13);
+		ZEPHIR_INIT_VAR(&_30$$13);
+		ZVAL_INTERNED_STR(&_30$$13, ZEPHIR_INTERNED(_zephir_interned[2], "/Physical Address[^:]*:\\s+([0-9a-f]{2}-[0-9a-f]{2}-[0-9a-f]{2}-[0-9a-f]{2}-[0-9a-f]{2}-[0-9a-f]{2})/i"));
+		zephir_preg_match(&_29$$13, &_30$$13, &output, &matches, 0, NULL, NULL);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
+		}
+		if (zephir_is_true(&_29$$13)) {
+			ZEPHIR_INIT_VAR(&_31$$14);
+			zephir_memory_observe(&_32$$14);
+			zephir_array_fetch_long(&_32$$14, &matches, 1, PH_NOISY, "phalcon/Encryption/Security/Uuid/SysNodeProvider.zep", 97);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			ZEPHIR_INIT_VAR(&_51$$19);
-			ZVAL_STRING(&_51$$19, ":");
-			ZEPHIR_INIT_VAR(&_52$$19);
-			ZVAL_STRING(&_52$$19, "");
+			ZEPHIR_INIT_VAR(&_33$$14);
+			ZVAL_STRING(&_33$$14, "-");
+			ZEPHIR_INIT_VAR(&_34$$14);
+			ZVAL_STRING(&_34$$14, "");
+			zephir_fast_str_replace(&_31$$14, &_33$$14, &_34$$14, &_32$$14);
 			ZEPHIR_INIT_NVAR(&node);
-			zephir_fast_str_replace(&node, &_51$$19, &_52$$19, &_50$$19);
+			zephir_fast_strtolower(&node, &_31$$14);
 		}
 	}
-	_53 = Z_TYPE_P(&node) == IS_NULL;
-	if (!(_53)) {
-		ZEPHIR_CALL_METHOD_CACHED(&_54, this_ptr, "isValidNode", &_zephir_call_cache[9], &node);
-		zephir_check_call_status();
-		_53 = !zephir_is_true(&_54);
+	_35 = Z_TYPE_P(&node) == IS_NULL;
+	if (_35) {
+		ZEPHIR_INIT_VAR(&_36);
+		ZVAL_STRING(&_36, "Linux");
+		_35 = ZEPHIR_IS_STRING_IDENTICAL(&_36, "BSD");
 	}
-	if (_53) {
-		ZEPHIR_INIT_VAR(&_55$$20);
-		object_init_ex(&_55$$20, phalcon_encryption_security_uuid_randomnodeprovider_ce);
-		if (zephir_has_constructor(&_55$$20)) {
-			zephir_constructor_start(&_55$$20);
-			ZEPHIR_CALL_METHOD_CACHED(NULL, &_55$$20, "__construct", &_zephir_call_cache[10]);
+	if (_35) {
+		ZEPHIR_CALL_FUNCTION(NULL, "ob_start", &_19, 143);
+		zephir_check_call_status();
+		ZEPHIR_INIT_VAR(&_37$$15);
+		ZVAL_STRING(&_37$$15, "netstat -i -f link 2>&1");
+		ZEPHIR_CALL_FUNCTION(NULL, "passthru", &_21, 144, &_37$$15);
+		zephir_check_call_status();
+		ZEPHIR_CALL_FUNCTION(&output, "ob_get_clean", &_22, 145);
+		zephir_check_call_status();
+		ZEPHIR_INIT_NVAR(&_37$$15);
+		ZEPHIR_INIT_VAR(&_38$$15);
+		ZVAL_INTERNED_STR(&_38$$15, ZEPHIR_INTERNED(_zephir_interned[3], "/([0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2}:[0-9a-f]{2})/i"));
+		zephir_preg_match(&_37$$15, &_38$$15, &output, &matches, 0, NULL, NULL);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
+		}
+		if (zephir_is_true(&_37$$15)) {
+			zephir_memory_observe(&_39$$16);
+			zephir_array_fetch_long(&_39$$16, &matches, 1, PH_NOISY, "phalcon/Encryption/Security/Uuid/SysNodeProvider.zep", 107);
+			if (UNEXPECTED(EG(exception))) {
+				ZEPHIR_MM_RESTORE();
+				return;
+			}
+			ZEPHIR_INIT_VAR(&_40$$16);
+			ZVAL_STRING(&_40$$16, ":");
+			ZEPHIR_INIT_VAR(&_41$$16);
+			ZVAL_STRING(&_41$$16, "");
+			ZEPHIR_INIT_NVAR(&node);
+			zephir_fast_str_replace(&node, &_40$$16, &_41$$16, &_39$$16);
+		}
+	}
+	_42 = Z_TYPE_P(&node) == IS_NULL;
+	if (!(_42)) {
+		ZEPHIR_CALL_METHOD_CACHED(&_43, this_ptr, "isValidNode", &_zephir_call_cache[3], &node);
+		zephir_check_call_status();
+		_42 = !zephir_is_true(&_43);
+	}
+	if (_42) {
+		ZEPHIR_INIT_VAR(&_44$$17);
+		object_init_ex(&_44$$17, phalcon_encryption_security_uuid_randomnodeprovider_ce);
+		if (zephir_has_constructor(&_44$$17)) {
+			zephir_constructor_start(&_44$$17);
+			ZEPHIR_CALL_METHOD_CACHED(NULL, &_44$$17, "__construct", &_zephir_call_cache[4]);
 			zephir_check_call_status();
-			zephir_constructor_finish(&_55$$20);
+			zephir_constructor_finish(&_44$$17);
 		}
 
-		ZEPHIR_CALL_METHOD_CACHED(&node, &_55$$20, "getNode", &_zephir_call_cache[11]);
+		ZEPHIR_CALL_METHOD_CACHED(&node, &_44$$17, "getNode", &_zephir_call_cache[5]);
 		zephir_check_call_status();
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 741, &node);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "node"), 749, &node);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_INIT_NVAR(&_2);
 	ZVAL_STRING(&_2, "apcu_store");
-	ZEPHIR_CALL_METHOD_CACHED(&_56, this_ptr, "phpFunctionExists", &_zephir_call_cache[12], &_2);
+	ZEPHIR_CALL_METHOD_CACHED(&_45, this_ptr, "phpFunctionExists", &_zephir_call_cache[6], &_2);
 	zephir_check_call_status();
-	if (zephir_is_true(&_56)) {
-		zephir_read_property_cached(&_57$$21, this_ptr, _zephir_prop_0, 741, PH_NOISY_CC | PH_READONLY);
+	if (zephir_is_true(&_45)) {
+		zephir_read_property_cached(&_46$$18, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "node"), 749, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		ZEPHIR_INIT_VAR(&_58$$21);
-		ZVAL_STRING(&_58$$21, "__phalcon_uuid_node");
-		ZEPHIR_CALL_FUNCTION(NULL, "apcu_store", NULL, 89, &_58$$21, &_57$$21);
+		ZEPHIR_INIT_VAR(&_47$$18);
+		ZVAL_STRING(&_47$$18, "__phalcon_uuid_node");
+		ZEPHIR_CALL_FUNCTION(NULL, "apcu_store", NULL, 89, &_47$$18, &_46$$18);
 		zephir_check_call_status();
 	}
 	RETURN_MM_MEMBER_TYPED(getThis(), "node", IS_STRING);
@@ -416,6 +374,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, getNode)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, isValidNode)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zend_bool _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -427,14 +387,14 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, isValidNode)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(node)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_memory_observe(&node_zv);
 	ZVAL_STR_COPY(&node_zv, node);
 	if (zephir_fast_strlen_ev(&node_zv) != 12) {
 		RETURN_MM_BOOL(0);
 	}
-	ZEPHIR_CALL_FUNCTION(&_0, "ctype_xdigit", NULL, 121, &node_zv);
+	ZEPHIR_CALL_FUNCTION(&_0, "ctype_xdigit", NULL, 122, &node_zv);
 	zephir_check_call_status();
 	if (!(zephir_is_true(&_0))) {
 		RETURN_MM_BOOL(0);
@@ -485,6 +445,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFclose)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFgetCsv)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_string *separator = NULL;
 	zend_long length = 0, ZEPHIR_LAST_CALL_STATUS;
@@ -496,6 +458,7 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFgetCsv)
 	ZVAL_UNDEF(&escape_sub);
 	ZVAL_NULL(&__$null);
 	ZVAL_UNDEF(&_0);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(1, 5)
 		Z_PARAM_ZVAL(stream)
@@ -505,8 +468,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFgetCsv)
 		Z_PARAM_ZVAL_OR_NULL(enclosure)
 		Z_PARAM_ZVAL_OR_NULL(escape)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	stream = ZEND_CALL_ARG(execute_data, 1);
 	if (ZEND_NUM_ARGS() > 1) {
 		length_param = ZEND_CALL_ARG(execute_data, 2);
@@ -518,8 +481,7 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFgetCsv)
 		escape = ZEND_CALL_ARG(execute_data, 5);
 	}
 	if (!separator) {
-		separator = zend_string_init(ZEND_STRL(","), 0);
-		zephir_memory_observe(&separator_zv);
+		separator = ZEPHIR_INTERNED(_zephir_interned[0], ",");
 		ZVAL_STR(&separator_zv, separator);
 	} else {
 		zephir_memory_observe(&separator_zv);
@@ -584,6 +546,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFileExists)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFileGetContents)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_2 = NULL;
 	zend_long offset = 0, length = 0, ZEPHIR_LAST_CALL_STATUS;
@@ -608,8 +572,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFileGetContents)
 		Z_PARAM_LONG(offset)
 		Z_PARAM_LONG_OR_NULL(length, is_null_true)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		useIncludePath_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -655,6 +619,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFileGetContents)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFilePutContents)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long flags = 0, ZEPHIR_LAST_CALL_STATUS;
 	zval filename_zv, *data, data_sub, *flags_param = NULL, *context = NULL, context_sub, __$null, _0;
@@ -673,8 +639,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFilePutContents)
 		Z_PARAM_LONG(flags)
 		Z_PARAM_ZVAL_OR_NULL(context)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	data = ZEND_CALL_ARG(execute_data, 2);
 	if (ZEND_NUM_ARGS() > 2) {
 		flags_param = ZEND_CALL_ARG(execute_data, 3);
@@ -706,6 +672,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFilePutContents)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFopen)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zend_bool useIncludePath = 0;
@@ -725,8 +693,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFopen)
 		Z_PARAM_BOOL(useIncludePath)
 		Z_PARAM_ZVAL_OR_NULL(context)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	if (ZEND_NUM_ARGS() > 2) {
 		useIncludePath_param = ZEND_CALL_ARG(execute_data, 3);
 	}
@@ -760,6 +728,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFopen)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFwrite)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_1 = NULL;
 	zend_long length = 0, ZEPHIR_LAST_CALL_STATUS;
@@ -776,8 +746,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFwrite)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG_OR_NULL(length, is_null_true)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	handle = ZEND_CALL_ARG(execute_data, 1);
 	if (ZEND_NUM_ARGS() > 2) {
 		length_param = ZEND_CALL_ARG(execute_data, 3);
@@ -805,6 +775,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpFwrite)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpIsDir)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval filename_zv;
@@ -814,8 +786,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpIsDir)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(filename)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&filename_zv);
 	ZVAL_STR_COPY(&filename_zv, filename);
 	ZEPHIR_RETURN_CALL_FUNCTION("is_dir", NULL, 49, &filename_zv);
@@ -834,6 +806,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpIsDir)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpIsWritable)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval filename_zv;
@@ -843,8 +817,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpIsWritable)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(filename)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&filename_zv);
 	ZVAL_STR_COPY(&filename_zv, filename);
 	ZEPHIR_RETURN_CALL_FUNCTION("is_writable", NULL, 50, &filename_zv);
@@ -866,6 +840,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpIsWritable)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpMkdir)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_bool recursive = 0;
 	zend_long permissions = 0777, ZEPHIR_LAST_CALL_STATUS;
@@ -885,8 +861,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpMkdir)
 		Z_PARAM_BOOL(recursive)
 		Z_PARAM_ZVAL_OR_NULL(context)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		permissions_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -919,6 +895,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpMkdir)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpUnlink)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval filename_zv, *context = NULL, context_sub, __$null;
@@ -933,8 +911,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpUnlink)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(context)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		context = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -960,6 +938,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpUnlink)
  */
 PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpExtensionLoaded)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval name_zv;
@@ -969,8 +949,8 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_SysNodeProvider, phpExtensionLoaded)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(name)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&name_zv);
 	ZVAL_STR_COPY(&name_zv, name);
 	ZEPHIR_RETURN_CALL_FUNCTION("extension_loaded", NULL, 61, &name_zv);

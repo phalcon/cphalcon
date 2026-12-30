@@ -45,10 +45,12 @@ ZEPHIR_INIT_CLASS(Phalcon_ADR_Responder_RedirectResponder)
 
 PHP_METHOD(Phalcon_ADR_Responder_RedirectResponder, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[12];
 	zend_bool _0, _2$$3;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *request, request_sub, *response, response_sub, *payload, payload_sub, result, url, _1$$3, _3$$3, _4$$3, _5$$3, _6$$3, _7$$3, _8$$3, _9$$3;
+	zval *request, request_sub, *response, response_sub, *payload, payload_sub, result, url, _1$$3, _3$$3, _4$$3, _5$$3, _6$$3, _7$$3, _8$$3;
 
 	ZVAL_UNDEF(&request_sub);
 	ZVAL_UNDEF(&response_sub);
@@ -62,15 +64,15 @@ PHP_METHOD(Phalcon_ADR_Responder_RedirectResponder, __invoke)
 	ZVAL_UNDEF(&_6$$3);
 	ZVAL_UNDEF(&_7$$3);
 	ZVAL_UNDEF(&_8$$3);
-	ZVAL_UNDEF(&_9$$3);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[6];
 	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJECT_OF_CLASS(request, phalcon_http_requestinterface_ce)
 		Z_PARAM_OBJECT_OF_CLASS(response, phalcon_http_responseinterface_ce)
 		Z_PARAM_OBJECT_OF_CLASS(payload, phalcon_contracts_adr_payload_payload_ce)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 12, __func__);
 	zephir_fetch_params(1, 3, 0, &request, &response, &payload);
 	ZEPHIR_CALL_METHOD_CACHED(&result, payload, "getResult", &_zephir_call_cache[0]);
 	zephir_check_call_status();
@@ -87,24 +89,28 @@ PHP_METHOD(Phalcon_ADR_Responder_RedirectResponder, __invoke)
 		if (_2$$3) {
 			ZEPHIR_INIT_VAR(&_3$$3);
 			ZEPHIR_INIT_VAR(&_4$$3);
-			ZVAL_STRING(&_4$$3, "~^(?:[a-z][a-z0-9+.\\-]*:|//)~i");
 			ZEPHIR_INIT_VAR(&_5$$3);
-			ZEPHIR_INIT_VAR(&_6$$3);
-			ZVAL_STRING(&_6$$3, "~^(?:[a-z][a-z0-9+.\\-]*:|//)~i");
-			zephir_preg_match(&_5$$3, &_6$$3, &url, &_3$$3, 0, 0 , 0 );
-			_2$$3 = zephir_is_true(&_5$$3);
+			ZVAL_INTERNED_STR(&_5$$3, ZEPHIR_INTERNED(_zephir_interned[0], "~^(?:[a-z][a-z0-9+.\\-]*:|//)~i"));
+			zephir_preg_match(&_4$$3, &_5$$3, &url, &_3$$3, 0, NULL, NULL);
+			if (UNEXPECTED(EG(exception))) {
+				ZEPHIR_MM_RESTORE();
+				return;
+			}
+			_2$$3 = zephir_is_true(&_4$$3);
 		}
 		if (_2$$3) {
 			ZEPHIR_INIT_NVAR(&url);
 			ZVAL_STRING(&url, "/");
 		}
-		ZEPHIR_CALL_METHOD_CACHED(&_8$$3, &result, "status", &_zephir_call_cache[3]);
+		ZEPHIR_RESOLVE_METHOD_CACHED(response, "setStatusCode", &_zephir_call_cache[3]);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(&_7$$3, response, "setStatusCode", &_zephir_call_cache[4], &_8$$3);
+		ZEPHIR_CALL_METHOD_CACHED(&_7$$3, &result, "status", &_zephir_call_cache[4]);
 		zephir_check_call_status();
-		ZEPHIR_INIT_VAR(&_9$$3);
-		ZVAL_STRING(&_9$$3, "Location");
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &_7$$3, "setHeader", &_zephir_call_cache[5], &_9$$3, &url);
+		ZEPHIR_CALL_METHOD_CACHED(&_6$$3, response, "setStatusCode", &_zephir_call_cache[3], &_7$$3);
+		zephir_check_call_status();
+		ZEPHIR_INIT_VAR(&_8$$3);
+		ZVAL_STRING(&_8$$3, "Location");
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &_6$$3, "setHeader", &_zephir_call_cache[5], &_8$$3, &url);
 		zephir_check_call_status();
 	}
 	RETVAL_ZVAL(response, 1, 0);

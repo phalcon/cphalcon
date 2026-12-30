@@ -13,9 +13,9 @@
 
 #include "kernel/main.h"
 #include "ext/spl/spl_exceptions.h"
-#include "kernel/memory.h"
 #include "kernel/fcall.h"
 #include "kernel/concat.h"
+#include "kernel/memory.h"
 #include "kernel/object.h"
 
 
@@ -36,6 +36,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Helper_Json_Exceptions_JsonDecodeError)
 
 PHP_METHOD(Phalcon_Support_Helper_Json_Exceptions_JsonDecodeError, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zval _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long code = 0, ZEPHIR_LAST_CALL_STATUS;
@@ -47,6 +49,7 @@ PHP_METHOD(Phalcon_Support_Helper_Json_Exceptions_JsonDecodeError, __construct)
 	ZVAL_NULL(&__$null);
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_0);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(0, 3)
@@ -55,8 +58,8 @@ PHP_METHOD(Phalcon_Support_Helper_Json_Exceptions_JsonDecodeError, __construct)
 		Z_PARAM_LONG(code)
 		Z_PARAM_OBJECT_OF_CLASS_OR_NULL(previous, zend_ce_throwable)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		code_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -64,8 +67,7 @@ PHP_METHOD(Phalcon_Support_Helper_Json_Exceptions_JsonDecodeError, __construct)
 		previous = ZEND_CALL_ARG(execute_data, 3);
 	}
 	if (!message) {
-		message = zend_string_init(ZEND_STRL(""), 0);
-		zephir_memory_observe(&message_zv);
+		message = ZEPHIR_INTERNED(_zephir_interned[0], "");
 		ZVAL_STR(&message_zv, message);
 	} else {
 		zephir_memory_observe(&message_zv);

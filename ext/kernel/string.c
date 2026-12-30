@@ -39,10 +39,6 @@
 #include <ext/pcre/php_pcre.h>
 #endif
 
-#if defined ZEPHIR_USE_PHP_JSON && ZEPHIR_USE_PHP_JSON
-#include <ext/json/php_json.h>
-#endif
-
 #include "kernel/main.h"
 #include "kernel/memory.h"
 #include "kernel/string.h"
@@ -1184,9 +1180,10 @@ void zephir_fast_str_replace(zval *return_value_ptr, zval *search, zval *replace
 	 */
 	if (Z_TYPE_P(search) == IS_ARRAY) {
 		do {
+			ZEND_TLS zephir_builtin_function_cache str_replace_func;
 			zval *params[] = { search, replace, subject };
 			ZVAL_NULL(return_value_ptr);
-			zephir_call_func_aparams(return_value_ptr, "str_replace", sizeof("str_replace")-1, NULL, 0, 3, params);
+			zephir_call_builtin_func_aparams(return_value_ptr, "str_replace", sizeof("str_replace")-1, &str_replace_func, 3, params);
 			return;
 		} while(0);
 	}
@@ -1236,179 +1233,146 @@ void zephir_fast_str_replace(zval *return_value_ptr, zval *search, zval *replace
 	}
 }
 
-#if defined ZEPHIR_USE_PHP_PCRE && ZEPHIR_USE_PHP_PCRE
-
 /**
- * Execute preg-match without function lookup in the PHP userland
+ * Stores the captures in `matches` as PHP assigns a by-reference argument:
+ * the new value goes in first, then the old one is released.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2788
  */
-void zephir_preg_match(zval *return_value, zval *regex, zval *subject, zval *matches, int global, zend_long flags, zend_long offset)
+static void zephir_preg_set_matches(zval *matches, zval *value)
 {
-	int use_copy = 0;
-	zval copy, tmp_matches;
-	pcre_cache_entry *pce;
+	zval old;
 
-	if (Z_TYPE_P(regex) != IS_STRING) {
-		zend_error(E_WARNING, "Invalid arguments supplied for zephir_preg_match()");
-		RETURN_FALSE;
-	}
-
-	if (Z_TYPE_P(subject) != IS_STRING) {
-		use_copy = zend_make_printable_zval(subject, &copy);
-		if (use_copy) {
-			subject = &copy;
-		}
-	}
-
-	/* Compile regex or get it from cache */
-	if ((pce = pcre_get_compiled_regex_cache(Z_STR_P(regex))) == NULL) {
-		if (use_copy) {
-			zval_ptr_dtor_nogc(subject);
-		}
-
-		RETURN_FALSE;
-	}
-
-	ZVAL_UNDEF(&tmp_matches);
-
-	if (flags != 0 || offset != 0) {
-#if PHP_VERSION_ID < 80400
-		php_pcre_match_impl(pce, Z_STR_P(subject), return_value, &tmp_matches, global, 1, flags, offset);
-#else
-		php_pcre_match_impl(pce, Z_STR_P(subject), return_value, &tmp_matches, global, flags, offset);
-#endif
-	} else {
-#if PHP_VERSION_ID < 80400
-		php_pcre_match_impl(pce, Z_STR_P(subject), return_value, &tmp_matches, global, 0, 0, 0);
-#else
-		php_pcre_match_impl(pce, Z_STR_P(subject), return_value, &tmp_matches, global, 0, 0);
-#endif
-	}
-
-	if (matches) {
-		zval *php_matches = &tmp_matches;
-
-		zval_ptr_dtor_nogc(matches);
-		ZVAL_DEREF(php_matches);
-		ZVAL_COPY(matches, php_matches);
-	}
-
-	zval_ptr_dtor(&tmp_matches);
-
-	if (use_copy) {
-		zval_ptr_dtor_nogc(&copy);
-	}
+	ZVAL_COPY_VALUE(&old, matches);
+	ZVAL_COPY(matches, value);
+	zval_ptr_dtor(&old);
 }
 
-#else
-
-void zephir_preg_match(zval *return_value, zval *regex, zval *subject, zval *matches, int global, zend_long flags, zend_long offset)
+/**
+ * Calls PHP's own preg_match() or preg_match_all() with the arguments as they
+ * are, so that each is coerced, deprecated or rejected as PHP does it.
+ * `matches` goes by reference holding its value, which it keeps when the call
+ * never reaches the match.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2804
+ */
+static void zephir_preg_match_call(zval *return_value, zval *regex, zval *subject, zval *matches, int global, zval *flags, zval *offset)
 {
-	zval tmp_flags;
-	zval tmp_offset;
-	zval rv, tmp_matches;
-	zval *rvp = return_value ? return_value : &rv;
+	ZEND_TLS zephir_builtin_function_cache preg_match_all_func, preg_match_func;
+	zval zero, captures, *captured;
+	zval *params[5];
 
-	ZVAL_NULL(&tmp_flags);
-	ZVAL_NULL(&tmp_offset);
+	ZVAL_LONG(&zero, 0);
+	ZVAL_COPY(&captures, matches);
+	ZVAL_MAKE_REF(&captures);
 
-	ZVAL_LONG(&tmp_flags, flags);
-	ZVAL_LONG(&tmp_offset, offset);
+	params[0] = regex;
+	params[1] = subject;
+	params[2] = &captures;
+	params[3] = flags ? flags : &zero;
+	params[4] = offset ? offset : &zero;
 
-	ZVAL_NULL(&tmp_matches);
-	ZVAL_MAKE_REF(&tmp_matches);
+	if (global) {
+		zephir_call_builtin_func_aparams(return_value, SL("preg_match_all"), &preg_match_all_func, 5, params);
+	} else {
+		zephir_call_builtin_func_aparams(return_value, SL("preg_match"), &preg_match_func, 5, params);
+	}
 
-	{
-		zval *tmp_params[5] = { regex, subject, &tmp_matches, &tmp_flags, &tmp_offset };
+	captured = &captures;
+	ZVAL_DEREF(captured);
+	zephir_preg_set_matches(matches, captured);
+	zval_ptr_dtor(&captures);
+}
 
-		if (global) {
-			zephir_call_func_aparams(rvp, SL("preg_match_all"), NULL, 0, 5, tmp_params);
-		} else {
-			zephir_call_func_aparams(rvp, SL("preg_match"), NULL, 0, 5, tmp_params);
+#if defined ZEPHIR_USE_PHP_PCRE && ZEPHIR_USE_PHP_PCRE
+
+/* The subpattern orders of preg_match_all(), as ext/pcre numbers them. */
+#define ZEPHIR_PREG_PATTERN_ORDER 1
+#define ZEPHIR_PREG_SET_ORDER     2
+
+/**
+ * Whether PHP's preg_match() takes these arguments as they are: a string
+ * pattern and subject, int flags with an order php_pcre_match_impl() accepts,
+ * and an int offset above ZEND_LONG_MIN, which recent PHP releases reject.
+ */
+static zend_always_inline bool zephir_preg_exact_arguments(zval *regex, zval *subject, int global, zval *flags, zval *offset)
+{
+	zend_long order;
+
+	if (Z_TYPE_P(regex) != IS_STRING || Z_TYPE_P(subject) != IS_STRING) {
+		return false;
+	}
+
+	if (flags) {
+		if (Z_TYPE_P(flags) != IS_LONG) {
+			return false;
+		}
+
+		order = Z_LVAL_P(flags) & 0xff;
+		if (order && (!global || order < ZEPHIR_PREG_PATTERN_ORDER || order > ZEPHIR_PREG_SET_ORDER)) {
+			return false;
 		}
 	}
 
-	if (matches) {
-		if (Z_TYPE(tmp_matches) == IS_REFERENCE) {
-			ZVAL_COPY(matches, Z_REFVAL(tmp_matches));
-		} else {
-			ZVAL_NULL(matches);
-		}
+	return !offset || (Z_TYPE_P(offset) == IS_LONG && Z_LVAL_P(offset) != ZEND_LONG_MIN);
+}
+
+/**
+ * php_do_pcre_match() without the function call: the arguments are already
+ * what its parameter parsing would make of them.
+ */
+static void zephir_preg_match_direct(zval *return_value, zend_string *regex, zend_string *subject, zval *matches, int global, zend_long flags, zend_long offset)
+{
+	pcre_cache_entry *pce;
+	zval captures;
+
+	/* Compile regex or get it from cache */
+	if ((pce = pcre_get_compiled_regex_cache(regex)) == NULL) {
+		RETURN_FALSE;
 	}
 
-	zval_ptr_dtor_nogc(&tmp_matches);
+	ZVAL_UNDEF(&captures);
 
-	if (!return_value) {
-		zval_ptr_dtor_nogc(&rv);
-	}
+	php_pcre_pce_incref(pce);
+#if PHP_VERSION_ID < 80400
+	php_pcre_match_impl(pce, subject, return_value, &captures, global, 1, flags, offset);
+#else
+	php_pcre_match_impl(pce, subject, return_value, &captures, global, flags, offset);
+#endif
+	php_pcre_pce_decref(pce);
+
+	zephir_preg_set_matches(matches, &captures);
+	zval_ptr_dtor(&captures);
 }
 
 #endif /* ZEPHIR_USE_PHP_PCRE */
 
-#if defined ZEPHIR_USE_PHP_JSON && ZEPHIR_USE_PHP_JSON
-
-int zephir_json_encode(zval *return_value, zval *v, int opts)
+/**
+ * preg_match() and, when `global`, preg_match_all(). `flags` and `offset`
+ * are NULL when not passed. Arguments of the types PHP's parameter parsing
+ * expects match through PCRE directly; any other goes through PHP's own
+ * function, for its coercions, deprecations and errors.
+ */
+void zephir_preg_match(zval *return_value, zval *regex, zval *subject, zval *matches, int global, zval *flags, zval *offset)
 {
-	smart_str buf = { 0 };
+#if defined ZEPHIR_USE_PHP_PCRE && ZEPHIR_USE_PHP_PCRE
+	if (EXPECTED(zephir_preg_exact_arguments(regex, subject, global, flags, offset))) {
+		zephir_preg_match_direct(
+			return_value,
+			Z_STR_P(regex),
+			Z_STR_P(subject),
+			matches,
+			global,
+			flags ? Z_LVAL_P(flags) : 0,
+			offset ? Z_LVAL_P(offset) : 0
+		);
 
-	php_json_encode(&buf, v, opts);
-	smart_str_0(&buf);
-	ZVAL_STR(return_value, buf.s);
-
-	return SUCCESS;
-}
-
-int zephir_json_decode(zval *return_value, zval *v, zend_bool assoc)
-{
-	zval copy;
-	int use_copy = 0;
-
-	if (UNEXPECTED(Z_TYPE_P(v) != IS_STRING)) {
-		use_copy = zend_make_printable_zval(v, &copy);
-		if (use_copy) {
-			v = &copy;
-		}
+		return;
 	}
+#endif
 
-	php_json_decode(return_value, Z_STRVAL_P(v), Z_STRLEN_P(v), assoc, 512 /* JSON_PARSER_DEFAULT_DEPTH */);
-
-	if (UNEXPECTED(use_copy)) {
-		zval_ptr_dtor_nogc(&copy);
-	}
-
-	return SUCCESS;
+	zephir_preg_match_call(return_value, regex, subject, matches, global, flags, offset);
 }
-
-#else
-
-int zephir_json_encode(zval *return_value, zval *v, int opts)
-{
-	zval zopts;
-	zval *params[2];
-
-	ZVAL_NULL(&zopts);
-	ZVAL_LONG(&zopts, opts);
-
-	params[0] = v;
-	params[1] = &zopts;
-
-	return zephir_return_call_function(return_value, SL("json_encode"), NULL, 0, 2, params);
-}
-
-int zephir_json_decode(zval *return_value, zval *v, zend_bool assoc)
-{
-	zval zassoc;
-	zval *params[2];
-
-	ZVAL_NULL(&zassoc);
-	ZVAL_BOOL(&zassoc, assoc);
-
-	params[0] = v;
-	params[1] = &zassoc;
-
-	return zephir_return_call_function(return_value, SL("json_decode"), NULL, 0, 2, params);
-}
-
-#endif /* ZEPHIR_USE_PHP_JSON */
 
 void zephir_md5(zval *return_value, zval *str)
 {

@@ -662,6 +662,113 @@ int zephir_greater_equal_double(zval *op1, double op2)
 }
 
 /**
+ * PHP's `op1 == "literal"` (fast_equal_check_function() in
+ * Zend/zend_operators.h): a string matches by its bytes unless both start
+ * like a number, any other value goes through zend_compare(), so `10 == "10"`
+ * and `true == "a"` hold. An object's __toString() can throw, so the
+ * generated code checks for an exception after the call.
+ */
+int zephir_is_equal_string(zval *op1, const char *op2, size_t op2_length)
+{
+	zval literal;
+	int result;
+
+	ZVAL_DEREF(op1);
+
+	if (EXPECTED(Z_TYPE_P(op1) == IS_STRING)) {
+		if (Z_STRLEN_P(op1) == op2_length && !memcmp(Z_STRVAL_P(op1), op2, op2_length)) {
+			return 1;
+		}
+
+		if (Z_STRVAL_P(op1)[0] > '9' || op2[0] > '9') {
+			return 0;
+		}
+	}
+
+	ZVAL_STRINGL(&literal, op2, op2_length);
+	result = fast_equal_check_function(op1, &literal);
+	zval_ptr_dtor(&literal);
+
+	return result;
+}
+
+/**
+ * The value a char stands for against op: the 1-character string when op is
+ * a string, as PHP's `$s[$i] == "c"`, its byte for any other value (#2773).
+ * Returns op without its reference.
+ */
+static zval *zephir_char_operand(zval *character, zval *op, zend_long c)
+{
+	ZVAL_DEREF(op);
+
+	if (Z_TYPE_P(op) == IS_STRING) {
+		ZVAL_CHAR(character, (zend_uchar) c);
+	} else {
+		ZVAL_LONG(character, c);
+	}
+
+	return op;
+}
+
+int zephir_is_equal_char(zval *op1, zend_long op2)
+{
+	zval character;
+
+	op1 = zephir_char_operand(&character, op1, op2);
+
+	return fast_equal_check_function(op1, &character);
+}
+
+int zephir_is_identical_char(zval *op1, zend_long op2)
+{
+	zval character;
+
+	op1 = zephir_char_operand(&character, op1, op2);
+
+	return zend_is_identical(op1, &character);
+}
+
+int zephir_less_char(zval *op1, zend_long op2)
+{
+	zval character;
+
+	op1 = zephir_char_operand(&character, op1, op2);
+
+	return zend_compare(op1, &character) < 0;
+}
+
+int zephir_less_equal_char(zval *op1, zend_long op2)
+{
+	zval character;
+
+	op1 = zephir_char_operand(&character, op1, op2);
+
+	return zend_compare(op1, &character) <= 0;
+}
+
+/**
+ * PHP evaluates `a > b` as `b < a`, which is not `!(a <= b)` for operands
+ * that do not compare, such as NAN.
+ */
+int zephir_greater_char(zval *op1, zend_long op2)
+{
+	zval character;
+
+	op1 = zephir_char_operand(&character, op1, op2);
+
+	return zend_compare(&character, op1) < 0;
+}
+
+int zephir_greater_equal_char(zval *op1, zend_long op2)
+{
+	zval character;
+
+	op1 = zephir_char_operand(&character, op1, op2);
+
+	return zend_compare(&character, op1) <= 0;
+}
+
+/**
  * A zero divisor is a DivisionByZeroError in PHP 8, thrown by
  * div_function_base()/mod_function() in Zend/zend_operators.c.
  *
@@ -723,6 +830,12 @@ void zephir_div_zval_long(zval *result, zval *op1, zend_long op2)
 {
 	zval divisor;
 
+	/* An int is divided here, as div_function() would (#2800). */
+	if (EXPECTED(Z_TYPE_P(op1) == IS_LONG)) {
+		zephir_div_long_long(result, Z_LVAL_P(op1), op2);
+		return;
+	}
+
 	ZVAL_LONG(&divisor, op2);
 	div_function(result, op1, &divisor);
 }
@@ -730,6 +843,11 @@ void zephir_div_zval_long(zval *result, zval *op1, zend_long op2)
 void zephir_div_long_zval(zval *result, zend_long op1, zval *op2)
 {
 	zval dividend;
+
+	if (EXPECTED(Z_TYPE_P(op2) == IS_LONG)) {
+		zephir_div_long_long(result, op1, Z_LVAL_P(op2));
+		return;
+	}
 
 	ZVAL_LONG(&dividend, op1);
 	div_function(result, &dividend, op2);
@@ -908,6 +1026,12 @@ void zephir_mod_zval_long(zval *result, zval *op1, zend_long op2)
 {
 	zval divisor;
 
+	/* An int is reduced here, as mod_function() would (#2800). */
+	if (EXPECTED(Z_TYPE_P(op1) == IS_LONG)) {
+		ZVAL_LONG(result, zephir_safe_mod_long_long(Z_LVAL_P(op1), op2));
+		return;
+	}
+
 	ZVAL_LONG(&divisor, op2);
 	mod_function(result, op1, &divisor);
 }
@@ -915,6 +1039,11 @@ void zephir_mod_zval_long(zval *result, zval *op1, zend_long op2)
 void zephir_mod_long_zval(zval *result, zend_long op1, zval *op2)
 {
 	zval dividend;
+
+	if (EXPECTED(Z_TYPE_P(op2) == IS_LONG)) {
+		ZVAL_LONG(result, zephir_safe_mod_long_long(op1, Z_LVAL_P(op2)));
+		return;
+	}
 
 	ZVAL_LONG(&dividend, op1);
 	mod_function(result, &dividend, op2);

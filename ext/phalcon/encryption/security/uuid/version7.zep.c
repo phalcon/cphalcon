@@ -48,10 +48,12 @@ ZEPHIR_INIT_CLASS(Phalcon_Encryption_Security_Uuid_Version7)
 
 PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version7, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[18];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zephir_fcall_cache_entry *_6 = NULL, *_8 = NULL;
+	zephir_fcall_cache_entry *_4 = NULL, *_6 = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS, msInt = 0;
-	zval __$true, ms, timeHigh32, timeLow16, verRandA, varRandB, randBytes, _0, _1, _2, _3, _4, _5, _7, _9, _10, _11, _12, _13, _14, _15, _16, _17, _18;
+	zval __$true, ms, timeHigh32, timeLow16, verRandA, varRandB, randBytes, _0, _1, _2, _3, _5, _7, _8, _9, _10, _11, _12, _13;
 	zval *this_ptr = getThis();
 
 	ZVAL_BOOL(&__$true, 1);
@@ -65,105 +67,89 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version7, __construct)
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_3);
-	ZVAL_UNDEF(&_4);
 	ZVAL_UNDEF(&_5);
 	ZVAL_UNDEF(&_7);
+	ZVAL_UNDEF(&_8);
 	ZVAL_UNDEF(&_9);
 	ZVAL_UNDEF(&_10);
 	ZVAL_UNDEF(&_11);
 	ZVAL_UNDEF(&_12);
 	ZVAL_UNDEF(&_13);
-	ZVAL_UNDEF(&_14);
-	ZVAL_UNDEF(&_15);
-	ZVAL_UNDEF(&_16);
-	ZVAL_UNDEF(&_17);
-	ZVAL_UNDEF(&_18);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("uid", 3, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEND_TLS zend_string *_zephir_interned[1];
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 18, __func__);
 
 	ZEPHIR_INIT_VAR(&_0);
 	zephir_microtime(&_0, &__$true);
 	ZEPHIR_INIT_VAR(&_1);
-	ZVAL_LONG(&_1, 1000);
-	ZEPHIR_INIT_VAR(&_2);
-	mul_function(&_2, &_0, &_1);
+	zephir_mul_zval_long(&_1, &_0, 1000);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_INIT_VAR(&ms);
-	ZVAL_LONG(&ms, zephir_get_intval(&_2));
+	ZVAL_LONG(&ms, zephir_get_intval(&_1));
 	msInt = zephir_get_intval(&ms);
 	ZEPHIR_INIT_VAR(&timeHigh32);
 	ZVAL_LONG(&timeHigh32, (((msInt >> 16)) & 0xffffffff));
 	ZEPHIR_INIT_VAR(&timeLow16);
 	ZVAL_LONG(&timeLow16, (msInt & 0xffff));
-	ZVAL_LONG(&_3, 10);
-	ZEPHIR_CALL_FUNCTION(&randBytes, "random_bytes", NULL, 70, &_3);
+	ZVAL_LONG(&_2, 10);
+	ZEPHIR_CALL_FUNCTION(&randBytes, "random_bytes", NULL, 70, &_2);
 	zephir_check_call_status();
-	ZVAL_LONG(&_3, 0);
-	ZVAL_LONG(&_4, 2);
 	ZEPHIR_INIT_NVAR(&_0);
 	zephir_substr(&_0, &randBytes, 0 , 2 , 0);
-	ZEPHIR_CALL_FUNCTION(&_5, "bin2hex", &_6, 71, &_0);
+	ZEPHIR_CALL_FUNCTION(&_3, "bin2hex", &_4, 71, &_0);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&_7, "hexdec", &_8, 145, &_5);
+	ZEPHIR_CALL_FUNCTION(&_5, "hexdec", &_6, 146, &_3);
 	zephir_check_call_status();
-	ZEPHIR_INIT_NVAR(&_1);
-	ZVAL_LONG(&_1, 0x0fff);
-	ZEPHIR_INIT_VAR(&_9);
-	zephir_bitwise_and_function(&_9, &_7, &_1);
+	ZEPHIR_INIT_VAR(&_7);
+	ZVAL_LONG(&_7, 0x0fff);
+	ZEPHIR_INIT_VAR(&_8);
+	zephir_bitwise_and_function(&_8, &_5, &_7);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_INIT_NVAR(&_1);
-	ZVAL_LONG(&_1, 0x7000);
+	ZEPHIR_INIT_NVAR(&_7);
+	ZVAL_LONG(&_7, 0x7000);
 	ZEPHIR_INIT_VAR(&verRandA);
-	zephir_bitwise_or_function(&verRandA, &_9, &_1);
+	zephir_bitwise_or_function(&verRandA, &_8, &_7);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZVAL_LONG(&_10, 2);
-	ZVAL_LONG(&_11, 2);
-	ZEPHIR_INIT_VAR(&_12);
-	zephir_substr(&_12, &randBytes, 2 , 2 , 0);
-	ZEPHIR_CALL_FUNCTION(&_7, "bin2hex", &_6, 71, &_12);
+	ZEPHIR_INIT_VAR(&_9);
+	zephir_substr(&_9, &randBytes, 2 , 2 , 0);
+	ZEPHIR_CALL_FUNCTION(&_5, "bin2hex", &_4, 71, &_9);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&_13, "hexdec", &_8, 145, &_7);
+	ZEPHIR_CALL_FUNCTION(&_10, "hexdec", &_6, 146, &_5);
 	zephir_check_call_status();
-	ZEPHIR_INIT_NVAR(&_1);
-	ZVAL_LONG(&_1, 0x3fff);
-	ZEPHIR_INIT_NVAR(&_9);
-	zephir_bitwise_and_function(&_9, &_13, &_1);
+	ZEPHIR_INIT_NVAR(&_7);
+	ZVAL_LONG(&_7, 0x3fff);
+	ZEPHIR_INIT_NVAR(&_8);
+	zephir_bitwise_and_function(&_8, &_10, &_7);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_INIT_NVAR(&_1);
-	ZVAL_LONG(&_1, 0x8000);
+	ZEPHIR_INIT_NVAR(&_7);
+	ZVAL_LONG(&_7, 0x8000);
 	ZEPHIR_INIT_VAR(&varRandB);
-	zephir_bitwise_or_function(&varRandB, &_9, &_1);
+	zephir_bitwise_or_function(&varRandB, &_8, &_7);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZVAL_LONG(&_14, 4);
-	ZVAL_LONG(&_15, 6);
-	ZEPHIR_INIT_VAR(&_16);
-	zephir_substr(&_16, &randBytes, 4 , 6 , 0);
-	ZEPHIR_CALL_FUNCTION(&_13, "bin2hex", &_6, 71, &_16);
+	ZEPHIR_INIT_VAR(&_11);
+	zephir_substr(&_11, &randBytes, 4 , 6 , 0);
+	ZEPHIR_CALL_FUNCTION(&_10, "bin2hex", &_4, 71, &_11);
 	zephir_check_call_status();
-	ZEPHIR_INIT_VAR(&_17);
-	ZVAL_STRING(&_17, "%08x-%04x-%04x-%04x-%s");
-	ZEPHIR_CALL_FUNCTION(&_18, "sprintf", NULL, 38, &_17, &timeHigh32, &timeLow16, &verRandA, &varRandB, &_13);
+	ZEPHIR_INIT_VAR(&_12);
+	ZVAL_STRING(&_12, "%08x-%04x-%04x-%04x-%s");
+	ZEPHIR_CALL_FUNCTION(&_13, "sprintf", NULL, 38, &_12, &timeHigh32, &timeLow16, &verRandA, &varRandB, &_10);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 747, &_18);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "uid"), 755, &_13);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

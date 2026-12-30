@@ -52,15 +52,11 @@ int zephir_end_with_str(const zval *str, char *compared, unsigned int compared_l
 /** spprintf */
 int zephir_spprintf(char **message, int max_len, char *format, ...);
 
-/** JSON */
-int zephir_json_encode(zval *return_value, zval *v, int opts);
-int zephir_json_decode(zval *return_value, zval *v, zend_bool assoc);
-
 /* Substr */
 void zephir_substr(zval *return_value, zval *str, zend_long from, zend_long length, int flags);
 
 /** Preg-Match */
-void zephir_preg_match(zval *return_value, zval *regex, zval *subject, zval *matches, int global, zend_long flags, zend_long offset);
+void zephir_preg_match(zval *return_value, zval *regex, zval *subject, zval *matches, int global, zval *flags, zval *offset);
 
 /** Hash */
 void zephir_md5(zval *return_value, zval *str);

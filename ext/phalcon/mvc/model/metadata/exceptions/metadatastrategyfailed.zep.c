@@ -34,6 +34,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Mvc_Model_MetaData_Exceptions_MetaDataStrategyFailed)
 
 PHP_METHOD(Phalcon_Mvc_Model_MetaData_Exceptions_MetaDataStrategyFailed, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval message_zv;
@@ -44,8 +46,8 @@ PHP_METHOD(Phalcon_Mvc_Model_MetaData_Exceptions_MetaDataStrategyFailed, __const
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(message)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&message_zv);
 	ZVAL_STR_COPY(&message_zv, message);
 	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_mvc_model_metadata_exceptions_metadatastrategyfailed_ce, getThis(), "__construct", &_zephir_call_cache[0], &message_zv);

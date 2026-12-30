@@ -27,6 +27,8 @@ ZEPHIR_INIT_CLASS(phalcon_23__closure)
 
 PHP_METHOD(phalcon_23__closure, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval options, attributes;
@@ -42,8 +44,8 @@ PHP_METHOD(phalcon_23__closure, __invoke)
 		ZEPHIR_Z_PARAM_ARRAY(options, options_param)
 		ZEPHIR_Z_PARAM_ARRAY(attributes, attributes_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_fetch_params(1, 3, 0, &name_param, &options_param, &attributes_param);
 	zephir_get_strval(&name, name_param);
 	zephir_get_arrval(&options, options_param);

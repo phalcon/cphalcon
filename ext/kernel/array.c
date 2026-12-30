@@ -138,6 +138,20 @@ static zval *zephir_array_write_create_symtable(HashTable *ht, const char *index
 }
 
 /**
+ * The same with a key zephir_array_offset_key() has already converted, so it
+ * is known not to be numeric and carries its hash: the table keeps the key
+ * itself instead of a copy (#2794).
+ */
+static zval *zephir_array_write_create_key(HashTable *ht, zend_string *key)
+{
+	zval null_value;
+
+	ZVAL_NULL(&null_value);
+
+	return zend_hash_add_new(ht, key, &null_value);
+}
+
+/**
  * Hands a found array element to the caller under one of three contracts.
  *
  * PH_WRITE is the write context. The element becomes a real reference, which is
@@ -495,6 +509,7 @@ int zephir_array_isset_fetch(zval *fetched, const zval *arr, zval *index, int re
 
 	if (UNEXPECTED(Z_TYPE_P(arr) == IS_OBJECT && zephir_instance_of_ev((zval *)arr, (const zend_class_entry *)zend_ce_arrayaccess))) {
 		zend_long ZEPHIR_LAST_CALL_STATUS;
+		ZEND_TLS zephir_method_cache offset_exists_site, offset_get_site;
 		zval container, exist;
 		int found = 0;
 
@@ -505,11 +520,11 @@ int zephir_array_isset_fetch(zval *fetched, const zval *arr, zval *index, int re
 		ZVAL_COPY(&container, (zval *)arr);
 		ZVAL_UNDEF(&exist);
 
-		ZEPHIR_CALL_METHOD_WITHOUT_OBSERVE(&exist, &container, "offsetexists", NULL, 0, index);
+		ZEPHIR_CALL_METHOD_CACHED_WITHOUT_OBSERVE(&exist, &container, "offsetexists", &offset_exists_site, index);
 		if (ZEPHIR_LAST_CALL_STATUS != FAILURE && zend_is_true(&exist)) {
 			/* No `readonly` here: offsetGet() owns nothing once it has
 			 * returned, so its result is handed over owned. @see kernel/array.h */
-			ZEPHIR_CALL_METHOD_WITHOUT_OBSERVE(fetched, &container, "offsetget", NULL, 0, index);
+			ZEPHIR_CALL_METHOD_CACHED_WITHOUT_OBSERVE(fetched, &container, "offsetget", &offset_get_site, index);
 			found = 1;
 		} else {
 			ZVAL_NULL(fetched);
@@ -575,6 +590,7 @@ int zephir_array_isset_string_fetch(zval *fetched, const zval *arr, char *index,
 	zval *zv;
 	if (UNEXPECTED(Z_TYPE_P(arr) == IS_OBJECT && zephir_instance_of_ev((zval *)arr, (const zend_class_entry *)zend_ce_arrayaccess))) {
 		zend_long ZEPHIR_LAST_CALL_STATUS;
+		ZEND_TLS zephir_method_cache offset_exists_site, offset_get_site;
 		zval container, exist, offset;
 		int found = 0;
 
@@ -590,11 +606,11 @@ int zephir_array_isset_string_fetch(zval *fetched, const zval *arr, char *index,
 		 * received the key "offsetget". */
 		ZVAL_STRINGL(&offset, index, index_length);
 
-		ZEPHIR_CALL_METHOD_WITHOUT_OBSERVE(&exist, &container, "offsetexists", NULL, 0, &offset);
+		ZEPHIR_CALL_METHOD_CACHED_WITHOUT_OBSERVE(&exist, &container, "offsetexists", &offset_exists_site, &offset);
 		if (ZEPHIR_LAST_CALL_STATUS != FAILURE && zend_is_true(&exist)) {
 			/* No `readonly` here: offsetGet() owns nothing once it has
 			 * returned, so its result is handed over owned. @see kernel/array.h */
-			ZEPHIR_CALL_METHOD_WITHOUT_OBSERVE(fetched, &container, "offsetget", NULL, 0, &offset);
+			ZEPHIR_CALL_METHOD_CACHED_WITHOUT_OBSERVE(fetched, &container, "offsetget", &offset_get_site, &offset);
 			found = 1;
 		} else {
 			ZVAL_NULL(fetched);
@@ -650,6 +666,7 @@ int zephir_array_isset_long_fetch(zval *fetched, const zval *arr, zend_long inde
 
 	if (UNEXPECTED(Z_TYPE_P(arr) == IS_OBJECT && zephir_instance_of_ev((zval *)arr, (const zend_class_entry *)zend_ce_arrayaccess))) {
 		zend_long ZEPHIR_LAST_CALL_STATUS;
+		ZEND_TLS zephir_method_cache offset_exists_site, offset_get_site;
 		zval container, exist, offset;
 		int found = 0;
 
@@ -661,11 +678,11 @@ int zephir_array_isset_long_fetch(zval *fetched, const zval *arr, zend_long inde
 		ZVAL_UNDEF(&exist);
 		ZVAL_LONG(&offset, index);
 
-		ZEPHIR_CALL_METHOD_WITHOUT_OBSERVE(&exist, &container, "offsetexists", NULL, 0, &offset);
+		ZEPHIR_CALL_METHOD_CACHED_WITHOUT_OBSERVE(&exist, &container, "offsetexists", &offset_exists_site, &offset);
 		if (ZEPHIR_LAST_CALL_STATUS != FAILURE && zend_is_true(&exist)) {
 			/* No `readonly` here: offsetGet() owns nothing once it has
 			 * returned, so its result is handed over owned. @see kernel/array.h */
-			ZEPHIR_CALL_METHOD_WITHOUT_OBSERVE(fetched, &container, "offsetget", NULL, 0, &offset);
+			ZEPHIR_CALL_METHOD_CACHED_WITHOUT_OBSERVE(fetched, &container, "offsetget", &offset_get_site, &offset);
 			found = 1;
 		} else {
 			ZVAL_NULL(fetched);
@@ -720,6 +737,7 @@ int ZEPHIR_FASTCALL zephir_array_isset(const zval *arr, zval *index)
 
 	if (UNEXPECTED(Z_TYPE_P(arr) == IS_OBJECT && zephir_instance_of_ev((zval *)arr, (const zend_class_entry *)zend_ce_arrayaccess))) {
 		zend_long ZEPHIR_LAST_CALL_STATUS;
+		ZEND_TLS zephir_method_cache offset_exists_site;
 		zval container, exist;
 		int found;
 
@@ -730,7 +748,7 @@ int ZEPHIR_FASTCALL zephir_array_isset(const zval *arr, zval *index)
 		ZVAL_COPY(&container, (zval *)arr);
 		ZVAL_UNDEF(&exist);
 
-		ZEPHIR_CALL_METHOD_WITHOUT_OBSERVE(&exist, &container, "offsetexists", NULL, 0, index);
+		ZEPHIR_CALL_METHOD_CACHED_WITHOUT_OBSERVE(&exist, &container, "offsetexists", &offset_exists_site, index);
 		found = ZEPHIR_LAST_CALL_STATUS != FAILURE && zend_is_true(&exist);
 
 		zval_ptr_dtor(&exist);
@@ -754,6 +772,7 @@ int ZEPHIR_FASTCALL zephir_array_isset_string(const zval *arr, const char *index
 {
 	if (UNEXPECTED(Z_TYPE_P(arr) == IS_OBJECT && zephir_instance_of_ev((zval *)arr, (const zend_class_entry *)zend_ce_arrayaccess))) {
 		zend_long ZEPHIR_LAST_CALL_STATUS;
+		ZEND_TLS zephir_method_cache offset_exists_site;
 		zval container, exist, offset;
 		int found;
 
@@ -765,7 +784,7 @@ int ZEPHIR_FASTCALL zephir_array_isset_string(const zval *arr, const char *index
 		ZVAL_UNDEF(&exist);
 		ZVAL_STRINGL(&offset, index, index_length);
 
-		ZEPHIR_CALL_METHOD_WITHOUT_OBSERVE(&exist, &container, "offsetexists", NULL, 0, &offset);
+		ZEPHIR_CALL_METHOD_CACHED_WITHOUT_OBSERVE(&exist, &container, "offsetexists", &offset_exists_site, &offset);
 		found = ZEPHIR_LAST_CALL_STATUS != FAILURE && zend_is_true(&exist);
 
 		zval_ptr_dtor(&offset);
@@ -803,6 +822,7 @@ int ZEPHIR_FASTCALL zephir_array_isset_long(const zval *arr, zend_long index)
 
 	if (UNEXPECTED(Z_TYPE_P(arr) == IS_OBJECT && zephir_instance_of_ev((zval *)arr, (const zend_class_entry *)zend_ce_arrayaccess))) {
 		zend_long ZEPHIR_LAST_CALL_STATUS;
+		ZEND_TLS zephir_method_cache offset_exists_site;
 		zval container, exist, offset;
 		int found;
 
@@ -814,7 +834,7 @@ int ZEPHIR_FASTCALL zephir_array_isset_long(const zval *arr, zend_long index)
 		ZVAL_UNDEF(&exist);
 		ZVAL_LONG(&offset, index);
 
-		ZEPHIR_CALL_METHOD_WITHOUT_OBSERVE(&exist, &container, "offsetexists", NULL, 0, &offset);
+		ZEPHIR_CALL_METHOD_CACHED_WITHOUT_OBSERVE(&exist, &container, "offsetexists", &offset_exists_site, &offset);
 		found = ZEPHIR_LAST_CALL_STATUS != FAILURE && zend_is_true(&exist);
 
 		zval_ptr_dtor(&exist);
@@ -1040,7 +1060,8 @@ int ZEPHIR_FASTCALL zephir_array_unset(zval *arr, zval *index, int flags)
 	if (UNEXPECTED(Z_TYPE_P(arr) != IS_ARRAY)) {
 		if (Z_TYPE_P(arr) == IS_OBJECT && zephir_instance_of_ev(arr, (const zend_class_entry *)zend_ce_arrayaccess)) {
 			zend_long ZEPHIR_LAST_CALL_STATUS;
-			ZEPHIR_CALL_METHOD_WITHOUT_OBSERVE(NULL, arr, "offsetunset", NULL, 0, index);
+			ZEND_TLS zephir_method_cache offset_unset_site;
+			ZEPHIR_CALL_METHOD_CACHED_WITHOUT_OBSERVE(NULL, arr, "offsetunset", &offset_unset_site, index);
 			if (ZEPHIR_LAST_CALL_STATUS != FAILURE) {
 				return 1;
 			}
@@ -1078,9 +1099,10 @@ int ZEPHIR_FASTCALL zephir_array_unset_string(zval *arr, const char *index, uint
 	if (UNEXPECTED(Z_TYPE_P(arr) != IS_ARRAY)) {
 		if (Z_TYPE_P(arr) == IS_OBJECT && zephir_instance_of_ev(arr, (const zend_class_entry *)zend_ce_arrayaccess)) {
 			zend_long ZEPHIR_LAST_CALL_STATUS;
+			ZEND_TLS zephir_method_cache offset_unset_site;
 			zval offset;
 			ZVAL_STRINGL(&offset, index, index_length);
-			ZEPHIR_CALL_METHOD_WITHOUT_OBSERVE(NULL, arr, "offsetunset", NULL, 0, &offset);
+			ZEPHIR_CALL_METHOD_CACHED_WITHOUT_OBSERVE(NULL, arr, "offsetunset", &offset_unset_site, &offset);
 			zval_ptr_dtor(&offset);
 			if (ZEPHIR_LAST_CALL_STATUS != FAILURE) {
 				return 1;
@@ -1108,9 +1130,10 @@ int ZEPHIR_FASTCALL zephir_array_unset_long(zval *arr, zend_long index, int flag
 	if (UNEXPECTED(Z_TYPE_P(arr) != IS_ARRAY)) {
 		if (Z_TYPE_P(arr) == IS_OBJECT && zephir_instance_of_ev(arr, (const zend_class_entry *)zend_ce_arrayaccess)) {
 			zend_long ZEPHIR_LAST_CALL_STATUS;
+			ZEND_TLS zephir_method_cache offset_unset_site;
 			zval offset;
 			ZVAL_LONG(&offset, index);
-			ZEPHIR_CALL_METHOD_WITHOUT_OBSERVE(NULL, arr, "offsetunset", NULL, 0, &offset);
+			ZEPHIR_CALL_METHOD_CACHED_WITHOUT_OBSERVE(NULL, arr, "offsetunset", &offset_unset_site, &offset);
 
 			if (ZEPHIR_LAST_CALL_STATUS != FAILURE) {
 				return 1;
@@ -1435,7 +1458,8 @@ int zephir_array_fetch(zval *return_value, zval *arr, zval *index, int flags ZEP
 
 	if (UNEXPECTED(Z_TYPE_P(arr) == IS_OBJECT && zephir_instance_of_ev(arr, (const zend_class_entry *)zend_ce_arrayaccess))) {
 		zend_long ZEPHIR_LAST_CALL_STATUS;
-		ZEPHIR_CALL_METHOD_WITHOUT_OBSERVE(return_value, arr, "offsetget", NULL, 0, index);
+		ZEND_TLS zephir_method_cache offset_get_site;
+		ZEPHIR_CALL_METHOD_CACHED_WITHOUT_OBSERVE(return_value, arr, "offsetget", &offset_get_site, index);
 		if (ZEPHIR_LAST_CALL_STATUS != FAILURE) {
 			/* No PH_READONLY here: offsetGet() owns nothing once it has
 			 * returned, so its result is handed over owned. @see kernel/array.h */
@@ -1466,7 +1490,7 @@ int zephir_array_fetch(zval *return_value, zval *arr, zval *index, int flags ZEP
 			case IS_STRING:
 				zv = zephir_array_find_key(ht, key);
 				if (zv == NULL && (flags & PH_WRITE) == PH_WRITE) {
-					zv = zephir_array_write_create_symtable(ht, ZSTR_VAL(key), ZSTR_LEN(key));
+					zv = zephir_array_write_create_key(ht, key);
 				}
 				if (zv == NULL && (flags & PH_NOISY) == PH_NOISY) {
 					zephir_array_undefined_key(key);
@@ -1511,9 +1535,10 @@ int zephir_array_fetch_string(zval *return_value, zval *arr, const char *index, 
 
 	if (UNEXPECTED(Z_TYPE_P(arr) == IS_OBJECT && zephir_instance_of_ev(arr, (const zend_class_entry *)zend_ce_arrayaccess))) {
 		zend_long ZEPHIR_LAST_CALL_STATUS;
+		ZEND_TLS zephir_method_cache offset_get_site;
 		zval offset;
 		ZVAL_STRINGL(&offset, index, index_length);
-		ZEPHIR_CALL_METHOD_WITHOUT_OBSERVE(return_value, arr, "offsetget", NULL, 0, &offset);
+		ZEPHIR_CALL_METHOD_CACHED_WITHOUT_OBSERVE(return_value, arr, "offsetget", &offset_get_site, &offset);
 		zval_ptr_dtor(&offset);
 		if (ZEPHIR_LAST_CALL_STATUS != FAILURE) {
 			/* No PH_READONLY here: offsetGet() owns nothing once it has
@@ -1605,9 +1630,10 @@ int zephir_array_fetch_long(zval *return_value, zval *arr, zend_long index, int 
 
 	if (UNEXPECTED(Z_TYPE_P(arr) == IS_OBJECT && zephir_instance_of_ev(arr, (const zend_class_entry *)zend_ce_arrayaccess))) {
 		zend_long ZEPHIR_LAST_CALL_STATUS;
+		ZEND_TLS zephir_method_cache offset_get_site;
 		zval offset;
 		ZVAL_LONG(&offset, index);
-		ZEPHIR_CALL_METHOD_WITHOUT_OBSERVE(return_value, arr, "offsetget", NULL, 0, &offset);
+		ZEPHIR_CALL_METHOD_CACHED_WITHOUT_OBSERVE(return_value, arr, "offsetget", &offset_get_site, &offset);
 		if (ZEPHIR_LAST_CALL_STATUS != FAILURE) {
 			/* No PH_READONLY here: offsetGet() owns nothing once it has
 			 * returned, so its result is handed over owned. @see kernel/array.h */
@@ -1660,29 +1686,45 @@ int zephir_array_fetch_long(zval *return_value, zval *arr, zend_long index, int 
 }
 
 /**
- * Appends every element of an array at the end of the left array
+ * Appends every element of an array at the end of the left array, or the
+ * value itself when it is not an array: `merge_append(left, values)`.
+ *
+ * `left` is written, so it is separated first, as any array write is, and
+ * the emitter passes a container that owns its value: a variable, or the
+ * slot of a property or an element (see zephir_array_write_container()).
+ * The values are held for the loop, so `merge_append(a, a)` reads the
+ * elements `a` had before.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2795
  */
 void zephir_merge_append(zval *left, zval *values)
 {
+	zval held;
+
+	ZVAL_DEREF(left);
+	ZVAL_DEREF(values);
+
 	if (Z_TYPE_P(left) != IS_ARRAY) {
 		zend_error(E_NOTICE, "First parameter of zephir_merge_append must be an array");
 		return;
 	}
 
-	if (Z_TYPE_P(values) == IS_ARRAY) {
+	ZVAL_COPY(&held, values);
+	SEPARATE_ARRAY(left);
+
+	if (Z_TYPE(held) == IS_ARRAY) {
 		zval *tmp;
 
-		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(values), tmp) {
-
+		ZEND_HASH_FOREACH_VAL(Z_ARRVAL(held), tmp) {
 			Z_TRY_ADDREF_P(tmp);
 			add_next_index_zval(left, tmp);
-
 		} ZEND_HASH_FOREACH_END();
-
 	} else {
-		Z_TRY_ADDREF_P(values);
-		add_next_index_zval(left, values);
+		Z_TRY_ADDREF(held);
+		add_next_index_zval(left, &held);
 	}
+
+	zval_ptr_dtor(&held);
 }
 
 /**
@@ -1777,6 +1819,132 @@ int zephir_array_update_string(zval *arr, const char *index, uint32_t index_leng
 	zephir_array_update_settle(value, flags, &dup);
 
 	return status;
+}
+
+/**
+ * The element a literal key the generated code made once for the process
+ * names (see ZEPHIR_INTERNED in kernel/main.h), as a string offset finds it:
+ * a numeric key is the integer key, and a symbol table's IS_INDIRECT slot is
+ * followed.
+ *
+ * The functions below look a plain array up with it directly, the common
+ * case, and hand every other container to the function a string zval offset
+ * takes, which keeps PHP's diagnostics and the ArrayAccess string. Going
+ * through that function for an array too would cost more than the hash the
+ * key saves.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2794
+ */
+static zval *zephir_array_find_interned(HashTable *ht, zend_string *key)
+{
+	zend_ulong hval;
+
+	if (ZEND_HANDLE_NUMERIC_STR(ZSTR_VAL(key), ZSTR_LEN(key), hval)) {
+		return zend_hash_index_find(ht, hval);
+	}
+
+	return zephir_array_find_key(ht, key);
+}
+
+int zephir_array_fetch_key(zval *return_value, zval *arr, zend_string *key, int flags ZEPHIR_DEBUG_PARAMS)
+{
+	zval index, *zv;
+
+	if (EXPECTED(Z_TYPE_P(arr) == IS_ARRAY) && (flags & PH_WRITE) != PH_WRITE) {
+		zv = zephir_array_find_interned(Z_ARRVAL_P(arr), key);
+		if (EXPECTED(zv != NULL)) {
+			zephir_array_fetch_found(return_value, zv, flags);
+
+			return SUCCESS;
+		}
+	}
+
+	ZVAL_STR(&index, key);
+
+	return zephir_array_fetch(return_value, arr, &index, flags, file, line);
+}
+
+int zephir_array_isset_key_fetch(zval *fetched, const zval *arr, zend_string *key, int readonly)
+{
+	zval index, *zv;
+
+	if (EXPECTED(Z_TYPE_P(arr) == IS_ARRAY)) {
+		zv = zephir_array_find_interned(Z_ARRVAL_P(arr), key);
+		if (zv == NULL) {
+			ZVAL_NULL(fetched);
+
+			return 0;
+		}
+
+		/* As zephir_array_isset_fetch() hands it over. */
+		ZVAL_DEREF(zv);
+
+		if (!readonly) {
+			ZVAL_COPY(fetched, zv);
+		} else {
+			ZVAL_COPY_VALUE(fetched, zv);
+		}
+
+		return 1;
+	}
+
+	ZVAL_STR(&index, key);
+
+	return zephir_array_isset_fetch(fetched, arr, &index, readonly);
+}
+
+int ZEPHIR_FASTCALL zephir_array_isset_value_key(const zval *arr, zend_string *key)
+{
+	zval index, *zv;
+
+	if (EXPECTED(arr != NULL && Z_TYPE_P(arr) == IS_ARRAY)) {
+		zv = zephir_array_find_interned(Z_ARRVAL_P(arr), key);
+		if (zv == NULL) {
+			return 0;
+		}
+
+		ZVAL_DEREF(zv);
+
+		return Z_TYPE_P(zv) != IS_NULL;
+	}
+
+	ZVAL_STR(&index, key);
+
+	return zephir_array_isset_value(arr, &index);
+}
+
+/**
+ * The same plain array path as zephir_array_update_string().
+ */
+int zephir_array_update_key(zval *arr, zend_string *key, zval *value, int flags)
+{
+	zval dup, index;
+	zval *stored = value, *slot;
+
+	if (EXPECTED(Z_TYPE_P(arr) == IS_ARRAY)) {
+		if ((flags & PH_CTOR) == PH_CTOR) {
+			ZVAL_DUP(&dup, value);
+			stored = &dup;
+		}
+
+		if ((flags & PH_SEPARATE) == PH_SEPARATE) {
+			SEPARATE_ARRAY(arr);
+		}
+
+		slot = zend_symtable_find(Z_ARRVAL_P(arr), key);
+		slot = slot != NULL
+			? zephir_array_update_slot(slot)
+			: zend_symtable_update(Z_ARRVAL_P(arr), key, &EG(uninitialized_zval));
+
+		zephir_array_assign_value(slot, stored);
+		zephir_array_update_settle(value, flags, &dup);
+
+		return SUCCESS;
+	}
+
+	ZVAL_STR(&index, key);
+
+	return zephir_array_update_zval(arr, &index, value, flags);
 }
 
 int zephir_array_update_long(zval *arr, zend_long index, zval *value, int flags ZEPHIR_DEBUG_PARAMS)
@@ -2302,6 +2470,12 @@ void zephir_array_assign_op(zval *container, zval *value, binary_op_type op, con
 				break;
 			}
 
+			/* A literal key made once for the process (#2794). */
+			case 'k':
+				ZVAL_STR(&offset, va_arg(ap, zend_string *));
+				dim = &offset;
+				break;
+
 			case 'l':
 				ZVAL_LONG(&offset, va_arg(ap, zend_long));
 				dim = &offset;
@@ -2472,6 +2646,12 @@ static int zephir_array_assign_walk(zval *container, zval *value, const char *ty
 				dim = &offset;
 				break;
 			}
+
+			/* A literal key made once for the process (#2794). */
+			case 'k':
+				ZVAL_STR(&offset, va_arg(ap, zend_string *));
+				dim = &offset;
+				break;
 
 			case 'l':
 				ZVAL_LONG(&offset, va_arg(ap, zend_long));
