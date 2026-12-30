@@ -79,7 +79,7 @@ class Session extends AbstractGuard implements GuardStateful, BasicAuth
         var container,
         array options
     ) -> <static> {
-        var config;
+        var clock, config;
 
         let config = new SessionGuardConfig(
             Options::stringOrNull(options, "suffix"),
@@ -87,6 +87,14 @@ class Session extends AbstractGuard implements GuardStateful, BasicAuth
             Options::stringOrNull(options, "rememberName"),
             isset(options["rememberTtl"]) ? (int) options["rememberTtl"] : null,
             isset(options["rememberSecure"]) ? (bool) options["rememberSecure"] : true
+        );
+
+        let clock = ContainerResolver::resolveOptional(
+            container,
+            options,
+            "clock",
+            Clock::class,
+            "Session guard"
         );
 
         return new static(
@@ -115,7 +123,8 @@ class Session extends AbstractGuard implements GuardStateful, BasicAuth
                 "session",
                 "Session guard"
             ),
-            config
+            config,
+            clock
         );
     }
 

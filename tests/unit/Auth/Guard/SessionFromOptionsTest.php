@@ -16,20 +16,27 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Auth\Guard;
 
+use DateTimeImmutable;
 use Phalcon\Auth\Adapter\Config\MemoryAdapterConfig;
 use Phalcon\Auth\Adapter\Memory;
 use Phalcon\Auth\Guard\Session;
 use Phalcon\Container\Container;
 use Phalcon\Container\Exceptions\Exception as ContainerException;
+use Phalcon\Contracts\Time\Clock\Clock;
 use Phalcon\Di\Di;
 use Phalcon\Encryption\Security;
 use Phalcon\Http\RequestInterface;
 use Phalcon\Http\Response\CookiesInterface;
 use Phalcon\Session\ManagerInterface as SessionManagerInterface;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+use Phalcon\Tests\Unit\Auth\Fake\FakeAuthUserModel;
 use Phalcon\Tests\Unit\Auth\Fake\FakeCookies;
+use Phalcon\Tests\Unit\Auth\Fake\FakeRememberAdapter;
 use Phalcon\Tests\Unit\Auth\Fake\FakeRequest;
 use Phalcon\Tests\Unit\Auth\Fake\FakeSessionManager;
+use Phalcon\Time\Clock\FrozenClock;
+
+use function time;
 
 final class SessionFromOptionsTest extends AbstractUnitTestCase
 {
@@ -111,6 +118,26 @@ final class SessionFromOptionsTest extends AbstractUnitTestCase
         $this->assertInstanceOf(Session::class, $guard);
     }
 
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17882
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testFromOptionsThrowsWhenClockOptionNotBound(): void
+    {
+        $this->expectException(ContainerException::class);
+        $this->expectExceptionMessage(
+            'Auth Session guard requires service. None of the following are '
+            . 'bound in the container: my_clock'
+        );
+
+        Session::fromOptions(
+            $this->adapter,
+            $this->container,
+            ['services' => ['clock' => 'my_clock']]
+        );
+    }
+
     public function testFromOptionsThrowsWhenCookiesMissing(): void
     {
         $this->expectException(ContainerException::class);
@@ -128,5 +155,115 @@ final class SessionFromOptionsTest extends AbstractUnitTestCase
         $this->expectExceptionMessageMatches('/Session guard requires service.*RequestInterface/');
 
         Session::fromOptions($this->adapter, new Container(), []);
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17882
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testFromOptionsUsesClockContractFromContainer(): void
+    {
+        $this->container->set(
+            Clock::class,
+            fn () => new FrozenClock(new DateTimeImmutable('@1700000000'))
+        );
+
+        $actual = $this->getRememberExpiration($this->container, []);
+
+        $this->assertSame(1700003600, $actual);
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17882
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testFromOptionsUsesClockContractFromDi(): void
+    {
+        $di = new Di();
+        $di->set('request', fn () => new FakeRequest());
+        $di->setShared(CookiesInterface::class, fn () => new FakeCookies());
+        $di->set('session', fn () => new FakeSessionManager());
+        $di->set(
+            Clock::class,
+            fn () => new FrozenClock(new DateTimeImmutable('@1700000000'))
+        );
+
+        $actual = $this->getRememberExpiration($di, []);
+
+        $this->assertSame(1700003600, $actual);
+    }
+
+    /**
+     * The clock that the options name goes before the clock contract.
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17882
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testFromOptionsUsesClockOption(): void
+    {
+        $this->container->set(
+            Clock::class,
+            fn () => new FrozenClock(new DateTimeImmutable('@1700000000'))
+        );
+        $this->container->set(
+            'my_clock',
+            fn () => new FrozenClock(new DateTimeImmutable('@1600000000'))
+        );
+
+        $actual = $this->getRememberExpiration(
+            $this->container,
+            ['services' => ['clock' => 'my_clock']]
+        );
+
+        $this->assertSame(1600003600, $actual);
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17882
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testFromOptionsUsesSystemClockWithoutClock(): void
+    {
+        $before = time();
+        $actual = $this->getRememberExpiration($this->container, []);
+        $after  = time();
+
+        $this->assertGreaterThanOrEqual($before + 3600, $actual);
+        $this->assertLessThanOrEqual($after + 3600, $actual);
+    }
+
+    /**
+     * Logs a user in with a remember cookie that is valid for one hour and
+     * returns the expiration of the cookie.
+     *
+     * @param array<string, mixed> $options
+     */
+    private function getRememberExpiration(Container | Di $container, array $options): int
+    {
+        $adapter = new FakeRememberAdapter(
+            new Security(),
+            new MemoryAdapterConfig(
+                [['id' => 1, 'email' => 'alice@example.com']],
+                FakeAuthUserModel::class
+            )
+        );
+
+        $guard = Session::fromOptions(
+            $adapter,
+            $container,
+            ['rememberTtl' => 3600] + $options
+        );
+
+        $guard->login($adapter->retrieveById(1), true);
+
+        return $container
+            ->get(CookiesInterface::class)
+            ->get($guard->getRememberName())
+            ->getExpiration()
+        ;
     }
 }

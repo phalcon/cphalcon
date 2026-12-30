@@ -433,6 +433,82 @@ PHP_METHOD(Phalcon_Auth_Internal_ContainerResolver, resolveFresh)
 }
 
 /**
+ * Resolves a service that the container does not have to provide, as a
+ * shared instance: the service that options['services'][key] names, or
+ * the interface FQN. Returns null when the options do not name a service
+ * and the interface is not bound. A named service must be bound.
+ *
+ * @param array<string, mixed> $options
+ *
+ * @throws ContainerException
+ */
+PHP_METHOD(Phalcon_Auth_Internal_ContainerResolver, resolveOptional)
+{
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[9];
+	zend_bool _0;
+	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
+	zend_long ZEPHIR_LAST_CALL_STATUS;
+	zend_string *key = NULL, *fqn = NULL, *context = NULL;
+	zval options, _2;
+	zval *container, container_sub, *options_param = NULL, key_zv, fqn_zv, context_zv, candidates, name, _1;
+
+	ZVAL_UNDEF(&container_sub);
+	ZVAL_UNDEF(&key_zv);
+	ZVAL_UNDEF(&fqn_zv);
+	ZVAL_UNDEF(&context_zv);
+	ZVAL_UNDEF(&candidates);
+	ZVAL_UNDEF(&name);
+	ZVAL_UNDEF(&_1);
+	ZVAL_UNDEF(&options);
+	ZVAL_UNDEF(&_2);
+	ZEND_TLS zephir_method_cache _zephir_call_cache[4];
+	ZEND_PARSE_PARAMETERS_START(5, 5)
+		Z_PARAM_ZVAL(container)
+		ZEPHIR_Z_PARAM_ARRAY(options, options_param)
+		Z_PARAM_STR(key)
+		Z_PARAM_STR(fqn)
+		Z_PARAM_STR(context)
+	ZEND_PARSE_PARAMETERS_END();
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 9, __func__);
+	container = ZEND_CALL_ARG(execute_data, 1);
+	options_param = ZEND_CALL_ARG(execute_data, 2);
+	zephir_get_arrval(&options, options_param);
+	zephir_memory_observe(&key_zv);
+	ZVAL_STR_COPY(&key_zv, key);
+	zephir_memory_observe(&fqn_zv);
+	ZVAL_STR_COPY(&fqn_zv, fqn);
+	zephir_memory_observe(&context_zv);
+	ZVAL_STR_COPY(&context_zv, context);
+	ZEPHIR_CALL_SELF_CACHED(NULL, "ensureContainer", &_zephir_call_cache[0], container);
+	zephir_check_call_status();
+	ZEPHIR_CALL_SELF_CACHED(&candidates, "serviceCandidates", &_zephir_call_cache[1], &options, &key_zv, &fqn_zv, &fqn_zv);
+	zephir_check_call_status();
+	zephir_memory_observe(&name);
+	zephir_array_fetch_long(&name, &candidates, 0, PH_NOISY, "phalcon/Auth/Internal/ContainerResolver.zep", 206);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	_0 = ZEPHIR_IS_IDENTICAL(&name, &fqn_zv);
+	if (_0) {
+		ZEPHIR_CALL_METHOD_CACHED(&_1, container, "has", &_zephir_call_cache[2], &fqn_zv);
+		zephir_check_call_status();
+		_0 = !ZEPHIR_IS_TRUE_IDENTICAL(&_1);
+	}
+	if (_0) {
+		RETURN_MM_NULL();
+	}
+	ZEPHIR_INIT_VAR(&_2);
+	zephir_create_array(&_2, 1, 0);
+	zephir_array_fast_append(&_2, &name);
+	ZEPHIR_RETURN_CALL_SELF_CACHED("requireService", &_zephir_call_cache[3], container, &_2, &context_zv);
+	zephir_check_call_status();
+	RETURN_MM();
+}
+
+/**
  * Builds the ordered candidate list for a framework service:
  * an explicit override from options['services'][key] if present,
  * otherwise the interface FQN followed by the conventional short name.
@@ -577,7 +653,7 @@ PHP_METHOD(Phalcon_Auth_Internal_ContainerResolver, resolveShared)
 			ZEPHIR_CALL_METHOD_CACHED(NULL, &_1$$5, "__construct", &_zephir_call_cache[2], &_2$$5, &_3$$5, &e);
 			zephir_check_call_status();
 			zephir_constructor_finish(&_1$$5);
-			zephir_throw_exception_debug(&_1$$5, "phalcon/Auth/Internal/ContainerResolver.zep", 234);
+			zephir_throw_exception_debug(&_1$$5, "phalcon/Auth/Internal/ContainerResolver.zep", 265);
 			ZEPHIR_MM_RESTORE();
 			return;
 		} else {

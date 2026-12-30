@@ -163,15 +163,16 @@ PHP_METHOD(Phalcon_Auth_Guard_Session, __construct)
 PHP_METHOD(Phalcon_Auth_Guard_Session, fromOptions)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[18];
+	zval *ZEPHIR_METHOD_SLOTS[19];
 	zend_bool _6, _9;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval options;
-	zval *adapter, adapter_sub, *container, container_sub, *options_param = NULL, config, _0, _1, _2, _3, _4, _5, _7, _8, _10, _11, _12, _13, _14, _15;
+	zval *adapter, adapter_sub, *container, container_sub, *options_param = NULL, clock, config, _0, _1, _2, _3, _4, _5, _7, _8, _10, _11, _12, _13, _14, _15;
 
 	ZVAL_UNDEF(&adapter_sub);
 	ZVAL_UNDEF(&container_sub);
+	ZVAL_UNDEF(&clock);
 	ZVAL_UNDEF(&config);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
@@ -189,14 +190,14 @@ PHP_METHOD(Phalcon_Auth_Guard_Session, fromOptions)
 	ZVAL_UNDEF(&_15);
 	ZVAL_UNDEF(&options);
 	ZEND_TLS zend_string *_zephir_interned[2];
-	ZEND_TLS zephir_method_cache _zephir_call_cache[8];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[9];
 	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJECT_OF_CLASS(adapter, phalcon_contracts_auth_adapter_adapter_ce)
 		Z_PARAM_ZVAL(container)
 		ZEPHIR_Z_PARAM_ARRAY(options, options_param)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 18, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 19, __func__);
 	zephir_fetch_params(1, 3, 0, &adapter, &container, &options_param);
 	zephir_get_arrval(&options, options_param);
 	ZEPHIR_INIT_VAR(&_0);
@@ -257,6 +258,14 @@ PHP_METHOD(Phalcon_Auth_Guard_Session, fromOptions)
 	zephir_constructor_finish(&_0);
 	ZEPHIR_CPY_WRT(&config, &_0);
 	ZEPHIR_INIT_NVAR(&_0);
+	ZEPHIR_INIT_NVAR(&_0);
+	ZVAL_STRING(&_0, "clock");
+	ZEPHIR_INIT_NVAR(&_2);
+	ZVAL_STRING(&_2, "Phalcon\\Contracts\\Time\\Clock\\Clock");
+	ZEPHIR_INIT_VAR(&_11);
+	ZVAL_STRING(&_11, "Session guard");
+	ZEPHIR_CALL_CE_STATIC_CACHED(&clock, phalcon_auth_internal_containerresolver_ce, "resolveOptional", &_zephir_call_cache[4], container, &options, &_0, &_2, &_11);
+	zephir_check_call_status();
 	object_init_ex(return_value, zephir_get_called_scope(execute_data));
 	ZEPHIR_LAST_CALL_STATUS = zephir_check_constructor_access(return_value);
 	zephir_check_call_status();
@@ -265,33 +274,33 @@ PHP_METHOD(Phalcon_Auth_Guard_Session, fromOptions)
 	ZVAL_STRING(&_0, "request");
 	ZEPHIR_INIT_NVAR(&_2);
 	ZVAL_STRING(&_2, "Phalcon\\Http\\RequestInterface");
-	ZEPHIR_INIT_VAR(&_12);
-	ZVAL_STRING(&_12, "request");
+	ZEPHIR_INIT_NVAR(&_11);
+	ZVAL_STRING(&_11, "request");
 	ZEPHIR_INIT_VAR(&_13);
 	ZVAL_STRING(&_13, "Session guard");
-	ZEPHIR_CALL_CE_STATIC_CACHED(&_11, phalcon_auth_internal_containerresolver_ce, "resolveCandidate", &_zephir_call_cache[4], container, &options, &_0, &_2, &_12, &_13);
+	ZEPHIR_CALL_CE_STATIC_CACHED(&_12, phalcon_auth_internal_containerresolver_ce, "resolveCandidate", &_zephir_call_cache[5], container, &options, &_0, &_2, &_11, &_13);
 	zephir_check_call_status();
 	ZEPHIR_INIT_NVAR(&_0);
 	ZVAL_STRING(&_0, "cookies");
 	ZEPHIR_INIT_NVAR(&_2);
 	ZVAL_STRING(&_2, "Phalcon\\Http\\Response\\CookiesInterface");
-	ZEPHIR_INIT_NVAR(&_12);
-	ZVAL_STRING(&_12, "cookies");
+	ZEPHIR_INIT_NVAR(&_11);
+	ZVAL_STRING(&_11, "cookies");
 	ZEPHIR_INIT_NVAR(&_13);
 	ZVAL_STRING(&_13, "Session guard");
-	ZEPHIR_CALL_CE_STATIC_CACHED(&_14, phalcon_auth_internal_containerresolver_ce, "resolveCandidate", &_zephir_call_cache[5], container, &options, &_0, &_2, &_12, &_13);
+	ZEPHIR_CALL_CE_STATIC_CACHED(&_14, phalcon_auth_internal_containerresolver_ce, "resolveCandidate", &_zephir_call_cache[6], container, &options, &_0, &_2, &_11, &_13);
 	zephir_check_call_status();
 	ZEPHIR_INIT_NVAR(&_0);
 	ZVAL_STRING(&_0, "session");
 	ZEPHIR_INIT_NVAR(&_2);
 	ZVAL_STRING(&_2, "Phalcon\\Session\\ManagerInterface");
-	ZEPHIR_INIT_NVAR(&_12);
-	ZVAL_STRING(&_12, "session");
+	ZEPHIR_INIT_NVAR(&_11);
+	ZVAL_STRING(&_11, "session");
 	ZEPHIR_INIT_NVAR(&_13);
 	ZVAL_STRING(&_13, "Session guard");
-	ZEPHIR_CALL_CE_STATIC_CACHED(&_15, phalcon_auth_internal_containerresolver_ce, "resolveCandidate", &_zephir_call_cache[6], container, &options, &_0, &_2, &_12, &_13);
+	ZEPHIR_CALL_CE_STATIC_CACHED(&_15, phalcon_auth_internal_containerresolver_ce, "resolveCandidate", &_zephir_call_cache[7], container, &options, &_0, &_2, &_11, &_13);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(NULL, return_value, "__construct", &_zephir_call_cache[7], adapter, &_11, &_14, &_15, &config);
+	ZEPHIR_CALL_METHOD_CACHED(NULL, return_value, "__construct", &_zephir_call_cache[8], adapter, &_12, &_14, &_15, &config, &clock);
 	zephir_check_call_status();
 	zephir_constructor_finish(return_value);
 	RETURN_MM();
@@ -1109,14 +1118,14 @@ PHP_METHOD(Phalcon_Auth_Guard_Session, basicCredentials)
 	}
 	zephir_create_array(return_value, 2, 0);
 	zephir_memory_observe(&_1);
-	zephir_array_fetch_key(&_1, &basic, ZEPHIR_INTERNED(_zephir_interned[1], "username"), PH_NOISY, "phalcon/Auth/Guard/Session.zep", 373);
+	zephir_array_fetch_key(&_1, &basic, ZEPHIR_INTERNED(_zephir_interned[1], "username"), PH_NOISY, "phalcon/Auth/Guard/Session.zep", 382);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_array_update_zval(return_value, &field_zv, &_1, PH_COPY);
 	ZEPHIR_OBS_NVAR(&_1);
-	zephir_array_fetch_key(&_1, &basic, ZEPHIR_INTERNED(_zephir_interned[2], "password"), PH_NOISY, "phalcon/Auth/Guard/Session.zep", 375);
+	zephir_array_fetch_key(&_1, &basic, ZEPHIR_INTERNED(_zephir_interned[2], "password"), PH_NOISY, "phalcon/Auth/Guard/Session.zep", 384);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
