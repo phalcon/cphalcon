@@ -2135,31 +2135,34 @@ PHP_METHOD(Phalcon_Support_Collection, cloneEmpty)
 }
 
 /**
- * Extracts a single value from an item. For arrays returns the keyed
- * entry; for objects, prefers a callable method, then a readable
- * property. Returns null when nothing matches.
+ * Extracts a single value from an item. For arrays, and for collections
+ * that have the key, returns the keyed entry; for objects, prefers a
+ * callable method, then a readable property. Returns null when nothing
+ * matches.
  */
 PHP_METHOD(Phalcon_Support_Collection, extractValue)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[5];
-	zend_bool _1$$3;
+	zval *ZEPHIR_METHOD_SLOTS[6];
+	zend_bool _1$$3, _2$$4;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zend_string *propertyOrMethod = NULL;
-	zval *item, item_sub, propertyOrMethod_zv, _0$$3, _2$$4, _3$$6;
+	zval *item, item_sub, propertyOrMethod_zv, _0$$3, _3$$4, _4$$4, _5$$7;
 
 	ZVAL_UNDEF(&item_sub);
 	ZVAL_UNDEF(&propertyOrMethod_zv);
 	ZVAL_UNDEF(&_0$$3);
-	ZVAL_UNDEF(&_2$$4);
-	ZVAL_UNDEF(&_3$$6);
+	ZVAL_UNDEF(&_3$$4);
+	ZVAL_UNDEF(&_4$$4);
+	ZVAL_UNDEF(&_5$$7);
+	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_ZVAL(item)
 		Z_PARAM_STR(propertyOrMethod)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 	item = ZEND_CALL_ARG(execute_data, 1);
 	zephir_memory_observe(&propertyOrMethod_zv);
 	ZVAL_STR_COPY(&propertyOrMethod_zv, propertyOrMethod);
@@ -2172,7 +2175,7 @@ PHP_METHOD(Phalcon_Support_Collection, extractValue)
 		}
 		if (_1$$3) {
 			ZEPHIR_OBS_NVAR(&_0$$3);
-			zephir_array_fetch(&_0$$3, item, &propertyOrMethod_zv, PH_NOISY, "phalcon/Support/Collection.zep", 667);
+			zephir_array_fetch(&_0$$3, item, &propertyOrMethod_zv, PH_NOISY, "phalcon/Support/Collection.zep", 668);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -2184,21 +2187,32 @@ PHP_METHOD(Phalcon_Support_Collection, extractValue)
 		RETURN_CCTOR(&_0$$3);
 	}
 	if (Z_TYPE_P(item) == IS_OBJECT) {
+		_2$$4 = zephir_instance_of_ev(item, phalcon_support_collection_collectioninterface_ce);
+		if (_2$$4) {
+			ZEPHIR_CALL_METHOD_CACHED(&_3$$4, item, "has", &_zephir_call_cache[0], &propertyOrMethod_zv);
+			zephir_check_call_status();
+			_2$$4 = zephir_is_true(&_3$$4);
+		}
+		if (_2$$4) {
+			ZEPHIR_RETURN_CALL_METHOD_CACHED(item, "get", &_zephir_call_cache[1], &propertyOrMethod_zv);
+			zephir_check_call_status();
+			RETURN_MM();
+		}
 		if ((zephir_method_exists(item, &propertyOrMethod_zv)  == SUCCESS)) {
 			ZEPHIR_RETURN_CALL_METHOD_ZVAL(item, &propertyOrMethod_zv, NULL, 0);
 			zephir_check_call_status();
 			RETURN_MM();
 		}
-		ZEPHIR_CALL_FUNCTION(&_2$$4, "property_exists", NULL, 7, item, &propertyOrMethod_zv);
+		ZEPHIR_CALL_FUNCTION(&_4$$4, "property_exists", NULL, 7, item, &propertyOrMethod_zv);
 		zephir_check_call_status();
-		if (zephir_is_true(&_2$$4)) {
-			zephir_memory_observe(&_3$$6);
-			zephir_read_property_zval(&_3$$6, item, &propertyOrMethod_zv, PH_NOISY_CC);
+		if (zephir_is_true(&_4$$4)) {
+			zephir_memory_observe(&_5$$7);
+			zephir_read_property_zval(&_5$$7, item, &propertyOrMethod_zv, PH_NOISY_CC);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			RETURN_CCTOR(&_3$$6);
+			RETURN_CCTOR(&_5$$7);
 		}
 	}
 	RETURN_MM_NULL();
@@ -2306,7 +2320,7 @@ PHP_METHOD(Phalcon_Support_Collection, setData)
 			return;
 		}
 		zephir_memory_observe(&original);
-		zephir_array_fetch(&original, &_3$$4, &key, PH_NOISY, "phalcon/Support/Collection.zep", 723);
+		zephir_array_fetch(&original, &_3$$4, &key, PH_NOISY, "phalcon/Support/Collection.zep", 728);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -2470,7 +2484,7 @@ PHP_METHOD(Phalcon_Support_Collection, validateType)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_10$$11, "__construct", &_zephir_call_cache[0], &_11$$11, value);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_10$$11);
-		zephir_throw_exception_debug(&_10$$11, "phalcon/Support/Collection.zep", 776);
+		zephir_throw_exception_debug(&_10$$11, "phalcon/Support/Collection.zep", 781);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
