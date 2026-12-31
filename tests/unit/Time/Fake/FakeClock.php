@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Unit\Time\Fake;
 
 use DateTimeImmutable;
-use Phalcon\Contracts\Time\Clock\Clock;
+use Phalcon\Contracts\Time\Clock;
 
 /**
  * A clock that only implements the contract, the same as a clock of an

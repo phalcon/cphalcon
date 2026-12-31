@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Time\Clock;
 
 use DateTimeImmutable;
 use DateTimeZone;
-use Phalcon\Contracts\Time\Clock\Clock;
+use Phalcon\Contracts\Time\Clock;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Time\Clock\SystemClock;
 

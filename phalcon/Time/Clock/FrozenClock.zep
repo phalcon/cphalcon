@@ -17,7 +17,7 @@ namespace Phalcon\Time\Clock;
 
 use DateTimeImmutable;
 use DateTimeZone;
-use Phalcon\Contracts\Time\Clock\Clock;
+use Phalcon\Contracts\Time\Clock;
 use Phalcon\Time\Clock\Exceptions\InvalidModifier;
 use Throwable;
 

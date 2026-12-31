@@ -13,7 +13,7 @@
  * @license https://github.com/lcobucci/clock/blob/3.7.x/LICENSE
  */
 
-namespace Phalcon\Contracts\Time\Clock;
+namespace Phalcon\Contracts\Time;
 
 use DateTimeImmutable;
 

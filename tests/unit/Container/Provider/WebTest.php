@@ -37,7 +37,7 @@ use Phalcon\Container\Container;
 use Phalcon\Container\ContainerFactory;
 use Phalcon\Container\Provider\Web;
 use Phalcon\Contracts\Html\TagLocator as TagLocatorContract;
-use Phalcon\Contracts\Time\Clock\Clock as ClockContract;
+use Phalcon\Contracts\Time\Clock as ClockContract;
 use Phalcon\Encryption\Crypt;
 use Phalcon\Encryption\Crypt\CryptInterface;
 use Phalcon\Encryption\Security;

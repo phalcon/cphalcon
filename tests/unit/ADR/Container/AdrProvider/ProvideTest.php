@@ -24,7 +24,7 @@ use Phalcon\Container\ContainerFactory;
 use Phalcon\Contracts\ADR\Responder\Responder;
 use Phalcon\Contracts\Container\Service\Provider;
 use Phalcon\Contracts\Logger\Logger as LoggerContract;
-use Phalcon\Contracts\Time\Clock\Clock as ClockContract;
+use Phalcon\Contracts\Time\Clock as ClockContract;
 use Phalcon\Events\Manager as EventsManager;
 use Phalcon\Html\Escaper;
 use Phalcon\Html\TagLocator;
@@ -133,7 +133,7 @@ final class ProvideTest extends AbstractUnitTestCase
             'Phalcon\\Contracts\\Html\\TagLocator',
             'Phalcon\\Contracts\\Http\\AttributeRequest',
             'Phalcon\\Contracts\\Logger\\Logger',
-            'Phalcon\\Contracts\\Time\\Clock\\Clock',
+            'Phalcon\\Contracts\\Time\\Clock',
             'Phalcon\\Http\\ResponseInterface',
         ];
 

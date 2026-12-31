@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Logger\Logger;
 
 use DateTimeImmutable;
 use DateTimeZone;
-use Phalcon\Contracts\Time\Clock\Clock;
+use Phalcon\Contracts\Time\Clock;
 use Phalcon\Logger\Adapter\Stream;
 use Phalcon\Logger\Enum;
 use Phalcon\Logger\Formatter\Line;
