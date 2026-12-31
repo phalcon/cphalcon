@@ -492,16 +492,16 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File_AbstractFile, checkUploadMax
 }
 
 /**
- * Convert a string like "2.5MB" in bytes
+ * Convert a string like "2.5MB" in bytes. The unit is case-insensitive.
  */
 PHP_METHOD(Phalcon_Filter_Validation_Validator_File_AbstractFile, getFileSizeInBytes)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[13];
-	zend_bool _4, _5;
+	zval *ZEPHIR_METHOD_SLOTS[14];
+	zend_bool _4, _6;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval size_zv, byteUnits, matches, unit, value, _0, _1, _2, _3, _6, _7, _8, _9;
+	zval size_zv, byteUnits, matches, unit, value, _0, _1, _2, _3, _7, _8, _9, _10, _5$$3;
 	zend_string *size = NULL;
 
 	ZVAL_UNDEF(&size_zv);
@@ -513,16 +513,17 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File_AbstractFile, getFileSizeInB
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_3);
-	ZVAL_UNDEF(&_6);
 	ZVAL_UNDEF(&_7);
 	ZVAL_UNDEF(&_8);
 	ZVAL_UNDEF(&_9);
+	ZVAL_UNDEF(&_10);
+	ZVAL_UNDEF(&_5$$3);
 	ZEND_TLS zend_string *_zephir_interned[9];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(size)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 13, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 14, __func__);
 	zephir_memory_observe(&size_zv);
 	ZVAL_STR_COPY(&size_zv, size);
 	ZEPHIR_INIT_VAR(&byteUnits);
@@ -564,19 +565,21 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File_AbstractFile, getFileSizeInB
 		return;
 	}
 	if (1 == _4) {
-		ZEPHIR_OBS_NVAR(&unit);
-		zephir_array_fetch_long(&unit, &matches, 2, PH_NOISY, "phalcon/Filter/Validation/Validator/File/AbstractFile.zep", 247);
+		zephir_memory_observe(&_5$$3);
+		zephir_array_fetch_long(&_5$$3, &matches, 2, PH_NOISY, "phalcon/Filter/Validation/Validator/File/AbstractFile.zep", 247);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
+		ZEPHIR_INIT_NVAR(&unit);
+		zephir_fast_strtoupper(&unit, &_5$$3);
 	}
-	_5 = zephir_array_isset_value_long(&matches, 1);
+	_6 = zephir_array_isset_value_long(&matches, 1);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	if (1 == _5) {
+	if (1 == _6) {
 		ZEPHIR_OBS_NVAR(&value);
 		zephir_array_fetch_long(&value, &matches, 1, PH_NOISY, "phalcon/Filter/Validation/Validator/File/AbstractFile.zep", 252);
 		if (UNEXPECTED(EG(exception))) {
@@ -584,18 +587,18 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File_AbstractFile, getFileSizeInB
 			return;
 		}
 	}
-	ZEPHIR_CALL_FUNCTION(&_6, "floatval", NULL, 22, &value);
+	ZEPHIR_CALL_FUNCTION(&_7, "floatval", NULL, 22, &value);
 	zephir_check_call_status();
-	zephir_memory_observe(&_7);
-	zephir_array_fetch(&_7, &byteUnits, &unit, PH_NOISY, "phalcon/Filter/Validation/Validator/File/AbstractFile.zep", 255);
+	zephir_memory_observe(&_8);
+	zephir_array_fetch(&_8, &byteUnits, &unit, PH_NOISY, "phalcon/Filter/Validation/Validator/File/AbstractFile.zep", 255);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZVAL_LONG(&_8, 2);
-	ZEPHIR_CALL_FUNCTION(&_9, "pow", NULL, 23, &_8, &_7);
+	ZVAL_LONG(&_9, 2);
+	ZEPHIR_CALL_FUNCTION(&_10, "pow", NULL, 23, &_9, &_8);
 	zephir_check_call_status();
-	mul_function(return_value, &_6, &_9);
+	mul_function(return_value, &_7, &_10);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
