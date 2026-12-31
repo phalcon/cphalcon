@@ -16,7 +16,7 @@ namespace Phalcon\Tests\Unit\Assets\Manager;
 use Phalcon\Assets\Inline;
 use Phalcon\Assets\Manager;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Support\Traits\DiTrait;
 
@@ -54,7 +54,7 @@ final class AddInlineCodeTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerAddInlineCode(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
 
         $asset = new Inline('css', 'p {color: #000099}');
         $manager->addInlineCode($asset);

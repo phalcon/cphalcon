@@ -181,7 +181,7 @@ PHP_METHOD(Phalcon_Forms_Element_RadioGroup, render)
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "inputRadioGroup");
-	ZEPHIR_CALL_METHOD_CACHED(&helper, &_1, "newInstance", &_zephir_call_cache[2], &_2);
+	ZEPHIR_CALL_METHOD_CACHED(&helper, &_1, "getInstance", &_zephir_call_cache[2], &_2);
 	zephir_check_call_status();
 	ZEPHIR_RESOLVE_METHOD_CACHED(&helper, "__invoke", &_zephir_call_cache[3]);
 	zephir_check_call_status();

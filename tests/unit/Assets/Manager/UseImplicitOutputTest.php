@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Assets\Manager;
 
 use Phalcon\Assets\Manager;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
 use function sprintf;
@@ -30,7 +30,7 @@ final class UseImplicitOutputTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerUseImplicitOutput(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->collection('footer')
                 ->addCss('/css/style1.css')
         ;
@@ -56,7 +56,7 @@ final class UseImplicitOutputTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerUseImplicitOutputRemote(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager
             ->collection('header')
             ->setPrefix('http:://cdn.example.com/')

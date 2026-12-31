@@ -12,7 +12,6 @@ namespace Phalcon\Forms\Element;
 
 use Phalcon\Contracts\Forms\FormsTypes;
 use Phalcon\Contracts\Html\HtmlTypes;
-use Phalcon\Html\TagFactory;
 
 /**
  * Component for a group of INPUT[type=checkbox] elements.
@@ -77,7 +76,7 @@ class CheckGroup extends AbstractElement
 
         let value  = this->getValue(),
             merged = array_merge(this->attributes, attributes),
-            helper = this->getLocalTagFactory()->newInstance("inputCheckboxGroup");
+            helper = this->getLocalTagFactory()->getInstance("inputCheckboxGroup");
 
         return (string) helper->__invoke(this->name, this->optionsValues, value, merged);
     }

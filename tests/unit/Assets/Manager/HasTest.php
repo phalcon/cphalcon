@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Assets\Manager;
 
 use Phalcon\Assets\Manager;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
 final class HasTest extends AbstractUnitTestCase
@@ -26,7 +26,7 @@ final class HasTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerHas(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
 
         $manager->addCss('/css/style1.css');
         $manager->addCss('/css/style2.css');
@@ -41,7 +41,7 @@ final class HasTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerHasEmpty(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
 
         $actual = $manager->has('some-non-existent-collection');
         $this->assertFalse($actual);

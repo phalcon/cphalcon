@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Html\Helper\Input;
 
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Input\Select;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -520,8 +520,8 @@ final class SelectUnderscoreInvokeTest extends AbstractUnitTestCase
         $actual = (string)$result;
         $this->assertSame($expected, $actual);
 
-        $factory = new TagFactory($escaper);
-        $locator = $factory->newInstance('inputSelect');
+        $factory = new TagLocator($escaper);
+        $locator = $factory->getInstance('inputSelect');
 
         $result = $locator($indent, $delimiter, $attributes);
 

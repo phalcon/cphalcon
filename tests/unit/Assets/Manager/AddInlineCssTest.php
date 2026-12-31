@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Assets\Manager;
 
 use Phalcon\Assets\Manager;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Support\Traits\DiTrait;
 
@@ -53,7 +53,7 @@ final class AddInlineCssTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerAddInlineCss(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $css     = ".h2:after, .h2:after { content: ''; display: none }";
 
         $manager->addInlineCss($css);

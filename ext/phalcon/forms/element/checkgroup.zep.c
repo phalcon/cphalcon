@@ -105,7 +105,7 @@ PHP_METHOD(Phalcon_Forms_Element_CheckGroup, __construct)
 	} else {
 		zephir_get_arrval(&attributes, attributes_param);
 	}
-	if (!(zephir_memnstr_str(&name, SL("["), "phalcon/Forms/Element/CheckGroup.zep", 50))) {
+	if (!(zephir_memnstr_str(&name, SL("["), "phalcon/Forms/Element/CheckGroup.zep", 49))) {
 		ZEPHIR_INIT_VAR(&_0$$3);
 		ZEPHIR_CONCAT_VS(&_0$$3, &name, "[]");
 		if (UNEXPECTED(EG(exception))) {
@@ -190,7 +190,7 @@ PHP_METHOD(Phalcon_Forms_Element_CheckGroup, render)
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "inputCheckboxGroup");
-	ZEPHIR_CALL_METHOD_CACHED(&helper, &_1, "newInstance", &_zephir_call_cache[2], &_2);
+	ZEPHIR_CALL_METHOD_CACHED(&helper, &_1, "getInstance", &_zephir_call_cache[2], &_2);
 	zephir_check_call_status();
 	ZEPHIR_RESOLVE_METHOD_CACHED(&helper, "__invoke", &_zephir_call_cache[3]);
 	zephir_check_call_status();

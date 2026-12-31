@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Mvc\View\Engine\Volt\Compiler;
 
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Mvc\View\Engine\Volt\Compiler;
 use Phalcon\Mvc\View\Engine\Volt\Exceptions\TemplateFileNotFound;
 use Phalcon\Mvc\View\Exception;
@@ -31,7 +31,7 @@ class CompileStringTest extends AbstractUnitTestCase
 {
     use DiTrait;
 
-    private TagFactory $tag;
+    private TagLocator $tag;
 
     /**
      * @return string[][]
@@ -736,7 +736,7 @@ class CompileStringTest extends AbstractUnitTestCase
         $volt->setDI($this->container);
 
         /**
-         * Pass the DI TagFactory here so that it can compile
+         * Pass the DI TagLocator here so that it can compile
          */
         $this->tag = $this->container->getShared('tag');
 

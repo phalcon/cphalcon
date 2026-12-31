@@ -13,11 +13,14 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - The minimum PHP version is now 8.3. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 - The extension is now generated with Zephir 2.0, which checks the `callable` parameters of all methods. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 - `Phalcon\Mvc\Micro\Collection` and `Phalcon\Mvc\Micro\CollectionInterface` no longer declare the `$handler` parameter as `callable`, because a handler can also be the name of a method. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
+- `Phalcon\Assets\Manager`, `Phalcon\Forms\Element\AbstractElement` and `Phalcon\Forms\Form` now accept `Phalcon\Contracts\Html\TagLocator`. [#17893](https://github.com/phalcon/cphalcon/issues/17893)
 - `Phalcon\Auth\Guard\Session`, `Phalcon\Encryption\Security\JWT\Validator` and `Phalcon\Logger\AbstractLogger` now accept `Phalcon\Contracts\Time\Clock\Clock`. [#17879](https://github.com/phalcon/cphalcon/issues/17879)
+- Renamed `Phalcon\Html\TagFactory` to `Phalcon\Html\TagLocator` and its `newInstance()` method to `getInstance()`. The class gives the same object for the same name, so it is a locator. `getInstance()` now has the return type `object`. [#17893](https://github.com/phalcon/cphalcon/issues/17893)
 - Renamed `Phalcon\Support\HelperFactory` to `Phalcon\Support\HelperLocator` and its `newInstance()` method to `getInstance()`. The class gives the same object for the same name, so it is a locator. [#17892](https://github.com/phalcon/cphalcon/issues/17892)
 
 ### Added
 
+- Added `Phalcon\Contracts\Html\TagLocator`, the contract for the locator of the tag helpers. `Phalcon\Html\TagLocator` implements it. [#17893](https://github.com/phalcon/cphalcon/issues/17893)
 - Added `Phalcon\Contracts\Time\Clock\Clock`, the contract for clocks. `Phalcon\Time\Clock\FrozenClock` and `Phalcon\Time\Clock\SystemClock` implement it. [#17879](https://github.com/phalcon/cphalcon/issues/17879)
 - `Phalcon\Auth\Guard\Session::fromOptions()` now finds a clock: the service that `services.clock` names in the options, then `Phalcon\Contracts\Time\Clock\Clock` from the container, then the system clock in UTC. [#17882](https://github.com/phalcon/cphalcon/issues/17882)
 - `Phalcon\Logger\LoggerFactory` now accepts a clock: the optional `$clock` parameter of `newInstance()` and the optional `clock` key of `load()`. [#17881](https://github.com/phalcon/cphalcon/issues/17881)
@@ -32,6 +35,8 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 ### Upgrade Notes
 
+- If your code uses `Phalcon\Html\TagFactory`, change it to `Phalcon\Html\TagLocator`, and change calls to its `newInstance()` method to `getInstance()`. Calls such as `$tag->inputText("name")`, the service name `tag`, the Volt templates, and `getTagFactory()` and `setTagFactory()` in `Phalcon\Forms` do not change. `phalcon/rector` changes the class name, and the method name where it knows the type of the object. Class names in text and calls on an object without a type are manual. [#17893](https://github.com/phalcon/cphalcon/issues/17893)
+- If your class extends `Phalcon\Assets\Manager`, `Phalcon\Forms\Element\AbstractElement` or `Phalcon\Forms\Form` and replaces a method that has the tag locator in its signature, use the type `Phalcon\Contracts\Html\TagLocator`. The contract has only `getInstance()` and `has()`, so change a call such as `$this->tagFactory->label($name)` to `$this->tagFactory->getInstance("label")($name)`. Rector does not make these changes: they are manual. [#17893](https://github.com/phalcon/cphalcon/issues/17893)
 - If your code uses `Phalcon\Support\HelperFactory`, change it to `Phalcon\Support\HelperLocator`, and change calls to its `newInstance()` method to `getInstance()`. Calls such as `$helper->upper($text)` and the service name `helper` do not change. `phalcon/rector` changes the class name, and the method name where it knows the type of the object. Class names in text and calls on an object without a type are manual. [#17892](https://github.com/phalcon/cphalcon/issues/17892)
 - If your code uses `Phalcon\Time\Clock\ClockInterface`, change it to `Phalcon\Contracts\Time\Clock\Clock`. The `now()` method is the same. [#17879](https://github.com/phalcon/cphalcon/issues/17879)
 - If your class extends `Phalcon\Logger\AbstractLogger` or `Phalcon\Logger\Logger` and reads `$this->timezone`, keep the time zone in your own property. [#17881](https://github.com/phalcon/cphalcon/issues/17881)

@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Database\Forms;
 
 use Phalcon\Forms\Element\Select;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Tag\Exception;
 use Phalcon\Tests\AbstractDatabaseTestCase;
 use Phalcon\Tests\Support\Migrations\SelectMigration;
@@ -57,7 +57,7 @@ final class SelectTest extends AbstractDatabaseTestCase
         $resultset = SelectModel::find();
 
         $element = new Select('region', $resultset);
-        $element->setTagFactory(new TagFactory(new Escaper()));
+        $element->setTagFactory(new TagLocator(new Escaper()));
 
         $html = $element->render(['using' => ['sel_id', 'sel_name']]);
 
@@ -81,7 +81,7 @@ final class SelectTest extends AbstractDatabaseTestCase
         $resultset = SelectModel::find();
 
         $element = new Select('region', $resultset);
-        $element->setTagFactory(new TagFactory(new Escaper()));
+        $element->setTagFactory(new TagLocator(new Escaper()));
 
         $this->expectException(Exception::class);
         $this->expectExceptionMessage("The 'using' parameter is required");

@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Phalcon\Tests\Unit\Html\TagFactory;
+namespace Phalcon\Tests\Unit\Html\TagLocator;
 
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
 final class HasTest extends AbstractUnitTestCase
@@ -23,10 +23,10 @@ final class HasTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2020-09-09
      */
-    public function testFilterTagFactoryHas(): void
+    public function testFilterTagLocatorHas(): void
     {
         $escaper = new Escaper();
-        $factory = new TagFactory($escaper);
+        $factory = new TagLocator($escaper);
 
         $actual = $factory->has('a');
         $this->assertTrue($actual);

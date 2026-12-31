@@ -47,7 +47,7 @@ use Phalcon\Flash\Direct;
 use Phalcon\Flash\Session;
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Escaper\EscaperInterface;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Http\Request;
 use Phalcon\Http\RequestInterface;
 use Phalcon\Http\Response;
@@ -160,7 +160,7 @@ class Web implements Provider
         services->set(Settings::class, Settings::class);
         services->setAlias(Settings::class, "settings");
 
-        services->set(TagFactory::class, TagFactory::class);
-        services->setAlias(TagFactory::class, "tag");
+        services->set(TagLocator::class, TagLocator::class);
+        services->setAlias(TagLocator::class, "tag");
     }
 }

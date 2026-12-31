@@ -47,7 +47,7 @@ use Phalcon\Flash\Direct;
 use Phalcon\Flash\Session;
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Escaper\EscaperInterface;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Http\Request;
 use Phalcon\Http\RequestInterface;
 use Phalcon\Http\Response;
@@ -344,7 +344,7 @@ final class WebTest extends AbstractUnitTestCase
     {
         $this->markTestSkipped('Enable after setDI is addressed');
 
-        $this->assertInstanceOf(TagFactory::class, $this->container->get('tag'));
+        $this->assertInstanceOf(TagLocator::class, $this->container->get('tag'));
     }
 
     /**
@@ -378,7 +378,7 @@ final class WebTest extends AbstractUnitTestCase
     {
         $this->markTestSkipped('Enable after setDI is addressed');
 
-        $this->assertInstanceOf(TagFactory::class, $this->container->get('tag'));
+        $this->assertInstanceOf(TagLocator::class, $this->container->get('tag'));
         $this->assertInstanceOf(Escaper::class, $this->container->get('escaper'));
     }
 }

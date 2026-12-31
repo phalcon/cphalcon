@@ -44,7 +44,7 @@
  *
  * `__call()` resolves the named helper and dispatches to its `__invoke()`,
  * so each entry in the @method block below describes the result of calling
- * `$factory->serviceName(...)` rather than `newInstance("serviceName")`.
+ * `$locator->serviceName(...)` rather than `getInstance("serviceName")`.
  *
  * @phpstan-import-type html_attributes from HtmlTypes
  * @phpstan-import-type html_group_options from HtmlTypes
@@ -106,32 +106,32 @@
  * @method Ul            ulRaw(string $indent = '    ', string $delimiter = null, html_attributes $attributes = [])
  * @method string        voidTag(string $name, html_attributes $attributes = [])
  */
-ZEPHIR_INIT_CLASS(Phalcon_Html_TagFactory)
+ZEPHIR_INIT_CLASS(Phalcon_Html_TagLocator)
 {
-	ZEPHIR_REGISTER_CLASS(Phalcon\\Html, TagFactory, phalcon, html_tagfactory, phalcon_html_tagfactory_method_entry, 0);
+	ZEPHIR_REGISTER_CLASS(Phalcon\\Html, TagLocator, phalcon, html_taglocator, phalcon_html_taglocator_method_entry, 0);
 
 	{
 		zval _zc0;
 		ZVAL_UNDEF(&_zc0);
-		zephir_declare_typed_property(phalcon_html_tagfactory_ce, SL("doctype"), &_zc0, ZEND_ACC_PRIVATE, 0, SL("Phalcon\\Html\\Helper\\Doctype"));
+		zephir_declare_typed_property(phalcon_html_taglocator_ce, SL("doctype"), &_zc0, ZEND_ACC_PRIVATE, 0, SL("Phalcon\\Html\\Helper\\Doctype"));
 	}
 
 	{
 		zval _zc0;
 		ZVAL_UNDEF(&_zc0);
-		zephir_declare_typed_property(phalcon_html_tagfactory_ce, SL("escaper"), &_zc0, ZEND_ACC_PRIVATE, 0, SL("Phalcon\\Html\\Escaper\\EscaperInterface"));
+		zephir_declare_typed_property(phalcon_html_taglocator_ce, SL("escaper"), &_zc0, ZEND_ACC_PRIVATE, 0, SL("Phalcon\\Html\\Escaper\\EscaperInterface"));
 	}
 
 	{
 		zval _zc0;
 		ZVAL_NULL(&_zc0);
-		zephir_declare_typed_property(phalcon_html_tagfactory_ce, SL("response"), &_zc0, ZEND_ACC_PRIVATE, MAY_BE_NULL, SL("Phalcon\\Http\\ResponseInterface"));
+		zephir_declare_typed_property(phalcon_html_taglocator_ce, SL("response"), &_zc0, ZEND_ACC_PRIVATE, MAY_BE_NULL, SL("Phalcon\\Http\\ResponseInterface"));
 	}
 
 	{
 		zval _zc0;
 		ZVAL_NULL(&_zc0);
-		zephir_declare_typed_property(phalcon_html_tagfactory_ce, SL("url"), &_zc0, ZEND_ACC_PRIVATE, MAY_BE_NULL, SL("Phalcon\\Mvc\\Url\\UrlInterface"));
+		zephir_declare_typed_property(phalcon_html_taglocator_ce, SL("url"), &_zc0, ZEND_ACC_PRIVATE, MAY_BE_NULL, SL("Phalcon\\Mvc\\Url\\UrlInterface"));
 	}
 
 	/**
@@ -140,7 +140,7 @@ ZEPHIR_INIT_CLASS(Phalcon_Html_TagFactory)
 	{
 		zval _zc0;
 		array_init_size(&_zc0, 1);
-		zephir_declare_typed_property(phalcon_html_tagfactory_ce, SL("factories"), &_zc0, ZEND_ACC_PROTECTED, MAY_BE_ARRAY, NULL, 0);
+		zephir_declare_typed_property(phalcon_html_taglocator_ce, SL("factories"), &_zc0, ZEND_ACC_PROTECTED, MAY_BE_ARRAY, NULL, 0);
 	}
 
 	/**
@@ -149,21 +149,22 @@ ZEPHIR_INIT_CLASS(Phalcon_Html_TagFactory)
 	{
 		zval _zc0;
 		array_init_size(&_zc0, 1);
-		zephir_declare_typed_property(phalcon_html_tagfactory_ce, SL("instances"), &_zc0, ZEND_ACC_PROTECTED, MAY_BE_ARRAY, NULL, 0);
+		zephir_declare_typed_property(phalcon_html_taglocator_ce, SL("instances"), &_zc0, ZEND_ACC_PROTECTED, MAY_BE_ARRAY, NULL, 0);
 	}
 
+	zend_class_implements(phalcon_html_taglocator_ce, 1, phalcon_contracts_html_taglocator_ce);
 	return SUCCESS;
 }
 
 /**
- * TagFactory constructor.
+ * TagLocator constructor.
  *
  * `$services` maps a service name to a zero-arg Closure that returns the
  * helper instance.
  *
  * @phpstan-param html_factory_services $services
  */
-PHP_METHOD(Phalcon_Html_TagFactory, __construct)
+PHP_METHOD(Phalcon_Html_TagLocator, __construct)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zval *ZEPHIR_METHOD_SLOTS[10];
@@ -280,7 +281,7 @@ PHP_METHOD(Phalcon_Html_TagFactory, __construct)
  *
  * @throws \Phalcon\Html\Exception
  */
-PHP_METHOD(Phalcon_Html_TagFactory, __call)
+PHP_METHOD(Phalcon_Html_TagLocator, __call)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zval *ZEPHIR_METHOD_SLOTS[5];
@@ -307,7 +308,7 @@ PHP_METHOD(Phalcon_Html_TagFactory, __call)
 	zephir_memory_observe(&name_zv);
 	ZVAL_STR_COPY(&name_zv, name);
 	zephir_get_arrval(&arguments, arguments_param);
-	ZEPHIR_CALL_METHOD_CACHED(&helper, this_ptr, "newInstance", &_zephir_call_cache[0], &name_zv);
+	ZEPHIR_CALL_METHOD_CACHED(&helper, this_ptr, "getInstance", &_zephir_call_cache[0], &name_zv);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_0);
 	zephir_create_array(&_0, 2, 0);
@@ -321,40 +322,14 @@ PHP_METHOD(Phalcon_Html_TagFactory, __call)
 }
 
 /**
- */
-PHP_METHOD(Phalcon_Html_TagFactory, has)
-{
-	zend_bool _1;
-	zval name_zv, _0;
-	zend_string *name = NULL;
-	zval *this_ptr = getThis();
-
-	ZVAL_UNDEF(&name_zv);
-	ZVAL_UNDEF(&_0);
-	ZEND_TLS zend_string *_zephir_interned[1];
-	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_STR(name)
-	ZEND_PARSE_PARAMETERS_END();
-	ZVAL_STR(&name_zv, name);
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "factories"), 891, PH_READONLY);
-	if (UNEXPECTED(EG(exception))) {
-		return;
-	}
-	_1 = zephir_array_isset_value(&_0, &name_zv);
-	if (UNEXPECTED(EG(exception))) {
-		return;
-	}
-	RETURN_BOOL(_1);
-}
-
-/**
- * Create or return a cached instance of the helper.
+ * Returns the helper for a name. The first call creates the object, and
+ * the next calls return the same object.
  *
  * @throws \Phalcon\Html\Exception
  *
  * @phpstan-return ($name is 'doctype' ? Doctype : object)
  */
-PHP_METHOD(Phalcon_Html_TagFactory, newInstance)
+PHP_METHOD(Phalcon_Html_TagLocator, getInstance)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zval *ZEPHIR_METHOD_SLOTS[9];
@@ -400,7 +375,7 @@ PHP_METHOD(Phalcon_Html_TagFactory, newInstance)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_2$$3, "__construct", &_zephir_call_cache[0], &name_zv);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_2$$3);
-		zephir_throw_exception_debug(&_2$$3, "phalcon/Html/TagFactory.zep", 203);
+		zephir_throw_exception_debug(&_2$$3, "phalcon/Html/TagLocator.zep", 198);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
@@ -421,7 +396,7 @@ PHP_METHOD(Phalcon_Html_TagFactory, newInstance)
 			return;
 		}
 		zephir_memory_observe(&factory);
-		zephir_array_fetch(&factory, &_5$$4, &name_zv, PH_NOISY, "phalcon/Html/TagFactory.zep", 207);
+		zephir_array_fetch(&factory, &_5$$4, &name_zv, PH_NOISY, "phalcon/Html/TagLocator.zep", 202);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -441,7 +416,7 @@ PHP_METHOD(Phalcon_Html_TagFactory, newInstance)
 		return;
 	}
 	zephir_memory_observe(&_8);
-	zephir_array_fetch(&_8, &_7, &name_zv, PH_NOISY, "phalcon/Html/TagFactory.zep", 211);
+	zephir_array_fetch(&_8, &_7, &name_zv, PH_NOISY, "phalcon/Html/TagLocator.zep", 206);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -450,12 +425,39 @@ PHP_METHOD(Phalcon_Html_TagFactory, newInstance)
 }
 
 /**
- * Register a helper via a zero-argument Closure. The Closure is invoked on
- * the first matching `newInstance()` call and its return value is cached.
- * Passing a new definition clears any cached instance so the next call to
- * `newInstance()` rebuilds it.
  */
-PHP_METHOD(Phalcon_Html_TagFactory, set)
+PHP_METHOD(Phalcon_Html_TagLocator, has)
+{
+	zend_bool _1;
+	zval name_zv, _0;
+	zend_string *name = NULL;
+	zval *this_ptr = getThis();
+
+	ZVAL_UNDEF(&name_zv);
+	ZVAL_UNDEF(&_0);
+	ZEND_TLS zend_string *_zephir_interned[1];
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_STR(name)
+	ZEND_PARSE_PARAMETERS_END();
+	ZVAL_STR(&name_zv, name);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "factories"), 891, PH_READONLY);
+	if (UNEXPECTED(EG(exception))) {
+		return;
+	}
+	_1 = zephir_array_isset_value(&_0, &name_zv);
+	if (UNEXPECTED(EG(exception))) {
+		return;
+	}
+	RETURN_BOOL(_1);
+}
+
+/**
+ * Register a helper via a zero-argument Closure. The Closure is invoked on
+ * the first matching `getInstance()` call and its return value is cached.
+ * Passing a new definition clears any cached instance so the next call to
+ * `getInstance()` rebuilds it.
+ */
+PHP_METHOD(Phalcon_Html_TagLocator, set)
 {
 	zval name_zv, *definition, definition_sub;
 	zend_string *name = NULL;
@@ -486,7 +488,7 @@ PHP_METHOD(Phalcon_Html_TagFactory, set)
  *
  * @phpstan-return html_factory_services
  */
-PHP_METHOD(Phalcon_Html_TagFactory, getDefaultServices)
+PHP_METHOD(Phalcon_Html_TagLocator, getDefaultServices)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zval *ZEPHIR_METHOD_SLOTS[58];

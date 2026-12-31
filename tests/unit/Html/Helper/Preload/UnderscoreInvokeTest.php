@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Html\Helper\Preload;
 
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Preload;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Http\Response;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -89,7 +89,7 @@ final class UnderscoreInvokeTest extends AbstractUnitTestCase
         $escaper  = new Escaper();
         $response = new Response();
 
-        $factory = new TagFactory($escaper, [], $response);
+        $factory = new TagLocator($escaper, [], $response);
         $actual  = $factory->preload('/my-style.css', 'style');
 
         $this->assertSame('<link rel="preload" href="/my-style.css" as="style" />', $actual);
@@ -116,12 +116,12 @@ final class UnderscoreInvokeTest extends AbstractUnitTestCase
         $actual = $helper($href, $type, $attributes);
         $this->assertSame($expected, $actual);
 
-        $factory = new TagFactory($escaper);
-        $locator = $factory->newInstance('preload');
+        $factory = new TagLocator($escaper);
+        $locator = $factory->getInstance('preload');
         $actual  = $locator($href, $type, $attributes);
         $this->assertSame($expected, $actual);
 
-        $factory = new TagFactory($escaper);
+        $factory = new TagLocator($escaper);
         $actual  = $factory->preload($href, $type, $attributes);
         $this->assertSame($expected, $actual);
     }

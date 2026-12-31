@@ -108,7 +108,7 @@ class Select extends AbstractElement
     }
 
     /**
-     * Returns an array of prepared attributes for Phalcon\Html\TagFactory
+     * Returns an array of prepared attributes for Phalcon\Html\TagLocator
      * helpers according to the element parameters
      *
      * @phpstan-param html_attributes $attributes

@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Phalcon\Tests\Unit\Html\TagFactory;
+namespace Phalcon\Tests\Unit\Html\TagLocator;
 
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Support\WeakTypes\IntTarget;
 
@@ -30,9 +30,9 @@ final class WeakModeTypesTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-11-14
      */
-    public function testHtmlTagFactoryWeakModeCustomHelper(): void
+    public function testHtmlTagLocatorWeakModeCustomHelper(): void
     {
-        $factory = new TagFactory(
+        $factory = new TagLocator(
             new Escaper(),
             [
                 'double' => function (): IntTarget {

@@ -18,7 +18,7 @@ use Phalcon\Assets\Filters\JsMin;
 use Phalcon\Assets\Filters\None;
 use Phalcon\Assets\Manager;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Talon\Talon;
 use Phalcon\Tests\Support\Traits\DiTrait;
@@ -52,7 +52,7 @@ final class OutputJsTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerOutputJsBasic(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
 
         $manager->useImplicitOutput(false);
 
@@ -77,7 +77,7 @@ final class OutputJsTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerOutputJsDisabledJoin(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $manager->collection('js')
@@ -102,7 +102,7 @@ final class OutputJsTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerOutputJsEnabledJoin(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
 
         $manager->useImplicitOutput(false);
 
@@ -128,7 +128,7 @@ final class OutputJsTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerOutputJsImplicit(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
 
         $manager->addJs('js/script1.js');
         $manager->addJs('js/script2.js');
@@ -149,7 +149,7 @@ final class OutputJsTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerOutputJsJoinAndFilter(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $jsFile  = Talon::settings()->supportPath('assets/assets/jquery.js');
 
         $manager->useImplicitOutput(false);
@@ -177,7 +177,7 @@ final class OutputJsTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerOutputJsMixedResources(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
         $manager
             ->collection('header')
@@ -216,7 +216,7 @@ final class OutputJsTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerOutputJsNotImplicit(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
 
         $manager->addJs('js/script1.js');
         $manager->addJs('js/script2.js');
@@ -250,7 +250,7 @@ final class OutputJsTest extends AbstractUnitTestCase
         $file   = uniqid() . '.js';
         $jsFile = Talon::settings()->supportPath('assets/assets/jquery.js');
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $manager->collection('js')

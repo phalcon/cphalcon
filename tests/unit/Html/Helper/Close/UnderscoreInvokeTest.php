@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Html\Helper\Close;
 
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Close;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
 final class UnderscoreInvokeTest extends AbstractUnitTestCase
@@ -33,13 +33,13 @@ final class UnderscoreInvokeTest extends AbstractUnitTestCase
         $actual   = $helper("image");
         $this->assertSame($expected, $actual);
 
-        $factory  = new TagFactory($escaper);
-        $locator  = $factory->newInstance('close');
+        $factory  = new TagLocator($escaper);
+        $locator  = $factory->getInstance('close');
         $expected = "</image>";
         $actual   = $locator("image");
         $this->assertSame($expected, $actual);
 
-        $factory  = new TagFactory($escaper);
+        $factory  = new TagLocator($escaper);
         $expected = "</image>";
         $actual   = $factory->close("image");
         $this->assertSame($expected, $actual);

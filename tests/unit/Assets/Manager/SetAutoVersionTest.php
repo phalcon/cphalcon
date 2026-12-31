@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Assets\Manager;
 
 use Phalcon\Assets\Manager;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Talon\Talon;
 use Phalcon\Tests\Support\Traits\DiTrait;
@@ -42,7 +42,7 @@ final class SetAutoVersionTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerAddJsAutomaticVersioning(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
         $manager->addJs(
             Talon::settings()->supportPath('assets/assets/assets-version-1.js'),

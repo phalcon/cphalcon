@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Unit\Forms\Element;
 
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Unit\Forms\Fake\FormsTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -34,7 +34,7 @@ final class GetSetLabelTest extends AbstractUnitTestCase
         string $class
     ): void {
         $name    = uniqid();
-        $factory = new TagFactory(new Escaper());
+        $factory = new TagLocator(new Escaper());
         $object  = new $class($name);
         $object->setTagFactory($factory);
 

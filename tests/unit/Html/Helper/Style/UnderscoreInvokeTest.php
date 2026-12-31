@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Html\Helper\Style;
 
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Style;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -130,10 +130,10 @@ final class UnderscoreInvokeTest extends AbstractUnitTestCase
         $this->assertSame($expected, $actual);
 
         /**
-         * Try the TagFactory
+         * Try the TagLocator
          */
-        $factory = new TagFactory($escaper);
-        $locator = $factory->newInstance('style');
+        $factory = new TagLocator($escaper);
+        $locator = $factory->getInstance('style');
 
         $result = $locator($indent, $delimiter);
         $result->setStyle($style);

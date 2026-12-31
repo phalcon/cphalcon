@@ -22,10 +22,10 @@ use Phalcon\Assets\Exceptions\TargetPathIsDirectory;
 use Phalcon\Assets\Inline\Css as InlineCss;
 use Phalcon\Assets\Inline\Js as InlineJs;
 use Phalcon\Contracts\Assets\AssetsTypes;
+use Phalcon\Contracts\Html\TagLocator;
 use Phalcon\Di\AbstractInjectionAware;
 use Phalcon\Html\Helper\Link;
 use Phalcon\Html\Helper\Script;
-use Phalcon\Html\TagFactory;
 use Phalcon\Mvc\Url;
 use Phalcon\Traits\Php\FileTrait;
 
@@ -50,15 +50,15 @@ class Manager extends AbstractInjectionAware
     protected array collections = [];
     protected bool implicitOutput = true;
     protected array options = [];
-    protected <TagFactory> tagFactory;
+    protected <TagLocator> tagFactory;
 
     /**
      * Manager constructor.
      *
-     * @param TagFactory $tagFactory
+     * @param TagLocator $tagFactory
      * @param assets_options $options
      */
-    public function __construct(<TagFactory> tagFactory, array options = [])
+    public function __construct(<TagLocator> tagFactory, array options = [])
     {
         let this->tagFactory = tagFactory,
             this->options    = options;
@@ -603,7 +603,7 @@ class Manager extends AbstractInjectionAware
      */
     public function outputInline(<Collection> collection, type) -> string
     {
-        var code, codes, content, filters, join,
+        var code, codes, content, filters, helper, join,
             attributes = null;
         string html          = "",
                joinedContent = "",
@@ -614,6 +614,8 @@ class Manager extends AbstractInjectionAware
             join          = collection->getJoin();
 
         if (true !== empty(codes)) {
+            let helper = this->tagFactory->getInstance("element");
+
             /** @var Inline $code */
             for code in codes {
                 let attributes = code->getAttributes(),
@@ -628,7 +630,7 @@ class Manager extends AbstractInjectionAware
                 if (true === join) {
                     let joinedContent .= content;
                 } else {
-                    let html .= this->tagFactory->element(
+                    let html .= helper->__invoke(
                         type,
                         content,
                         attributes,
@@ -638,7 +640,7 @@ class Manager extends AbstractInjectionAware
             }
 
             if (true === join) {
-                let html .= this->tagFactory->element(
+                let html .= helper->__invoke(
                     type,
                     joinedContent,
                     attributes,
@@ -1080,7 +1082,7 @@ class Manager extends AbstractInjectionAware
             }
         }
 
-        let helper = this->tagFactory->newInstance(helperClass);
+        let helper = this->tagFactory->getInstance(helperClass);
 
         helper->__invoke(""); // no indentation
         /** @var assets_parameters $params */

@@ -12,6 +12,7 @@ namespace Phalcon\Forms\Element;
 
 use Phalcon\Contracts\Forms\FormsTypes;
 use Phalcon\Contracts\Html\HtmlTypes;
+use Phalcon\Contracts\Html\TagLocator;
 use Phalcon\Di\Di;
 use Phalcon\Di\DiInterface;
 use Phalcon\Filter\Validation\ValidatorInterface;
@@ -19,7 +20,6 @@ use Phalcon\Forms\Exception;
 use Phalcon\Forms\Exceptions\FormElementNameRequired;
 use Phalcon\Forms\Exceptions\InvalidFilterType;
 use Phalcon\Forms\Form;
-use Phalcon\Html\TagFactory;
 use Phalcon\Messages\MessageInterface;
 use Phalcon\Messages\Messages;
 use Stringable;
@@ -53,7 +53,7 @@ abstract class AbstractElement implements ElementInterface
      * @phpstan-var forms_options
      */
     protected array options = [];
-    protected ?<TagFactory> tagFactory = null;
+    protected ?<TagLocator> tagFactory = null;
     /**
      * @phpstan-var forms_validators
      */
@@ -241,7 +241,7 @@ abstract class AbstractElement implements ElementInterface
     /**
      * Returns the tagFactory; throws exception if not present
      */
-    public function getTagFactory() -> <TagFactory> | null
+    public function getTagFactory() -> <TagLocator> | null
     {
         return this->tagFactory;
     }
@@ -321,12 +321,12 @@ abstract class AbstractElement implements ElementInterface
      */
     public function label(array attributes = []) -> string
     {
-        var code, internalAttributes, labelName, name, tagFactory;
+        var code, helper, internalAttributes, labelName, name;
 
         /**
          * Check if there is an "id" attribute defined
          */
-        let tagFactory         = this->getLocalTagFactory(),
+        let helper             = this->getLocalTagFactory()->getInstance("label"),
             internalAttributes = this->attributes;
 
         if !fetch name, internalAttributes["id"] {
@@ -346,7 +346,7 @@ abstract class AbstractElement implements ElementInterface
             let labelName = name;
         }
 
-        let code = tagFactory->{"label"}(labelName, attributes);
+        let code = helper->__invoke(labelName, attributes);
 
         return code;
     }
@@ -358,13 +358,11 @@ abstract class AbstractElement implements ElementInterface
      */
     public function render(array attributes = []) -> string
     {
-        var helper, merged, method, name, result, tagFactory, value;
+        var helper, merged, name, result, value;
 
-        let name       = this->name,
-            value      = this->getValue(),
-            method     = this->method,
-            tagFactory = this->getLocalTagFactory(),
-            helper     = tagFactory->newInstance(method);
+        let name   = this->name,
+            value  = this->getValue(),
+            helper = this->getLocalTagFactory()->getInstance(this->method);
 
         if isset attributes["value"] {
             let value = attributes["value"];
@@ -475,9 +473,9 @@ abstract class AbstractElement implements ElementInterface
     }
 
     /**
-     * Sets the TagFactory
+     * Sets the TagLocator
      */
-    public function setTagFactory(<TagFactory> tagFactory) -> <static>
+    public function setTagFactory(<TagLocator> tagFactory) -> <static>
     {
         let this->tagFactory = tagFactory;
 
@@ -509,7 +507,7 @@ abstract class AbstractElement implements ElementInterface
     /**
      * Returns the tagFactory; throws exception if not present
      */
-    protected function getLocalTagFactory() -> <TagFactory>
+    protected function getLocalTagFactory() -> <TagLocator>
     {
         var container, tagFactory;
 
@@ -517,7 +515,7 @@ abstract class AbstractElement implements ElementInterface
 
         if unlikely empty this->tagFactory {
             /**
-             * Check the form for the TagFactory
+             * Check the form for the TagLocator
              */
             if this->form !== null {
                 let tagFactory = this->form->getTagFactory();

@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Html\Helper\FriendlyTitle;
 
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\FriendlyTitle;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -97,12 +97,12 @@ final class UnderscoreInvokeTest extends AbstractUnitTestCase
         $actual = $helper($text, $separator, $lowercase, $replace);
         $this->assertSame($expected, $actual);
 
-        $factory = new TagFactory($escaper);
-        $locator = $factory->newInstance('friendlyTitle');
+        $factory = new TagLocator($escaper);
+        $locator = $factory->getInstance('friendlyTitle');
         $actual  = $locator($text, $separator, $lowercase, $replace);
         $this->assertSame($expected, $actual);
 
-        $factory = new TagFactory($escaper);
+        $factory = new TagLocator($escaper);
         $actual  = $factory->friendlyTitle($text, $separator, $lowercase, $replace);
         $this->assertSame($expected, $actual);
     }

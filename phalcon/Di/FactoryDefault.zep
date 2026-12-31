@@ -19,7 +19,7 @@ use Phalcon\Filter\Filter;
 use Phalcon\Flash\Direct;
 use Phalcon\Flash\Session;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Http\Request;
 use Phalcon\Http\Response;
 use Phalcon\Http\Response\Cookies;
@@ -92,7 +92,7 @@ class FactoryDefault extends \Phalcon\Di\Di
             "security"           : new Service(Security::class, true),
             "tag"                : new Service(
                 [
-                    "className" : TagFactory::class,
+                    "className" : TagLocator::class,
                     "arguments" : [
                         [
                             "type" : "service",

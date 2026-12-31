@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Assets\Manager;
 
 use Phalcon\Assets\Manager;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -64,7 +64,7 @@ final class GetSetOptionsTest extends AbstractUnitTestCase
         array $expected,
         array $set
     ): void {
-        $manager = new Manager(new TagFactory(new Escaper()), $options);
+        $manager = new Manager(new TagLocator(new Escaper()), $options);
 
         if (!empty($set)) {
             $manager->setOptions($set);

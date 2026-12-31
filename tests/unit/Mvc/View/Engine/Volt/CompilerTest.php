@@ -19,7 +19,7 @@ use Phalcon\Forms\Element\Password;
 use Phalcon\Forms\Form;
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Doctype;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Mvc\Url;
 use Phalcon\Mvc\View;
 use Phalcon\Mvc\View\Engine\Volt;
@@ -297,9 +297,9 @@ class CompilerTest extends AbstractUnitTestCase
         $this->assertEquals($expected, $actual);
 
         $escaper    = $di->get("escaper");
-        $tagFactory = new TagFactory($escaper);
+        $tagFactory = new TagLocator($escaper);
 
-        $doctype     = $tagFactory->newInstance('doctype');
+        $doctype     = $tagFactory->getInstance('doctype');
         $doctype(Doctype::XHTML5);
 
         $form       = new Form();
@@ -376,10 +376,10 @@ FORM;
     private function setupServices(Di $di): View
     {
         $escaper    = new Escaper();
-        $tagFactory = new TagFactory($escaper);
+        $tagFactory = new TagLocator($escaper);
         $view       = new View();
 
-        $doctype    = $tagFactory->newInstance('doctype');
+        $doctype    = $tagFactory->getInstance('doctype');
         $doctype(Doctype::XHTML5);
 
         $di->set("escaper", $escaper);

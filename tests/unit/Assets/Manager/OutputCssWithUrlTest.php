@@ -16,7 +16,7 @@ namespace Phalcon\Tests\Unit\Assets\Manager;
 use Phalcon\Assets\Manager;
 use Phalcon\Di\Di;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Mvc\Url;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Support\Traits\DiTrait;
@@ -42,7 +42,7 @@ final class OutputCssWithUrlTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerOutputCssFallsBackWithoutUrlService(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
 
         $manager->addCss('css/style.css');
         $manager->useImplicitOutput(false);
@@ -69,7 +69,7 @@ final class OutputCssWithUrlTest extends AbstractUnitTestCase
         $container = new Di();
         $container->setShared('url', $url);
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->setDI($container);
 
         $manager->addCss('css/style.css');

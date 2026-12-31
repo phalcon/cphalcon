@@ -30,7 +30,7 @@ use Phalcon\Encryption\Crypt;
 use Phalcon\Events\Manager as EventsManager;
 use Phalcon\Filter;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Http\Request;
 use Phalcon\Http\Response;
 use Phalcon\Mvc\Model\Manager as ModelsManager;
@@ -379,7 +379,7 @@ trait DiTrait
                     function () {
                         $escaper = $this->container->get("escaper");
 
-                        return new TagFactory($escaper);
+                        return new TagLocator($escaper);
                     }
                 );
                 break;

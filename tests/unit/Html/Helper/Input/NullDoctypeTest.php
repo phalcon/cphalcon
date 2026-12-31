@@ -23,7 +23,7 @@ use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
 /**
  * The doctype is optional in AbstractHelper.__construct(). Helpers built
- * directly, i.e. not through the TagFactory, therefore hold a null doctype.
+ * directly, i.e. not through the TagLocator, therefore hold a null doctype.
  * AbstractInput.__toString() must not dereference it. A null doctype renders
  * as HTML5, which is what the default Doctype reports.
  */

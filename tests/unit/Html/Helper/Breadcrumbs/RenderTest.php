@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Unit\Html\Helper\Breadcrumbs;
 
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
 final class RenderTest extends AbstractUnitTestCase
@@ -26,7 +26,7 @@ final class RenderTest extends AbstractUnitTestCase
     public function testHtmlHelperBreadcrumbsRender(): void
     {
         $escaper     = new Escaper();
-        $helper      = new TagFactory($escaper);
+        $helper      = new TagLocator($escaper);
         $breadcrumbs = $helper->breadcrumbs();
 
         $breadcrumbs
@@ -86,7 +86,7 @@ final class RenderTest extends AbstractUnitTestCase
     public function testHtmlHelperBreadcrumbsRenderEmpty(): void
     {
         $escaper     = new Escaper();
-        $helper      = new TagFactory($escaper);
+        $helper      = new TagLocator($escaper);
         $breadcrumbs = $helper->breadcrumbs();
 
         $expected = '';
@@ -101,7 +101,7 @@ final class RenderTest extends AbstractUnitTestCase
     public function testHtmlHelperBreadcrumbsRenderWithSameHref(): void
     {
         $escaper     = new Escaper();
-        $helper      = new TagFactory($escaper);
+        $helper      = new TagLocator($escaper);
         $breadcrumbs = $helper->breadcrumbs();
 
         $breadcrumbs
@@ -135,7 +135,7 @@ final class RenderTest extends AbstractUnitTestCase
 
     public function testLinkCannotBreakOutOfHref(): void
     {
-        $breadcrumbs = (new TagFactory(new Escaper()))->breadcrumbs();
+        $breadcrumbs = (new TagLocator(new Escaper()))->breadcrumbs();
         $breadcrumbs->add('Home', '"><script>alert(1)</script>');
         $breadcrumbs->add('Current');
 

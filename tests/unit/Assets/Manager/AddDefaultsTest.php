@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Assets\Manager;
 
 use Phalcon\Assets\Manager;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
 use function array_values;
@@ -29,7 +29,7 @@ final class AddDefaultsTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerAddCssDefaults(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->addCss('/css/style.css');
 
         $asset = array_values($manager->get('css')->getAssets())[0];
@@ -44,7 +44,7 @@ final class AddDefaultsTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerAddInlineCssDefaults(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->addInlineCss('.example {}');
 
         $codes = $manager->get('css')->getCodes();
@@ -59,7 +59,7 @@ final class AddDefaultsTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerAddInlineJsDefaults(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->addInlineJs('var example;');
 
         $codes = $manager->get('js')->getCodes();
@@ -74,7 +74,7 @@ final class AddDefaultsTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerAddJsDefaults(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->addJs('/js/script.js');
 
         $asset = array_values($manager->get('js')->getAssets())[0];

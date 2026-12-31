@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Assets\Manager;
 
 use Phalcon\Assets\Manager;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Talon\Talon;
 use Phalcon\Tests\Support\Traits\DiTrait;
@@ -47,7 +47,7 @@ final class AddInlineJsTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerAddInlineJs(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
 
         $jsFile = Talon::settings()->supportPath('assets/assets/signup.js');
         $js     = file_get_contents($jsFile);

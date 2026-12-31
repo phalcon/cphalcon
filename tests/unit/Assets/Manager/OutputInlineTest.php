@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Assets\Manager;
 
 use Phalcon\Assets\Manager;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Unit\Assets\Fake\UppercaseFilter;
 
@@ -35,7 +35,7 @@ final class OutputInlineTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerOutputInlineCharacterizationFilterFlagIgnored(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
         $manager->addInlineCss('p { color: red; }', false);
 
@@ -60,7 +60,7 @@ final class OutputInlineTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerOutputInlineCharacterizationJoinedAttributesUseLastCode(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $collection = $manager->getCss();
@@ -80,7 +80,7 @@ final class OutputInlineTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerOutputInlineCss(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $css     = 'p { color: #000099 }';
 
         $manager->addInlineCss($css);
@@ -99,7 +99,7 @@ final class OutputInlineTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerOutputInlineJs(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $js      = 'alert("Hello world");';
 
         $manager->addInlineJs($js);
