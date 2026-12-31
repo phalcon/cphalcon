@@ -16,7 +16,10 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 - `Phalcon\Cli\Console::setArgument()` throwing an exception when it is called without the arguments. [#17872](https://github.com/phalcon/cphalcon/issues/17872) [[doc]](https://docs.phalcon.io/5.26/application-cli/)
 - `Phalcon\Config\Config::filter()`, `map()`, `sort()` and `where()` throwing `InvalidValueType` for a config with a type and nested items. [#17885](https://github.com/phalcon/cphalcon/issues/17885) [[doc]](https://docs.phalcon.io/5.26/config/)
+- `Phalcon\Filter\Validation\Validator\File\AbstractFile::getFileSizeInBytes()` ignoring a lowercase unit, such as `2mb`. [#17899](https://github.com/phalcon/cphalcon/issues/17899) [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
 - `Phalcon\Forms\Form::bind()` failing with a PHP error for an entity that is not an object. [#17868](https://github.com/phalcon/cphalcon/issues/17868) [[doc]](https://docs.phalcon.io/5.26/forms/)
+- `Phalcon\Html\Helper\Breadcrumbs::add()` overwriting an existing item after a call to `remove()`. [#17876](https://github.com/phalcon/cphalcon/issues/17876) [[doc]](https://docs.phalcon.io/5.26/html-tagfactory/)
+- `Phalcon\Html\Helper\Input\Checkbox` rendering the `unchecked` value in a `<hidden>` tag, which browsers do not send, and printing an `unchecked` value of `0` as text. [#17857](https://github.com/phalcon/cphalcon/issues/17857) [[doc]](https://docs.phalcon.io/5.26/html-tagfactory/)
 - `Phalcon\Http\Request::getBestAccept()`, `getBestCharset()` and `getBestLanguage()` returning `null` for a header with no name. [#17864](https://github.com/phalcon/cphalcon/issues/17864) [[doc]](https://docs.phalcon.io/5.26/request/)
 - `Phalcon\Messages\Messages::appendMessages()` failing for an `IteratorAggregate` object. [#17863](https://github.com/phalcon/cphalcon/issues/17863) [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
 - `Phalcon\Mvc\Model\MetaData\Apcu` throwing a `TypeError` when it is created without the options. [#17865](https://github.com/phalcon/cphalcon/issues/17865) [[doc]](https://docs.phalcon.io/5.26/db-models-metadata/)
@@ -27,8 +30,6 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - `Phalcon\Support\Helper\Json\Decode` ignoring the `depth` and `options` arguments. [#17866](https://github.com/phalcon/cphalcon/issues/17866) [[doc]](https://docs.phalcon.io/5.26/support-helper/)
 - `Phalcon\Support\Helper\Json\Encode` stopping PHP with a segmentation fault for a resource. [#17866](https://github.com/phalcon/cphalcon/issues/17866) [[doc]](https://docs.phalcon.io/5.26/support-helper/)
 - `Phalcon\Support\Registry::filter()`, `map()`, `sort()` and `where()` throwing an `ArgumentCountError`. [#17867](https://github.com/phalcon/cphalcon/issues/17867) [[doc]](https://docs.phalcon.io/5.26/support-registry/)
-- `Phalcon\Html\Helper\Input\Checkbox` rendering the `unchecked` value in a `<hidden>` tag, which browsers do not send, and printing an `unchecked` value of `0` as text. [#17857](https://github.com/phalcon/cphalcon/issues/17857) [[doc]](https://docs.phalcon.io/5.26/html-tagfactory/)
-- `Phalcon\Html\Helper\Breadcrumbs::add()` overwriting an existing item after a call to `remove()`. [#17876](https://github.com/phalcon/cphalcon/issues/17876) [[doc]](https://docs.phalcon.io/5.26/html-tagfactory/)
 
 ### Removed
 
