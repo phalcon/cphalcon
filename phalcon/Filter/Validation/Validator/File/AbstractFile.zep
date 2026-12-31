@@ -214,7 +214,7 @@ abstract class AbstractFile extends AbstractValidator
     }
 
     /**
-     * Convert a string like "2.5MB" in bytes
+     * Convert a string like "2.5MB" in bytes. The unit is case-insensitive.
      */
     public function getFileSizeInBytes(string size) -> float
     {
@@ -244,7 +244,7 @@ abstract class AbstractFile extends AbstractValidator
         );
 
         if (true === isset(matches[2])) {
-            let unit = matches[2];
+            let unit = strtoupper(matches[2]);
         }
 
         // The regex finds no match when the size does not start with digits
