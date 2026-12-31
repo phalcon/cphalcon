@@ -19,6 +19,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - `Phalcon\Container\Provider\Cli`, `Phalcon\Container\Provider\Web` and `Phalcon\ADR\Container\AdrProvider` now register the tag locator with `Phalcon\Contracts\Html\TagLocator`. [#17906](https://github.com/phalcon/cphalcon/issues/17906)
 - `Phalcon\Factory\AbstractFactory::getExceptionClass()` is now abstract. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - `Phalcon\Support\AbstractLocator`, `Phalcon\Auth\Adapter\AdapterLocator` and `Phalcon\Auth\Guard\GuardLocator` no longer accept a container. [#17895](https://github.com/phalcon/cphalcon/issues/17895)
+- `Phalcon\Translate\Adapter\Gettext::setLocale()` now also accepts the locale as a string. [#17912](https://github.com/phalcon/cphalcon/issues/17912)
 - The `load()` method of the factories now throws the exception of the factory when `options` is not an array. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - Changed the message of `Phalcon\Mvc\Router\Exceptions\InvalidRouterFactoryConfig`. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - Moved `Phalcon\Traits\Factory\ConfigTrait` to `Phalcon\Factory\Traits\ConfigTrait`. [#17895](https://github.com/phalcon/cphalcon/issues/17895)
@@ -72,5 +73,6 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - `getServiceNames()` of a container with one of these providers now gives `Phalcon\Contracts\Html\TagLocator` and not `Phalcon\Html\TagLocator`. The name of the class and the name `tag` still give the same object. [#17906](https://github.com/phalcon/cphalcon/issues/17906)
 - Phalcon now requires PHP 8.3 or later. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 - A `callable` parameter now throws `TypeError` immediately for a value that cannot be called. Before, the error came only when Phalcon called the value. For example, `Phalcon\Support\Collection::each('nope')` now also throws when the collection is empty. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
+- If your class extends `Phalcon\Translate\Adapter\Gettext` and replaces `setLocale()`, change the type of `$localeArray` to `array | string`. Without it, PHP stops with a fatal error. [#17912](https://github.com/phalcon/cphalcon/issues/17912)
 
 

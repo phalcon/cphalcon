@@ -66,4 +66,22 @@ final class GetSetLocaleTest extends AbstractUnitTestCase
         $this->assertSame('ru_RU.utf8', getenv('LANG'));
         $this->assertSame('ru_RU.utf8', getenv('LANGUAGE'));
     }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @link   https://github.com/phalcon/cphalcon/issues/17912
+     */
+    public function testTranslateAdapterGettextSetLocaleAsString(): void
+    {
+        $translator = new Gettext(new InterpolatorFactory(), $this->getGettextConfig());
+
+        $expected = 'ru_RU.utf8';
+        $actual   = $translator->setLocale(LC_ALL, 'ru_RU.utf8');
+        $this->assertSame($expected, $actual);
+
+        $actual = $translator->getLocale();
+        $this->assertSame($expected, $actual);
+    }
 }

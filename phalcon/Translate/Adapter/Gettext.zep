@@ -22,8 +22,10 @@ use Phalcon\Translate\InterpolatorFactory;
  *
  * ```php
  * use Phalcon\Translate\Adapter\Gettext;
+ * use Phalcon\Translate\InterpolatorFactory;
  *
  * $adapter = new Gettext(
+ *     new InterpolatorFactory(),
  *     [
  *         "locale"        => "de_DE.UTF-8",
  *         "defaultDomain" => "translations",
@@ -245,15 +247,15 @@ class Gettext extends AbstractAdapter
      *
      * ```php
      * // Set locale to Dutch
-     * $gettext->setLocale(LC_ALL, ["nl_NL"]);
+     * $gettext->setLocale(LC_ALL, "nl_NL");
      *
      * // Try different possible locale names for German
      * $gettext->setLocale(LC_ALL, ["de_DE@euro", "de_DE", "de", "ge"]);
      * ```
      *
-     * @phpstan-param array<array-key, string> $localeArray
+     * @phpstan-param array<array-key, string>|string $localeArray
      */
-    public function setLocale(int category, array localeArray = []) -> false | string
+    public function setLocale(int category, array | string localeArray = []) -> false | string
     {
         let this->locale   = setlocale(category, localeArray),
             this->category = category;
