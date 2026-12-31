@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Html\Helper\Ol;
 
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Ol;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -242,8 +242,8 @@ final class UnderscoreInvokeTest extends AbstractUnitTestCase
         $actual = (string)$result;
         $this->assertSame($expected, $actual);
 
-        $factory = new TagFactory($escaper);
-        $locator = $factory->newInstance('ol');
+        $factory = new TagLocator($escaper);
+        $locator = $factory->getInstance('ol');
 
         $result = $locator($indent, $delimiter, $attributes);
         foreach ($add as $addItem) {

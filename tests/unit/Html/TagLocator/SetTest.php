@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-namespace Phalcon\Tests\Unit\Html\TagFactory;
+namespace Phalcon\Tests\Unit\Html\TagLocator;
 
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Anchor;
 use Phalcon\Html\Helper\Base;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
 final class SetTest extends AbstractUnitTestCase
@@ -25,12 +25,12 @@ final class SetTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2020-09-09
      */
-    public function testFilterTagFactorySet(): void
+    public function testFilterTagLocatorSet(): void
     {
         $escaper = new Escaper();
-        $factory = new TagFactory($escaper);
+        $factory = new TagLocator($escaper);
 
-        $service = $factory->newInstance('a');
+        $service = $factory->getInstance('a');
         $class   = Anchor::class;
         $this->assertInstanceOf($class, $service);
 
@@ -39,7 +39,7 @@ final class SetTest extends AbstractUnitTestCase
          */
         $factory->set('a', fn () => new Base($escaper));
 
-        $service = $factory->newInstance('a');
+        $service = $factory->getInstance('a');
         $class   = Base::class;
         $this->assertInstanceOf($class, $service);
     }

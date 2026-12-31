@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Phalcon\Tests\Unit\Html\TagFactory;
+namespace Phalcon\Tests\Unit\Html\TagLocator;
 
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
 /**
@@ -26,7 +26,7 @@ final class RawVariantsTest extends AbstractUnitTestCase
 {
     public function testAnchorEscapingByDefault(): void
     {
-        $factory  = new TagFactory(new Escaper());
+        $factory  = new TagLocator(new Escaper());
         $rendered = $factory->a('/x', '<b>hi</b>');
 
         $this->assertStringContainsString('&lt;b&gt;hi&lt;/b&gt;', $rendered);
@@ -34,7 +34,7 @@ final class RawVariantsTest extends AbstractUnitTestCase
 
     public function testAnchorRawDoesNotEscape(): void
     {
-        $factory  = new TagFactory(new Escaper());
+        $factory  = new TagLocator(new Escaper());
         $rendered = $factory->aRaw('/x', '<b>hi</b>');
 
         $this->assertStringContainsString('<b>hi</b>', $rendered);
@@ -43,7 +43,7 @@ final class RawVariantsTest extends AbstractUnitTestCase
 
     public function testButtonRawDoesNotEscape(): void
     {
-        $factory = new TagFactory(new Escaper());
+        $factory = new TagLocator(new Escaper());
 
         $this->assertStringContainsString('&lt;i&gt;', $factory->button('<i>x</i>'));
         $this->assertStringContainsString('<i>x</i>', $factory->buttonRaw('<i>x</i>'));
@@ -51,7 +51,7 @@ final class RawVariantsTest extends AbstractUnitTestCase
 
     public function testElementRawDoesNotEscape(): void
     {
-        $factory = new TagFactory(new Escaper());
+        $factory = new TagLocator(new Escaper());
 
         $this->assertStringContainsString(
             '&lt;span&gt;hi&lt;/span&gt;',
@@ -65,7 +65,7 @@ final class RawVariantsTest extends AbstractUnitTestCase
 
     public function testInjectAttributeStripsUserDuplicate(): void
     {
-        $factory = new TagFactory(new Escaper());
+        $factory = new TagLocator(new Escaper());
 
         // user supplies a duplicate href; the positional href must win
         $rendered = $factory->a(
@@ -80,7 +80,7 @@ final class RawVariantsTest extends AbstractUnitTestCase
 
     public function testInjectAttributeStripsUserDuplicateForImg(): void
     {
-        $factory = new TagFactory(new Escaper());
+        $factory = new TagLocator(new Escaper());
 
         $rendered = $factory->img('/correct.png', ['src' => '/wrong.png']);
 
@@ -90,7 +90,7 @@ final class RawVariantsTest extends AbstractUnitTestCase
 
     public function testLabelRawDoesNotEscape(): void
     {
-        $factory = new TagFactory(new Escaper());
+        $factory = new TagLocator(new Escaper());
 
         $this->assertStringContainsString('&lt;b&gt;', $factory->label('<b>x</b>'));
         $this->assertStringContainsString('<b>x</b>', $factory->labelRaw('<b>x</b>'));
@@ -98,14 +98,14 @@ final class RawVariantsTest extends AbstractUnitTestCase
 
     public function testOlRawAddsRawItemsByDefault(): void
     {
-        $factory = new TagFactory(new Escaper());
+        $factory = new TagLocator(new Escaper());
 
-        $ol = $factory->newInstance('ol');
+        $ol = $factory->getInstance('ol');
         $ol('    ', "\n", []);
         $ol->add('<i>x</i>');
         $this->assertStringContainsString('&lt;i&gt;', (string) $ol);
 
-        $olRaw = $factory->newInstance('olRaw');
+        $olRaw = $factory->getInstance('olRaw');
         $olRaw('    ', "\n", []);
         $olRaw->add('<i>x</i>');
         $this->assertStringContainsString('<i>x</i>', (string) $olRaw);
@@ -114,9 +114,9 @@ final class RawVariantsTest extends AbstractUnitTestCase
 
     public function testUlRawAddsRawItemsByDefault(): void
     {
-        $factory = new TagFactory(new Escaper());
+        $factory = new TagLocator(new Escaper());
 
-        $ulRaw = $factory->newInstance('ulRaw');
+        $ulRaw = $factory->getInstance('ulRaw');
         $ulRaw('    ', "\n", []);
         $ulRaw->add('<b>x</b>');
 

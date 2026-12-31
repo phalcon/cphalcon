@@ -46,7 +46,7 @@ use Phalcon\Filter\FilterFactory;
 use Phalcon\Filter\FilterInterface;
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Escaper\EscaperInterface;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Mvc\Model\Manager as ModelManager;
 use Phalcon\Mvc\Model\ManagerInterface as ModelManagerInterface;
 use Phalcon\Mvc\Model\MetaDataInterface;
@@ -123,7 +123,7 @@ class Cli implements Provider
         services->set(Settings::class, Settings::class);
         services->setAlias(Settings::class, "settings");
 
-        services->set(TagFactory::class, TagFactory::class);
-        services->setAlias(TagFactory::class, "tag");
+        services->set(TagLocator::class, TagLocator::class);
+        services->setAlias(TagLocator::class, "tag");
     }
 }

@@ -16,7 +16,7 @@ namespace Phalcon\Tests\Unit\Assets\Manager;
 use Phalcon\Assets\Manager;
 use Phalcon\Di\Di;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
 final class GetSetDITest extends AbstractUnitTestCase
@@ -29,7 +29,7 @@ final class GetSetDITest extends AbstractUnitTestCase
     {
         $container = new Di();
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->setDI($container);
 
         $expected = $container;

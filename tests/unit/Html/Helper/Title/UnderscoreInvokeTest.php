@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Html\Helper\Title;
 
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Title;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -187,7 +187,7 @@ final class UnderscoreInvokeTest extends AbstractUnitTestCase
     public function testHtmlHelperTitlePrependTwice(): void
     {
         $escaper = new Escaper();
-        $tag     = new TagFactory($escaper);
+        $tag     = new TagLocator($escaper);
 
         $title     = uniqid('tit-'); // Start
         $prepend1  = uniqid('pr1-'); // Category
@@ -287,8 +287,8 @@ final class UnderscoreInvokeTest extends AbstractUnitTestCase
         $actual   = (string)$result;
         $this->assertSame($expected, $actual);
 
-        $factory = new TagFactory($escaper);
-        $locator = $factory->newInstance('title');
+        $factory = new TagLocator($escaper);
+        $locator = $factory->getInstance('title');
 
         $result = $locator($indent, $delimiter);
 

@@ -17,14 +17,14 @@ use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Doctype;
 use Phalcon\Html\Helper\Tag;
 use Phalcon\Html\Helper\VoidTag;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
 final class TagAndVoidTagTest extends AbstractUnitTestCase
 {
     public function testFactoryRegistersTagAndVoidTag(): void
     {
-        $factory = new TagFactory(new Escaper());
+        $factory = new TagLocator(new Escaper());
 
         $this->assertTrue($factory->has('tag'));
         $this->assertTrue($factory->has('voidTag'));

@@ -20,7 +20,7 @@ use Phalcon\Forms\Element\Select;
 use Phalcon\Forms\Element\Text;
 use Phalcon\Forms\Form;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Messages\Message;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Support\Forms\ContactFormPublicProperties;
@@ -41,7 +41,7 @@ final class FormsTest extends AbstractUnitTestCase
 
     public function testFormElementRender(): void
     {
-        $factory = new TagFactory(new Escaper());
+        $factory = new TagLocator(new Escaper());
 
         $element1 = new Text('name');
         $element1->setTagFactory($factory);
@@ -77,7 +77,7 @@ final class FormsTest extends AbstractUnitTestCase
 
     public function testFormRenderEntity(): void
     {
-        $factory = new TagFactory(new Escaper());
+        $factory = new TagLocator(new Escaper());
 
         $address = new Text('address');
         $address->addValidator(
@@ -118,7 +118,7 @@ final class FormsTest extends AbstractUnitTestCase
 
     public function testFormRenderEntityGetters(): void
     {
-        $factory = new TagFactory(new Escaper());
+        $factory = new TagLocator(new Escaper());
 
         $address = new Text('address');
         $address->addValidator(

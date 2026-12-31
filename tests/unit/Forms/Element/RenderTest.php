@@ -27,7 +27,7 @@ use Phalcon\Forms\Element\Text;
 use Phalcon\Forms\Element\TextArea;
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Doctype;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Support\Traits\DiTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -138,11 +138,11 @@ final class RenderTest extends AbstractUnitTestCase
         string $subject2
     ): void {
         $name    = uniqid();
-        $factory = new TagFactory(new Escaper());
+        $factory = new TagLocator(new Escaper());
         /**
          * Make them all XHTML
          */
-        $doctype = $factory->newInstance('doctype');
+        $doctype = $factory->getInstance('doctype');
         $doctype(Doctype::XHTML5);
 
         $object  = new $class($name);
@@ -183,8 +183,8 @@ final class RenderTest extends AbstractUnitTestCase
     public function testFormsElementRenderNumericValue(): void
     {
         $name    = uniqid();
-        $factory = new TagFactory(new Escaper());
-        $doctype = $factory->newInstance('doctype');
+        $factory = new TagLocator(new Escaper());
+        $doctype = $factory->getInstance('doctype');
         $doctype(Doctype::XHTML5);
 
         $element = new Numeric($name);
@@ -226,8 +226,8 @@ final class RenderTest extends AbstractUnitTestCase
     public function testFormsElementRenderValueFromAttributes(): void
     {
         $name    = uniqid();
-        $factory = new TagFactory(new Escaper());
-        $doctype = $factory->newInstance('doctype');
+        $factory = new TagLocator(new Escaper());
+        $doctype = $factory->getInstance('doctype');
         $doctype(Doctype::XHTML5);
 
         $element = new Text($name);

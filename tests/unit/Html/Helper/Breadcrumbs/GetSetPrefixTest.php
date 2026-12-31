@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Html\Helper\Breadcrumbs;
 
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Breadcrumbs;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Mvc\Url;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
@@ -122,7 +122,7 @@ final class GetSetPrefixTest extends AbstractUnitTestCase
     }
 
     /**
-     * Tests that TagFactory passes the Url service to Breadcrumbs so that
+     * Tests that TagLocator passes the Url service to Breadcrumbs so that
      * prefix is auto-configured without any manual setPrefix() call.
      *
      * @see    https://github.com/phalcon/cphalcon/issues/14957
@@ -136,8 +136,8 @@ final class GetSetPrefixTest extends AbstractUnitTestCase
         $url->setBaseUri('/myapp/');
 
         $escaper     = new Escaper();
-        $factory     = new TagFactory($escaper, [], null, $url);
-        $breadcrumbs = $factory->newInstance('breadcrumbs');
+        $factory     = new TagLocator($escaper, [], null, $url);
+        $breadcrumbs = $factory->getInstance('breadcrumbs');
 
         $breadcrumbs
             ->add('Home', '/')

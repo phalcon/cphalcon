@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Assets\Manager;
 
 use Phalcon\Assets\Manager;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
 final class AddCssTest extends AbstractUnitTestCase
@@ -26,7 +26,7 @@ final class AddCssTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerAddCss(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
 
         $manager->addCss('/css/style1.css');
         $manager->addCss('/css/style2.css');
@@ -50,7 +50,7 @@ final class AddCssTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerAddCssDuplicate(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
 
         for ($i = 0; $i < 10; $i++) {
             $manager

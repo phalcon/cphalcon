@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Html\Helper\Link;
 
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Link;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -84,8 +84,8 @@ final class UnderscoreInvokeTest extends AbstractUnitTestCase
         $actual = (string)$result;
         $this->assertSame($expected, $actual);
 
-        $factory = new TagFactory($escaper);
-        $locator = $factory->newInstance('link');
+        $factory = new TagLocator($escaper);
+        $locator = $factory->getInstance('link');
         $result  = $locator($indent, $delimiter);
 
         foreach ($add as $url => $attributes) {

@@ -18,7 +18,7 @@ use Phalcon\Assets\Collection;
 use Phalcon\Assets\Exception;
 use Phalcon\Assets\Manager;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Talon\Talon;
 use Phalcon\Tests\Unit\Assets\Fake\FakeAssetFileExistsPositive;
@@ -45,7 +45,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
     {
         $cssFile = Talon::settings()->supportPath('assets/assets/1198.css');
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $collection = new Collection();
@@ -66,7 +66,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerCalculatePrefixedPathVersion(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $collection = new Collection();
@@ -87,7 +87,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerDoCallbackNonEmptyAttributes(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         // Asset with 'local' in attributes (no numeric [1] key)
@@ -112,7 +112,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('is not a valid target path, it is a directory');
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $collection = new Collection();
@@ -133,7 +133,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('is not a valid target path');
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $collection = new Collection();
@@ -170,7 +170,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
         $collection->setTargetPath($prefix);           // non-empty, non-directory prefix
         $collection->join(false);
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $actual = $manager->output($collection, 'css');
@@ -193,7 +193,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
             . $this->getNewFileName() . '.css'
         );
 
-        $manager = new Manager(new TagFactory(new Escaper()), [
+        $manager = new Manager(new TagLocator(new Escaper()), [
             'sourceBasePath' => Talon::settings()->supportPath() . '/',
         ]);
         $manager->useImplicitOutput(false);
@@ -231,7 +231,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
         $collection->setTargetUri('combined.css');
         $collection->join(false);
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         // implicitOutput = true (default)
 
         ob_start();
@@ -262,7 +262,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
         $collection->setTargetUri('combined.css');
         $collection->join(true);
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         // implicitOutput = true (default)
 
         ob_start();
@@ -284,7 +284,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
         $this->expectException(Exception::class);
         $this->expectExceptionMessage("does not have a valid source path");
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $collection = new Collection();
@@ -305,7 +305,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
         $this->expectException(Exception::class);
         $this->expectExceptionMessage("does not have a valid target path");
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         // FakeAssetFileExistsPositive always returns true for phpFileExists
@@ -330,7 +330,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
     public function testAssetsManagerOutputInlineCssWithName(): void
     {
         $css     = 'p { color: #000099 }';
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
         $manager->collection('my-styles')->addInlineCss($css);
 
@@ -347,7 +347,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
     public function testAssetsManagerOutputInlineFilterApplied(): void
     {
         $css     = 'p { color: red; }';
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $collection = new Collection();
@@ -369,7 +369,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('The filter is not valid');
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $collection = new Collection();
@@ -386,7 +386,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
     public function testAssetsManagerOutputInlineJsWithName(): void
     {
         $js      = 'alert("Hello");';
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
         $manager->collection('my-scripts')->addInlineJs($js);
 
@@ -403,7 +403,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
     public function testAssetsManagerOutputInlineNoJoin(): void
     {
         $css     = 'p { color: red; }';
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $collection = new Collection();
@@ -432,7 +432,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
             . $this->getNewFileName() . '.css'
         );
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $collection = new Collection();
@@ -457,7 +457,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
             . $this->getNewFileName() . '.css'
         );
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $collection = new Collection();
@@ -492,7 +492,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
         $collection->setTargetPath($prefix);  // non-empty, non-directory prefix for getJoin
         $collection->join(false);
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $manager->output($collection, 'css');
@@ -513,7 +513,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
 
         $cssFile = Talon::settings()->supportPath('assets/assets/1198.css');
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         // No targetBasePath/targetPath → completeTargetPath = ''
@@ -552,7 +552,7 @@ final class ManagerOutputTest extends AbstractUnitTestCase
         $collection->setTargetPath($prefix);  // non-empty, non-directory prefix for getJoin
         $collection->join(false);
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $manager->output($collection, 'css');

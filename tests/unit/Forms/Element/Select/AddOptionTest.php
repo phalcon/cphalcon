@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Forms\Element\Select;
 
 use Phalcon\Forms\Element\Select;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Support\Traits\DiTrait;
 
@@ -37,7 +37,7 @@ final class AddOptionTest extends AbstractUnitTestCase
     public function testFormsElementSelectAddOptionArray(): void
     {
         $element = new Select('test-select');
-        $element->setTagFactory(new TagFactory(new Escaper()));
+        $element->setTagFactory(new TagLocator(new Escaper()));
         $element->addOption(
             [
                 'key' => 'value',
@@ -56,7 +56,7 @@ final class AddOptionTest extends AbstractUnitTestCase
     public function testFormsElementSelectAddOptionString(): void
     {
         $element = new Select('test-select');
-        $element->setTagFactory(new TagFactory(new Escaper()));
+        $element->setTagFactory(new TagLocator(new Escaper()));
 
         $element->addOption('value');
 

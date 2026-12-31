@@ -11,8 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Phalcon\Tests\Unit\Html\TagFactory;
+namespace Phalcon\Tests\Unit\Html\TagLocator;
 
+use Phalcon\Contracts\Html\TagLocator as TagLocatorContract;
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Exception;
 use Phalcon\Html\Helper\Anchor;
@@ -35,7 +36,7 @@ use Phalcon\Html\Helper\Script;
 use Phalcon\Html\Helper\Style;
 use Phalcon\Html\Helper\Title;
 use Phalcon\Html\Helper\Ul;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Support\Traits\DebugBuildTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -44,11 +45,11 @@ use TypeError;
 use function uniqid;
 
 /**
- * Class NewInstanceTest extends AbstractUnitTestCase
+ * Class GetInstanceTest extends AbstractUnitTestCase
  *
- * @package Phalcon\Tests\Unit\Html\TagFactory
+ * @package Phalcon\Tests\Unit\Html\TagLocator
  */
-final class NewInstanceTest extends AbstractUnitTestCase
+final class GetInstanceTest extends AbstractUnitTestCase
 {
     use DebugBuildTrait;
 
@@ -104,56 +105,116 @@ final class NewInstanceTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2020-09-09
      */
-    public function testFilterTagFactoryNewInstanceException(): void
+    public function testFilterTagLocatorGetInstanceException(): void
     {
         $name = uniqid();
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Service ' . $name . ' is not registered');
 
         $escaper = new Escaper();
-        $factory = new TagFactory($escaper);
-        $factory->newInstance($name);
+        $factory = new TagLocator($escaper);
+        $factory->getInstance($name);
     }
 
     /**
      * @author Phalcon Team <team@phalcon.io>
      * @since  2020-09-09
      */
-    public function testFilterTagFactoryNewInstanceExceptionProxy(): void
+    public function testFilterTagLocatorGetInstanceExceptionProxy(): void
     {
         $name = uniqid();
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Service ' . $name . ' is not registered');
 
         $escaper = new Escaper();
-        $factory = new TagFactory($escaper);
+        $factory = new TagLocator($escaper);
         $factory->$name();
     }
 
     /**
-     * A factory that does not return an object: newInstance() returns the
-     * value, and the helper call throws the TypeError of
-     * call_user_func_array().
+     * @issue  https://github.com/phalcon/cphalcon/issues/17893
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testHtmlTagLocatorGetInstanceContract(): void
+    {
+        $this->assertInstanceOf(
+            TagLocatorContract::class,
+            new TagLocator(new Escaper())
+        );
+    }
+
+    /**
+     * A child class can change the default helpers
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17893
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testHtmlTagLocatorGetInstanceChildDefaults(): void
+    {
+        $locator = new class (new Escaper()) extends TagLocator {
+            protected function getDefaultServices(): array
+            {
+                return ['custom' => static fn () => new Base(new Escaper())];
+            }
+        };
+
+        $this->assertInstanceOf(Base::class, $locator->getInstance('custom'));
+        $this->assertFalse($locator->has('a'));
+    }
+
+    /**
+     * A closure that does not return an object: the helper call throws
+     * TypeError.
      *
      * @issue  https://github.com/phalcon/phalcon/issues/818
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-11-16
      */
-    public function testFilterTagFactoryNewInstanceNotObject(): void
+    public function testFilterTagLocatorGetInstanceNotObject(): void
     {
         $this->skipOnDebugBuild();
 
-        $factory = new TagFactory(new Escaper(), ['five' => static fn () => 5]);
-
-        $this->assertSame(5, $factory->newInstance('five'));
+        $factory = new TagLocator(new Escaper(), ['five' => static fn () => 5]);
 
         $this->expectException(TypeError::class);
-        $this->expectExceptionMessage(
-            'call_user_func_array(): Argument #1 ($callback) must be a valid callback, '
-            . 'first array member is not a valid class name or object'
-        );
 
         $factory->five();
+    }
+
+    /**
+     * newInstance() has the name getInstance() now. The old name must not
+     * give an object.
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17893
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testHtmlTagLocatorGetInstanceOldName(): void
+    {
+        $locator = new TagLocator(new Escaper());
+
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage('Service newInstance is not registered');
+
+        $locator->newInstance('a');
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17893
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testHtmlTagLocatorGetInstanceSameObject(): void
+    {
+        $locator = new TagLocator(new Escaper());
+
+        $script = $locator->getInstance('script');
+        $style  = $locator->getInstance('style');
+
+        $this->assertSame($script, $locator->getInstance('script'));
+        $this->assertSame($style, $locator->getInstance('style'));
     }
 
     /**
@@ -161,14 +222,14 @@ final class NewInstanceTest extends AbstractUnitTestCase
      * @since        2020-09-09
      */
     #[DataProvider('getData')]
-    public function testFilterTagFactoryNewInstanceServices(
+    public function testFilterTagLocatorGetInstanceServices(
         string $name,
         string $class
     ): void {
         $escaper = new Escaper();
-        $factory = new TagFactory($escaper);
+        $factory = new TagLocator($escaper);
 
-        $service = $factory->newInstance($name);
+        $service = $factory->getInstance($name);
 
         $this->assertInstanceOf($class, $service);
     }

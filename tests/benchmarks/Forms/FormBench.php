@@ -24,7 +24,7 @@ use Phalcon\Forms\Element\Text;
 use Phalcon\Forms\Element\TextArea;
 use Phalcon\Forms\Form;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use PhpBench\Attributes\BeforeMethods;
 use PhpBench\Attributes\Revs;
 use RuntimeException;
@@ -55,7 +55,7 @@ final class FormBench
 
     private Form $form;
 
-    private TagFactory $tagFactory;
+    private TagLocator $tagFactory;
 
     /**
      * Select::render() uses Phalcon\Tag, which reads the 'escaper' service
@@ -69,7 +69,7 @@ final class FormBench
         $container->setShared('escaper', Escaper::class);
         Di::setDefault($container);
 
-        $this->tagFactory = new TagFactory(new Escaper());
+        $this->tagFactory = new TagLocator(new Escaper());
         $this->form       = $this->buildForm();
     }
 

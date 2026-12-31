@@ -20,7 +20,7 @@ use Phalcon\Filter\Validation\Validator\StringLength\Min;
 use Phalcon\Forms\Element\Text;
 use Phalcon\Forms\Form;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Messages\Message;
 use Phalcon\Messages\Messages;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
@@ -231,7 +231,7 @@ final class FormTest extends AbstractUnitTestCase
 
     public function testLabels(): void
     {
-        $factory = new TagFactory(new Escaper());
+        $factory = new TagLocator(new Escaper());
 
         $form = new Form();
         $form->setTagFactory($factory);

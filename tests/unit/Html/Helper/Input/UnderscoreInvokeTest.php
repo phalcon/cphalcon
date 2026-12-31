@@ -17,7 +17,7 @@ use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Doctype;
 use Phalcon\Html\Helper\Input\Generic;
 use Phalcon\Html\Helper\Input\Textarea;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -137,11 +137,11 @@ final class UnderscoreInvokeTest extends AbstractUnitTestCase
             $this->assertSame($expected, $actual);
 
             /**
-             * TagFactory
+             * TagLocator
              */
-            $factory = new TagFactory($escaper);
-            $doctype = $factory->newInstance('doctype');
-            $locator = $factory->newInstance($class[0]);
+            $factory = new TagLocator($escaper);
+            $doctype = $factory->getInstance('doctype');
+            $locator = $factory->getInstance($class[0]);
             $result  = $locator($name, $value, $attributes);
 
             if (null !== $newValue) {
@@ -190,8 +190,8 @@ final class UnderscoreInvokeTest extends AbstractUnitTestCase
         $actual   = (string)$result;
         $this->assertSame($expected, $actual);
 
-        $factory = new TagFactory($escaper);
-        $locator = $factory->newInstance('inputTextarea');
+        $factory = new TagLocator($escaper);
+        $locator = $factory->getInstance('inputTextarea');
         $result  = $locator(
             'x_name',
             'test text area',

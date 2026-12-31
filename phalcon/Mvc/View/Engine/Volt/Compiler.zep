@@ -1881,7 +1881,7 @@ class Compiler implements InjectionAwareInterface
             nameType      = nameExpr["type"];
 
         /**
-         * The TagFactory helpers sometimes receive line endings
+         * The TagLocator helpers sometimes receive line endings
          * as parameters. Using single quotes is not going to make
          * that work. As such we need to recalculate the arguments
          */
@@ -2046,7 +2046,7 @@ class Compiler implements InjectionAwareInterface
             }
 
             /**
-             * These are for the TagFactory
+             * These are for the TagLocator
              */
             if this->container !== null && true === this->container->has("tag") {
                 let tagService = this->container->get("tag");

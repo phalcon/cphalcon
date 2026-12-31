@@ -13,10 +13,12 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Forms\Form;
 
+use Phalcon\Forms\Element\Text;
 use Phalcon\Forms\Form;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+use Phalcon\Tests\Unit\Html\Fake\FakeTagLocator;
 
 final class GetSetTagFactoryTest extends AbstractUnitTestCase
 {
@@ -27,7 +29,7 @@ final class GetSetTagFactoryTest extends AbstractUnitTestCase
     public function testFormsFormGetSetTagFactory(): void
     {
         $escaper       = new Escaper();
-        $tagFactoryOne = new TagFactory($escaper);
+        $tagFactoryOne = new TagLocator($escaper);
 
         $form = new Form();
 
@@ -42,5 +44,25 @@ final class GetSetTagFactoryTest extends AbstractUnitTestCase
         $expected = $tagFactoryOne;
         $actual   = $form->getTagFactory();
         $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * The form accepts the contract and gives it to its elements
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17893
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testFormsFormGetSetTagFactoryLocatorContract(): void
+    {
+        $locator = new FakeTagLocator([]);
+        $element = new Text('name');
+        $form    = new Form();
+
+        $form->setTagFactory($locator);
+        $form->add($element);
+
+        $this->assertSame($locator, $form->getTagFactory());
+        $this->assertSame($locator, $element->getTagFactory());
     }
 }

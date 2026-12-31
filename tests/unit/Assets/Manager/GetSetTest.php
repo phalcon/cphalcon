@@ -19,7 +19,7 @@ use Phalcon\Assets\Collection;
 use Phalcon\Assets\Exception;
 use Phalcon\Assets\Manager;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
 final class GetSetTest extends AbstractUnitTestCase
@@ -30,7 +30,7 @@ final class GetSetTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerGetSet(): void
     {
-        $manager    = new Manager(new TagFactory(new Escaper()));
+        $manager    = new Manager(new TagLocator(new Escaper()));
         $collection = new Collection();
 
         $manager->set('hangout', $collection);
@@ -51,7 +51,7 @@ final class GetSetTest extends AbstractUnitTestCase
             "The collection 'some-non-existent-collection' does not exist in the manager"
         );
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->get('some-non-existent-collection');
     }
 }

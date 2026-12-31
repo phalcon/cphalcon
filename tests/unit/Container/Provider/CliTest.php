@@ -47,7 +47,7 @@ use Phalcon\Filter\Filter;
 use Phalcon\Filter\FilterInterface;
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Escaper\EscaperInterface;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Mvc\Model\Manager as ModelsManager;
 use Phalcon\Mvc\Model\ManagerInterface as ModelsManagerInterface;
 use Phalcon\Mvc\Model\MetaData\Memory as MetadataMemory;
@@ -270,7 +270,7 @@ final class CliTest extends AbstractUnitTestCase
      */
     public function testContainerProviderCliResolvesTag(): void
     {
-        $this->assertInstanceOf(TagFactory::class, $this->container->get('tag'));
+        $this->assertInstanceOf(TagLocator::class, $this->container->get('tag'));
     }
 
     /**

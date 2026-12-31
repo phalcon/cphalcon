@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Html\Helper\Img;
 
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Img;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -62,12 +62,12 @@ final class UnderscoreInvokeTest extends AbstractUnitTestCase
         $actual = $helper('/my-url', $attributes);
         $this->assertSame($expected, $actual);
 
-        $factory = new TagFactory($escaper);
-        $locator = $factory->newInstance('img');
+        $factory = new TagLocator($escaper);
+        $locator = $factory->getInstance('img');
         $actual  = $locator('/my-url', $attributes);
         $this->assertSame($expected, $actual);
 
-        $factory = new TagFactory($escaper);
+        $factory = new TagLocator($escaper);
         $actual  = $factory->img('/my-url', $attributes);
         $this->assertSame($expected, $actual);
     }

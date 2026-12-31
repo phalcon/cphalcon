@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Html\Helper\Label;
 
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Label;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -81,12 +81,12 @@ final class UnderscoreInvokeTest extends AbstractUnitTestCase
         $actual = $helper($label, $attributes, $raw);
         $this->assertSame($expected, $actual);
 
-        $factory = new TagFactory($escaper);
-        $locator = $factory->newInstance('label');
+        $factory = new TagLocator($escaper);
+        $locator = $factory->getInstance('label');
         $actual  = $locator($label, $attributes, $raw);
         $this->assertSame($expected, $actual);
 
-        $factory = new TagFactory($escaper);
+        $factory = new TagLocator($escaper);
         $actual  = $factory->label($label, $attributes, $raw);
         $this->assertSame($expected, $actual);
     }

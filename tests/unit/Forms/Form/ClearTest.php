@@ -21,7 +21,7 @@ use Phalcon\Forms\Element\Password;
 use Phalcon\Forms\Element\Text;
 use Phalcon\Forms\Form;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Messages\Message;
 use Phalcon\Messages\Messages;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
@@ -53,7 +53,7 @@ final class ClearTest extends AbstractUnitTestCase
      */
     public function testClearFormElements(): void
     {
-        $factory = new TagFactory(new Escaper());
+        $factory = new TagLocator(new Escaper());
 
         $pass = new Password('passwd');
         $eml  = new Email('email');
@@ -176,7 +176,7 @@ final class ClearTest extends AbstractUnitTestCase
      */
     public function testClearFormElementsAndUsingValidation(): void
     {
-        $factory = new TagFactory(new Escaper());
+        $factory = new TagLocator(new Escaper());
 
         $password = new Password(
             'password',

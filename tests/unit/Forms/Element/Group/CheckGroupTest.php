@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Forms\Element\Group;
 
 use Phalcon\Forms\Element\CheckGroup;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
 final class CheckGroupTest extends AbstractUnitTestCase
@@ -145,8 +145,8 @@ final class CheckGroupTest extends AbstractUnitTestCase
         $this->assertSame($element->render(), (string) $element);
     }
 
-    private function factory(): TagFactory
+    private function factory(): TagLocator
     {
-        return new TagFactory(new Escaper());
+        return new TagLocator(new Escaper());
     }
 }

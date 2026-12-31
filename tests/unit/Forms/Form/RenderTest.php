@@ -17,7 +17,7 @@ use Phalcon\Forms\Element\Text;
 use Phalcon\Forms\Form;
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Doctype;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use stdClass;
 
@@ -38,8 +38,8 @@ final class RenderTest extends AbstractUnitTestCase
         /**
          * Make them all XHTML
          */
-        $factory = new TagFactory(new Escaper());
-        $doctype = $factory->newInstance('doctype');
+        $factory = new TagLocator(new Escaper());
+        $doctype = $factory->getInstance('doctype');
         $doctype(Doctype::XHTML5);
 
         $form->setTagFactory($factory);
@@ -64,8 +64,8 @@ final class RenderTest extends AbstractUnitTestCase
         /**
          * Make them all XHTML
          */
-        $factory = new TagFactory(new Escaper());
-        $doctype = $factory->newInstance('doctype');
+        $factory = new TagLocator(new Escaper());
+        $doctype = $factory->getInstance('doctype');
         $doctype(Doctype::XHTML5);
 
         $form->setTagFactory($factory);
@@ -100,8 +100,8 @@ final class RenderTest extends AbstractUnitTestCase
         /**
          * Make them all XHTML
          */
-        $factory = new TagFactory(new Escaper());
-        $doctype = $factory->newInstance('doctype');
+        $factory = new TagLocator(new Escaper());
+        $doctype = $factory->getInstance('doctype');
         $doctype(Doctype::XHTML5);
 
         $names      = [

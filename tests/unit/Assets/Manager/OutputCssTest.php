@@ -17,7 +17,7 @@ use Phalcon\Assets\Asset\Css;
 use Phalcon\Assets\Exceptions\InvalidAssetTargetPath;
 use Phalcon\Assets\Manager;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Talon\Talon;
 use Phalcon\Tests\Support\Traits\DiTrait;
@@ -54,7 +54,7 @@ final class OutputCssTest extends AbstractUnitTestCase
         $fileName = $this->getNewFileName('assets_', 'css');
         $fileName = Talon::settings()->outputPath('tests/assets/' . $fileName);
         $cssFile  = Talon::settings()->supportPath('assets/assets/1198.css');
-        $manager  = new Manager(new TagFactory(new Escaper()));
+        $manager  = new Manager(new TagLocator(new Escaper()));
 
         $manager->useImplicitOutput(false);
 
@@ -86,7 +86,7 @@ final class OutputCssTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerOutputCssImplicit(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
 
         $manager->addCss('css/style1.css');
         $manager->addCss('css/style2.css');
@@ -109,7 +109,7 @@ final class OutputCssTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerOutputCssNotImplicit(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
 
         $manager->addCss('css/style1.css');
         $manager->addCss('css/style2.css');
@@ -145,7 +145,7 @@ final class OutputCssTest extends AbstractUnitTestCase
         $this->safeDeleteFile($link);
         symlink($target, $link);
 
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $manager->useImplicitOutput(false);
 
         $manager->collection('css')

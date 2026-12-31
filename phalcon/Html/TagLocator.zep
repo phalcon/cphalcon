@@ -16,6 +16,7 @@ namespace Phalcon\Html;
 
 use Closure;
 use Phalcon\Contracts\Html\HtmlTypes;
+use Phalcon\Contracts\Html\TagLocator as TagLocatorContract;
 use Phalcon\Html\Escaper\EscaperInterface;
 use Phalcon\Html\Exceptions\ServiceNotRegistered;
 use Phalcon\Html\Helper\Anchor;
@@ -60,7 +61,7 @@ use Phalcon\Mvc\Url\UrlInterface;
  *
  * `__call()` resolves the named helper and dispatches to its `__invoke()`,
  * so each entry in the @method block below describes the result of calling
- * `$factory->serviceName(...)` rather than `newInstance("serviceName")`.
+ * `$locator->serviceName(...)` rather than `getInstance("serviceName")`.
  *
  * @phpstan-import-type html_attributes from HtmlTypes
  * @phpstan-import-type html_group_options from HtmlTypes
@@ -122,7 +123,7 @@ use Phalcon\Mvc\Url\UrlInterface;
  * @method Ul            ulRaw(string $indent = '    ', string $delimiter = null, html_attributes $attributes = [])
  * @method string        voidTag(string $name, html_attributes $attributes = [])
  */
-class TagFactory
+class TagLocator implements TagLocatorContract
 {
     private <Doctype> doctype;
     private <EscaperInterface> escaper;
@@ -139,7 +140,7 @@ class TagFactory
     protected array instances = [];
 
     /**
-     * TagFactory constructor.
+     * TagLocator constructor.
      *
      * `$services` maps a service name to a zero-arg Closure that returns the
      * helper instance.
@@ -176,26 +177,20 @@ class TagFactory
     {
         var helper;
 
-        let helper = this->newInstance(name);
+        let helper = this->getInstance(name);
 
         return call_user_func_array([helper, "__invoke"], arguments);
     }
 
     /**
-     */
-    public function has(string name) -> bool
-    {
-        return isset this->factories[name];
-    }
-
-    /**
-     * Create or return a cached instance of the helper.
+     * Returns the helper for a name. The first call creates the object, and
+     * the next calls return the same object.
      *
      * @throws \Phalcon\Html\Exception
      *
      * @phpstan-return ($name is 'doctype' ? Doctype : object)
      */
-    public function newInstance(string name) -> object
+    public function getInstance(string name) -> object
     {
         var factory;
 
@@ -212,10 +207,17 @@ class TagFactory
     }
 
     /**
+     */
+    public function has(string name) -> bool
+    {
+        return isset this->factories[name];
+    }
+
+    /**
      * Register a helper via a zero-argument Closure. The Closure is invoked on
-     * the first matching `newInstance()` call and its return value is cached.
+     * the first matching `getInstance()` call and its return value is cached.
      * Passing a new definition clears any cached instance so the next call to
-     * `newInstance()` rebuilds it.
+     * `getInstance()` rebuilds it.
      */
     public function set(string name, <Closure> definition) -> void
     {
@@ -239,166 +241,166 @@ class TagFactory
 
         return [
             "a": function () use (escaper) {
-                return new Anchor(escaper, this->newInstance("doctype"));
+                return new Anchor(escaper, this->getInstance("doctype"));
             },
             "aRaw": function () use (escaper) {
-                return new Anchor(escaper, this->newInstance("doctype"), true);
+                return new Anchor(escaper, this->getInstance("doctype"), true);
             },
             "base": function () use (escaper) {
-                return new Base(escaper, this->newInstance("doctype"));
+                return new Base(escaper, this->getInstance("doctype"));
             },
             "body": function () use (escaper) {
-                return new Body(escaper, this->newInstance("doctype"));
+                return new Body(escaper, this->getInstance("doctype"));
             },
             "breadcrumbs": function () use (escaper, url) {
                 return new Breadcrumbs(escaper, url);
             },
             "button": function () use (escaper) {
-                return new Button(escaper, this->newInstance("doctype"));
+                return new Button(escaper, this->getInstance("doctype"));
             },
             "buttonRaw": function () use (escaper) {
-                return new Button(escaper, this->newInstance("doctype"), true);
+                return new Button(escaper, this->getInstance("doctype"), true);
             },
             "close": function () use (escaper) {
-                return new Close(escaper, this->newInstance("doctype"));
+                return new Close(escaper, this->getInstance("doctype"));
             },
             "doctype": function () {
                 return this->doctype;
             },
             "element": function () use (escaper) {
-                return new Element(escaper, this->newInstance("doctype"));
+                return new Element(escaper, this->getInstance("doctype"));
             },
             "elementRaw": function () use (escaper) {
-                return new Element(escaper, this->newInstance("doctype"), true);
+                return new Element(escaper, this->getInstance("doctype"), true);
             },
             "form": function () use (escaper) {
-                return new Form(escaper, this->newInstance("doctype"));
+                return new Form(escaper, this->getInstance("doctype"));
             },
             "friendlyTitle": function () use (escaper) {
                 return new FriendlyTitle(escaper);
             },
             "img": function () use (escaper) {
-                return new Img(escaper, this->newInstance("doctype"));
+                return new Img(escaper, this->getInstance("doctype"));
             },
             "inputCheckbox": function () use (escaper) {
-                return new Checkbox(escaper, this->newInstance("doctype"));
+                return new Checkbox(escaper, this->getInstance("doctype"));
             },
             "inputCheckboxGroup": function () use (escaper) {
-                return new CheckboxGroup(escaper, this->newInstance("doctype"));
+                return new CheckboxGroup(escaper, this->getInstance("doctype"));
             },
             "inputColor": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "color");
+                return new Generic(escaper, this->getInstance("doctype"), "color");
             },
             "inputDate": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "date");
+                return new Generic(escaper, this->getInstance("doctype"), "date");
             },
             "inputDateTime": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "datetime");
+                return new Generic(escaper, this->getInstance("doctype"), "datetime");
             },
             "inputDateTimeLocal": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "datetime-local");
+                return new Generic(escaper, this->getInstance("doctype"), "datetime-local");
             },
             "inputEmail": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "email");
+                return new Generic(escaper, this->getInstance("doctype"), "email");
             },
             "inputFile": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "file");
+                return new Generic(escaper, this->getInstance("doctype"), "file");
             },
             "inputHidden": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "hidden");
+                return new Generic(escaper, this->getInstance("doctype"), "hidden");
             },
             "inputImage": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "image");
+                return new Generic(escaper, this->getInstance("doctype"), "image");
             },
             "inputInput": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"));
+                return new Generic(escaper, this->getInstance("doctype"));
             },
             "inputMonth": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "month");
+                return new Generic(escaper, this->getInstance("doctype"), "month");
             },
             "inputNumeric": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "number");
+                return new Generic(escaper, this->getInstance("doctype"), "number");
             },
             "inputPassword": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "password");
+                return new Generic(escaper, this->getInstance("doctype"), "password");
             },
             "inputRadio": function () use (escaper) {
-                return new Radio(escaper, this->newInstance("doctype"));
+                return new Radio(escaper, this->getInstance("doctype"));
             },
             "inputRadioGroup": function () use (escaper) {
-                return new RadioGroup(escaper, this->newInstance("doctype"));
+                return new RadioGroup(escaper, this->getInstance("doctype"));
             },
             "inputRange": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "range");
+                return new Generic(escaper, this->getInstance("doctype"), "range");
             },
             "inputSearch": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "search");
+                return new Generic(escaper, this->getInstance("doctype"), "search");
             },
             "inputSelect": function () use (escaper) {
-                return new Select(escaper, this->newInstance("doctype"));
+                return new Select(escaper, this->getInstance("doctype"));
             },
             "inputSubmit": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "submit");
+                return new Generic(escaper, this->getInstance("doctype"), "submit");
             },
             "inputTel": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "tel");
+                return new Generic(escaper, this->getInstance("doctype"), "tel");
             },
             "inputText": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "text");
+                return new Generic(escaper, this->getInstance("doctype"), "text");
             },
             "inputTextarea": function () use (escaper) {
-                return new Textarea(escaper, this->newInstance("doctype"));
+                return new Textarea(escaper, this->getInstance("doctype"));
             },
             "inputTime": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "time");
+                return new Generic(escaper, this->getInstance("doctype"), "time");
             },
             "inputUrl": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "url");
+                return new Generic(escaper, this->getInstance("doctype"), "url");
             },
             "inputWeek": function () use (escaper) {
-                return new Generic(escaper, this->newInstance("doctype"), "week");
+                return new Generic(escaper, this->getInstance("doctype"), "week");
             },
             "label": function () use (escaper) {
-                return new Label(escaper, this->newInstance("doctype"));
+                return new Label(escaper, this->getInstance("doctype"));
             },
             "labelRaw": function () use (escaper) {
-                return new Label(escaper, this->newInstance("doctype"), true);
+                return new Label(escaper, this->getInstance("doctype"), true);
             },
             "link": function () use (escaper) {
-                return new Link(escaper, this->newInstance("doctype"));
+                return new Link(escaper, this->getInstance("doctype"));
             },
             "meta": function () use (escaper) {
-                return new Meta(escaper, this->newInstance("doctype"));
+                return new Meta(escaper, this->getInstance("doctype"));
             },
             "ol": function () use (escaper) {
-                return new Ol(escaper, this->newInstance("doctype"));
+                return new Ol(escaper, this->getInstance("doctype"));
             },
             "olRaw": function () use (escaper) {
-                return new Ol(escaper, this->newInstance("doctype"), true);
+                return new Ol(escaper, this->getInstance("doctype"), true);
             },
             "preload": function () use (escaper, response) {
                 return new Preload(escaper, response);
             },
             "script": function () use (escaper) {
-                return new Script(escaper, this->newInstance("doctype"));
+                return new Script(escaper, this->getInstance("doctype"));
             },
             "style": function () use (escaper) {
-                return new Style(escaper, this->newInstance("doctype"));
+                return new Style(escaper, this->getInstance("doctype"));
             },
             "tag": function () use (escaper) {
-                return new Tag(escaper, this->newInstance("doctype"));
+                return new Tag(escaper, this->getInstance("doctype"));
             },
             "title": function () use (escaper) {
-                return new Title(escaper, this->newInstance("doctype"));
+                return new Title(escaper, this->getInstance("doctype"));
             },
             "ul": function () use (escaper) {
-                return new Ul(escaper, this->newInstance("doctype"));
+                return new Ul(escaper, this->getInstance("doctype"));
             },
             "ulRaw": function () use (escaper) {
-                return new Ul(escaper, this->newInstance("doctype"), true);
+                return new Ul(escaper, this->getInstance("doctype"), true);
             },
             "voidTag": function () use (escaper) {
-                return new VoidTag(escaper, this->newInstance("doctype"));
+                return new VoidTag(escaper, this->getInstance("doctype"));
             }
         ];
     }

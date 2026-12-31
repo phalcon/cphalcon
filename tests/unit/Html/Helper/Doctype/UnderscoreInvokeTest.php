@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Html\Helper\Doctype;
 
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Doctype;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -138,8 +138,8 @@ final class UnderscoreInvokeTest extends AbstractUnitTestCase
         $this->assertSame($expected, $actual);
 
         $escaper = new Escaper();
-        $factory = new TagFactory($escaper);
-        $locator = $factory->newInstance('doctype');
+        $factory = new TagLocator($escaper);
+        $locator = $factory->getInstance('doctype');
 
         $actual = (string)$locator($flag, $delimiter);
         $this->assertSame($expected, $actual);

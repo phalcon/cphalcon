@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Html\Helper\Meta;
 
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Meta;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -102,8 +102,8 @@ final class UnderscoreInvokeTest extends AbstractUnitTestCase
         $actual = (string)$result;
         $this->assertSame($expected, $actual);
 
-        $factory = new TagFactory($escaper);
-        $locator = $factory->newInstance('meta');
+        $factory = new TagLocator($escaper);
+        $locator = $factory->getInstance('meta');
         $result  = $locator($indent, $delimiter)
             ->add($add)
             ->addHttp($http[0], $http[1])

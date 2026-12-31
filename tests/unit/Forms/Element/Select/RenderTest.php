@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Forms\Element\Select;
 
 use Phalcon\Forms\Element\Select;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Support\Traits\DiTrait;
 
@@ -59,7 +59,7 @@ final class RenderTest extends AbstractUnitTestCase
     public function testRenderFlatOptions(): void
     {
         $element = new Select('status', ['1' => 'Active', '2' => 'Inactive']);
-        $element->setTagFactory(new TagFactory(new Escaper()));
+        $element->setTagFactory(new TagLocator(new Escaper()));
 
         $actual = $this->normalize($element->render());
 
@@ -76,7 +76,7 @@ final class RenderTest extends AbstractUnitTestCase
     public function testRenderReturnsWrapperWhenNoOptions(): void
     {
         $element = new Select('status');
-        $element->setTagFactory(new TagFactory(new Escaper()));
+        $element->setTagFactory(new TagLocator(new Escaper()));
 
         $actual = $this->normalize($element->render());
 
@@ -87,7 +87,7 @@ final class RenderTest extends AbstractUnitTestCase
     public function testRenderWithExtraAttributes(): void
     {
         $element = new Select('status', ['1' => 'Active']);
-        $element->setTagFactory(new TagFactory(new Escaper()));
+        $element->setTagFactory(new TagLocator(new Escaper()));
 
         $actual = $this->normalize($element->render(['class' => 'form-select']));
 
@@ -106,7 +106,7 @@ final class RenderTest extends AbstractUnitTestCase
                 'American' => ['2' => 'Ford'],
             ]
         );
-        $element->setTagFactory(new TagFactory(new Escaper()));
+        $element->setTagFactory(new TagLocator(new Escaper()));
 
         $actual = $element->render();
 
@@ -119,7 +119,7 @@ final class RenderTest extends AbstractUnitTestCase
     public function testRenderWithSelectedValue(): void
     {
         $element = new Select('status', ['1' => 'Active', '2' => 'Inactive']);
-        $element->setTagFactory(new TagFactory(new Escaper()));
+        $element->setTagFactory(new TagLocator(new Escaper()));
         $element->setDefault('2');
 
         $actual = $element->render();
@@ -140,7 +140,7 @@ final class RenderTest extends AbstractUnitTestCase
                 'emptyText'  => 'Pick one',
             ]
         );
-        $element->setTagFactory(new TagFactory(new Escaper()));
+        $element->setTagFactory(new TagLocator(new Escaper()));
 
         $actual = $this->normalize($element->render());
 

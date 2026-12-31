@@ -31,7 +31,7 @@ use Phalcon\Contracts\Logger\Logger as LoggerContract;
 use Phalcon\Events\Manager as EventsManager;
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Escaper\EscaperInterface;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Http\Request;
 use Phalcon\Http\Response;
 use Phalcon\Http\ResponseInterface;
@@ -70,8 +70,8 @@ class AdrProvider implements Provider
         services->bind(EscaperInterface::class, Escaper::class);
         services->setAlias(EscaperInterface::class, "escaper");
 
-        services->set(TagFactory::class, TagFactory::class);
-        services->setAlias(TagFactory::class, "tag");
+        services->set(TagLocator::class, TagLocator::class);
+        services->setAlias(TagLocator::class, "tag");
 
         // Logger default - null sink until the application binds its own
         services->set(

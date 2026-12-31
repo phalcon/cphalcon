@@ -15,7 +15,7 @@ namespace Phalcon\Tests\Unit\Assets\Manager;
 
 use Phalcon\Assets\Manager;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
 use const PHP_EOL;
@@ -28,7 +28,7 @@ final class OutputInlineJsTest extends AbstractUnitTestCase
      */
     public function testAssetsManagerOutputInlineJs(): void
     {
-        $manager = new Manager(new TagFactory(new Escaper()));
+        $manager = new Manager(new TagLocator(new Escaper()));
         $js      = 'alert("Hello world");';
 
         $manager->addInlineJs($js);

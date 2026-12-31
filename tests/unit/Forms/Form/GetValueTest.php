@@ -16,7 +16,7 @@ namespace Phalcon\Tests\Unit\Forms\Form;
 use Phalcon\Forms\Element\Text;
 use Phalcon\Forms\Form;
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Unit\Forms\Fake\FakeFormCustomValue;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -73,7 +73,7 @@ final class GetValueTest extends AbstractUnitTestCase
     public function testFormsFormGetValueForbiddenTagFactoryReturnsNull(string $name): void
     {
         $form = new Form();
-        $form->setTagFactory(new TagFactory(new Escaper()));
+        $form->setTagFactory(new TagLocator(new Escaper()));
 
         $actual = $form->getValue($name);
         $this->assertNull($actual);

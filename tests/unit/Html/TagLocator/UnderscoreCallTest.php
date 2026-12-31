@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Phalcon\Tests\Unit\Html\TagFactory;
+namespace Phalcon\Tests\Unit\Html\TagLocator;
 
 use Phalcon\Html\Escaper;
-use Phalcon\Html\TagFactory;
+use Phalcon\Html\TagLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use stdClass;
 use TypeError;
@@ -25,10 +25,10 @@ final class UnderscoreCallTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2020-09-09
      */
-    public function testFilterTagFactoryUnderscoreCall(): void
+    public function testFilterTagLocatorUnderscoreCall(): void
     {
         $escaper = new Escaper();
-        $factory = new TagFactory($escaper);
+        $factory = new TagLocator($escaper);
 
         $expected = '<body>';
         $actual   = $factory->body();
@@ -43,9 +43,9 @@ final class UnderscoreCallTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-11-15
      */
-    public function testHtmlTagFactoryUnderscoreCallNotCallable(): void
+    public function testHtmlTagLocatorUnderscoreCallNotCallable(): void
     {
-        $factory = new TagFactory(
+        $factory = new TagLocator(
             new Escaper(),
             [
                 'custom' => static fn () => new stdClass(),
