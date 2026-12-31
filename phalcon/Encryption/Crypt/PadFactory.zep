@@ -65,7 +65,7 @@ class PadFactory extends AbstractFactory
             Crypt::PADDING_ANSI_X_923     : "ansi",
             Crypt::PADDING_ISO_10126      : "iso10126",
             Crypt::PADDING_ISO_IEC_7816_4 : "isoiek",
-            Crypt::PADDING_PKCS7          : "pjcs7",
+            Crypt::PADDING_PKCS7          : "pkcs7",
             Crypt::PADDING_SPACE          : "space",
             Crypt::PADDING_ZERO           : "zero"
         ];
@@ -97,7 +97,6 @@ class PadFactory extends AbstractFactory
             "iso10126" : Iso10126::class,
             "isoiek"   : IsoIek::class,
             "noop"     : Noop::class,
-            "pjcs7"    : Pkcs7::class,
             "pkcs7"    : Pkcs7::class,
             "space"    : Space::class,
             "zero"     : Zero::class
