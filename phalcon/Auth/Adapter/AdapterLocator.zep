@@ -18,10 +18,8 @@ use Phalcon\Contracts\Auth\Adapter\Adapter;
 use Phalcon\Support\AbstractLocator;
 
 /**
- * Service locator for Phalcon\Auth adapters. Utilizes the container to
- * obtain the service. For the Phalcon\Container\Container one can use
- * autowiring. For the Phalcon\Di\Di, one needs to register the gates in it
- * to be used here.
+ * Service locator for Phalcon\Auth adapters. It gives the class name of an
+ * adapter; Phalcon\Auth\ManagerFactory creates the object with its options.
  *
  * @extends AbstractLocator<Adapter>
  *

@@ -16,7 +16,7 @@ use Phalcon\Annotations\Adapter\Memory;
 use Phalcon\Annotations\Adapter\Stream;
 use Phalcon\Contracts\Annotations\AnnotationsTypes;
 use Phalcon\Factory\AbstractFactory;
-use Phalcon\Traits\Factory\ConfigTrait;
+use Phalcon\Factory\Traits\ConfigTrait;
 
 /**
  * Factory to create annotations components

@@ -17,88 +17,61 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Unit\Auth\Adapter;
 
 use Phalcon\Auth\Adapter\AdapterLocator;
-use Phalcon\Auth\Adapter\Config\MemoryAdapterConfig;
-use Phalcon\Auth\Adapter\Config\StreamAdapterConfig;
 use Phalcon\Auth\Adapter\Memory;
+use Phalcon\Auth\Adapter\Model;
 use Phalcon\Auth\Adapter\Stream;
 use Phalcon\Auth\Exception;
-use Phalcon\Container\Container;
 use Phalcon\Contracts\Auth\Adapter\Adapter;
-use Phalcon\Contracts\Encryption\Security\Security as SecurityContract;
-use Phalcon\Encryption\Security;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use stdClass;
 
 final class AdapterLocatorTest extends AbstractUnitTestCase
 {
-    private Container $container;
-
-    protected function setUp(): void
-    {
-        $this->container = new Container();
-        $security        = new Security();
-
-        $this->container->set(SecurityContract::class, fn () => $security);
-        $this->container->set(MemoryAdapterConfig::class, fn () => new MemoryAdapterConfig());
-        $this->container->set(StreamAdapterConfig::class, fn () => new StreamAdapterConfig('unused.json'));
-    }
-
     public function testCustomMappingHonored(): void
     {
-        $this->markTestSkipped('Enable after setDI is addressed');
+        $locator = new AdapterLocator(['custom' => Memory::class]);
 
-        $factory = new AdapterLocator(
-            $this->container,
-            ['custom' => Memory::class]
-        );
-
-        $this->assertInstanceOf(Memory::class, $factory->newInstance('custom'));
+        $this->assertSame(Memory::class, $locator->getClass('custom'));
     }
 
-    public function testNewInstanceReturnsMemory(): void
+    public function testDefaultMapping(): void
     {
-        $this->markTestSkipped('Enable after setDI is addressed');
+        $locator = new AdapterLocator();
 
-        $factory = new AdapterLocator($this->container);
-        $adapter = $factory->newInstance('memory');
-
-        $this->assertInstanceOf(Memory::class, $adapter);
-        $this->assertInstanceOf(Adapter::class, $adapter);
-    }
-
-    public function testNewInstanceReturnsStream(): void
-    {
-        $this->markTestSkipped('Enable after setDI is addressed');
-
-        $factory = new AdapterLocator($this->container);
-        $adapter = $factory->newInstance('stream');
-
-        $this->assertInstanceOf(Stream::class, $adapter);
+        $expected = [
+            'memory' => Memory::class,
+            'model'  => Model::class,
+            'stream' => Stream::class,
+        ];
+        $actual   = $locator->getAll();
+        $this->assertSame($expected, $actual);
     }
 
     public function testRegisterAddsMapping(): void
     {
-        $this->markTestSkipped('Enable after setDI is addressed');
+        $locator = new AdapterLocator();
+        $locator->register('alt', Memory::class);
 
-        $factory = new AdapterLocator($this->container);
-        $factory->register('alt', Memory::class);
-
-        $this->assertInstanceOf(Memory::class, $factory->newInstance('alt'));
+        $this->assertSame(Memory::class, $locator->getClass('alt'));
     }
 
     public function testRegisterRejectsNonAdapterClass(): void
     {
         $this->expectException(Exception::class);
+        $this->expectExceptionMessage(
+            'Definition stdClass must implement ' . Adapter::class
+        );
 
-        $factory = new AdapterLocator($this->container);
-        $factory->register('bad', stdClass::class);
+        $locator = new AdapterLocator();
+        $locator->register('bad', stdClass::class);
     }
 
     public function testUnknownNameThrows(): void
     {
         $this->expectException(Exception::class);
+        $this->expectExceptionMessage('Service unknown_adapter is not registered');
 
-        $factory = new AdapterLocator($this->container);
-        $factory->newInstance('unknown_adapter');
+        $locator = new AdapterLocator();
+        $locator->getClass('unknown_adapter');
     }
 }

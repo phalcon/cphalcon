@@ -17,7 +17,7 @@ use Phalcon\Db\Adapter\Pdo\Postgresql;
 use Phalcon\Db\Adapter\Pdo\Sqlite;
 use Phalcon\Db\Exception;
 use Phalcon\Factory\AbstractFactory;
-use Phalcon\Traits\Factory\ConfigTrait;
+use Phalcon\Factory\Traits\ConfigTrait;
 
 /**
  * @phpstan-import-type db_descriptor from DbTypes

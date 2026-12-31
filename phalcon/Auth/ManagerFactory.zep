@@ -27,7 +27,7 @@ use Phalcon\Contracts\Auth\Guard\Guard;
 use Phalcon\Contracts\Container\Service\Collection;
 use Phalcon\Di\DiInterface;
 use Phalcon\Encryption\Security;
-use Phalcon\Traits\Factory\ConfigTrait;
+use Phalcon\Factory\Traits\ConfigTrait;
 use Throwable;
 
 /**
@@ -93,8 +93,8 @@ class ManagerFactory
     ) {
         let this->container      = container;
         let this->hasher         = hasher;
-        let this->adapterLocator = adapterLocator !== null ? adapterLocator : new AdapterLocator(container);
-        let this->guardLocator   = guardLocator !== null   ? guardLocator   : new GuardLocator(container);
+        let this->adapterLocator = adapterLocator !== null ? adapterLocator : new AdapterLocator();
+        let this->guardLocator   = guardLocator !== null   ? guardLocator   : new GuardLocator();
         let this->accessLocator  = accessLocator !== null  ? accessLocator  : new AccessLocator(container);
     }
 

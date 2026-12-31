@@ -14,12 +14,12 @@ use Phalcon\Config\Config;
 use Phalcon\Config\ConfigInterface;
 use Phalcon\Contracts\Paginator\PaginatorTypes;
 use Phalcon\Factory\AbstractFactory;
+use Phalcon\Factory\Traits\ConfigTrait;
 use Phalcon\Paginator\Adapter\AdapterInterface;
 use Phalcon\Paginator\Adapter\Model;
 use Phalcon\Paginator\Adapter\NativeArray;
 use Phalcon\Paginator\Adapter\QueryBuilder;
 use Phalcon\Paginator\Adapter\QueryBuilderCursor;
-use Phalcon\Traits\Factory\ConfigTrait;
 
 /**
  * @phpstan-import-type paginator_config from PaginatorTypes

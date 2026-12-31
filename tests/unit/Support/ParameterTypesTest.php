@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Unit\Support;
 
 use InvalidArgumentException;
-use Phalcon\Auth\Adapter\AdapterLocator;
 use Phalcon\Db\Adapter\Pdo\Sqlite;
 use Phalcon\Db\Dialect\Sqlite as SqliteDialect;
 use Phalcon\Support\Collection;
@@ -37,9 +36,6 @@ use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use stdClass;
 use TypeError;
 
-use function restore_error_handler;
-use function set_error_handler;
-
 /**
  * cphalcon accepts a value of any type for these parameters. The method body
  * examines the value.
@@ -48,8 +44,6 @@ use function set_error_handler;
  */
 final class ParameterTypesTest extends AbstractUnitTestCase
 {
-    private const LOCATOR_MESSAGE = 'The parameter must be an instance of Collection or DiInterface';
-
     private const ORDER_ITEMS = [
         ['' => 'e1', 5 => 'b'],
         ['' => 'e2', 5 => 'a'],
@@ -261,46 +255,6 @@ final class ParameterTypesTest extends AbstractUnitTestCase
         $this->expectExceptionMessage(self::REPLACE_MESSAGE);
 
         $friendly('Hello World 5', '-', true, 5);
-    }
-
-    /**
-     * @issue  https://github.com/phalcon/phalcon/issues/846
-     * @author Phalcon Team <team@phalcon.io>
-     * @since  2026-11-25
-     */
-    public function testSupportLocatorNull(): void
-    {
-        $this->expectException(TypeError::class);
-        $this->expectExceptionMessage(self::LOCATOR_MESSAGE);
-
-        /**
-         * cphalcon also gives the warning "instanceof expects an object
-         * instance" for a value that is not an object
-         */
-        set_error_handler(
-            static function (): bool {
-                return true;
-            }
-        );
-
-        try {
-            new AdapterLocator(null);
-        } finally {
-            restore_error_handler();
-        }
-    }
-
-    /**
-     * @issue  https://github.com/phalcon/phalcon/issues/846
-     * @author Phalcon Team <team@phalcon.io>
-     * @since  2026-11-25
-     */
-    public function testSupportLocatorObject(): void
-    {
-        $this->expectException(TypeError::class);
-        $this->expectExceptionMessage(self::LOCATOR_MESSAGE);
-
-        new AdapterLocator(new stdClass());
     }
 
     /**
