@@ -52,6 +52,7 @@ use Phalcon\Mvc\Model\Manager as ModelsManager;
 use Phalcon\Mvc\Model\ManagerInterface as ModelsManagerInterface;
 use Phalcon\Mvc\Model\MetaData\Memory as MetadataMemory;
 use Phalcon\Mvc\Model\MetaDataInterface;
+use Phalcon\Mvc\Model\Transaction\Manager as TransactionManager;
 use Phalcon\Mvc\Model\Transaction\ManagerInterface as TransactionManagerInterface;
 use Phalcon\Storage\SerializerFactory;
 use Phalcon\Support\HelperFactory;
@@ -97,6 +98,38 @@ final class CliTest extends AbstractUnitTestCase
         foreach ($names as $name) {
             $this->assertTrue($this->container->has($name), "Service '{$name}' should be resolvable");
         }
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     */
+    public function testContainerProviderCliClassAndAliasReturnSameInstance(): void
+    {
+        $classes = [
+            Dispatcher::class     => 'dispatcher',
+            Escaper::class        => 'escaper',
+            EventsManager::class  => 'eventsManager',
+            Filter::class         => 'filter',
+            MetadataMemory::class => 'modelsMetadata',
+            ModelsManager::class  => 'modelsManager',
+            Router::class         => 'router',
+            Security::class       => 'security',
+        ];
+
+        foreach ($classes as $class => $name) {
+            $this->assertSame(
+                $this->container->get($name),
+                $this->container->get($class),
+                "Class '{$class}' should give the '{$name}' service"
+            );
+        }
+
+        // The transaction manager needs a default Di to resolve.
+        $this->assertSame(
+            TransactionManagerInterface::class,
+            $this->container->getAlias(TransactionManager::class)
+        );
     }
 
     /**
