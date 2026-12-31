@@ -39,6 +39,7 @@ use Phalcon\Container\Resolver\Lazy\Get;
 use Phalcon\Container\Resolver\Resolver;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Unit\Container\Resolver\Fake\FakeContainerResolver;
+use Phalcon\Tests\Unit\Container\Resolver\Fake\FakeContainerUnresolvable;
 use Phalcon\Tests\Unit\Container\Resolver\Fake\FakeServiceNoConstructor;
 use Phalcon\Tests\Unit\Container\Resolver\Fake\FakeServiceWithArgs;
 use Phalcon\Tests\Unit\Container\Resolver\Fake\FakeServiceWithInjected;
@@ -231,6 +232,23 @@ final class ResolverTest extends AbstractUnitTestCase
         );
         $this->assertInstanceOf(FakeServiceWithTypedArg::class, $result);
         $this->assertInstanceOf(FakeServiceNoConstructor::class, $result->dependency);
+    }
+
+    /**
+     * The name can be registered in a container of another type, thus the
+     * error is not hidden.
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     */
+    public function testContainerResolverResolverResolveClassWithUnresolvableOptionalThrowsForOtherContainer(): void
+    {
+        $resolver = new Resolver();
+        $callable = static fn (?FakeServiceNoConstructor $service = null): ?FakeServiceNoConstructor => $service;
+
+        $this->expectException(CannotResolveParameter::class);
+
+        $resolver->resolveCall(new FakeContainerUnresolvable(), $callable, []);
     }
 
     /**

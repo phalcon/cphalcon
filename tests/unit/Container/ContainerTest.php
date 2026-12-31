@@ -34,11 +34,13 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Unit\Container;
 
 use Closure;
+use DateTimeZone;
 use Phalcon\Container\Container;
 use Phalcon\Container\Definition\DefinitionType;
 use Phalcon\Container\Definition\ServiceDefinition;
 use Phalcon\Container\Definition\ServiceLifetime;
 use Phalcon\Container\Exceptions\CannotExtendResolved;
+use Phalcon\Container\Exceptions\CannotResolveParameter;
 use Phalcon\Container\Exceptions\CircularAliasFound;
 use Phalcon\Container\Exceptions\InstanceNotFound;
 use Phalcon\Container\Exceptions\NoProcessorFound;
@@ -51,6 +53,8 @@ use Phalcon\Contracts\Container\Service\Enumerable;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Unit\Container\Fake\FakeService;
 use Phalcon\Tests\Unit\Container\Fake\FakeServiceWithDependency;
+use Phalcon\Tests\Unit\Container\Fake\FakeServiceWithOptionalTimezone;
+use Phalcon\Tests\Unit\Container\Fake\FakeServiceWithTimezone;
 use PHPUnit\Framework\Attributes\BackupGlobals;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -71,6 +75,17 @@ final class ContainerTest extends AbstractUnitTestCase
             ],
             'has'    => [static fn (Container $bucket): mixed => $bucket->has('a')],
             'new'    => [static fn (Container $bucket): mixed => $bucket->new('a')],
+        ];
+    }
+
+    /**
+     * @return array<string, array{0: string}>
+     */
+    public static function getRegisteredTimezoneNames(): array
+    {
+        return [
+            'alias' => ['timezone'],
+            'class' => [DateTimeZone::class],
         ];
     }
 
@@ -144,6 +159,74 @@ final class ContainerTest extends AbstractUnitTestCase
         $this->assertSame('2', $bucket->getAlias('3'));
         $this->assertTrue($bucket->has('3'));
         $this->assertInstanceOf(FakeService::class, $bucket->get('3'));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     */
+    public function testContainerAliasResolvesForDefinition(): void
+    {
+        $bucket = new Container();
+        $bucket->set('service', FakeService::class);
+        $bucket->setAlias('service', 'alias');
+
+        $this->assertTrue($bucket->hasDefinition('alias'));
+        $this->assertSame($bucket->getDefinition('service'), $bucket->getDefinition('alias'));
+
+        $definition = new ServiceDefinition('service', 'string');
+        $bucket->setDefinition('alias', $definition);
+
+        $this->assertSame($definition, $bucket->getDefinition('service'));
+
+        $bucket->unsetDefinition('alias');
+
+        $this->assertFalse($bucket->hasDefinition('service'));
+        $this->assertFalse($bucket->hasDefinition('alias'));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     */
+    public function testContainerAliasResolvesForInstance(): void
+    {
+        $bucket   = new Container();
+        $instance = new FakeService();
+        $bucket->set('service', FakeService::class);
+        $bucket->setAlias('service', 'alias');
+
+        $this->assertFalse($bucket->hasInstance('alias'));
+
+        $bucket->setInstance('alias', $instance, ServiceLifetime::SINGLETON);
+
+        $this->assertTrue($bucket->hasInstance('service'));
+        $this->assertTrue($bucket->hasInstance('alias'));
+        $this->assertSame($instance, $bucket->getInstance('alias'));
+        $this->assertSame($instance, $bucket->get('service'));
+
+        $bucket->unsetInstance('alias');
+
+        $this->assertFalse($bucket->hasInstance('service'));
+        $this->assertNotSame($instance, $bucket->get('alias'));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     */
+    public function testContainerAliasResolvesForSet(): void
+    {
+        $bucket = new Container();
+        $bucket->set('service', FakeService::class);
+        $bucket->setAlias('service', 'first');
+        $bucket->setAlias('first', 'second');
+
+        $bucket->set('second', FakeServiceWithDependency::class);
+
+        $this->assertInstanceOf(FakeServiceWithDependency::class, $bucket->get('second'));
+        $this->assertSame($bucket->get('service'), $bucket->get('second'));
+        $this->assertSame(['service', FakeService::class], $bucket->getServiceNames());
     }
 
     /**
@@ -803,6 +886,76 @@ final class ContainerTest extends AbstractUnitTestCase
 
     /**
      * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     */
+    public function testContainerOptionalParameterCreatesClass(): void
+    {
+        $bucket = new Container();
+        $actual = $bucket->getResolver()->resolveCall(
+            $bucket,
+            static fn (?FakeService $service = null): ?FakeService => $service,
+            []
+        );
+
+        $this->assertInstanceOf(FakeService::class, $actual);
+    }
+
+    /**
+     * The container does not hide an error in a registered service.
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     */
+    #[DataProvider('getRegisteredTimezoneNames')]
+    public function testContainerOptionalParameterThrowsForRegisteredService(string $name): void
+    {
+        $bucket = new Container();
+        $bucket->set($name, DateTimeZone::class);
+
+        if (DateTimeZone::class !== $name) {
+            $bucket->setAlias($name, DateTimeZone::class);
+        }
+
+        $this->expectException(CannotResolveParameter::class);
+        $this->expectExceptionMessage("Cannot resolve parameter '\$timezone' for 'DateTimeZone'");
+
+        $bucket->get(FakeServiceWithOptionalTimezone::class);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     */
+    public function testContainerOptionalParameterUsesDefaultValue(): void
+    {
+        $bucket = new Container();
+        $actual = $bucket->get(FakeServiceWithOptionalTimezone::class);
+
+        $this->assertNull($actual->timezone);
+    }
+
+    /**
+     * The first failure does not register the classes that the container
+     * cannot create.
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     */
+    public function testContainerOptionalParameterUsesDefaultValueEachTime(): void
+    {
+        $bucket   = new Container();
+        $resolver = $bucket->getResolver();
+        $service  = static fn (?FakeServiceWithTimezone $service = null): ?FakeServiceWithTimezone => $service;
+        $timezone = static fn (?DateTimeZone $timezone = null): ?DateTimeZone => $timezone;
+
+        $this->assertNull($resolver->resolveCall($bucket, $service, []));
+        $this->assertNull($resolver->resolveCall($bucket, $service, []));
+        $this->assertNull($resolver->resolveCall($bucket, $timezone, []));
+        $this->assertSame([], $bucket->getServiceNames());
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
      * @since  2026-04-18
      */
     public function testContainerParameterWithLazyEnvValue(): void
@@ -815,6 +968,20 @@ final class ContainerTest extends AbstractUnitTestCase
         $this->assertSame('hello-env', $bucket->getParameter('app.key'));
 
         unset($_ENV['BUCKET_TEST_KEY']);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     */
+    public function testContainerRequiredParameterThrowsWhenNotResolvable(): void
+    {
+        $bucket = new Container();
+
+        $this->expectException(CannotResolveParameter::class);
+        $this->expectExceptionMessage("Cannot resolve parameter '\$timezone' for 'DateTimeZone'");
+
+        $bucket->get(FakeServiceWithTimezone::class);
     }
 
     /**

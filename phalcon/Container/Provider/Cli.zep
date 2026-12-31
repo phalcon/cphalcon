@@ -42,6 +42,7 @@ use Phalcon\Contracts\Encryption\Security\Security as SecurityContract;
 use Phalcon\Encryption\Security;
 use Phalcon\Events\Manager as EventsManager;
 use Phalcon\Events\ManagerInterface as EventsManagerInterface;
+use Phalcon\Filter\Filter;
 use Phalcon\Filter\FilterFactory;
 use Phalcon\Filter\FilterInterface;
 use Phalcon\Html\Escaper;
@@ -72,12 +73,15 @@ class Cli implements Provider
 
         services->bind(DispatcherInterface::class, Dispatcher::class);
         services->setAlias(DispatcherInterface::class, "dispatcher");
+        services->setAlias(DispatcherInterface::class, Dispatcher::class);
 
         services->bind(EscaperInterface::class, Escaper::class);
         services->setAlias(EscaperInterface::class, "escaper");
+        services->setAlias(EscaperInterface::class, Escaper::class);
 
         services->bind(EventsManagerInterface::class, EventsManager::class);
         services->setAlias(EventsManagerInterface::class, "eventsManager");
+        services->setAlias(EventsManagerInterface::class, EventsManager::class);
 
         services->set(
             FilterInterface::class,
@@ -86,18 +90,23 @@ class Cli implements Provider
             }
         );
         services->setAlias(FilterInterface::class, "filter");
+        services->setAlias(FilterInterface::class, Filter::class);
 
         services->bind(ModelManagerInterface::class, ModelManager::class);
         services->setAlias(ModelManagerInterface::class, "modelsManager");
+        services->setAlias(ModelManagerInterface::class, ModelManager::class);
 
         services->bind(MetaDataInterface::class, ModelMetaDataMemory::class);
         services->setAlias(MetaDataInterface::class, "modelsMetadata");
+        services->setAlias(MetaDataInterface::class, ModelMetaDataMemory::class);
 
         services->bind(RouterInterface::class, Router::class);
         services->setAlias(RouterInterface::class, "router");
+        services->setAlias(RouterInterface::class, Router::class);
 
         services->bind(TransactionManagerInterface::class, TransactionManager::class);
         services->setAlias(TransactionManagerInterface::class, "transactionManager");
+        services->setAlias(TransactionManagerInterface::class, TransactionManager::class);
 
         // --- FQCN bindings (set + alias) - no unique interface available ---
 
@@ -116,6 +125,7 @@ class Cli implements Provider
 
         services->bind(SecurityContract::class, Security::class);
         services->setAlias(SecurityContract::class, "security");
+        services->setAlias(SecurityContract::class, Security::class);
 
         services->set(SerializerFactory::class, SerializerFactory::class);
         services->setAlias(SerializerFactory::class, "storageSerializer");

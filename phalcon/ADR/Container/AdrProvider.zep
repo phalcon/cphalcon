@@ -57,18 +57,22 @@ class AdrProvider implements Provider
         // Native events manager
         services->bind(EventsManagerContract::class, EventsManager::class);
         services->setAlias(EventsManagerContract::class, "eventsManager");
+        services->setAlias(EventsManagerContract::class, EventsManager::class);
 
         // Request (attribute-bearing) and response
         services->bind(RequestContract::class, Request::class);
         services->setAlias(RequestContract::class, "request");
+        services->setAlias(RequestContract::class, Request::class);
 
         services->bind(ResponseInterface::class, Response::class);
         services->setAlias(ResponseInterface::class, "response");
+        services->setAlias(ResponseInterface::class, Response::class);
 
         // HTML escaper and tag helpers - a view needs them, the container
         // autowires the factory from the escaper binding
         services->bind(EscaperInterface::class, Escaper::class);
         services->setAlias(EscaperInterface::class, "escaper");
+        services->setAlias(EscaperInterface::class, Escaper::class);
 
         services->set(TagLocator::class, TagLocator::class);
         services->setAlias(TagLocator::class, "tag");
@@ -85,10 +89,12 @@ class AdrProvider implements Provider
                 return new Logger("adr", adapters);
             }
         );
+        services->setAlias(LoggerContract::class, Logger::class);
 
         // Default responder
         services->bind(ResponderContract::class, JsonResponder::class);
         services->setAlias(ResponderContract::class, "responder");
+        services->setAlias(ResponderContract::class, JsonResponder::class);
 
         // Dispatcher - handed the container instance and the events manager
         services->set(
@@ -101,17 +107,21 @@ class AdrProvider implements Provider
             }
         );
         services->setAlias(DispatcherContract::class, "dispatcher");
+        services->setAlias(DispatcherContract::class, Dispatcher::class);
 
         // Attribute filter - validates/casts/converts route attributes
         services->bind(AttributeFilterContract::class, AttributeFilter::class);
         services->setAlias(AttributeFilterContract::class, "attributeFilter");
+        services->setAlias(AttributeFilterContract::class, AttributeFilter::class);
 
         // Router
         services->bind(RouterContract::class, Router::class);
         services->setAlias(RouterContract::class, "router");
+        services->setAlias(RouterContract::class, Router::class);
 
         // Emitter
         services->bind(EmitterContract::class, SapiEmitter::class);
         services->setAlias(EmitterContract::class, "emitter");
+        services->setAlias(EmitterContract::class, SapiEmitter::class);
     }
 }
