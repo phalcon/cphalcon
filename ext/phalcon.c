@@ -1606,7 +1606,7 @@ zend_class_entry *phalcon_support_helper_str_ucwords_ce;
 zend_class_entry *phalcon_support_helper_str_uncamelize_ce;
 zend_class_entry *phalcon_support_helper_str_underscore_ce;
 zend_class_entry *phalcon_support_helper_str_upper_ce;
-zend_class_entry *phalcon_support_helperfactory_ce;
+zend_class_entry *phalcon_support_helperlocator_ce;
 zend_class_entry *phalcon_support_registry_ce;
 zend_class_entry *phalcon_support_settings_ce;
 zend_class_entry *phalcon_support_version_ce;
@@ -3087,7 +3087,7 @@ static PHP_MINIT_FUNCTION(phalcon)
 	ZEPHIR_INIT(Phalcon_Support_Debug_ReportBuilder);
 	ZEPHIR_INIT(Phalcon_Support_Debug_Report_BacktraceItem);
 	ZEPHIR_INIT(Phalcon_Support_Debug_Report_ExceptionReport);
-	ZEPHIR_INIT(Phalcon_Support_HelperFactory);
+	ZEPHIR_INIT(Phalcon_Support_HelperLocator);
 	ZEPHIR_INIT(Phalcon_Support_Helper_Arr_Blacklist);
 	ZEPHIR_INIT(Phalcon_Support_Helper_Arr_Chunk);
 	ZEPHIR_INIT(Phalcon_Support_Helper_Arr_Filter);

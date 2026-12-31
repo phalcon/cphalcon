@@ -1463,7 +1463,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/support/helper/str/uncamelize.zep.c
 	phalcon/support/helper/str/underscore.zep.c
 	phalcon/support/helper/str/upper.zep.c
-	phalcon/support/helperfactory.zep.c
+	phalcon/support/helperlocator.zep.c
 	phalcon/support/registry.zep.c
 	phalcon/support/settings.zep.c
 	phalcon/support/version.zep.c
