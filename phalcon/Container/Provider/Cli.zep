@@ -30,6 +30,7 @@
 
 namespace Phalcon\Container\Provider;
 
+use DateTimeZone;
 use Phalcon\Annotations\Adapter\Memory as AnnotationsMemory;
 use Phalcon\Auth\Access\AccessLocator;
 use Phalcon\Cli\Dispatcher;
@@ -39,6 +40,8 @@ use Phalcon\Cli\RouterInterface;
 use Phalcon\Contracts\Container\Service\Collection;
 use Phalcon\Contracts\Container\Service\Provider;
 use Phalcon\Contracts\Encryption\Security\Security as SecurityContract;
+use Phalcon\Contracts\Html\TagLocator as TagLocatorContract;
+use Phalcon\Contracts\Time\Clock\Clock as ClockContract;
 use Phalcon\Encryption\Security;
 use Phalcon\Events\Manager as EventsManager;
 use Phalcon\Events\ManagerInterface as EventsManagerInterface;
@@ -57,6 +60,7 @@ use Phalcon\Mvc\Model\Transaction\ManagerInterface as TransactionManagerInterfac
 use Phalcon\Storage\SerializerFactory;
 use Phalcon\Support\HelperLocator;
 use Phalcon\Support\Settings;
+use Phalcon\Time\Clock\SystemClock;
 
 class Cli implements Provider
 {
@@ -70,6 +74,10 @@ class Cli implements Provider
     public function provide(<Collection> services) -> void
     {
         // --- Interface bindings (bind + alias) ---
+
+        services->bind(ClockContract::class, SystemClock::class)
+            ->setArgument("timezone", new DateTimeZone("UTC"));
+        services->setAlias(ClockContract::class, SystemClock::class);
 
         services->bind(DispatcherInterface::class, Dispatcher::class);
         services->setAlias(DispatcherInterface::class, "dispatcher");
@@ -104,6 +112,10 @@ class Cli implements Provider
         services->setAlias(RouterInterface::class, "router");
         services->setAlias(RouterInterface::class, Router::class);
 
+        services->bind(TagLocatorContract::class, TagLocator::class);
+        services->setAlias(TagLocatorContract::class, "tag");
+        services->setAlias(TagLocatorContract::class, TagLocator::class);
+
         services->bind(TransactionManagerInterface::class, TransactionManager::class);
         services->setAlias(TransactionManagerInterface::class, "transactionManager");
         services->setAlias(TransactionManagerInterface::class, TransactionManager::class);
@@ -132,8 +144,5 @@ class Cli implements Provider
 
         services->set(Settings::class, Settings::class);
         services->setAlias(Settings::class, "settings");
-
-        services->set(TagLocator::class, TagLocator::class);
-        services->setAlias(TagLocator::class, "tag");
     }
 }

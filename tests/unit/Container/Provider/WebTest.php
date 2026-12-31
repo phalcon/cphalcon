@@ -36,6 +36,8 @@ namespace Phalcon\Tests\Unit\Container\Provider;
 use Phalcon\Container\Container;
 use Phalcon\Container\ContainerFactory;
 use Phalcon\Container\Provider\Web;
+use Phalcon\Contracts\Html\TagLocator as TagLocatorContract;
+use Phalcon\Contracts\Time\Clock\Clock as ClockContract;
 use Phalcon\Encryption\Crypt;
 use Phalcon\Encryption\Crypt\CryptInterface;
 use Phalcon\Encryption\Security;
@@ -70,6 +72,10 @@ use Phalcon\Storage\SerializerFactory;
 use Phalcon\Support\HelperLocator;
 use Phalcon\Support\Settings;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+use Phalcon\Time\Clock\SystemClock;
+
+use function date_default_timezone_get;
+use function date_default_timezone_set;
 
 final class WebTest extends AbstractUnitTestCase
 {
@@ -118,6 +124,23 @@ final class WebTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-12-31
      */
+    public function testContainerProviderWebAssetsWithoutAutowire(): void
+    {
+        $tag = new TagLocator(new Escaper());
+
+        $this->container->setAutowire(false);
+        $this->container->set('tag', static fn (): TagLocator => $tag);
+
+        $this->assertSame(
+            $tag,
+            $this->getProtectedProperty($this->container->get('assets'), 'tagFactory')
+        );
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     */
     public function testContainerProviderWebClassAndAliasReturnSameInstance(): void
     {
         $classes = [
@@ -133,6 +156,8 @@ final class WebTest extends AbstractUnitTestCase
             Response::class       => 'response',
             Router::class         => 'router',
             Security::class       => 'security',
+            SystemClock::class    => ClockContract::class,
+            TagLocator::class     => 'tag',
             Url::class            => 'url',
         ];
 
@@ -167,11 +192,31 @@ final class WebTest extends AbstractUnitTestCase
 
     /**
      * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     */
+    public function testContainerProviderWebClockUsesUtc(): void
+    {
+        $timezone = date_default_timezone_get();
+        date_default_timezone_set('Europe/Athens');
+
+        try {
+            $clock = $this->container->get(ClockContract::class);
+
+            $this->assertInstanceOf(SystemClock::class, $clock);
+            $this->assertSame('UTC', $clock->now()->getTimezone()->getName());
+        } finally {
+            date_default_timezone_set($timezone);
+        }
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
      * @since  2026-04-18
      */
     public function testContainerProviderWebInterfacesResolvable(): void
     {
         $interfaces = [
+            ClockContract::class,
             CookiesInterface::class,
             CryptInterface::class,
             DispatcherInterface::class,
@@ -183,6 +228,7 @@ final class WebTest extends AbstractUnitTestCase
             RequestInterface::class,
             ResponseInterface::class,
             RouterInterface::class,
+            TagLocatorContract::class,
             TransactionManagerInterface::class,
             UrlInterface::class,
         ];
@@ -394,9 +440,14 @@ final class WebTest extends AbstractUnitTestCase
      */
     public function testContainerProviderWebResolvesTag(): void
     {
-        $this->markTestSkipped('Enable after setDI is addressed');
+        $tag = $this->container->get('tag');
 
-        $this->assertInstanceOf(TagLocator::class, $this->container->get('tag'));
+        $this->assertInstanceOf(TagLocator::class, $tag);
+        $this->assertSame($tag, $this->container->get(TagLocatorContract::class));
+        $this->assertSame(
+            $tag,
+            $this->getProtectedProperty($this->container->get('assets'), 'tagFactory')
+        );
     }
 
     /**
@@ -428,8 +479,6 @@ final class WebTest extends AbstractUnitTestCase
      */
     public function testContainerProviderWebTagDependsOnEscaper(): void
     {
-        $this->markTestSkipped('Enable after setDI is addressed');
-
         $this->assertInstanceOf(TagLocator::class, $this->container->get('tag'));
         $this->assertInstanceOf(Escaper::class, $this->container->get('escaper'));
     }
