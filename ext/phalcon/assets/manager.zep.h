@@ -54,7 +54,7 @@ PHP_METHOD(Phalcon_Assets_Manager, phpMkdir);
 PHP_METHOD(Phalcon_Assets_Manager, phpUnlink);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_assets_manager___construct, 0, 0, 1)
-	ZEND_ARG_OBJ_INFO(0, tagFactory, Phalcon\\Html\\TagFactory, 0)
+	ZEND_ARG_OBJ_INFO(0, tagFactory, Phalcon\\Contracts\\Html\\TagLocator, 0)
 ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, options, IS_ARRAY, 0, "[]")
 ZEND_END_ARG_INFO()
 

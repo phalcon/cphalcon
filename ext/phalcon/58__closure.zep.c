@@ -52,7 +52,7 @@ PHP_METHOD(phalcon_58__closure, __invoke)
 	zephir_constructor_start(return_value);
 	ZEPHIR_INIT_VAR(&_1);
 	ZVAL_STRING(&_1, "doctype");
-	ZEPHIR_CALL_METHOD_CACHED(&_0, this_ptr, "newInstance", &_zephir_call_cache[0], &_1);
+	ZEPHIR_CALL_METHOD_CACHED(&_0, this_ptr, "getInstance", &_zephir_call_cache[0], &_1);
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(NULL, return_value, "__construct", &_zephir_call_cache[1], &escaper, &_0);
 	zephir_check_call_status();

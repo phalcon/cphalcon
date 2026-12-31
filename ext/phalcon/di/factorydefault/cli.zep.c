@@ -208,7 +208,7 @@ PHP_METHOD(Phalcon_Di_FactoryDefault_Cli, __construct)
 	zephir_constructor_start(&_1);
 	ZEPHIR_INIT_NVAR(&_5);
 	zephir_create_array(&_5, 2, 0);
-	zephir_array_add_key_stringl(&_5, ZEPHIR_INTERNED(_zephir_interned[4], "className"), SL("Phalcon\\Html\\TagFactory"));
+	zephir_array_add_key_stringl(&_5, ZEPHIR_INTERNED(_zephir_interned[4], "className"), SL("Phalcon\\Html\\TagLocator"));
 	ZEPHIR_INIT_NVAR(&_6);
 	zephir_create_array(&_6, 1, 0);
 	ZEPHIR_INIT_VAR(&_8);

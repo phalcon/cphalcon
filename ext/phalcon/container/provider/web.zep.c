@@ -429,15 +429,15 @@ PHP_METHOD(Phalcon_Container_Provider_Web, provide)
 	ZEPHIR_RESOLVE_METHOD_CACHED(services, "set", &_zephir_call_cache[43]);
 	zephir_check_call_status();
 	ZEPHIR_INIT_NVAR(&_2);
-	ZVAL_STRING(&_2, "Phalcon\\Html\\TagFactory");
+	ZVAL_STRING(&_2, "Phalcon\\Html\\TagLocator");
 	ZEPHIR_INIT_NVAR(&_3);
-	ZVAL_STRING(&_3, "Phalcon\\Html\\TagFactory");
+	ZVAL_STRING(&_3, "Phalcon\\Html\\TagLocator");
 	ZEPHIR_CALL_METHOD_CACHED(NULL, services, "set", &_zephir_call_cache[43], &_2, &_3);
 	zephir_check_call_status();
 	ZEPHIR_RESOLVE_METHOD_CACHED(services, "setAlias", &_zephir_call_cache[44]);
 	zephir_check_call_status();
 	ZEPHIR_INIT_NVAR(&_2);
-	ZVAL_STRING(&_2, "Phalcon\\Html\\TagFactory");
+	ZVAL_STRING(&_2, "Phalcon\\Html\\TagLocator");
 	ZEPHIR_INIT_NVAR(&_3);
 	ZVAL_STRING(&_3, "tag");
 	ZEPHIR_CALL_METHOD_CACHED(NULL, services, "setAlias", &_zephir_call_cache[44], &_2, &_3);

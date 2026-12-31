@@ -31,7 +31,7 @@
  */
 /**
  * Generic input helper. The HTML5 `type` attribute is supplied via the
- * constructor, which means the `TagFactory` can register a single class
+ * constructor, which means the `TagLocator` can register a single class
  * for all type-string-only inputs (color, date, email, hidden, number, ...)
  * and differentiate them through the recipe map. The type can also be
  * changed after construction via `setType()`.

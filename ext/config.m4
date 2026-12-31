@@ -281,6 +281,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/contracts/encryption/security/security.zep.c
 	phalcon/contracts/events/enumerable.zep.c
 	phalcon/contracts/events/stoppable.zep.c
+	phalcon/contracts/html/taglocator.zep.c
 	phalcon/contracts/http/attributerequest.zep.c
 	phalcon/contracts/messages/messages.zep.c
 	phalcon/contracts/queue/inspectable.zep.c
@@ -988,7 +989,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/html/link/evolvablelink.zep.c
 	phalcon/html/link/evolvablelinkprovider.zep.c
 	phalcon/html/link/serializer/header.zep.c
-	phalcon/html/tagfactory.zep.c
+	phalcon/html/taglocator.zep.c
 	phalcon/http/cookie.zep.c
 	phalcon/http/cookie/exceptions/cookiekeytooshort.zep.c
 	phalcon/http/cookie/exceptions/cryptinterfacerequired.zep.c
