@@ -25,7 +25,7 @@ use Phalcon\Mvc\Model\Manager;
 use Phalcon\Mvc\Model\MetaData\Memory as MetadataMemory;
 use Phalcon\Mvc\Model\Transaction\Manager as TransactionManager;
 use Phalcon\Queue\QueueFactory;
-use Phalcon\Support\HelperFactory;
+use Phalcon\Support\HelperLocator;
 use Phalcon\Support\Settings;
 
 trait CliTrait
@@ -109,7 +109,7 @@ trait CliTrait
             ],
             [
                 'service' => 'helper',
-                'class'   => HelperFactory::class,
+                'class'   => HelperLocator::class,
             ],
             [
                 'service' => 'settings',

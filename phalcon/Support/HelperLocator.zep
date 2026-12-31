@@ -10,6 +10,7 @@
 
 namespace Phalcon\Support;
 
+use Phalcon\Contracts\Factory\FactoryTypes;
 use Phalcon\Contracts\Support\SupportTypes;
 use Phalcon\Factory\AbstractFactory;
 use Phalcon\Support\Helper\Arr\Blacklist;
@@ -73,8 +74,9 @@ use Phalcon\Support\Helper\Str\Underscore;
 use Phalcon\Support\Helper\Str\Upper;
 
 /**
- * ServiceLocator implementation for helpers
+ * Locator for the helpers. It gives the same object for the same name.
  *
+ * @phpstan-import-type factory_services from FactoryTypes
  * @phpstan-import-type support_collection from SupportTypes
  * @phpstan-import-type support_helper_services from SupportTypes
  * @phpstan-import-type support_group_return from SupportTypes
@@ -139,8 +141,13 @@ use Phalcon\Support\Helper\Str\Upper;
  * @method string               upper(string $text, string $encoding = 'UTF-8')
  * @method support_collection   whitelist(support_collection $collection, support_collection $whiteList)
  */
-class HelperFactory extends AbstractFactory
+class HelperLocator extends AbstractFactory
 {
+    /**
+     * @var array<string, object>
+     */
+    protected array instances = [];
+
     /**
      * Constructor.
      *
@@ -160,23 +167,24 @@ class HelperFactory extends AbstractFactory
     {
         var helper;
 
-        let helper = this->newInstance(name);
+        let helper = this->getInstance(name);
 
         return call_user_func_array([helper, "__invoke"], arguments);
     }
 
     /**
-     * @return object
+     * Returns the helper with this name. The first call makes the object, the
+     * next calls return the same object.
      *
      * @throws Exception
      */
-    public function newInstance(string name)
+    public function getInstance(string name) -> object
     {
-        if (true !== isset(this->services[name])) {
-            let this->services[name] = create_instance(this->getService(name));
+        if (true !== isset(this->instances[name])) {
+            let this->instances[name] = create_instance(this->getService(name));
         }
 
-        return this->services[name];
+        return this->instances[name];
     }
 
     /**
@@ -257,5 +265,18 @@ class HelperFactory extends AbstractFactory
             "underscore"    : Underscore::class,
             "upper"         : Upper::class
         ];
+    }
+
+    /**
+     * Sets the helpers. The stored objects are removed, because a new
+     * definition must give a new object.
+     *
+     * @phpstan-param factory_services $services
+     */
+    protected function init(array services = []) -> void
+    {
+        parent::init(services);
+
+        let this->instances = [];
     }
 }
