@@ -28,7 +28,7 @@ on:
 
 env:
   # All versions should be declared here
-  PHALCON_VERSION: 5.25.0
+  PHALCON_VERSION: 7.0.0alpha1
   # For tests
   LANG: en_US.UTF-8
   LANGUAGE: en_US.UTF-8
@@ -703,7 +703,7 @@ jobs:
         shell: bash
         run: |
           echo "-- Creating Release Notes"
-          ./resources/release-notes.sh ./CHANGELOG-5.0.md
+          ./resources/release-notes.sh ./CHANGELOG-7.0.md
 
   database_mariadb_test:
     permissions:
@@ -1255,7 +1255,7 @@ jobs:
           find ./build-artifacts -type f \( -name 'phalcon*.zip' -o -name 'php_phalcon*.zip' \) -not -path '*/logs/*' -exec cp {} ./build-artifacts/release/ ";"
           find ./build-artifacts -type f -name 'phalcon*.tgz' -exec cp {} ./build-artifacts/release/ ";"
           echo "-- Creating Release Notes"
-          ./resources/release-notes.sh ./CHANGELOG-5.0.md > ./build-artifacts/release/release-notes.md
+          ./resources/release-notes.sh ./CHANGELOG-7.0.md > ./build-artifacts/release/release-notes.md
 
       - name: Create Release
         uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1

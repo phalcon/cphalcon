@@ -22,19 +22,19 @@
     <email>nikos@phalcon.io</email>
     <active>yes</active>
   </lead>
-  <date>2026-12-25</date>
+  <date>2026-12-31</date>
   <time>17:00:00</time>
   <version>
-    <release>5.25.0</release>
-    <api>5.25.0</api>
+    <release>7.0.0alpha1</release>
+    <api>7.0.0alpha1</api>
   </version>
   <stability>
-    <release>stable</release>
-    <api>stable</api>
+    <release>alpha</release>
+    <api>alpha</api>
   </stability>
   <license uri="https://license.phalcon.io">BSD 3-Clause License</license>
   <notes>
-    Full changelog can be found at: https://github.com/phalcon/cphalcon/blob/master/CHANGELOG-5.0.md
+    Full changelog can be found at: https://github.com/phalcon/cphalcon/blob/7.0.x/CHANGELOG-7.0.md
 
 
   </notes>
@@ -46,7 +46,7 @@
       <file name="phalcon.zep.h" role="src"/>
       <file name="php_phalcon.h" role="src"/>
       <file name="LICENSE" role="doc"/>
-      <file name="CHANGELOG-5.0.md" role="doc"/>
+      <file name="CHANGELOG-7.0.md" role="doc"/>
       <file name="CODE_OF_CONDUCT.md" role="doc"/>
       <file name="CODE_OWNERS.TXT" role="doc"/>
     </dir>

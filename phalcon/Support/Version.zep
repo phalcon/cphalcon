@@ -207,6 +207,6 @@ class Version
      */
     protected function getVersion() -> array
     {
-        return [5, 25, 0, 4, 0];
+        return [7, 0, 0, 1, 1];
     }
 }

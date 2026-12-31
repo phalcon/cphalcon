@@ -29,7 +29,7 @@ return [
     'output'     => 'nikos/docs/api',
     'assets'     => 'nikos/docs/assets/css',
     'repository' => 'phalcon/cphalcon',
-    'branch'     => '5.0.x',
+    'branch'     => '7.0.x',
     'prefix'     => 'phalcon',
     'extension'  => 'zep',
     'namespace'  => 'Phalcon',

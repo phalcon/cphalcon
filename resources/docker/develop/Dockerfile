@@ -284,7 +284,7 @@ EOT
 FROM base AS prod
 
 ARG PHP_VERSION=8.4
-ARG PHALCON_VERSION="v5.25.0"
+ARG PHALCON_VERSION="v7.0.0alpha1"
 ARG USER=phalcon
 
 ENV PATH=/app/bin:/app:${PATH} \
