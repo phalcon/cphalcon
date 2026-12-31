@@ -60,6 +60,7 @@ use Phalcon\Mvc\Model\Manager as ModelsManager;
 use Phalcon\Mvc\Model\ManagerInterface as ModelsManagerInterface;
 use Phalcon\Mvc\Model\MetaData\Memory as MetadataMemory;
 use Phalcon\Mvc\Model\MetaDataInterface;
+use Phalcon\Mvc\Model\Transaction\Manager as TransactionManager;
 use Phalcon\Mvc\Model\Transaction\ManagerInterface as TransactionManagerInterface;
 use Phalcon\Mvc\Router;
 use Phalcon\Mvc\RouterInterface;
@@ -111,6 +112,57 @@ final class WebTest extends AbstractUnitTestCase
         foreach ($names as $name) {
             $this->assertTrue($this->container->has($name), "Service '{$name}' should be resolvable");
         }
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     */
+    public function testContainerProviderWebClassAndAliasReturnSameInstance(): void
+    {
+        $classes = [
+            Cookies::class        => 'cookies',
+            Crypt::class          => 'crypt',
+            Dispatcher::class     => 'dispatcher',
+            Escaper::class        => 'escaper',
+            EventsManager::class  => 'eventsManager',
+            Filter::class         => 'filter',
+            MetadataMemory::class => 'modelsMetadata',
+            ModelsManager::class  => 'modelsManager',
+            Request::class        => 'request',
+            Response::class       => 'response',
+            Router::class         => 'router',
+            Security::class       => 'security',
+            Url::class            => 'url',
+        ];
+
+        foreach ($classes as $class => $name) {
+            $this->assertSame(
+                $this->container->get($name),
+                $this->container->get($class),
+                "Class '{$class}' should give the '{$name}' service"
+            );
+        }
+
+        // The transaction manager needs a default Di to resolve.
+        $this->assertSame(
+            TransactionManagerInterface::class,
+            $this->container->getAlias(TransactionManager::class)
+        );
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     */
+    public function testContainerProviderWebClassNameReplacesService(): void
+    {
+        $response = new Response('custom');
+        $this->container->set(Response::class, static fn (): Response => $response);
+
+        $this->assertSame($response, $this->container->get(Response::class));
+        $this->assertSame($response, $this->container->get(ResponseInterface::class));
+        $this->assertSame($response, $this->container->get('response'));
     }
 
     /**

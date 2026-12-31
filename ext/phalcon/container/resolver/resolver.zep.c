@@ -271,7 +271,8 @@ PHP_METHOD(Phalcon_Container_Resolver_Resolver, resolveMethod)
 }
 
 /**
- * Resolve parameters
+ * Resolve a parameter. An optional parameter gets its default value when
+ * its class is not registered and the container cannot create it.
  *
  * @throws CannotResolveParameter
  * @throws ReflectionException
@@ -279,11 +280,11 @@ PHP_METHOD(Phalcon_Container_Resolver_Resolver, resolveMethod)
 PHP_METHOD(Phalcon_Container_Resolver_Resolver, resolveParameter)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[12];
-	zend_bool _0, _2$$3;
+	zval *ZEPHIR_METHOD_SLOTS[16];
+	zend_bool _0, _2$$3, _6$$6, _7$$6;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *ioc, ioc_sub, *parameter, parameter_sub, type, typeName, declaringClass, declaringName, _1, _4, _6, _7, _3$$3, _5$$5;
+	zval *ioc, ioc_sub, *parameter, parameter_sub, type, typeName, declaringClass, declaringName, exception, _1, _9, _11, _12, _3$$3, _4$$4, _5$$6, _8$$6, _10$$9;
 
 	ZVAL_UNDEF(&ioc_sub);
 	ZVAL_UNDEF(&parameter_sub);
@@ -291,19 +292,23 @@ PHP_METHOD(Phalcon_Container_Resolver_Resolver, resolveParameter)
 	ZVAL_UNDEF(&typeName);
 	ZVAL_UNDEF(&declaringClass);
 	ZVAL_UNDEF(&declaringName);
+	ZVAL_UNDEF(&exception);
 	ZVAL_UNDEF(&_1);
-	ZVAL_UNDEF(&_4);
-	ZVAL_UNDEF(&_6);
-	ZVAL_UNDEF(&_7);
+	ZVAL_UNDEF(&_9);
+	ZVAL_UNDEF(&_11);
+	ZVAL_UNDEF(&_12);
 	ZVAL_UNDEF(&_3$$3);
-	ZVAL_UNDEF(&_5$$5);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[12];
+	ZVAL_UNDEF(&_4$$4);
+	ZVAL_UNDEF(&_5$$6);
+	ZVAL_UNDEF(&_8$$6);
+	ZVAL_UNDEF(&_10$$9);
+	ZEND_TLS zephir_method_cache _zephir_call_cache[14];
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJECT(ioc)
 		Z_PARAM_OBJECT_OF_CLASS(parameter, zephir_get_internal_ce(SL("reflectionparameter")))
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 12, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 16, __func__);
 	zephir_fetch_params(1, 2, 0, &ioc, &parameter);
 	ZEPHIR_CALL_METHOD_CACHED(&type, parameter, "getType", &_zephir_call_cache[0]);
 	zephir_check_call_status();
@@ -323,41 +328,76 @@ PHP_METHOD(Phalcon_Container_Resolver_Resolver, resolveParameter)
 			_2$$3 = zephir_is_true(&_3$$3);
 		}
 		if (_2$$3) {
-			ZEPHIR_RETURN_CALL_METHOD_CACHED(ioc, "get", &_zephir_call_cache[4], &typeName);
-			zephir_check_call_status();
-			RETURN_MM();
+
+			/* try_start_1: */
+
+				ZEPHIR_RETURN_CALL_METHOD_CACHED(ioc, "get", &_zephir_call_cache[4], &typeName);
+				zephir_check_call_status_or_jump(try_end_1);
+				RETURN_MM();
+
+			try_end_1:
+
+			if (EG(exception)) {
+				ZEPHIR_INIT_VAR(&_4$$4);
+				ZVAL_OBJ(&_4$$4, EG(exception));
+				Z_ADDREF_P(&_4$$4);
+				if (zephir_instance_of_ev(&_4$$4, phalcon_container_exceptions_cannotresolveparameter_ce)) {
+					zend_clear_exception();
+					ZEPHIR_CPY_WRT(&exception, &_4$$4);
+					ZEPHIR_CALL_METHOD_CACHED(&_5$$6, parameter, "isOptional", &_zephir_call_cache[5]);
+					zephir_check_call_status();
+					_6$$6 = !zephir_is_true(&_5$$6);
+					if (!(_6$$6)) {
+						_6$$6 = !((zephir_instance_of_ev(ioc, phalcon_contracts_container_service_collection_ce)));
+					}
+					_7$$6 = _6$$6;
+					if (!(_7$$6)) {
+						ZEPHIR_CALL_METHOD_CACHED(&_8$$6, ioc, "hasDefinition", &_zephir_call_cache[6], &typeName);
+						zephir_check_call_status();
+						_7$$6 = zephir_is_true(&_8$$6);
+					}
+					if (_7$$6) {
+						zephir_throw_exception_debug(&exception, "phalcon/Container/Resolver/Resolver.zep", 168);
+						ZEPHIR_MM_RESTORE();
+						return;
+					}
+				} else {
+					ZEPHIR_MM_RESTORE();
+					return;
+				}
+			}
 		}
 	}
-	ZEPHIR_CALL_METHOD_CACHED(&_4, parameter, "isOptional", &_zephir_call_cache[5]);
+	ZEPHIR_CALL_METHOD_CACHED(&_9, parameter, "isOptional", &_zephir_call_cache[7]);
 	zephir_check_call_status();
-	if (zephir_is_true(&_4)) {
-		ZEPHIR_CALL_METHOD_CACHED(&_5$$5, parameter, "isDefaultValueAvailable", &_zephir_call_cache[6]);
+	if (zephir_is_true(&_9)) {
+		ZEPHIR_CALL_METHOD_CACHED(&_10$$9, parameter, "isDefaultValueAvailable", &_zephir_call_cache[8]);
 		zephir_check_call_status();
-		if (zephir_is_true(&_5$$5)) {
-			ZEPHIR_RETURN_CALL_METHOD_CACHED(parameter, "getDefaultValue", &_zephir_call_cache[7]);
+		if (zephir_is_true(&_10$$9)) {
+			ZEPHIR_RETURN_CALL_METHOD_CACHED(parameter, "getDefaultValue", &_zephir_call_cache[9]);
 			zephir_check_call_status();
 			RETURN_MM();
 		}
 		RETURN_MM_NULL();
 	}
-	ZEPHIR_CALL_METHOD_CACHED(&declaringClass, parameter, "getDeclaringClass", &_zephir_call_cache[8]);
+	ZEPHIR_CALL_METHOD_CACHED(&declaringClass, parameter, "getDeclaringClass", &_zephir_call_cache[10]);
 	zephir_check_call_status();
 	if (Z_TYPE_P(&declaringClass) != IS_NULL) {
-		ZEPHIR_CALL_METHOD_CACHED(&declaringName, &declaringClass, "getName", &_zephir_call_cache[9]);
+		ZEPHIR_CALL_METHOD_CACHED(&declaringName, &declaringClass, "getName", &_zephir_call_cache[11]);
 		zephir_check_call_status();
 	} else {
 		ZEPHIR_INIT_NVAR(&declaringName);
 		ZVAL_STRING(&declaringName, "unknown");
 	}
-	ZEPHIR_INIT_VAR(&_6);
-	object_init_ex(&_6, phalcon_container_exceptions_cannotresolveparameter_ce);
-	zephir_constructor_start(&_6);
-	ZEPHIR_CALL_METHOD_CACHED(&_7, parameter, "getName", &_zephir_call_cache[10]);
+	ZEPHIR_INIT_VAR(&_11);
+	object_init_ex(&_11, phalcon_container_exceptions_cannotresolveparameter_ce);
+	zephir_constructor_start(&_11);
+	ZEPHIR_CALL_METHOD_CACHED(&_12, parameter, "getName", &_zephir_call_cache[12]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(NULL, &_6, "__construct", &_zephir_call_cache[11], &_7, &declaringName);
+	ZEPHIR_CALL_METHOD_CACHED(NULL, &_11, "__construct", &_zephir_call_cache[13], &_12, &declaringName);
 	zephir_check_call_status();
-	zephir_constructor_finish(&_6);
-	zephir_throw_exception_debug(&_6, "phalcon/Container/Resolver/Resolver.zep", 174);
+	zephir_constructor_finish(&_11);
+	zephir_throw_exception_debug(&_11, "phalcon/Container/Resolver/Resolver.zep", 188);
 	ZEPHIR_MM_RESTORE();
 	return;
 }
@@ -437,7 +477,7 @@ PHP_METHOD(Phalcon_Container_Resolver_Resolver, resolveParameters)
 			}
 			if (_5$$3) {
 				ZEPHIR_OBS_NVAR(&_7$$4);
-				zephir_array_fetch(&_7$$4, &arguments, &position, PH_NOISY, "phalcon/Container/Resolver/Resolver.zep", 200);
+				zephir_array_fetch(&_7$$4, &arguments, &position, PH_NOISY, "phalcon/Container/Resolver/Resolver.zep", 214);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -458,7 +498,7 @@ PHP_METHOD(Phalcon_Container_Resolver_Resolver, resolveParameters)
 			}
 			if (_8$$3) {
 				ZEPHIR_OBS_NVAR(&_10$$5);
-				zephir_array_fetch(&_10$$5, &arguments, &name, PH_NOISY, "phalcon/Container/Resolver/Resolver.zep", 205);
+				zephir_array_fetch(&_10$$5, &arguments, &name, PH_NOISY, "phalcon/Container/Resolver/Resolver.zep", 219);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;

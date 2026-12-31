@@ -14,11 +14,20 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Unit\ADR\Container\AdrProvider;
 
 use Phalcon\ADR\Container\AdrProvider;
+use Phalcon\ADR\Dispatcher;
+use Phalcon\ADR\Emitter\SapiEmitter;
 use Phalcon\ADR\Responder\JsonResponder;
+use Phalcon\ADR\Router\AttributeFilter;
+use Phalcon\ADR\Router\Router;
 use Phalcon\Container\Container;
 use Phalcon\Container\ContainerFactory;
 use Phalcon\Contracts\ADR\Responder\Responder;
 use Phalcon\Contracts\Container\Service\Provider;
+use Phalcon\Contracts\Logger\Logger as LoggerContract;
+use Phalcon\Events\Manager as EventsManager;
+use Phalcon\Html\Escaper;
+use Phalcon\Http\Request;
+use Phalcon\Http\Response;
 use Phalcon\Logger\Logger;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
@@ -31,6 +40,33 @@ final class ProvideTest extends AbstractUnitTestCase
         $this->container = (new ContainerFactory())
             ->addProvider(new AdrProvider())
             ->newContainer();
+    }
+
+    /**
+     * Unit Tests Phalcon\ADR\Container\AdrProvider :: provide() - the class name gives the service
+     */
+    public function testAdrContainerAdrProviderProvideClassAndAliasReturnSameInstance(): void
+    {
+        $classes = [
+            AttributeFilter::class => 'attributeFilter',
+            Dispatcher::class      => 'dispatcher',
+            Escaper::class         => 'escaper',
+            EventsManager::class   => 'eventsManager',
+            JsonResponder::class   => 'responder',
+            Logger::class          => LoggerContract::class,
+            Request::class         => 'request',
+            Response::class        => 'response',
+            Router::class          => 'router',
+            SapiEmitter::class     => 'emitter',
+        ];
+
+        foreach ($classes as $class => $name) {
+            $this->assertSame(
+                $this->container->get($name),
+                $this->container->get($class),
+                "Class '{$class}' should give the '{$name}' service"
+            );
+        }
     }
 
     /**
