@@ -10,15 +10,12 @@
 
 namespace Phalcon\Factory;
 
-use Exception as BaseException;
-use Phalcon\Config\ConfigInterface;
 use Phalcon\Contracts\Factory\FactoryTypes;
 
 /**
- * @phpstan-import-type factory_instances from FactoryTypes
  * @phpstan-import-type factory_services from FactoryTypes
  */
-abstract class AbstractFactory extends AbstractConfigFactory
+abstract class AbstractFactory
 {
     /**
      * @phpstan-var factory_services
@@ -26,17 +23,22 @@ abstract class AbstractFactory extends AbstractConfigFactory
     protected array mapper = [];
 
     /**
-     * @phpstan-var factory_instances
+     * Returns the exception class for the factory
+     *
+     * @return class-string<\Exception>
      */
-    protected array services = [];
+    abstract protected function getExceptionClass() -> string;
 
     /**
      * Checks if a service exists and throws an exception
      */
     protected function getService(string name) -> var
     {
+        var exceptionClass;
+
         if unlikely !isset this->mapper[name] {
-            throw this->getException("Service " . name . " is not registered");
+            let exceptionClass = this->getExceptionClass();
+            throw new {exceptionClass}("Service " . name . " is not registered");
         }
 
         return this->mapper[name];
@@ -62,9 +64,5 @@ abstract class AbstractFactory extends AbstractConfigFactory
             adapters = array_merge(adapters, services);
 
         let this->mapper = array_replace(this->mapper, adapters);
-
-        if !empty this->services {
-            let this->services = array_diff_key(this->services, adapters);
-        }
     }
 }

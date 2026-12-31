@@ -75,6 +75,23 @@ final class LoadTest extends AbstractDatabaseTestCase
 
     /**
      * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    #[Group('mysql')]
+    #[Group('pgsql')]
+    #[Group('sqlite')]
+    public function testDbAdapterPdoFactoryLoadExceptionInvalidOptions(): void
+    {
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage(
+            "The 'options' element of the factory config parameter must be an array."
+        );
+
+        (new PdoFactory())->load(['adapter' => 'sqlite', 'options' => 'abc']);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
      * @since  2019-05-19
      */
     #[Group('mysql')]

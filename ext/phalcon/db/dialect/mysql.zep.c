@@ -195,7 +195,7 @@ PHP_METHOD(Phalcon_Db_Dialect_Mysql, addColumn)
 				}
 				_14$$9 = _13$$9;
 				if (!(_14$$9)) {
-					ZEPHIR_CALL_FUNCTION(&_15$$9, "is_float", NULL, 19, &defaultValue);
+					ZEPHIR_CALL_FUNCTION(&_15$$9, "is_float", NULL, 18, &defaultValue);
 					zephir_check_call_status();
 					_14$$9 = zephir_is_true(&_15$$9);
 				}
@@ -847,7 +847,7 @@ PHP_METHOD(Phalcon_Db_Dialect_Mysql, createTable)
 						}
 						_21$$14 = _20$$14;
 						if (!(_21$$14)) {
-							ZEPHIR_CALL_FUNCTION(&_22$$14, "is_float", &_23, 19, &defaultValue);
+							ZEPHIR_CALL_FUNCTION(&_22$$14, "is_float", &_23, 18, &defaultValue);
 							zephir_check_call_status();
 							_21$$14 = zephir_is_true(&_22$$14);
 						}
@@ -2746,7 +2746,7 @@ PHP_METHOD(Phalcon_Db_Dialect_Mysql, modifyColumn)
 				}
 				_20$$12 = _19$$12;
 				if (!(_20$$12)) {
-					ZEPHIR_CALL_FUNCTION(&_21$$12, "is_float", NULL, 19, &defaultValue);
+					ZEPHIR_CALL_FUNCTION(&_21$$12, "is_float", NULL, 18, &defaultValue);
 					zephir_check_call_status();
 					_20$$12 = zephir_is_true(&_21$$12);
 				}

@@ -15,6 +15,9 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - `Phalcon\Mvc\Micro\Collection` and `Phalcon\Mvc\Micro\CollectionInterface` no longer declare the `$handler` parameter as `callable`, because a handler can also be the name of a method. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 - `Phalcon\Assets\Manager`, `Phalcon\Forms\Element\AbstractElement` and `Phalcon\Forms\Form` now accept `Phalcon\Contracts\Html\TagLocator`. [#17893](https://github.com/phalcon/cphalcon/issues/17893)
 - `Phalcon\Auth\Guard\Session`, `Phalcon\Encryption\Security\JWT\Validator` and `Phalcon\Logger\AbstractLogger` now accept `Phalcon\Contracts\Time\Clock\Clock`. [#17879](https://github.com/phalcon/cphalcon/issues/17879)
+- `Phalcon\Factory\AbstractFactory::getExceptionClass()` is now abstract. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
+- The `load()` method of the factories now throws the exception of the factory when `options` is not an array. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
+- Changed the message of `Phalcon\Mvc\Router\Exceptions\InvalidRouterFactoryConfig`. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - Renamed `Phalcon\Html\TagFactory` to `Phalcon\Html\TagLocator` and its `newInstance()` method to `getInstance()`. The class gives the same object for the same name, so it is a locator. `getInstance()` now has the return type `object`. [#17893](https://github.com/phalcon/cphalcon/issues/17893)
 - Renamed `Phalcon\Support\HelperFactory` to `Phalcon\Support\HelperLocator` and its `newInstance()` method to `getInstance()`. The class gives the same object for the same name, so it is a locator. [#17892](https://github.com/phalcon/cphalcon/issues/17892)
 
@@ -30,6 +33,9 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 ### Removed
 
 - The protected `$timezone` property of `Phalcon\Logger\AbstractLogger`. No code used it. [#17881](https://github.com/phalcon/cphalcon/issues/17881)
+- `Phalcon\Factory\AbstractConfigFactory`. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
+- `checkConfig()`, `checkConfigElement()`, `getException()` and `$services` from `Phalcon\Factory\AbstractFactory`. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
+- `Phalcon\Traits\Factory\FactoryTrait`. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - `Phalcon\Time\Clock\ClockInterface`. Use `Phalcon\Contracts\Time\Clock\Clock`. [#17879](https://github.com/phalcon/cphalcon/issues/17879)
 - Support for PHP 8.1 and PHP 8.2. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 
@@ -39,6 +45,8 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - If your class extends `Phalcon\Assets\Manager`, `Phalcon\Forms\Element\AbstractElement` or `Phalcon\Forms\Form` and replaces a method that has the tag locator in its signature, use the type `Phalcon\Contracts\Html\TagLocator`. The contract has only `getInstance()` and `has()`, so change a call such as `$this->tagFactory->label($name)` to `$this->tagFactory->getInstance("label")($name)`. Rector does not make these changes: they are manual. [#17893](https://github.com/phalcon/cphalcon/issues/17893)
 - If your code uses `Phalcon\Support\HelperFactory`, change it to `Phalcon\Support\HelperLocator`, and change calls to its `newInstance()` method to `getInstance()`. Calls such as `$helper->upper($text)` and the service name `helper` do not change. `phalcon/rector` changes the class name, and the method name where it knows the type of the object. Class names in text and calls on an object without a type are manual. [#17892](https://github.com/phalcon/cphalcon/issues/17892)
 - If your code uses `Phalcon\Time\Clock\ClockInterface`, change it to `Phalcon\Contracts\Time\Clock\Clock`. The `now()` method is the same. [#17879](https://github.com/phalcon/cphalcon/issues/17879)
+- If your class extends `Phalcon\Factory\AbstractConfigFactory`, remove the parent class, add `use Phalcon\Traits\Factory\ConfigTrait;` to the class, and add the method `getExceptionClass()`. If your class extends `Phalcon\Factory\AbstractFactory`, add the method `getExceptionClass()`, and add the trait if your class calls `checkConfig()` or `checkConfigElement()`. Change `throw $this->getException($message)` to `throw new` with your exception class. These changes are manual. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
+- If the `options` element of the configuration is not an array, `load()` of `Phalcon\Annotations\AnnotationsFactory`, `Phalcon\Cache\CacheFactory`, `Phalcon\Db\Adapter\PdoFactory`, `Phalcon\Logger\LoggerFactory`, `Phalcon\Paginator\PaginatorFactory`, `Phalcon\Queue\QueueFactory` and `Phalcon\Translate\TranslateFactory` now throws the exception of the factory. Before, some of them ignored the value, and some stopped with a `TypeError`. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - If your class extends `Phalcon\Logger\AbstractLogger` or `Phalcon\Logger\Logger` and reads `$this->timezone`, keep the time zone in your own property. [#17881](https://github.com/phalcon/cphalcon/issues/17881)
 - If your class extends `Phalcon\Logger\LoggerFactory` and replaces `newInstance()`, add the new last parameter: `Phalcon\Contracts\Time\Clock\Clock | null $clock = null`. [#17881](https://github.com/phalcon/cphalcon/issues/17881)
 - The time zone that you give to `Phalcon\Logger\Logger` or `Phalcon\Logger\LoggerFactory` is for the default clock. When you give a clock, the clock sets the time zone. [#17881](https://github.com/phalcon/cphalcon/issues/17881)

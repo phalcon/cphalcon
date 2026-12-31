@@ -23,9 +23,7 @@
 /**
  * Central registry of the array shapes used across the Factory namespace.
  *
- * @phpstan-type factory_config array<string, mixed>
  * @phpstan-type factory_services array<string, string>
- * @phpstan-type factory_instances array<string, mixed>
  */
 ZEPHIR_INIT_CLASS(Phalcon_Contracts_Factory_FactoryTypes)
 {

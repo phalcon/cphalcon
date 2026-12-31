@@ -108,20 +108,20 @@ PHP_METHOD(Phalcon_Html_Link_AbstractLinkProvider, __construct)
 		ZVAL_COPY_DEREF(&link, _2);
 			ZEPHIR_INIT_NVAR(&_4$$3);
 			ZVAL_STRING(&_4$$3, "Phalcon\\Html\\Link\\Interfaces\\LinkInterface");
-			ZEPHIR_CALL_FUNCTION(&_5$$3, "is_a", &_6, 65, &link, &_4$$3);
+			ZEPHIR_CALL_FUNCTION(&_5$$3, "is_a", &_6, 64, &link, &_4$$3);
 			zephir_check_call_status();
 			_7$$3 = ZEPHIR_IS_TRUE_IDENTICAL(&_5$$3);
 			if (!(_7$$3)) {
 				ZEPHIR_INIT_NVAR(&_4$$3);
 				ZVAL_STRING(&_4$$3, "Psr\\Link\\LinkInterface");
-				ZEPHIR_CALL_FUNCTION(&_8$$3, "is_a", &_6, 65, &link, &_4$$3);
+				ZEPHIR_CALL_FUNCTION(&_8$$3, "is_a", &_6, 64, &link, &_4$$3);
 				zephir_check_call_status();
 				_7$$3 = ZEPHIR_IS_TRUE_IDENTICAL(&_8$$3);
 			}
 			if (_7$$3) {
 				ZEPHIR_CALL_METHOD_CACHED(&_9$$4, this_ptr, "getKey", &_zephir_call_cache[0], &link);
 				zephir_check_call_status();
-				zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "links"), 233, &_9$$4, &link);
+				zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "links"), 232, &_9$$4, &link);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -191,7 +191,7 @@ PHP_METHOD(Phalcon_Html_Link_AbstractLinkProvider, doGetLinksByRel)
 	ZVAL_STR_COPY(&rel_zv, rel);
 	ZEPHIR_INIT_VAR(&filtered);
 	array_init(&filtered);
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "links"), 233, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "links"), 232, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -341,7 +341,7 @@ PHP_METHOD(Phalcon_Html_Link_AbstractLinkProvider, getKey)
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 1, 0, &link);
-	ZEPHIR_RETURN_CALL_FUNCTION("spl_object_id", NULL, 31, link);
+	ZEPHIR_RETURN_CALL_FUNCTION("spl_object_id", NULL, 30, link);
 	zephir_check_call_status();
 	RETURN_MM();
 }

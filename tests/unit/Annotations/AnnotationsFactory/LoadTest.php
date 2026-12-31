@@ -82,6 +82,20 @@ final class LoadTest extends AbstractUnitTestCase
         $factory->load(1234);
     }
 
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testAnnotationsFactoryLoadExceptionInvalidOptions(): void
+    {
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage(
+            "The 'options' element of the factory config parameter must be an array."
+        );
+
+        (new AnnotationsFactory())->load(['adapter' => 'memory', 'options' => 'abc']);
+    }
+
     private function runFactoryTests(mixed $options): void
     {
         $factory = new AnnotationsFactory();

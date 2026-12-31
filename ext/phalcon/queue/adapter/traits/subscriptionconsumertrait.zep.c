@@ -218,7 +218,7 @@ PHP_METHOD(Phalcon_Queue_Adapter_Traits_SubscriptionConsumerTrait, consume)
 			RETURN_MM_NULL();
 		}
 		ZVAL_LONG(&_15$$4, sleep);
-		ZEPHIR_CALL_FUNCTION(NULL, "usleep", &_16, 33, &_15$$4);
+		ZEPHIR_CALL_FUNCTION(NULL, "usleep", &_16, 32, &_15$$4);
 		zephir_check_call_status();
 	}
 }

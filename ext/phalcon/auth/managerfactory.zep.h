@@ -10,6 +10,7 @@ PHP_METHOD(Phalcon_Auth_ManagerFactory, buildGuard);
 PHP_METHOD(Phalcon_Auth_ManagerFactory, getExceptionClass);
 PHP_METHOD(Phalcon_Auth_ManagerFactory, checkConfig);
 PHP_METHOD(Phalcon_Auth_ManagerFactory, checkConfigElement);
+PHP_METHOD(Phalcon_Auth_ManagerFactory, getNameAndOptions);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_auth_managerfactory___construct, 0, 0, 2)
 	ZEND_ARG_OBJ_INFO(0, hasher, Phalcon\\Encryption\\Security, 0)
@@ -47,6 +48,11 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_auth_managerfactory_chec
 	ZEND_ARG_TYPE_INFO(0, element, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_auth_managerfactory_getnameandoptions, 0, 1, IS_ARRAY, 0)
+	ZEND_ARG_INFO(0, config)
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, element, IS_STRING, 0, "'adapter'")
+ZEND_END_ARG_INFO()
+
 ZEPHIR_INIT_FUNCS(phalcon_auth_managerfactory_method_entry) {
 	PHP_ME(Phalcon_Auth_ManagerFactory, __construct, arginfo_phalcon_auth_managerfactory___construct, ZEND_ACC_PUBLIC|ZEND_ACC_CTOR)
 	PHP_ME(Phalcon_Auth_ManagerFactory, load, arginfo_phalcon_auth_managerfactory_load, ZEND_ACC_PUBLIC)
@@ -55,5 +61,6 @@ ZEPHIR_INIT_FUNCS(phalcon_auth_managerfactory_method_entry) {
 	PHP_ME(Phalcon_Auth_ManagerFactory, getExceptionClass, arginfo_phalcon_auth_managerfactory_getexceptionclass, ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_Auth_ManagerFactory, checkConfig, arginfo_phalcon_auth_managerfactory_checkconfig, ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_Auth_ManagerFactory, checkConfigElement, arginfo_phalcon_auth_managerfactory_checkconfigelement, ZEND_ACC_PROTECTED)
+	PHP_ME(Phalcon_Auth_ManagerFactory, getNameAndOptions, arginfo_phalcon_auth_managerfactory_getnameandoptions, ZEND_ACC_PROTECTED)
 	PHP_FE_END
 };

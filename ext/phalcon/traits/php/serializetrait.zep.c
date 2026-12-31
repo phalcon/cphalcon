@@ -63,7 +63,7 @@ PHP_METHOD(Phalcon_Traits_Php_SerializeTrait, phpSerialize)
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 1, 0, &value);
-	ZEPHIR_RETURN_CALL_FUNCTION("serialize", NULL, 13, value);
+	ZEPHIR_RETURN_CALL_FUNCTION("serialize", NULL, 12, value);
 	zephir_check_call_status();
 	RETURN_MM();
 }
@@ -106,7 +106,7 @@ PHP_METHOD(Phalcon_Traits_Php_SerializeTrait, phpUnserialize)
 	} else {
 		zephir_get_arrval(&options, options_param);
 	}
-	ZEPHIR_RETURN_CALL_FUNCTION("unserialize", NULL, 17, &data_zv, &options);
+	ZEPHIR_RETURN_CALL_FUNCTION("unserialize", NULL, 16, &data_zv, &options);
 	zephir_check_call_status();
 	RETURN_MM();
 }

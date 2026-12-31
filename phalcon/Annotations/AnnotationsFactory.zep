@@ -16,7 +16,7 @@ use Phalcon\Annotations\Adapter\Memory;
 use Phalcon\Annotations\Adapter\Stream;
 use Phalcon\Contracts\Annotations\AnnotationsTypes;
 use Phalcon\Factory\AbstractFactory;
-use Phalcon\Traits\Support\Helper\Arr\GetTrait;
+use Phalcon\Traits\Factory\ConfigTrait;
 
 /**
  * Factory to create annotations components
@@ -25,7 +25,7 @@ use Phalcon\Traits\Support\Helper\Arr\GetTrait;
  */
 class AnnotationsFactory extends AbstractFactory
 {
-    use GetTrait;
+    use ConfigTrait;
 
     /**
      * AdapterFactory constructor.
@@ -53,17 +53,11 @@ class AnnotationsFactory extends AbstractFactory
      */
     public function load(var config) -> var
     {
-        var name, options;
+        var nameAndOptions;
 
-        let config = this->checkConfig(config),
-            config = this->checkConfigElement(config, "adapter"),
-            name   = config["adapter"];
+        let nameAndOptions = this->getNameAndOptions(config);
 
-        unset config["adapter"];
-
-        let options = this->getArrVal(config, "options", []);
-
-        return this->newInstance(name, options);
+        return this->newInstance(nameAndOptions[0], nameAndOptions[1]);
     }
 
     /**

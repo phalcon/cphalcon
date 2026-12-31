@@ -116,6 +116,16 @@ final class ManagerFactoryTest extends AbstractUnitTestCase
         $this->assertSame(Auth::class, $manager->getAccessList()['auth']);
     }
 
+    public function testLoadThrowsForInvalidConfig(): void
+    {
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage(
+            'Config must be array or Phalcon\Config\Config object'
+        );
+
+        (new ManagerFactory($this->security, $this->container))->load(1234);
+    }
+
     public function testLoadThrowsForMissingAdapter(): void
     {
         $this->expectException(Exception::class);

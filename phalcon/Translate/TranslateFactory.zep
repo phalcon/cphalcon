@@ -13,6 +13,7 @@ namespace Phalcon\Translate;
 use Phalcon\Config\ConfigInterface;
 use Phalcon\Contracts\Translate\TranslateTypes;
 use Phalcon\Factory\AbstractFactory;
+use Phalcon\Traits\Factory\ConfigTrait;
 use Phalcon\Translate\Adapter\AdapterInterface;
 use Phalcon\Translate\Adapter\Csv;
 use Phalcon\Translate\Adapter\Gettext;
@@ -26,6 +27,8 @@ use Phalcon\Translate\Exceptions\TranslatorNotRegistered;
  */
 class TranslateFactory extends AbstractFactory
 {
+    use ConfigTrait;
+
     private <InterpolatorFactory> interpolator;
 
     /**
@@ -50,17 +53,11 @@ class TranslateFactory extends AbstractFactory
      */
     public function load(var config) -> <AdapterInterface>
     {
-        var name, options;
+        var nameAndOptions;
 
-        let config  = this->checkConfig(config),
-            config  = this->checkConfigElement(config, "adapter"),
-            name    = config["adapter"];
+        let nameAndOptions = this->getNameAndOptions(config);
 
-        if !fetch options, config["options"] {
-            let options = [];
-        }
-
-        return this->newInstance(name, options);
+        return this->newInstance(nameAndOptions[0], nameAndOptions[1]);
     }
 
     /**

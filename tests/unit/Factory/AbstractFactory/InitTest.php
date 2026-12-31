@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Factory\AbstractFactory;
 
+use Exception;
 use Phalcon\Factory\AbstractFactory;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
-use stdClass;
 
 final class InitTest extends AbstractUnitTestCase
 {
@@ -87,36 +87,14 @@ final class InitTest extends AbstractUnitTestCase
         $this->assertSame($expected, $actual);
     }
 
-    /**
-     * init() removes the stored instances of the names that it sets. The
-     * other instances stay, in their order.
-     *
-     * @author Phalcon Team <team@phalcon.io>
-     * @since  2026-10-27
-     */
-    public function testFactoryAbstractFactoryInitServices(): void
-    {
-        $five    = new stdClass();
-        $one     = new stdClass();
-        $seven   = new stdClass();
-        $six     = new stdClass();
-        $factory = $this->getFactory();
-
-        $this->setProtectedProperty(
-            $factory,
-            'services',
-            ['five' => $five, 'one' => $one, 'six' => $six, 'seven' => $seven]
-        );
-        $this->callProtectedMethod($factory, 'init', ['seven' => 'ClassSeven']);
-
-        $expected = ['five' => $five, 'six' => $six];
-        $actual   = $this->getProtectedProperty($factory, 'services');
-        $this->assertSame($expected, $actual);
-    }
-
     private function getFactory(): AbstractFactory
     {
         return new class () extends AbstractFactory {
+            protected function getExceptionClass(): string
+            {
+                return Exception::class;
+            }
+
             protected function getServices(): array
             {
                 return ['one' => 'ClassOne', 'two' => 'ClassTwo'];

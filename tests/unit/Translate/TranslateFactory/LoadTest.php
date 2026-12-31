@@ -118,4 +118,18 @@ final class LoadTest extends AbstractUnitTestCase
 
         $factory->load(1234);
     }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testTranslateFactoryLoadExceptionInvalidOptions(): void
+    {
+        $this->expectException(TranslatorNotRegistered::class);
+        $this->expectExceptionMessage(
+            "The 'options' element of the factory config parameter must be an array."
+        );
+
+        (new TranslateFactory(new InterpolatorFactory()))->load(['adapter' => 'array', 'options' => 'abc']);
+    }
 }

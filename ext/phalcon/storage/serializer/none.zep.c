@@ -54,7 +54,7 @@ PHP_METHOD(Phalcon_Storage_Serializer_None, unserialize)
 		Z_PARAM_ZVAL(data)
 	ZEND_PARSE_PARAMETERS_END();
 	zephir_fetch_params_without_memory_grow(1, 0, &data);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "data"), 54, data);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "data"), 53, data);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}

@@ -212,7 +212,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_CreditCard, verifyByLuhnAlgorithm
 	if (ZEPHIR_IS_FALSE_IDENTICAL(&_0)) {
 		RETURN_MM_BOOL(0);
 	}
-	ZEPHIR_CALL_FUNCTION(&_1, "str_split", &_2, 69, &number_zv);
+	ZEPHIR_CALL_FUNCTION(&_1, "str_split", &_2, 68, &number_zv);
 	zephir_check_call_status();
 	ZEPHIR_CALL_FUNCTION(&digits, "array_reverse", NULL, 82, &_1);
 	zephir_check_call_status();
@@ -260,7 +260,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_CreditCard, verifyByLuhnAlgorithm
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_CALL_FUNCTION(&_10, "str_split", &_2, 69, &hash);
+	ZEPHIR_CALL_FUNCTION(&_10, "str_split", &_2, 68, &hash);
 	zephir_check_call_status();
 	ZEPHIR_CALL_FUNCTION(&result, "array_sum", NULL, 159, &_10);
 	zephir_check_call_status();

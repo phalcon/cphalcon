@@ -120,7 +120,7 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractConsumer, receive)
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 8, __func__);
 	zephir_fetch_params(1, 0, 1, &timeout_param);
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "pollInterval"), 93, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "pollInterval"), 92, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -163,7 +163,7 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractConsumer, receive)
 			RETURN_MM_NULL();
 		}
 		ZVAL_LONG(&_7$$3, sleep);
-		ZEPHIR_CALL_FUNCTION(NULL, "usleep", &_8, 33, &_7$$3);
+		ZEPHIR_CALL_FUNCTION(NULL, "usleep", &_8, 32, &_7$$3);
 		zephir_check_call_status();
 	}
 	RETURN_MM_NULL();
@@ -200,7 +200,7 @@ PHP_METHOD(Phalcon_Queue_Adapter_AbstractConsumer, setPollInterval)
 	zephir_fetch_params_without_memory_grow(1, 0, &pollInterval_param);
 	ZVAL_UNDEF(&_0);
 	ZVAL_LONG(&_0, pollInterval);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "pollInterval"), 93, &_0);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "pollInterval"), 92, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}

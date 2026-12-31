@@ -63,7 +63,7 @@ PHP_METHOD(Phalcon_Auth_Adapter_Config_AbstractAdapterConfig, __construct)
 	} else {
 		ZVAL_STR(&model_zv, model);
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "model"), 107, &model_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "model"), 106, &model_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}

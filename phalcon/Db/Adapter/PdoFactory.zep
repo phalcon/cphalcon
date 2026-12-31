@@ -17,15 +17,14 @@ use Phalcon\Db\Adapter\Pdo\Postgresql;
 use Phalcon\Db\Adapter\Pdo\Sqlite;
 use Phalcon\Db\Exception;
 use Phalcon\Factory\AbstractFactory;
-use Phalcon\Traits\Support\Helper\Arr\GetTrait;
+use Phalcon\Traits\Factory\ConfigTrait;
 
 /**
  * @phpstan-import-type db_descriptor from DbTypes
- * @phpstan-import-type db_factory_config from DbTypes
  */
 class PdoFactory extends AbstractFactory
 {
-    use GetTrait;
+    use ConfigTrait;
 
     /**
      * Constructor
@@ -57,17 +56,11 @@ class PdoFactory extends AbstractFactory
      */
     public function load(var config) ->  <AdapterInterface>
     {
-        var name, options;
+        var nameAndOptions;
 
-        let config = this->checkConfig(config),
-            config = this->checkConfigElement(config, "adapter"),
-            name   = config["adapter"];
+        let nameAndOptions = this->getNameAndOptions(config);
 
-        unset config["adapter"];
-
-        let options = this->getArrVal(config, "options", []);
-
-        return this->newInstance(name, options);
+        return this->newInstance(nameAndOptions[0], nameAndOptions[1]);
     }
 
     /**

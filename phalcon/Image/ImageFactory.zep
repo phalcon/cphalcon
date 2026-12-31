@@ -17,6 +17,7 @@ use Phalcon\Factory\AbstractFactory;
 use Phalcon\Image\Adapter\AdapterInterface;
 use Phalcon\Image\Adapter\Gd;
 use Phalcon\Image\Adapter\Imagick;
+use Phalcon\Traits\Factory\ConfigTrait;
 use Phalcon\Traits\Support\Helper\Arr\GetTrait;
 
 /**
@@ -27,6 +28,7 @@ use Phalcon\Traits\Support\Helper\Arr\GetTrait;
  */
 class ImageFactory extends AbstractFactory
 {
+    use ConfigTrait;
     use GetTrait;
 
     /**

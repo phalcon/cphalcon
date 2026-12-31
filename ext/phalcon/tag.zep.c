@@ -1950,7 +1950,7 @@ PHP_METHOD(Phalcon_Tag, linkTo)
 	zephir_check_call_status();
 	ZEPHIR_CALL_SELF_CACHED(&_9, "toStringValue", &_zephir_call_cache[3], text);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&_10, "htmlspecialchars", NULL, 62, &_9);
+	ZEPHIR_CALL_FUNCTION(&_10, "htmlspecialchars", NULL, 61, &_9);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_11);
 	ZEPHIR_CONCAT_SVS(&_11, ">", &_10, "</a>");
@@ -3617,7 +3617,7 @@ PHP_METHOD(Phalcon_Tag, textArea)
 	ZVAL_STRING(&_6, "<textarea");
 	ZEPHIR_CALL_SELF_CACHED(&code, "renderAttributes", &_zephir_call_cache[1], &_6, &params);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&_7, "htmlspecialchars", NULL, 62, &content);
+	ZEPHIR_CALL_FUNCTION(&_7, "htmlspecialchars", NULL, 61, &content);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_8);
 	ZEPHIR_CONCAT_SVS(&_8, ">", &_7, "</textarea>");

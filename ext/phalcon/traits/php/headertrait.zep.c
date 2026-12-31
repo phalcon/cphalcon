@@ -50,7 +50,7 @@ PHP_METHOD(Phalcon_Traits_Php_HeaderTrait, phpHeadersSent)
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, NULL, 0, __func__);
 
-	ZEPHIR_RETURN_CALL_FUNCTION("headers_sent", NULL, 73);
+	ZEPHIR_RETURN_CALL_FUNCTION("headers_sent", NULL, 72);
 	zephir_check_call_status();
 	RETURN_MM();
 }

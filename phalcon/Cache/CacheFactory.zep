@@ -13,15 +13,17 @@ namespace Phalcon\Cache;
 use Phalcon\Cache\Exception\Exception;
 use Phalcon\Config\ConfigInterface;
 use Phalcon\Contracts\Storage\StorageTypes;
-use Phalcon\Factory\AbstractConfigFactory;
+use Phalcon\Traits\Factory\ConfigTrait;
 
 /**
  * Creates a new Cache class
  *
  * @phpstan-import-type storage_adapter_options from StorageTypes
  */
-class CacheFactory extends AbstractConfigFactory
+class CacheFactory
 {
+    use ConfigTrait;
+
     protected <AdapterFactory> adapterFactory;
 
     /**
@@ -64,21 +66,11 @@ class CacheFactory extends AbstractConfigFactory
      */
     public function load(var config) -> <CacheInterface>
     {
-        var name, options;
+        var nameAndOptions;
 
-        let config = this->checkConfig(config),
-            config = this->checkConfigElement(config, "adapter"),
-            name   = config["adapter"];
+        let nameAndOptions = this->getNameAndOptions(config);
 
-        if !fetch options, config["options"] {
-            let options = [];
-        }
-
-        if typeof options !== "array" {
-            let options = [];
-        }
-
-        return this->newInstance(name, options);
+        return this->newInstance(nameAndOptions[0], nameAndOptions[1]);
     }
 
     /**

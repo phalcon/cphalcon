@@ -66,7 +66,7 @@ PHP_METHOD(Phalcon_Filter_Sanitize_StringVal, __invoke)
 	zephir_memory_observe(&input_zv);
 	ZVAL_STR_COPY(&input_zv, input);
 	ZVAL_LONG(&_0, flags);
-	ZEPHIR_RETURN_CALL_FUNCTION("htmlspecialchars", NULL, 62, &input_zv, &_0);
+	ZEPHIR_RETURN_CALL_FUNCTION("htmlspecialchars", NULL, 61, &input_zv, &_0);
 	zephir_check_call_status();
 	RETURN_MM();
 }

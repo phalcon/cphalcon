@@ -14,6 +14,7 @@ use Phalcon\Config\ConfigInterface;
 use Phalcon\Mvc\Router;
 use Phalcon\Mvc\Router\Exceptions\InvalidRouterFactoryConfig;
 use Phalcon\Mvc\RouterInterface;
+use Phalcon\Traits\Factory\ConfigTrait;
 
 /**
  * Phalcon\Mvc\Router\RouterFactory
@@ -36,6 +37,8 @@ use Phalcon\Mvc\RouterInterface;
  */
 class RouterFactory
 {
+    use ConfigTrait;
+
     /**
      * Builds a Router from a config array or ConfigInterface and loads routes.
      *
@@ -49,18 +52,9 @@ class RouterFactory
     {
         var defaultRoutes, router;
 
-        if typeof config === "object" {
-            if !(config instanceof ConfigInterface) {
-                throw new InvalidRouterFactoryConfig();
-            }
-            let config = config->toArray();
-        }
+        let config        = this->checkConfig(config),
+            defaultRoutes = true;
 
-        if typeof config !== "array" {
-            throw new InvalidRouterFactoryConfig();
-        }
-
-        let defaultRoutes = true;
         if isset config["defaultRoutes"] {
             let defaultRoutes = (bool) config["defaultRoutes"];
         }
@@ -81,5 +75,13 @@ class RouterFactory
     public function newInstance(bool defaultRoutes = true) -> <RouterInterface>
     {
         return new Router(defaultRoutes);
+    }
+
+    /**
+     * @return class-string<\Exception>
+     */
+    protected function getExceptionClass() -> string
+    {
+        return InvalidRouterFactoryConfig::class;
     }
 }
