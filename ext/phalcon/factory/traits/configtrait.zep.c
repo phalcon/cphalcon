@@ -29,9 +29,9 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-ZEPHIR_INIT_CLASS(Phalcon_Traits_Factory_ConfigTrait)
+ZEPHIR_INIT_CLASS(Phalcon_Factory_Traits_ConfigTrait)
 {
-	ZEPHIR_REGISTER_TRAIT(Phalcon\\Traits\\Factory, ConfigTrait, phalcon, traits_factory_configtrait, phalcon_traits_factory_configtrait_method_entry);
+	ZEPHIR_REGISTER_TRAIT(Phalcon\\Factory\\Traits, ConfigTrait, phalcon, factory_traits_configtrait, phalcon_factory_traits_configtrait_method_entry);
 
 	return SUCCESS;
 }
@@ -41,7 +41,7 @@ ZEPHIR_INIT_CLASS(Phalcon_Traits_Factory_ConfigTrait)
  *
  * @return array<string, mixed>
  */
-PHP_METHOD(Phalcon_Traits_Factory_ConfigTrait, checkConfig)
+PHP_METHOD(Phalcon_Factory_Traits_ConfigTrait, checkConfig)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zval *ZEPHIR_METHOD_SLOTS[4];
@@ -93,7 +93,7 @@ PHP_METHOD(Phalcon_Traits_Factory_ConfigTrait, checkConfig)
 			zephir_constructor_finish(&_1$$4);
 		}
 
-		zephir_throw_exception_debug(&_1$$4, "phalcon/Traits/Factory/ConfigTrait.zep", 34);
+		zephir_throw_exception_debug(&_1$$4, "phalcon/Factory/Traits/ConfigTrait.zep", 34);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
@@ -109,7 +109,7 @@ PHP_METHOD(Phalcon_Traits_Factory_ConfigTrait, checkConfig)
  *
  * @return array
  */
-PHP_METHOD(Phalcon_Traits_Factory_ConfigTrait, checkConfigElement)
+PHP_METHOD(Phalcon_Factory_Traits_ConfigTrait, checkConfigElement)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zval *ZEPHIR_METHOD_SLOTS[6];
@@ -179,7 +179,7 @@ PHP_METHOD(Phalcon_Traits_Factory_ConfigTrait, checkConfigElement)
 			zephir_constructor_finish(&_1$$3);
 		}
 
-		zephir_throw_exception_debug(&_1$$3, "phalcon/Traits/Factory/ConfigTrait.zep", 56);
+		zephir_throw_exception_debug(&_1$$3, "phalcon/Factory/Traits/ConfigTrait.zep", 56);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
@@ -192,7 +192,7 @@ PHP_METHOD(Phalcon_Traits_Factory_ConfigTrait, checkConfigElement)
  *
  * @return array{mixed, array<array-key, mixed>}
  */
-PHP_METHOD(Phalcon_Traits_Factory_ConfigTrait, getNameAndOptions)
+PHP_METHOD(Phalcon_Factory_Traits_ConfigTrait, getNameAndOptions)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zval *ZEPHIR_METHOD_SLOTS[8];
@@ -271,13 +271,13 @@ PHP_METHOD(Phalcon_Traits_Factory_ConfigTrait, getNameAndOptions)
 			zephir_constructor_finish(&_2$$5);
 		}
 
-		zephir_throw_exception_debug(&_2$$5, "phalcon/Traits/Factory/ConfigTrait.zep", 87);
+		zephir_throw_exception_debug(&_2$$5, "phalcon/Factory/Traits/ConfigTrait.zep", 87);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_create_array(return_value, 2, 0);
 	zephir_memory_observe(&_5);
-	zephir_array_fetch(&_5, config, &element_zv, PH_NOISY, "phalcon/Traits/Factory/ConfigTrait.zep", 90);
+	zephir_array_fetch(&_5, config, &element_zv, PH_NOISY, "phalcon/Factory/Traits/ConfigTrait.zep", 90);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

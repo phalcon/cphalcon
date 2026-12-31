@@ -7,15 +7,13 @@ PHP_METHOD(Phalcon_Support_AbstractLocator, __construct);
 PHP_METHOD(Phalcon_Support_AbstractLocator, getAll);
 PHP_METHOD(Phalcon_Support_AbstractLocator, getClass);
 PHP_METHOD(Phalcon_Support_AbstractLocator, has);
-PHP_METHOD(Phalcon_Support_AbstractLocator, newInstance);
 PHP_METHOD(Phalcon_Support_AbstractLocator, register);
 PHP_METHOD(Phalcon_Support_AbstractLocator, getExceptionClass);
 PHP_METHOD(Phalcon_Support_AbstractLocator, getInterfaceClass);
 PHP_METHOD(Phalcon_Support_AbstractLocator, getService);
 PHP_METHOD(Phalcon_Support_AbstractLocator, getServices);
 
-ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_support_abstractlocator___construct, 0, 0, 1)
-	ZEND_ARG_INFO(0, container)
+ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_support_abstractlocator___construct, 0, 0, 0)
 ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, services, IS_ARRAY, 0, "[]")
 ZEND_END_ARG_INFO()
 
@@ -27,10 +25,6 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_support_abstractlocator_
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_support_abstractlocator_has, 0, 1, _IS_BOOL, 0)
-	ZEND_ARG_TYPE_INFO(0, name, IS_STRING, 0)
-ZEND_END_ARG_INFO()
-
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_phalcon_support_abstractlocator_newinstance, 0, 1, MAY_BE_OBJECT)
 	ZEND_ARG_TYPE_INFO(0, name, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
@@ -57,7 +51,6 @@ ZEPHIR_INIT_FUNCS(phalcon_support_abstractlocator_method_entry) {
 	PHP_ME(Phalcon_Support_AbstractLocator, getAll, arginfo_phalcon_support_abstractlocator_getall, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Support_AbstractLocator, getClass, arginfo_phalcon_support_abstractlocator_getclass, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Support_AbstractLocator, has, arginfo_phalcon_support_abstractlocator_has, ZEND_ACC_PUBLIC)
-	PHP_ME(Phalcon_Support_AbstractLocator, newInstance, arginfo_phalcon_support_abstractlocator_newinstance, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Support_AbstractLocator, register, arginfo_phalcon_support_abstractlocator_register, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Support_AbstractLocator, getExceptionClass, arginfo_phalcon_support_abstractlocator_getexceptionclass, ZEND_ACC_ABSTRACT|ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_Support_AbstractLocator, getInterfaceClass, arginfo_phalcon_support_abstractlocator_getinterfaceclass, ZEND_ACC_ABSTRACT|ZEND_ACC_PROTECTED)

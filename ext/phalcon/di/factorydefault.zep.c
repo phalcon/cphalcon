@@ -320,7 +320,7 @@ PHP_METHOD(Phalcon_Di_FactoryDefault, __construct)
 	zephir_check_call_status();
 	zephir_constructor_finish(&_1);
 	zephir_array_update_key(&_0, ZEPHIR_INTERNED(_zephir_interned[26], "url"), &_1, PH_COPY | PH_SEPARATE);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[27], "services"), 280, &_0);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[27], "services"), 279, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
