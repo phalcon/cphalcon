@@ -211,7 +211,7 @@
 #include "phalcon/contracts/html/helper/input/selectdata.zep.h"
 #include "phalcon/contracts/mvc/dispatcher.zep.h"
 #include "phalcon/contracts/paginator/repository.zep.h"
-#include "phalcon/contracts/time/clock/clock.zep.h"
+#include "phalcon/contracts/time/clock.zep.h"
 #include "phalcon/datamapper/pdo/connection/abstractconnection.zep.h"
 #include "phalcon/di/di.zep.h"
 #include "phalcon/dispatcher/abstractdispatcher.zep.h"
