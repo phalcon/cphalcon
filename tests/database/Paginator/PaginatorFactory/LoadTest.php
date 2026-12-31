@@ -118,4 +118,18 @@ final class LoadTest extends AbstractDatabaseTestCase
 
         $factory->load(1234);
     }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testPaginatorPaginatorFactoryLoadExceptionInvalidOptions(): void
+    {
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage(
+            "The 'options' element of the factory config parameter must be an array."
+        );
+
+        (new PaginatorFactory())->load(['adapter' => 'nativeArray', 'options' => 'abc']);
+    }
 }

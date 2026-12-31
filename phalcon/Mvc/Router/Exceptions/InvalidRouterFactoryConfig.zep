@@ -14,10 +14,4 @@ use Phalcon\Mvc\Router\Exception;
 
 class InvalidRouterFactoryConfig extends Exception
 {
-    public function __construct()
-    {
-        parent::__construct(
-            "RouterFactory::load requires an array or Phalcon\\Config\\ConfigInterface instance"
-        );
-    }
 }

@@ -15,7 +15,7 @@ use Exception as BaseException;
 use Phalcon\Config\ConfigInterface;
 use Phalcon\Contracts\Logger\LoggerTypes;
 use Phalcon\Contracts\Time\Clock\Clock;
-use Phalcon\Factory\AbstractConfigFactory;
+use Phalcon\Traits\Factory\ConfigTrait;
 use Phalcon\Traits\Support\Helper\Arr\GetTrait;
 
 /**
@@ -25,8 +25,9 @@ use Phalcon\Traits\Support\Helper\Arr\GetTrait;
  * @phpstan-import-type logger_adapters from LoggerTypes
  * @phpstan-import-type logger_factory_config from LoggerTypes
  */
-class LoggerFactory extends AbstractConfigFactory
+class LoggerFactory
 {
+    use ConfigTrait;
     use GetTrait;
 
     private <AdapterFactory> adapterFactory;
@@ -68,18 +69,14 @@ class LoggerFactory extends AbstractConfigFactory
     public function load(var config) -> <Logger>
     {
         var adapter, adapterClass, adapterFileName, adapterName, adapterOptions,
-            adapters, clock, name, timezone, options;
+            adapters, clock, nameAndOptions, timezone;
         array data = [];
 
-        let config   = this->checkConfig(config),
-            config   = this->checkConfigElement(config, "name"),
-            name     = config["name"],
-            timezone = this->getArrVal(config, "timezone"),
-            clock    = this->getArrVal(config, "clock"),
-            options  = this->getArrVal(config, "options", []),
-            adapters = this->getArrVal(options, "adapters", []);
-
-
+        let config         = this->checkConfig(config),
+            nameAndOptions = this->getNameAndOptions(config, "name"),
+            timezone       = this->getArrVal(config, "timezone"),
+            clock          = this->getArrVal(config, "clock"),
+            adapters       = this->getArrVal(nameAndOptions[1], "adapters", []);
 
         for adapterName, adapter in adapters {
             let adapterClass    = this->getArrVal(adapter, "adapter"),
@@ -93,7 +90,7 @@ class LoggerFactory extends AbstractConfigFactory
             );
         }
 
-        return this->newInstance(name, data, timezone, clock);
+        return this->newInstance(nameAndOptions[0], data, timezone, clock);
     }
 
     /**

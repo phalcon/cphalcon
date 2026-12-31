@@ -71,7 +71,7 @@ class PadFactory extends AbstractFactory
         ];
 
         if unlikely !isset map[number] {
-            throw this->getException(
+            throw new Exception(
                 "Unknown padding constant " . number
             );
         }

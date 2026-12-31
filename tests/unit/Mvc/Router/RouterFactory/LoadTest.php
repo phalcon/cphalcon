@@ -15,12 +15,25 @@ namespace Phalcon\Tests\Unit\Mvc\Router\RouterFactory;
 
 use Phalcon\Config\Config;
 use Phalcon\Mvc\Router;
-use Phalcon\Mvc\Router\Exception;
+use Phalcon\Mvc\Router\Exceptions\InvalidRouterFactoryConfig;
 use Phalcon\Mvc\Router\RouterFactory;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use stdClass;
 
 final class LoadTest extends AbstractUnitTestCase
 {
+    /**
+     * @return array<string, array{mixed}>
+     */
+    public static function invalidConfigProvider(): array
+    {
+        return [
+            'object' => [new stdClass()],
+            'string' => ['whatever'],
+        ];
+    }
+
     public function testLoadAcceptsConfigObject(): void
     {
         $config = new Config([
@@ -59,9 +72,21 @@ final class LoadTest extends AbstractUnitTestCase
         $this->assertSame('/about', $router->getRoutes()[0]->getPattern());
     }
 
-    public function testLoadRejectsNonArrayNonConfig(): void
+    public function testLoadFromArrayWithoutDefaultRoutesInt(): void
     {
-        $this->expectException(Exception::class);
-        (new RouterFactory())->load('whatever');
+        $router = (new RouterFactory())->load(['defaultRoutes' => 0]);
+
+        $this->assertCount(0, $router->getRoutes());
+    }
+
+    #[DataProvider('invalidConfigProvider')]
+    public function testLoadRejectsNonArrayNonConfig(mixed $config): void
+    {
+        $this->expectException(InvalidRouterFactoryConfig::class);
+        $this->expectExceptionMessage(
+            'Config must be array or Phalcon\Config\Config object'
+        );
+
+        (new RouterFactory())->load($config);
     }
 }

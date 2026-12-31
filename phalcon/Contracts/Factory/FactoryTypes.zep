@@ -13,9 +13,7 @@ namespace Phalcon\Contracts\Factory;
 /**
  * Central registry of the array shapes used across the Factory namespace.
  *
- * @phpstan-type factory_config array<string, mixed>
  * @phpstan-type factory_services array<string, string>
- * @phpstan-type factory_instances array<string, mixed>
  */
 interface FactoryTypes
 {

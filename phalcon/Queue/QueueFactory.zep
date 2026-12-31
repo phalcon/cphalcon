@@ -22,8 +22,8 @@ namespace Phalcon\Queue;
 use Phalcon\Config\ConfigInterface;
 use Phalcon\Contracts\Queue\Context as ContextInterface;
 use Phalcon\Contracts\Queue\QueueTypes;
-use Phalcon\Factory\AbstractConfigFactory;
 use Phalcon\Queue\Exceptions\Exception;
+use Phalcon\Traits\Factory\ConfigTrait;
 
 /**
  * Builds a queue Context from the standard Phalcon config shape. Mirrors
@@ -31,8 +31,10 @@ use Phalcon\Queue\Exceptions\Exception;
  *
  * @phpstan-import-type queue_connection_options from QueueTypes
  */
-class QueueFactory extends AbstractConfigFactory
+class QueueFactory
 {
+    use ConfigTrait;
+
     protected <AdapterFactory> adapterFactory;
 
     /**
@@ -58,17 +60,11 @@ class QueueFactory extends AbstractConfigFactory
      */
     public function load(var config) -> <ContextInterface>
     {
-        var name, options;
+        var nameAndOptions;
 
-        let config = this->checkConfig(config),
-            config = this->checkConfigElement(config, "adapter"),
-            name   = config["adapter"];
+        let nameAndOptions = this->getNameAndOptions(config);
 
-        if !fetch options, config["options"] {
-            let options = [];
-        }
-
-        return this->newInstance(name, options);
+        return this->newInstance(nameAndOptions[0], nameAndOptions[1]);
     }
 
     /**

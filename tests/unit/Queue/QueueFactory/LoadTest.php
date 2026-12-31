@@ -13,12 +13,36 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Queue\QueueFactory;
 
+use Phalcon\Queue\Adapter\Memory\MemoryContext;
 use Phalcon\Queue\Exceptions\Exception;
 use Phalcon\Queue\QueueFactory;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
 final class LoadTest extends AbstractUnitTestCase
 {
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testQueueQueueFactoryLoad(): void
+    {
+        $actual = (new QueueFactory())->load(['adapter' => 'memory']);
+
+        $this->assertInstanceOf(MemoryContext::class, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testQueueQueueFactoryLoadAdapterInt(): void
+    {
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage('Service 1 is not registered');
+
+        (new QueueFactory())->load(['adapter' => 1]);
+    }
+
     /**
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-08-05
@@ -49,5 +73,19 @@ final class LoadTest extends AbstractUnitTestCase
         );
 
         $factory->load(1234);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testQueueQueueFactoryLoadExceptionInvalidOptions(): void
+    {
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage(
+            "The 'options' element of the factory config parameter must be an array."
+        );
+
+        (new QueueFactory())->load(['adapter' => 'memory', 'options' => 'abc']);
     }
 }

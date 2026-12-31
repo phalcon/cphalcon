@@ -58,4 +58,35 @@ trait ConfigTrait
 
         return config;
     }
+
+    /**
+     * Returns the name and the options from the factory configuration. The
+     * options are optional, but they must be an array.
+     *
+     * @return array{mixed, array<array-key, mixed>}
+     */
+    protected function getNameAndOptions(var config, string element = "adapter") -> array
+    {
+        var exceptionClass, options;
+
+        let config = this->checkConfig(config),
+            config = this->checkConfigElement(config, element);
+
+        if !fetch options, config["options"] {
+            let options = [];
+        }
+
+        if options === null {
+            let options = [];
+        }
+
+        if (typeof options !== "array") {
+            let exceptionClass = this->{"getExceptionClass"}();
+            throw new {exceptionClass}(
+                "The 'options' element of the factory config parameter must be an array."
+            );
+        }
+
+        return [config[element], options];
+    }
 }

@@ -22,6 +22,7 @@ use Phalcon\Config\Config;
 use Phalcon\Storage\SerializerFactory;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Support\Traits\FactoryTrait;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class LoadTest extends AbstractUnitTestCase
 {
@@ -30,6 +31,17 @@ final class LoadTest extends AbstractUnitTestCase
     public function setUp(): void
     {
         $this->init();
+    }
+
+    /**
+     * @return array<string, array{array<string, mixed>}>
+     */
+    public static function noOptionsProvider(): array
+    {
+        return [
+            'no options'   => [['adapter' => 'memory']],
+            'null options' => [['adapter' => 'memory', 'options' => null]],
+        ];
     }
 
     /**
@@ -90,6 +102,33 @@ final class LoadTest extends AbstractUnitTestCase
         );
 
         $cacheFactory->load(1234);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testCacheCacheFactoryLoadExceptionInvalidOptions(): void
+    {
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage(
+            "The 'options' element of the factory config parameter must be an array."
+        );
+
+        $factory = new CacheFactory(new AdapterFactory(new SerializerFactory()));
+        $factory->load(['adapter' => 'memory', 'options' => 'abc']);
+    }
+
+    /**
+     * @param array<string, mixed> $config
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    #[DataProvider('noOptionsProvider')]
+    public function testCacheCacheFactoryLoadNoOptions(array $config): void
+    {
+        $this->runTests($config);
     }
 
     private function runTests(array | Config $options): void

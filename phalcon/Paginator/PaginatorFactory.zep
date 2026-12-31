@@ -19,6 +19,7 @@ use Phalcon\Paginator\Adapter\Model;
 use Phalcon\Paginator\Adapter\NativeArray;
 use Phalcon\Paginator\Adapter\QueryBuilder;
 use Phalcon\Paginator\Adapter\QueryBuilderCursor;
+use Phalcon\Traits\Factory\ConfigTrait;
 
 /**
  * @phpstan-import-type paginator_config from PaginatorTypes
@@ -27,6 +28,8 @@ use Phalcon\Paginator\Adapter\QueryBuilderCursor;
  */
 class PaginatorFactory extends AbstractFactory
 {
+    use ConfigTrait;
+
     /**
      * AdapterFactory constructor.
      *
@@ -64,17 +67,11 @@ class PaginatorFactory extends AbstractFactory
      */
     public function load(var config) -> <AdapterInterface>
     {
-        var name, options;
+        var nameAndOptions;
 
-        let config  = this->checkConfig(config),
-            config  = this->checkConfigElement(config, "adapter"),
-            name    = config["adapter"];
+        let nameAndOptions = this->getNameAndOptions(config);
 
-        if !fetch options, config["options"] {
-            let options = [];
-        }
-
-        return this->newInstance(name, options);
+        return this->newInstance(nameAndOptions[0], nameAndOptions[1]);
     }
 
     /**
