@@ -87,8 +87,6 @@ PHP_METHOD(Phalcon_Annotations_AnnotationsFactory, __construct)
  * ]
  *
  * Factory to create an instance from a Config object
- *
- * @phpstan-return AdapterInterface
  */
 PHP_METHOD(Phalcon_Annotations_AnnotationsFactory, load)
 {
@@ -113,13 +111,13 @@ PHP_METHOD(Phalcon_Annotations_AnnotationsFactory, load)
 	ZEPHIR_CALL_METHOD_CACHED(&nameAndOptions, this_ptr, "getNameAndOptions", &_zephir_call_cache[0], config);
 	zephir_check_call_status();
 	zephir_memory_observe(&_0);
-	zephir_array_fetch_long(&_0, &nameAndOptions, 0, PH_NOISY, "phalcon/Annotations/AnnotationsFactory.zep", 60);
+	zephir_array_fetch_long(&_0, &nameAndOptions, 0, PH_NOISY, "phalcon/Annotations/AnnotationsFactory.zep", 58);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&_1);
-	zephir_array_fetch_long(&_1, &nameAndOptions, 1, PH_NOISY, "phalcon/Annotations/AnnotationsFactory.zep", 60);
+	zephir_array_fetch_long(&_1, &nameAndOptions, 1, PH_NOISY, "phalcon/Annotations/AnnotationsFactory.zep", 58);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
