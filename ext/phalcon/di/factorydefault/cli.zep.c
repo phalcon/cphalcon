@@ -137,7 +137,7 @@ PHP_METHOD(Phalcon_Di_FactoryDefault_Cli, __construct)
 	object_init_ex(&_1, phalcon_di_service_ce);
 	zephir_constructor_start(&_1);
 	ZEPHIR_INIT_NVAR(&_2);
-	ZVAL_STRING(&_2, "Phalcon\\Support\\HelperFactory");
+	ZVAL_STRING(&_2, "Phalcon\\Support\\HelperLocator");
 	ZVAL_BOOL(&_3, 1);
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &_1, "__construct", &_zephir_call_cache[7], &_2, &_3);
 	zephir_check_call_status();

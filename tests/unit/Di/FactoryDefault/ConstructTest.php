@@ -34,7 +34,7 @@ use Phalcon\Mvc\Model\Transaction\Manager as TransactionManager;
 use Phalcon\Mvc\Router;
 use Phalcon\Mvc\Url;
 use Phalcon\Queue\QueueFactory;
-use Phalcon\Support\HelperFactory;
+use Phalcon\Support\HelperLocator;
 use Phalcon\Support\Settings;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -89,7 +89,7 @@ final class ConstructTest extends AbstractUnitTestCase
             ],
             [
                 'helper',
-                HelperFactory::class,
+                HelperLocator::class,
             ],
             [
                 'settings',

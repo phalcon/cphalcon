@@ -1458,7 +1458,7 @@
 #include "phalcon/support/helper/str/uncamelize.zep.h"
 #include "phalcon/support/helper/str/underscore.zep.h"
 #include "phalcon/support/helper/str/upper.zep.h"
-#include "phalcon/support/helperfactory.zep.h"
+#include "phalcon/support/helperlocator.zep.h"
 #include "phalcon/support/registry.zep.h"
 #include "phalcon/support/settings.zep.h"
 #include "phalcon/support/version.zep.h"

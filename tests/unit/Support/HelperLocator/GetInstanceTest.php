@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Phalcon\Tests\Unit\Support\HelperFactory;
+namespace Phalcon\Tests\Unit\Support\HelperLocator;
 
 use Phalcon\Support\Exception;
 use Phalcon\Support\Helper\Arr\Blacklist;
@@ -73,11 +73,11 @@ use Phalcon\Support\Helper\Str\Ucwords;
 use Phalcon\Support\Helper\Str\Uncamelize;
 use Phalcon\Support\Helper\Str\Underscore;
 use Phalcon\Support\Helper\Str\Upper;
-use Phalcon\Support\HelperFactory;
+use Phalcon\Support\HelperLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-final class NewInstanceTest extends AbstractUnitTestCase
+final class GetInstanceTest extends AbstractUnitTestCase
 {
     /**
      * @return string[][]
@@ -153,14 +153,14 @@ final class NewInstanceTest extends AbstractUnitTestCase
      */
     #[DataProvider('getExamples')]
     #[DataProvider('getExamples')]
-    public function testSupportHelperFactoryNewInstance(
+    public function testSupportHelperLocatorGetInstance(
         string $method,
         string $className,
     ): void {
-        $factory = new HelperFactory();
+        $locator = new HelperLocator();
 
         $expected = $className;
-        $actual   = $factory->newInstance($method);
+        $actual   = $locator->getInstance($method);
         $this->assertInstanceOf($expected, $actual);
     }
 
@@ -168,13 +168,66 @@ final class NewInstanceTest extends AbstractUnitTestCase
      * @author       Phalcon Team <team@phalcon.io>
      * @since        2020-09-09
      */
-    public function testSupportHelperFactoryNewInstanceException(): void
+    public function testSupportHelperLocatorGetInstanceException(): void
     {
         $name = uniqid('service-');
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Service ' . $name . ' is not registered');
 
-        $factory = new HelperFactory();
-        $factory->newInstance($name);
+        $locator = new HelperLocator();
+        $locator->getInstance($name);
+    }
+
+    /**
+     * A second init() removes the stored objects, so that a new definition
+     * gives a new object.
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17892
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testSupportHelperLocatorGetInstanceInitAgain(): void
+    {
+        $locator = new HelperLocator();
+
+        $this->assertInstanceOf(Upper::class, $locator->getInstance('upper'));
+
+        $this->callProtectedMethod($locator, 'init', ['upper' => Lower::class]);
+
+        $this->assertInstanceOf(Lower::class, $locator->getInstance('upper'));
+    }
+
+    /**
+     * newInstance() has the name getInstance() now. The old name must not
+     * give an object.
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17892
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testSupportHelperLocatorGetInstanceOldName(): void
+    {
+        $locator = new HelperLocator();
+
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage('Service newInstance is not registered');
+
+        $locator->newInstance('upper');
+    }
+
+    /**
+     * @issue  https://github.com/phalcon/cphalcon/issues/17892
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-30
+     */
+    public function testSupportHelperLocatorGetInstanceSameObject(): void
+    {
+        $locator = new HelperLocator();
+
+        $upper = $locator->getInstance('upper');
+        $lower = $locator->getInstance('lower');
+
+        $this->assertSame($upper, $locator->getInstance('upper'));
+        $this->assertSame($lower, $locator->getInstance('lower'));
     }
 }

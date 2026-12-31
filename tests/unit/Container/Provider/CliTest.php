@@ -54,7 +54,7 @@ use Phalcon\Mvc\Model\MetaData\Memory as MetadataMemory;
 use Phalcon\Mvc\Model\MetaDataInterface;
 use Phalcon\Mvc\Model\Transaction\ManagerInterface as TransactionManagerInterface;
 use Phalcon\Storage\SerializerFactory;
-use Phalcon\Support\HelperFactory;
+use Phalcon\Support\HelperLocator;
 use Phalcon\Support\Settings;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
@@ -196,7 +196,7 @@ final class CliTest extends AbstractUnitTestCase
      */
     public function testContainerProviderCliResolvesHelper(): void
     {
-        $this->assertInstanceOf(HelperFactory::class, $this->container->get('helper'));
+        $this->assertInstanceOf(HelperLocator::class, $this->container->get('helper'));
     }
 
     /**

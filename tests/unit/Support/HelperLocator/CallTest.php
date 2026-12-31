@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Phalcon\Tests\Unit\Support\HelperFactory;
+namespace Phalcon\Tests\Unit\Support\HelperLocator;
 
-use Phalcon\Support\HelperFactory;
+use Phalcon\Support\HelperLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use stdClass;
 use TypeError;
@@ -24,13 +24,13 @@ final class CallTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2020-09-09
      */
-    public function testSupportHelperFactoryCall(): void
+    public function testSupportHelperLocatorCall(): void
     {
-        $factory = new HelperFactory();
+        $locator = new HelperLocator();
 
         $source   = 'Phalcon';
         $expected = 7;
-        $actual   = $factory->len($source);
+        $actual   = $locator->len($source);
         $this->assertSame($expected, $actual);
     }
 
@@ -42,9 +42,9 @@ final class CallTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-11-15
      */
-    public function testSupportHelperFactoryCallNotCallable(): void
+    public function testSupportHelperLocatorCallNotCallable(): void
     {
-        $factory = new HelperFactory(['custom' => stdClass::class]);
+        $locator = new HelperLocator(['custom' => stdClass::class]);
 
         $this->expectException(TypeError::class);
         $this->expectExceptionMessage(
@@ -52,6 +52,6 @@ final class CallTest extends AbstractUnitTestCase
             . 'class stdClass does not have a method "__invoke"'
         );
 
-        $factory->custom('5');
+        $locator->custom('5');
     }
 }

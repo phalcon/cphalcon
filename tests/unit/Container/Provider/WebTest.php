@@ -66,7 +66,7 @@ use Phalcon\Mvc\RouterInterface;
 use Phalcon\Mvc\Url;
 use Phalcon\Mvc\Url\UrlInterface;
 use Phalcon\Storage\SerializerFactory;
-use Phalcon\Support\HelperFactory;
+use Phalcon\Support\HelperLocator;
 use Phalcon\Support\Settings;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 
@@ -244,7 +244,7 @@ final class WebTest extends AbstractUnitTestCase
      */
     public function testContainerProviderWebResolvesHelper(): void
     {
-        $this->assertInstanceOf(HelperFactory::class, $this->container->get('helper'));
+        $this->assertInstanceOf(HelperLocator::class, $this->container->get('helper'));
     }
 
     /**

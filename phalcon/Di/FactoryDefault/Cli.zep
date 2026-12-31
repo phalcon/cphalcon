@@ -24,7 +24,7 @@ use Phalcon\Mvc\Model\Manager as ModelManager;
 use Phalcon\Mvc\Model\MetaData\Memory as ModelMetaDataMemory;
 use Phalcon\Mvc\Model\Transaction\Manager as TransactionManager;
 use Phalcon\Queue\QueueFactory;
-use Phalcon\Support\HelperFactory;
+use Phalcon\Support\HelperLocator;
 use Phalcon\Support\Settings;
 
  /**
@@ -61,7 +61,7 @@ class Cli extends FactoryDefault
                 ],
                 true
             ),
-            "helper":             new Service(HelperFactory::class, true),
+            "helper":             new Service(HelperLocator::class, true),
             "settings":           new Service(Settings::class, true),
             "modelsManager":      new Service(ModelManager::class, true),
             "modelsMetadata":     new Service(ModelMetaDataMemory::class, true),

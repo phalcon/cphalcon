@@ -14,6 +14,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - The extension is now generated with Zephir 2.0, which checks the `callable` parameters of all methods. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 - `Phalcon\Mvc\Micro\Collection` and `Phalcon\Mvc\Micro\CollectionInterface` no longer declare the `$handler` parameter as `callable`, because a handler can also be the name of a method. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 - `Phalcon\Auth\Guard\Session`, `Phalcon\Encryption\Security\JWT\Validator` and `Phalcon\Logger\AbstractLogger` now accept `Phalcon\Contracts\Time\Clock\Clock`. [#17879](https://github.com/phalcon/cphalcon/issues/17879)
+- Renamed `Phalcon\Support\HelperFactory` to `Phalcon\Support\HelperLocator` and its `newInstance()` method to `getInstance()`. The class gives the same object for the same name, so it is a locator. [#17892](https://github.com/phalcon/cphalcon/issues/17892)
 
 ### Added
 
@@ -31,6 +32,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 ### Upgrade Notes
 
+- If your code uses `Phalcon\Support\HelperFactory`, change it to `Phalcon\Support\HelperLocator`, and change calls to its `newInstance()` method to `getInstance()`. Calls such as `$helper->upper($text)` and the service name `helper` do not change. `phalcon/rector` changes the class name, and the method name where it knows the type of the object. Class names in text and calls on an object without a type are manual. [#17892](https://github.com/phalcon/cphalcon/issues/17892)
 - If your code uses `Phalcon\Time\Clock\ClockInterface`, change it to `Phalcon\Contracts\Time\Clock\Clock`. The `now()` method is the same. [#17879](https://github.com/phalcon/cphalcon/issues/17879)
 - If your class extends `Phalcon\Logger\AbstractLogger` or `Phalcon\Logger\Logger` and reads `$this->timezone`, keep the time zone in your own property. [#17881](https://github.com/phalcon/cphalcon/issues/17881)
 - If your class extends `Phalcon\Logger\LoggerFactory` and replaces `newInstance()`, add the new last parameter: `Phalcon\Contracts\Time\Clock\Clock | null $clock = null`. [#17881](https://github.com/phalcon/cphalcon/issues/17881)

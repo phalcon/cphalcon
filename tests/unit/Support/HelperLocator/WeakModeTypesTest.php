@@ -11,14 +11,14 @@
 
 declare(strict_types=1);
 
-namespace Phalcon\Tests\Unit\Support\HelperFactory;
+namespace Phalcon\Tests\Unit\Support\HelperLocator;
 
-use Phalcon\Support\HelperFactory;
+use Phalcon\Support\HelperLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Support\WeakTypes\IntTarget;
 
 /**
- * The helper factory calls the helpers with the PHP weak type rules, the same
+ * The helper locator calls the helpers with the PHP weak type rules, the same
  * as cphalcon. The test file declares strict_types=1, so the mode of the
  * caller has no effect.
  */
@@ -29,10 +29,10 @@ final class WeakModeTypesTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-11-14
      */
-    public function testSupportHelperFactoryWeakModeCustomHelper(): void
+    public function testSupportHelperLocatorWeakModeCustomHelper(): void
     {
-        $factory = new HelperFactory(['double' => IntTarget::class]);
+        $locator = new HelperLocator(['double' => IntTarget::class]);
 
-        $this->assertSame(10, $factory->double('5'));
+        $this->assertSame(10, $locator->double('5'));
     }
 }
