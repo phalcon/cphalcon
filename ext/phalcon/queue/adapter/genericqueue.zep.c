@@ -66,7 +66,7 @@ PHP_METHOD(Phalcon_Queue_Adapter_GenericQueue, __construct)
 		Z_PARAM_STR(queueName)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&queueName_zv, queueName);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "queueName"), 1287, &queueName_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "queueName"), 1286, &queueName_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}

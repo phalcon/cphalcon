@@ -284,7 +284,7 @@ final class ManagerFactoryTest extends AbstractUnitTestCase
 
     public function testLoadUsesCallerProvidedAdapterLocator(): void
     {
-        $adapterLocator = new AdapterLocator($this->container);
+        $adapterLocator = new AdapterLocator();
         $adapterLocator->register('aliased_memory', Memory::class);
 
         $factory = new ManagerFactory(
@@ -305,7 +305,7 @@ final class ManagerFactoryTest extends AbstractUnitTestCase
 
     public function testLoadUsesCallerProvidedGuardLocator(): void
     {
-        $guardLocator = new GuardLocator($this->container);
+        $guardLocator = new GuardLocator();
         $guardLocator->register('aliased_session', Session::class);
 
         $factory = new ManagerFactory(

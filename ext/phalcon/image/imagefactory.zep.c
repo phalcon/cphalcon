@@ -299,7 +299,7 @@ PHP_METHOD(Phalcon_Image_ImageFactory, checkConfig)
 			zephir_constructor_finish(&_1$$4);
 		}
 
-		zephir_throw_exception_debug(&_1$$4, "phalcon/Traits/Factory/ConfigTrait.zep", 34);
+		zephir_throw_exception_debug(&_1$$4, "phalcon/Factory/Traits/ConfigTrait.zep", 34);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
@@ -385,7 +385,7 @@ PHP_METHOD(Phalcon_Image_ImageFactory, checkConfigElement)
 			zephir_constructor_finish(&_1$$3);
 		}
 
-		zephir_throw_exception_debug(&_1$$3, "phalcon/Traits/Factory/ConfigTrait.zep", 56);
+		zephir_throw_exception_debug(&_1$$3, "phalcon/Factory/Traits/ConfigTrait.zep", 56);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
@@ -477,13 +477,13 @@ PHP_METHOD(Phalcon_Image_ImageFactory, getNameAndOptions)
 			zephir_constructor_finish(&_2$$5);
 		}
 
-		zephir_throw_exception_debug(&_2$$5, "phalcon/Traits/Factory/ConfigTrait.zep", 87);
+		zephir_throw_exception_debug(&_2$$5, "phalcon/Factory/Traits/ConfigTrait.zep", 87);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_create_array(return_value, 2, 0);
 	zephir_memory_observe(&_5);
-	zephir_array_fetch(&_5, config, &element_zv, PH_NOISY, "phalcon/Traits/Factory/ConfigTrait.zep", 90);
+	zephir_array_fetch(&_5, config, &element_zv, PH_NOISY, "phalcon/Factory/Traits/ConfigTrait.zep", 90);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

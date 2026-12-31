@@ -26,7 +26,7 @@ PHP_METHOD(Phalcon_Auth_Manager, requireActiveAccess);
 PHP_METHOD(Phalcon_Auth_Manager, requireStatefulGuard);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_auth_manager___construct, 0, 0, 1)
-	ZEND_ARG_OBJ_INFO(0, accessFactory, Phalcon\\Auth\\Access\\AccessLocator, 0)
+	ZEND_ARG_OBJ_INFO(0, accessLocator, Phalcon\\Auth\\Access\\AccessLocator, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_phalcon_auth_manager_access, 0, 1, self, 0)

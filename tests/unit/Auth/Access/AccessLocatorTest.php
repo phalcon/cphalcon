@@ -29,6 +29,7 @@ use Phalcon\Di\Di;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Unit\Auth\Fake\FakeAccess;
 use stdClass;
+use TypeError;
 
 final class AccessLocatorTest extends AbstractUnitTestCase
 {
@@ -37,6 +38,20 @@ final class AccessLocatorTest extends AbstractUnitTestCase
     protected function setUp(): void
     {
         $this->container = new Container();
+    }
+
+    public function testConstructorRejectsNullContainer(): void
+    {
+        $this->expectException(TypeError::class);
+
+        new AccessLocator(null);
+    }
+
+    public function testConstructorRejectsOtherObject(): void
+    {
+        $this->expectException(TypeError::class);
+
+        new AccessLocator(new stdClass());
     }
 
     public function testCustomMappingHonored(): void

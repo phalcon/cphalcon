@@ -16,89 +16,52 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Auth\Guard;
 
-use Phalcon\Auth\Adapter\Config\MemoryAdapterConfig;
-use Phalcon\Auth\Adapter\Memory;
 use Phalcon\Auth\Exception;
-use Phalcon\Auth\Guard\Config\TokenGuardConfig;
 use Phalcon\Auth\Guard\GuardLocator;
 use Phalcon\Auth\Guard\Session;
 use Phalcon\Auth\Guard\Token;
-use Phalcon\Container\Container;
-use Phalcon\Contracts\Auth\Adapter\Adapter;
 use Phalcon\Contracts\Auth\Guard\Guard;
-use Phalcon\Encryption\Security;
-use Phalcon\Http\RequestInterface;
-use Phalcon\Http\Response\CookiesInterface;
-use Phalcon\Session\ManagerInterface as SessionManagerInterface;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
-use Phalcon\Tests\Unit\Auth\Fake\FakeCookies;
-use Phalcon\Tests\Unit\Auth\Fake\FakeRequest;
-use Phalcon\Tests\Unit\Auth\Fake\FakeSessionManager;
 use stdClass;
 
 final class GuardLocatorTest extends AbstractUnitTestCase
 {
-    private Container $container;
-
-    protected function setUp(): void
-    {
-        $this->container = new Container();
-
-        $adapter = new Memory(new Security(), new MemoryAdapterConfig());
-        $request = new FakeRequest();
-        $cookies = new FakeCookies();
-        $session = new FakeSessionManager();
-
-        $this->container->set(Adapter::class, fn () => $adapter);
-        $this->container->set(RequestInterface::class, fn () => $request);
-        $this->container->set(CookiesInterface::class, fn () => $cookies);
-        $this->container->set(SessionManagerInterface::class, fn () => $session);
-        $this->container->set(
-            TokenGuardConfig::class,
-            fn () => new TokenGuardConfig('api_token', 'api_token')
-        );
-    }
-
     public function testCustomMappingHonored(): void
     {
-        $factory = new GuardLocator(
-            $this->container,
-            ['custom' => Session::class]
-        );
+        $locator = new GuardLocator(['custom' => Session::class]);
 
-        $this->assertInstanceOf(Session::class, $factory->newInstance('custom'));
+        $this->assertSame(Session::class, $locator->getClass('custom'));
     }
 
-    public function testNewInstanceReturnsSession(): void
+    public function testDefaultMapping(): void
     {
-        $factory = new GuardLocator($this->container);
-        $guard   = $factory->newInstance('session');
+        $locator = new GuardLocator();
 
-        $this->assertInstanceOf(Session::class, $guard);
-        $this->assertInstanceOf(Guard::class, $guard);
-    }
-
-    public function testNewInstanceReturnsToken(): void
-    {
-        $factory = new GuardLocator($this->container);
-        $guard   = $factory->newInstance('token');
-
-        $this->assertInstanceOf(Token::class, $guard);
+        $expected = [
+            'session' => Session::class,
+            'token'   => Token::class,
+        ];
+        $actual   = $locator->getAll();
+        $this->assertSame($expected, $actual);
     }
 
     public function testRegisterRejectsNonGuardClass(): void
     {
         $this->expectException(Exception::class);
+        $this->expectExceptionMessage(
+            'Definition stdClass must implement ' . Guard::class
+        );
 
-        $factory = new GuardLocator($this->container);
-        $factory->register('bad', stdClass::class);
+        $locator = new GuardLocator();
+        $locator->register('bad', stdClass::class);
     }
 
     public function testUnknownNameThrows(): void
     {
         $this->expectException(Exception::class);
+        $this->expectExceptionMessage('Service unknown_guard is not registered');
 
-        $factory = new GuardLocator($this->container);
-        $factory->newInstance('unknown_guard');
+        $locator = new GuardLocator();
+        $locator->getClass('unknown_guard');
     }
 }

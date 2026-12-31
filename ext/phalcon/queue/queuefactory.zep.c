@@ -99,7 +99,7 @@ PHP_METHOD(Phalcon_Queue_QueueFactory, __construct)
 		ZEPHIR_CPY_WRT(factory, &_0$$3);
 		ZEPHIR_INIT_NVAR(&_0$$3);
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "adapterFactory"), 1327, factory);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "adapterFactory"), 1326, factory);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -194,7 +194,7 @@ PHP_METHOD(Phalcon_Queue_QueueFactory, newInstance)
 	} else {
 		zephir_get_arrval(&options, options_param);
 	}
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "adapterFactory"), 1327, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "adapterFactory"), 1326, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -274,7 +274,7 @@ PHP_METHOD(Phalcon_Queue_QueueFactory, checkConfig)
 			zephir_constructor_finish(&_1$$4);
 		}
 
-		zephir_throw_exception_debug(&_1$$4, "phalcon/Traits/Factory/ConfigTrait.zep", 34);
+		zephir_throw_exception_debug(&_1$$4, "phalcon/Factory/Traits/ConfigTrait.zep", 34);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
@@ -360,7 +360,7 @@ PHP_METHOD(Phalcon_Queue_QueueFactory, checkConfigElement)
 			zephir_constructor_finish(&_1$$3);
 		}
 
-		zephir_throw_exception_debug(&_1$$3, "phalcon/Traits/Factory/ConfigTrait.zep", 56);
+		zephir_throw_exception_debug(&_1$$3, "phalcon/Factory/Traits/ConfigTrait.zep", 56);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
@@ -452,13 +452,13 @@ PHP_METHOD(Phalcon_Queue_QueueFactory, getNameAndOptions)
 			zephir_constructor_finish(&_2$$5);
 		}
 
-		zephir_throw_exception_debug(&_2$$5, "phalcon/Traits/Factory/ConfigTrait.zep", 87);
+		zephir_throw_exception_debug(&_2$$5, "phalcon/Factory/Traits/ConfigTrait.zep", 87);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_create_array(return_value, 2, 0);
 	zephir_memory_observe(&_5);
-	zephir_array_fetch(&_5, config, &element_zv, PH_NOISY, "phalcon/Traits/Factory/ConfigTrait.zep", 90);
+	zephir_array_fetch(&_5, config, &element_zv, PH_NOISY, "phalcon/Factory/Traits/ConfigTrait.zep", 90);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

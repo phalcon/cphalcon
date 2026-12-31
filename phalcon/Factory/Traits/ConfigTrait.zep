@@ -8,7 +8,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Phalcon\Traits\Factory;
+namespace Phalcon\Factory\Traits;
 
 use Phalcon\Config\ConfigInterface;
 

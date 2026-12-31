@@ -37,7 +37,7 @@ use Phalcon\Contracts\Auth\Manager as ManagerContract;
  */
 class Manager implements ManagerContract
 {
-    protected ?<AccessLocator> accessFactory;
+    protected ?<AccessLocator> accessLocator;
     protected ?<Access> activeAccess = null;
     protected ?<Guard> defaultGuard = null;
 
@@ -46,9 +46,9 @@ class Manager implements ManagerContract
      */
     protected array guards = [];
 
-    public function __construct(<AccessLocator> accessFactory)
+    public function __construct(<AccessLocator> accessLocator)
     {
-        let this->accessFactory = accessFactory;
+        let this->accessLocator = accessLocator;
     }
 
     /**
@@ -56,11 +56,11 @@ class Manager implements ManagerContract
      */
     public function access(string accessName) -> <self>
     {
-        if (!this->accessFactory->has(accessName)) {
+        if (!this->accessLocator->has(accessName)) {
             throw new AccessNotRegistered(accessName);
         }
 
-        let this->activeAccess = <Access> this->accessFactory->newInstance(accessName);
+        let this->activeAccess = <Access> this->accessLocator->newInstance(accessName);
 
         /**
          * The action filters belong to this activation only. Clear them in
@@ -80,7 +80,7 @@ class Manager implements ManagerContract
         var className, name;
 
         for name, className in accessList {
-            this->accessFactory->register(name, className);
+            this->accessLocator->register(name, className);
         }
 
         return this;
@@ -135,7 +135,7 @@ class Manager implements ManagerContract
      */
     public function getAccessList() -> array
     {
-        return this->accessFactory->getAll();
+        return this->accessLocator->getAll();
     }
 
     public function getDefaultGuard() -> <Guard> | null

@@ -15,7 +15,7 @@ use Exception as BaseException;
 use Phalcon\Config\ConfigInterface;
 use Phalcon\Contracts\Logger\LoggerTypes;
 use Phalcon\Contracts\Time\Clock\Clock;
-use Phalcon\Traits\Factory\ConfigTrait;
+use Phalcon\Factory\Traits\ConfigTrait;
 use Phalcon\Traits\Support\Helper\Arr\GetTrait;
 
 /**

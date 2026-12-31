@@ -13,7 +13,7 @@ namespace Phalcon\Cache;
 use Phalcon\Cache\Exception\Exception;
 use Phalcon\Config\ConfigInterface;
 use Phalcon\Contracts\Storage\StorageTypes;
-use Phalcon\Traits\Factory\ConfigTrait;
+use Phalcon\Factory\Traits\ConfigTrait;
 
 /**
  * Creates a new Cache class

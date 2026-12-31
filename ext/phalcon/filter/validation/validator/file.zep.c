@@ -597,7 +597,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 				ZEPHIR_CALL_METHOD_CACHED(NULL, &validator, "setMessageValid", &_zephir_call_cache[26], &messageValid);
 				zephir_check_call_status();
 			}
-			zephir_update_property_array_append_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[30], "validators"), 787, &validator);
+			zephir_update_property_array_append_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[30], "validators"), 786, &validator);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;

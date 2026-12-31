@@ -16,7 +16,6 @@ namespace Phalcon\Tests\Unit\Support;
 use ArrayIterator;
 use Countable;
 use Exception;
-use Phalcon\Di\Di;
 use Phalcon\Support\AbstractLocator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use stdClass;
@@ -25,7 +24,7 @@ final class AbstractLocatorTest extends AbstractUnitTestCase
 {
     public function testSupportAbstractLocatorConstructorRegistersPassedServices(): void
     {
-        $locator = $this->getLocator(new Di(), ['extra' => ArrayIterator::class]);
+        $locator = $this->getLocator(['extra' => ArrayIterator::class]);
 
         // default service from getServices()
         $this->assertTrue($locator->has('iterator'));
@@ -35,7 +34,7 @@ final class AbstractLocatorTest extends AbstractUnitTestCase
 
     public function testSupportAbstractLocatorGetClassThrowsWhenMissing(): void
     {
-        $locator = $this->getLocator(new Di());
+        $locator = $this->getLocator();
 
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('Service missing is not registered');
@@ -44,7 +43,7 @@ final class AbstractLocatorTest extends AbstractUnitTestCase
 
     public function testSupportAbstractLocatorHasAndGetClass(): void
     {
-        $locator = $this->getLocator(new Di());
+        $locator = $this->getLocator();
 
         $this->assertTrue($locator->has('iterator'));
         $this->assertFalse($locator->has('missing'));
@@ -52,33 +51,9 @@ final class AbstractLocatorTest extends AbstractUnitTestCase
         $this->assertSame(['iterator' => ArrayIterator::class], $locator->getAll());
     }
 
-    public function testSupportAbstractLocatorNewInstanceResolvesFromContainer(): void
-    {
-        $container = new Di();
-        $container->set(
-            ArrayIterator::class,
-            function () {
-                return new ArrayIterator([]);
-            }
-        );
-
-        $locator = $this->getLocator($container);
-
-        $this->assertInstanceOf(ArrayIterator::class, $locator->newInstance('iterator'));
-    }
-
-    public function testSupportAbstractLocatorNewInstanceThrowsWhenNotInContainer(): void
-    {
-        $locator = $this->getLocator(new Di());
-
-        $this->expectException(Exception::class);
-        $this->expectExceptionMessage('was not found in the DI container');
-        $locator->newInstance('iterator');
-    }
-
     public function testSupportAbstractLocatorRegisterAddsService(): void
     {
-        $locator = $this->getLocator(new Di());
+        $locator = $this->getLocator();
         $locator->register('another', ArrayIterator::class);
 
         $this->assertTrue($locator->has('another'));
@@ -87,16 +62,16 @@ final class AbstractLocatorTest extends AbstractUnitTestCase
 
     public function testSupportAbstractLocatorRegisterValidatesInterface(): void
     {
-        $locator = $this->getLocator(new Di());
+        $locator = $this->getLocator();
 
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('must implement');
         $locator->register('bad', stdClass::class);
     }
 
-    private function getLocator(Di $container, array $services = []): AbstractLocator
+    private function getLocator(array $services = []): AbstractLocator
     {
-        return new class ($container, $services) extends AbstractLocator {
+        return new class ($services) extends AbstractLocator {
             protected function getExceptionClass(): string
             {
                 return Exception::class;

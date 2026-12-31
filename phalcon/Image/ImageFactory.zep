@@ -14,10 +14,10 @@ use Exception as BaseException;
 use Phalcon\Config\ConfigInterface;
 use Phalcon\Contracts\Image\ImageTypes;
 use Phalcon\Factory\AbstractFactory;
+use Phalcon\Factory\Traits\ConfigTrait;
 use Phalcon\Image\Adapter\AdapterInterface;
 use Phalcon\Image\Adapter\Gd;
 use Phalcon\Image\Adapter\Imagick;
-use Phalcon\Traits\Factory\ConfigTrait;
 use Phalcon\Traits\Support\Helper\Arr\GetTrait;
 
 /**

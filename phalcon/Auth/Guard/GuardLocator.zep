@@ -18,9 +18,8 @@ use Phalcon\Contracts\Auth\Guard\Guard;
 use Phalcon\Support\AbstractLocator;
 
 /**
- * Service locator for Phalcon\Auth guards. Utilizes the container to obtain
- * the service. For Phalcon\Container\Container one can use autowiring; for
- * Phalcon\Di\Di, register the guards in it before resolution.
+ * Service locator for Phalcon\Auth guards. It gives the class name of a
+ * guard; Phalcon\Auth\ManagerFactory creates the object with its options.
  *
  * @extends AbstractLocator<Guard>
  */
