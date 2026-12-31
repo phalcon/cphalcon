@@ -90,10 +90,12 @@ PHP_METHOD(Phalcon_Paginator_PaginatorFactory, __construct)
  *      ->orderBy("inv_title");
  *
  * $options = [
- *     "builder" => $builder,
- *     "limit"   => 20,
- *     "page"    => 1,
  *     "adapter" => "queryBuilder",
+ *     "options" => [
+ *         "builder" => $builder,
+ *         "limit"   => 20,
+ *         "page"    => 1,
+ *     ],
  * ];
  *
  * $paginator = (new PaginatorFactory())->load($options);
@@ -124,13 +126,13 @@ PHP_METHOD(Phalcon_Paginator_PaginatorFactory, load)
 	ZEPHIR_CALL_METHOD_CACHED(&nameAndOptions, this_ptr, "getNameAndOptions", &_zephir_call_cache[0], config);
 	zephir_check_call_status();
 	zephir_memory_observe(&_0);
-	zephir_array_fetch_long(&_0, &nameAndOptions, 0, PH_NOISY, "phalcon/Paginator/PaginatorFactory.zep", 74);
+	zephir_array_fetch_long(&_0, &nameAndOptions, 0, PH_NOISY, "phalcon/Paginator/PaginatorFactory.zep", 76);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&_1);
-	zephir_array_fetch_long(&_1, &nameAndOptions, 1, PH_NOISY, "phalcon/Paginator/PaginatorFactory.zep", 74);
+	zephir_array_fetch_long(&_1, &nameAndOptions, 1, PH_NOISY, "phalcon/Paginator/PaginatorFactory.zep", 76);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

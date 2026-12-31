@@ -41,10 +41,7 @@
  * @phpstan-type paginator_cursor_items array<array-key, array<array-key, mixed>>
  * @phpstan-type paginator_factory_options array{
  *     adapter: string,
- *     builder?: Builder,
- *     limit?: int,
  *     options?: paginator_config,
- *     page?: int,
  * }
  * @phpstan-type paginator_group_by array<array-key, string>
  * @phpstan-type paginator_properties array<string, mixed>

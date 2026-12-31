@@ -52,7 +52,7 @@ final class NewInstanceTest extends AbstractUnitTestCase
                 Noop::class,
             ],
             [
-                "pjcs7",
+                "pkcs7",
                 Pkcs7::class,
             ],
             [
@@ -90,7 +90,7 @@ final class NewInstanceTest extends AbstractUnitTestCase
             ],
             [
                 Crypt::PADDING_PKCS7,
-                "pjcs7",
+                "pkcs7",
             ],
             [
                 Crypt::PADDING_SPACE,
@@ -134,6 +134,21 @@ final class NewInstanceTest extends AbstractUnitTestCase
 
         $factory = new PadFactory();
         $factory->newInstance("unknown");
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17896
+     */
+    public function testEncryptionCryptPadFactoryNewInstanceExceptionOldPkcs7Name(): void
+    {
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage("Service pjcs7 is not registered");
+
+        $factory = new PadFactory();
+        $factory->newInstance("pjcs7");
     }
 
     /**

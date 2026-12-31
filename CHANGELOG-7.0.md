@@ -13,6 +13,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - The minimum PHP version is now 8.3. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 - The extension is now generated with Zephir 2.0, which checks the `callable` parameters of all methods. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 - `Phalcon\Mvc\Micro\Collection` and `Phalcon\Mvc\Micro\CollectionInterface` no longer declare the `$handler` parameter as `callable`, because a handler can also be the name of a method. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
+- `Phalcon\Annotations\AnnotationsFactory::load()` now has the return type `Phalcon\Annotations\Adapter\AdapterInterface`. [#17896](https://github.com/phalcon/cphalcon/issues/17896)
 - `Phalcon\Assets\Manager`, `Phalcon\Forms\Element\AbstractElement` and `Phalcon\Forms\Form` now accept `Phalcon\Contracts\Html\TagLocator`. [#17893](https://github.com/phalcon/cphalcon/issues/17893)
 - `Phalcon\Auth\Guard\Session`, `Phalcon\Encryption\Security\JWT\Validator` and `Phalcon\Logger\AbstractLogger` now accept `Phalcon\Contracts\Time\Clock\Clock`. [#17879](https://github.com/phalcon/cphalcon/issues/17879)
 - `Phalcon\Factory\AbstractFactory::getExceptionClass()` is now abstract. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
@@ -33,13 +34,18 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 ### Fixed
 
+- `Phalcon\Encryption\Crypt\PadFactory::padNumberToService()` now returns `pkcs7` and not `pjcs7`. [#17896](https://github.com/phalcon/cphalcon/issues/17896)
+- Fixed the example and the array type of `Phalcon\Paginator\PaginatorFactory::load()`. [#17896](https://github.com/phalcon/cphalcon/issues/17896)
+
 ### Removed
 
 - The protected `$timezone` property of `Phalcon\Logger\AbstractLogger`. No code used it. [#17881](https://github.com/phalcon/cphalcon/issues/17881)
 - `Phalcon\Factory\AbstractConfigFactory`. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
+- `exception` from the validators of `Phalcon\Filter\Validation\ValidatorFactory`. [#17896](https://github.com/phalcon/cphalcon/issues/17896)
 - `checkConfig()`, `checkConfigElement()`, `getException()` and `$services` from `Phalcon\Factory\AbstractFactory`. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - `newInstance()` and `$container` from `Phalcon\Support\AbstractLocator`. [#17895](https://github.com/phalcon/cphalcon/issues/17895)
 - `Phalcon\Traits\Factory\FactoryTrait`. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
+- `pjcs7` from the services of `Phalcon\Encryption\Crypt\PadFactory`. Use `pkcs7`. [#17896](https://github.com/phalcon/cphalcon/issues/17896)
 - `Phalcon\Time\Clock\ClockInterface`. Use `Phalcon\Contracts\Time\Clock\Clock`. [#17879](https://github.com/phalcon/cphalcon/issues/17879)
 - Support for PHP 8.1 and PHP 8.2. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 
@@ -53,11 +59,13 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - If the `options` element of the configuration is not an array, `load()` of `Phalcon\Annotations\AnnotationsFactory`, `Phalcon\Cache\CacheFactory`, `Phalcon\Db\Adapter\PdoFactory`, `Phalcon\Logger\LoggerFactory`, `Phalcon\Paginator\PaginatorFactory`, `Phalcon\Queue\QueueFactory` and `Phalcon\Translate\TranslateFactory` now throws the exception of the factory. Before, some of them ignored the value, and some stopped with a `TypeError`. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - If your code creates `Phalcon\Auth\Adapter\AdapterLocator` or `Phalcon\Auth\Guard\GuardLocator`, remove the container: `new AdapterLocator($services)`. If it calls `newInstance()` on one of them, use `getClass()`, which gives the class name, and create the object with `fromOptions()`. `Phalcon\Auth\Access\AccessLocator` does not change. These changes are manual. [#17895](https://github.com/phalcon/cphalcon/issues/17895)
 - If your class extends `Phalcon\Support\AbstractLocator`, call `parent::__construct($services)` without the container. If your locator creates objects, keep the container in your own property and add your own `newInstance()`, as `Phalcon\Auth\Access\AccessLocator` does. These changes are manual. [#17895](https://github.com/phalcon/cphalcon/issues/17895)
-- If your class uses `Phalcon\Traits\Factory\ConfigTrait`, change the name to `Phalcon\Factory\Traits\ConfigTrait`. This change is manual. [#17895](https://github.com/phalcon/cphalcon/issues/17895)
+- If your class uses `Phalcon\Traits\Factory\ConfigTrait`, change the name to `Phalcon\Factory\Traits\ConfigTrait`. `phalcon/rector` makes this change. [#17895](https://github.com/phalcon/cphalcon/issues/17895)
 - If your code uses the named argument `accessFactory` of `Phalcon\Auth\Manager`, or if your class extends it and uses `$this->accessFactory`, change the name to `accessLocator`. This change is manual. [#17895](https://github.com/phalcon/cphalcon/issues/17895)
 - If your class extends `Phalcon\Logger\AbstractLogger` or `Phalcon\Logger\Logger` and reads `$this->timezone`, keep the time zone in your own property. [#17881](https://github.com/phalcon/cphalcon/issues/17881)
 - If your class extends `Phalcon\Logger\LoggerFactory` and replaces `newInstance()`, add the new last parameter: `Phalcon\Contracts\Time\Clock\Clock | null $clock = null`. [#17881](https://github.com/phalcon/cphalcon/issues/17881)
 - The time zone that you give to `Phalcon\Logger\Logger` or `Phalcon\Logger\LoggerFactory` is for the default clock. When you give a clock, the clock sets the time zone. [#17881](https://github.com/phalcon/cphalcon/issues/17881)
+- If your code uses the padding name `pjcs7` with `Phalcon\Encryption\Crypt\PadFactory`, change it to `pkcs7`. If you give your own class for this padding to the constructor of the factory, use the key `pkcs7`: with the key `pjcs7`, `Phalcon\Encryption\Crypt` ignores your class. This change is manual. [#17896](https://github.com/phalcon/cphalcon/issues/17896)
+- If your class extends `Phalcon\Annotations\AnnotationsFactory` and replaces `load()`, add the return type `Phalcon\Annotations\Adapter\AdapterInterface`. Without it, PHP stops with a fatal error. `phalcon/rector` makes this change. [#17896](https://github.com/phalcon/cphalcon/issues/17896)
 - Phalcon now requires PHP 8.3 or later. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 - A `callable` parameter now throws `TypeError` immediately for a value that cannot be called. Before, the error came only when Phalcon called the value. For example, `Phalcon\Support\Collection::each('nope')` now also throws when the collection is empty. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 

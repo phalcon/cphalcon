@@ -54,10 +54,12 @@ class PaginatorFactory extends AbstractFactory
      *      ->orderBy("inv_title");
      *
      * $options = [
-     *     "builder" => $builder,
-     *     "limit"   => 20,
-     *     "page"    => 1,
      *     "adapter" => "queryBuilder",
+     *     "options" => [
+     *         "builder" => $builder,
+     *         "limit"   => 20,
+     *         "page"    => 1,
+     *     ],
      * ];
      *
      * $paginator = (new PaginatorFactory())->load($options);

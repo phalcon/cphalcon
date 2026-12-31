@@ -119,8 +119,8 @@ PHP_METHOD(Phalcon_Filter_Validation_ValidatorFactory, getExceptionClass)
 PHP_METHOD(Phalcon_Filter_Validation_ValidatorFactory, getServices)
 {
 
-	ZEND_TLS zend_string *_zephir_interned[21];
-	zephir_create_array(return_value, 21, 0);
+	ZEND_TLS zend_string *_zephir_interned[20];
+	zephir_create_array(return_value, 20, 0);
 	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[0], "alnum"), SL("Phalcon\\Filter\\Validation\\Validator\\Alnum"));
 	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[1], "alpha"), SL("Phalcon\\Filter\\Validation\\Validator\\Alpha"));
 	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[2], "between"), SL("Phalcon\\Filter\\Validation\\Validator\\Between"));
@@ -130,18 +130,17 @@ PHP_METHOD(Phalcon_Filter_Validation_ValidatorFactory, getServices)
 	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[6], "date"), SL("Phalcon\\Filter\\Validation\\Validator\\Date"));
 	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[7], "digit"), SL("Phalcon\\Filter\\Validation\\Validator\\Digit"));
 	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[8], "email"), SL("Phalcon\\Filter\\Validation\\Validator\\Email"));
-	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[9], "exception"), SL("Phalcon\\Filter\\Validation\\Validator\\Exception"));
-	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[10], "exclusionIn"), SL("Phalcon\\Filter\\Validation\\Validator\\ExclusionIn"));
-	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[11], "file"), SL("Phalcon\\Filter\\Validation\\Validator\\File"));
-	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[12], "identical"), SL("Phalcon\\Filter\\Validation\\Validator\\Identical"));
-	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[13], "inclusionIn"), SL("Phalcon\\Filter\\Validation\\Validator\\InclusionIn"));
-	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[14], "ip"), SL("Phalcon\\Filter\\Validation\\Validator\\Ip"));
-	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[15], "numericality"), SL("Phalcon\\Filter\\Validation\\Validator\\Numericality"));
-	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[16], "presenceOf"), SL("Phalcon\\Filter\\Validation\\Validator\\PresenceOf"));
-	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[17], "regex"), SL("Phalcon\\Filter\\Validation\\Validator\\Regex"));
-	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[18], "stringLength"), SL("Phalcon\\Filter\\Validation\\Validator\\StringLength"));
-	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[19], "uniqueness"), SL("Phalcon\\Filter\\Validation\\Validator\\Uniqueness"));
-	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[20], "url"), SL("Phalcon\\Filter\\Validation\\Validator\\Url"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[9], "exclusionIn"), SL("Phalcon\\Filter\\Validation\\Validator\\ExclusionIn"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[10], "file"), SL("Phalcon\\Filter\\Validation\\Validator\\File"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[11], "identical"), SL("Phalcon\\Filter\\Validation\\Validator\\Identical"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[12], "inclusionIn"), SL("Phalcon\\Filter\\Validation\\Validator\\InclusionIn"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[13], "ip"), SL("Phalcon\\Filter\\Validation\\Validator\\Ip"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[14], "numericality"), SL("Phalcon\\Filter\\Validation\\Validator\\Numericality"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[15], "presenceOf"), SL("Phalcon\\Filter\\Validation\\Validator\\PresenceOf"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[16], "regex"), SL("Phalcon\\Filter\\Validation\\Validator\\Regex"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[17], "stringLength"), SL("Phalcon\\Filter\\Validation\\Validator\\StringLength"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[18], "uniqueness"), SL("Phalcon\\Filter\\Validation\\Validator\\Uniqueness"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[19], "url"), SL("Phalcon\\Filter\\Validation\\Validator\\Url"));
 	return;
 }
 

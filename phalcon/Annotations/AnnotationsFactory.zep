@@ -48,10 +48,8 @@ class AnnotationsFactory extends AbstractFactory
      * ]
      *
      * Factory to create an instance from a Config object
-     *
-     * @phpstan-return AdapterInterface
      */
-    public function load(var config) -> var
+    public function load(var config) -> <AdapterInterface>
     {
         var nameAndOptions;
 

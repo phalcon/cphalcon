@@ -139,7 +139,7 @@ PHP_METHOD(Phalcon_Encryption_Crypt_PadFactory, padNumberToService)
 	add_index_stringl(&map, 1, SL("ansi"));
 	add_index_stringl(&map, 3, SL("iso10126"));
 	add_index_stringl(&map, 4, SL("isoiek"));
-	add_index_stringl(&map, 2, SL("pjcs7"));
+	add_index_stringl(&map, 2, SL("pkcs7"));
 	add_index_stringl(&map, 6, SL("space"));
 	add_index_stringl(&map, 5, SL("zero"));
 	_0 = zephir_array_isset_value_long(&map, number);
@@ -189,16 +189,15 @@ PHP_METHOD(Phalcon_Encryption_Crypt_PadFactory, getExceptionClass)
 PHP_METHOD(Phalcon_Encryption_Crypt_PadFactory, getServices)
 {
 
-	ZEND_TLS zend_string *_zephir_interned[8];
-	zephir_create_array(return_value, 8, 0);
+	ZEND_TLS zend_string *_zephir_interned[7];
+	zephir_create_array(return_value, 7, 0);
 	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[0], "ansi"), SL("Phalcon\\Encryption\\Crypt\\Padding\\Ansi"));
 	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[1], "iso10126"), SL("Phalcon\\Encryption\\Crypt\\Padding\\Iso10126"));
 	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[2], "isoiek"), SL("Phalcon\\Encryption\\Crypt\\Padding\\IsoIek"));
 	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[3], "noop"), SL("Phalcon\\Encryption\\Crypt\\Padding\\Noop"));
-	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[4], "pjcs7"), SL("Phalcon\\Encryption\\Crypt\\Padding\\Pkcs7"));
-	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[5], "pkcs7"), SL("Phalcon\\Encryption\\Crypt\\Padding\\Pkcs7"));
-	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[6], "space"), SL("Phalcon\\Encryption\\Crypt\\Padding\\Space"));
-	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[7], "zero"), SL("Phalcon\\Encryption\\Crypt\\Padding\\Zero"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[4], "pkcs7"), SL("Phalcon\\Encryption\\Crypt\\Padding\\Pkcs7"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[5], "space"), SL("Phalcon\\Encryption\\Crypt\\Padding\\Space"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[6], "zero"), SL("Phalcon\\Encryption\\Crypt\\Padding\\Zero"));
 	return;
 }
 
