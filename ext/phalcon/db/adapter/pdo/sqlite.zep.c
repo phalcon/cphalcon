@@ -98,7 +98,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, __construct)
 	if (_0) {
 		ZEPHIR_INIT_VAR(&_1$$3);
 		ZVAL_STRING(&_1$$3, "SQLite does not allow the charset to be changed in the DSN.");
-		ZEPHIR_CALL_FUNCTION(NULL, "trigger_error", NULL, 8, &_1$$3);
+		ZEPHIR_CALL_FUNCTION(NULL, "trigger_error", NULL, 7, &_1$$3);
 		zephir_check_call_status();
 	}
 	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_db_adapter_pdo_sqlite_ce, getThis(), "__construct", &_zephir_call_cache[0], &descriptor);
@@ -141,7 +141,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, connect)
 		zephir_get_arrval(&descriptor, descriptor_param);
 	}
 	if (ZEPHIR_IS_EMPTY(&descriptor)) {
-		zephir_read_property_cached(&_0$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "descriptor"), 622, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_0$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "descriptor"), 621, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -304,7 +304,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 	ZVAL_STRING(&sizePattern, "#\\(([0-9]+)(?:,\\s*([0-9]+))*\\)#");
 	ZEPHIR_INIT_VAR(&columns);
 	array_init(&columns);
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "dialect"), 623, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "dialect"), 622, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -752,7 +752,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeColumns)
 					}
 					ZEPHIR_INIT_NVAR(&_56$$36);
 					ZVAL_STRING(&_56$$36, "null");
-					ZEPHIR_CALL_FUNCTION(&_57$$36, "strcasecmp", &_58, 35, &_55$$36, &_56$$36);
+					ZEPHIR_CALL_FUNCTION(&_57$$36, "strcasecmp", &_58, 34, &_55$$36, &_56$$36);
 					zephir_check_call_status();
 					_54$$36 = !ZEPHIR_IS_LONG_IDENTICAL(&_57$$36, 0);
 				}
@@ -881,7 +881,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 	}
 	ZEPHIR_INIT_VAR(&indexes);
 	array_init(&indexes);
-	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "dialect"), 623, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "dialect"), 622, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -951,7 +951,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 					return;
 				}
 			}
-			zephir_read_property_cached(&_13$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "dialect"), 623, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_13$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "dialect"), 622, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -997,7 +997,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeIndexes)
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			zephir_read_property_cached(&_15$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "dialect"), 623, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_15$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "dialect"), 622, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -1183,7 +1183,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 	array_init(&references);
 	ZEPHIR_INIT_VAR(&primaryKeys);
 	array_init(&primaryKeys);
-	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "dialect"), 623, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "dialect"), 622, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1299,7 +1299,7 @@ PHP_METHOD(Phalcon_Db_Adapter_Pdo_Sqlite, describeReferences)
 				if (!(_14$$6)) {
 					ZEPHIR_INIT_NVAR(&primaryKey);
 					array_init(&primaryKey);
-					zephir_read_property_cached(&_16$$7, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "dialect"), 623, PH_NOISY_CC | PH_READONLY);
+					zephir_read_property_cached(&_16$$7, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "dialect"), 622, PH_NOISY_CC | PH_READONLY);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;

@@ -88,7 +88,7 @@ PHP_METHOD(Phalcon_Queue_Adapter_MessageEnvelope, decode)
 	ZEPHIR_INIT_VAR(&_0);
 	zephir_create_array(&_0, 1, 0);
 	zephir_array_update_key(&_0, ZEPHIR_INTERNED(_zephir_interned[0], "allowed_classes"), &__$false, PH_COPY | PH_SEPARATE);
-	ZEPHIR_CALL_FUNCTION(&data, "unserialize", NULL, 17, &payload_zv, &_0);
+	ZEPHIR_CALL_FUNCTION(&data, "unserialize", NULL, 16, &payload_zv, &_0);
 	zephir_check_call_status();
 	if (Z_TYPE_P(&data) != IS_ARRAY) {
 		RETURN_MM_NULL();
@@ -179,7 +179,7 @@ PHP_METHOD(Phalcon_Queue_Adapter_MessageEnvelope, encode)
 	ZEPHIR_CALL_METHOD_CACHED(&_1, message, "getHeaders", &_zephir_call_cache[2]);
 	zephir_check_call_status();
 	zephir_array_update_key(&_0, ZEPHIR_INTERNED(_zephir_interned[2], "headers"), &_1, PH_COPY | PH_SEPARATE);
-	ZEPHIR_RETURN_CALL_FUNCTION("serialize", NULL, 13, &_0);
+	ZEPHIR_RETURN_CALL_FUNCTION("serialize", NULL, 12, &_0);
 	zephir_check_call_status();
 	RETURN_MM();
 }

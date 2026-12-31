@@ -280,7 +280,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, crop)
 		ZVAL_LONG(offsetY, _1$$4);
 	}
 	if (Z_TYPE_P(offsetX) == IS_NULL) {
-		zephir_read_property_cached(&_2$$5, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 234, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_2$$5, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 233, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -300,7 +300,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, crop)
 	} else {
 		ZEPHIR_INIT_VAR(&_4$$6);
 		if (ZEPHIR_LT_LONG(offsetX, 0)) {
-			zephir_read_property_cached(&_5$$6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 234, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_5$$6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 233, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -322,7 +322,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, crop)
 		}
 		ZEPHIR_CPY_WRT(offsetX, &_4$$6);
 		ZEPHIR_INIT_NVAR(&_4$$6);
-		zephir_read_property_cached(&_5$$6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 234, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_5$$6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 233, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -334,7 +334,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, crop)
 		}
 		if (_7$$6) {
 			ZEPHIR_OBS_NVAR(&_4$$6);
-			zephir_read_property_cached(&_4$$6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 234, PH_NOISY_CC);
+			zephir_read_property_cached(&_4$$6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 233, PH_NOISY_CC);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -345,7 +345,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, crop)
 		ZEPHIR_CPY_WRT(offsetX, &_4$$6);
 	}
 	if (Z_TYPE_P(offsetY) == IS_NULL) {
-		zephir_read_property_cached(&_8$$7, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 235, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_8$$7, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 234, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -365,7 +365,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, crop)
 	} else {
 		ZEPHIR_INIT_VAR(&_10$$8);
 		if (ZEPHIR_LT_LONG(offsetY, 0)) {
-			zephir_read_property_cached(&_11$$8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 235, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_11$$8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 234, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -387,7 +387,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, crop)
 		}
 		ZEPHIR_CPY_WRT(offsetY, &_10$$8);
 		ZEPHIR_INIT_NVAR(&_10$$8);
-		zephir_read_property_cached(&_11$$8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 235, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_11$$8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 234, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -399,7 +399,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, crop)
 		}
 		if (_13$$8) {
 			ZEPHIR_OBS_NVAR(&_10$$8);
-			zephir_read_property_cached(&_10$$8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 235, PH_NOISY_CC);
+			zephir_read_property_cached(&_10$$8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 234, PH_NOISY_CC);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -409,7 +409,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, crop)
 		}
 		ZEPHIR_CPY_WRT(offsetY, &_10$$8);
 	}
-	zephir_read_property_cached(&_14, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 234, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_14, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 233, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -421,7 +421,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, crop)
 		return;
 	}
 	if (ZEPHIR_LT_LONG(&_15, width)) {
-		zephir_read_property_cached(&_16$$9, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 234, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_16$$9, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 233, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -434,7 +434,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, crop)
 		}
 		width = zephir_get_intval(&_17$$9);
 	}
-	zephir_read_property_cached(&_14, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 235, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_14, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 234, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -446,7 +446,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, crop)
 		return;
 	}
 	if (ZEPHIR_LT_LONG(&_18, height)) {
-		zephir_read_property_cached(&_19$$10, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 235, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_19$$10, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 234, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -630,7 +630,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, reflection)
 	zephir_fetch_params(1, 1, 2, &height_param, &opacity_param, &fadeIn_param);
 	_0 = height <= 0;
 	if (!(_0)) {
-		zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "height"), 235, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "height"), 234, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -638,7 +638,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, reflection)
 		_0 = ZEPHIR_LT_LONG(&_1, height);
 	}
 	if (_0) {
-		zephir_read_property_cached(&_2$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "height"), 235, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_2$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "height"), 234, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -703,13 +703,13 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, render)
 	}
 	if (Z_TYPE_P(&extension) == IS_NULL) {
 		zephir_memory_observe(&_0$$3);
-		zephir_read_property_cached(&_0$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "file"), 236, PH_NOISY_CC);
+		zephir_read_property_cached(&_0$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "file"), 235, PH_NOISY_CC);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 		ZVAL_LONG(&_1$$3, 4);
-		ZEPHIR_CALL_FUNCTION(&_2$$3, "pathinfo", NULL, 66, &_0$$3, &_1$$3);
+		ZEPHIR_CALL_FUNCTION(&_2$$3, "pathinfo", NULL, 65, &_0$$3, &_1$$3);
 		zephir_check_call_status();
 		zephir_cast_to_string(&_3$$3, &_2$$3);
 		if (UNEXPECTED(EG(exception))) {
@@ -814,7 +814,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, resize)
 		goto zephir_switch_0_end;
 		zephir_switch_0_clause_0: ;
 			ZEPHIR_INIT_VAR(&_7$$4);
-			zephir_read_property_cached(&_8$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "height"), 235, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_8$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "height"), 234, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -825,7 +825,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, resize)
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			zephir_read_property_cached(&_8$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 234, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_8$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 233, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -841,7 +841,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, resize)
 			goto zephir_switch_0_end;
 		zephir_switch_0_clause_1: ;
 			ZEPHIR_INIT_VAR(&_11$$5);
-			zephir_read_property_cached(&_12$$5, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 234, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_12$$5, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 233, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -852,7 +852,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, resize)
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			zephir_read_property_cached(&_12$$5, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "height"), 235, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_12$$5, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "height"), 234, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -867,12 +867,12 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, resize)
 			width = zephir_get_intval(&_11$$5);
 			goto zephir_switch_0_end;
 		zephir_switch_0_clause_2: ;
-			zephir_read_property_cached(&_15$$6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 234, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_15$$6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 233, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			zephir_read_property_cached(&_16$$6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "height"), 235, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_16$$6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "height"), 234, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -896,7 +896,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, resize)
 			}
 			if (_18$$6) {
 				ZEPHIR_INIT_VAR(&_19$$7);
-				zephir_read_property_cached(&_20$$7, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "height"), 235, PH_NOISY_CC | PH_READONLY);
+				zephir_read_property_cached(&_20$$7, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "height"), 234, PH_NOISY_CC | PH_READONLY);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -907,7 +907,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, resize)
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				zephir_read_property_cached(&_20$$7, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 234, PH_NOISY_CC | PH_READONLY);
+				zephir_read_property_cached(&_20$$7, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 233, PH_NOISY_CC | PH_READONLY);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -922,7 +922,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, resize)
 				height = zephir_get_intval(&_19$$7);
 			} else {
 				ZEPHIR_INIT_VAR(&_23$$8);
-				zephir_read_property_cached(&_24$$8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 234, PH_NOISY_CC | PH_READONLY);
+				zephir_read_property_cached(&_24$$8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 233, PH_NOISY_CC | PH_READONLY);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -933,7 +933,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, resize)
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				zephir_read_property_cached(&_24$$8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "height"), 235, PH_NOISY_CC | PH_READONLY);
+				zephir_read_property_cached(&_24$$8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "height"), 234, PH_NOISY_CC | PH_READONLY);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -952,7 +952,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, resize)
 			ZEPHIR_INIT_VAR(&_27$$9);
 			if (0 == (width != 0)) {
 				ZEPHIR_OBS_NVAR(&_27$$9);
-				zephir_read_property_cached(&_27$$9, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 234, PH_NOISY_CC);
+				zephir_read_property_cached(&_27$$9, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "width"), 233, PH_NOISY_CC);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -965,7 +965,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, resize)
 			ZEPHIR_INIT_VAR(&_28$$9);
 			if (0 == (height != 0)) {
 				ZEPHIR_OBS_NVAR(&_28$$9);
-				zephir_read_property_cached(&_28$$9, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "height"), 235, PH_NOISY_CC);
+				zephir_read_property_cached(&_28$$9, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "height"), 234, PH_NOISY_CC);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -983,14 +983,14 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, resize)
 	ZVAL_LONG(&_0, width);
 	zephir_round(&_29, &_0, NULL, NULL);
 	ZVAL_LONG(&_1, 1);
-	ZEPHIR_CALL_FUNCTION(&_30, "max", &_31, 67, &_29, &_1);
+	ZEPHIR_CALL_FUNCTION(&_30, "max", &_31, 66, &_29, &_1);
 	zephir_check_call_status();
 	width = zephir_get_intval(&_30);
 	ZEPHIR_INIT_VAR(&_32);
 	ZVAL_LONG(&_1, height);
 	zephir_round(&_32, &_1, NULL, NULL);
 	ZVAL_LONG(&_2, 1);
-	ZEPHIR_CALL_FUNCTION(&_33, "max", &_31, 67, &_32, &_2);
+	ZEPHIR_CALL_FUNCTION(&_33, "max", &_31, 66, &_32, &_2);
 	zephir_check_call_status();
 	height = zephir_get_intval(&_33);
 	ZVAL_LONG(&_2, width);
@@ -1074,7 +1074,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, save)
 	}
 	if (Z_TYPE_P(&file) == IS_NULL) {
 		zephir_memory_observe(&_0$$3);
-		zephir_read_property_cached(&_0$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "realpath"), 237, PH_NOISY_CC);
+		zephir_read_property_cached(&_0$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "realpath"), 236, PH_NOISY_CC);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1280,7 +1280,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, watermark)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 10, __func__);
 	zephir_fetch_params(1, 1, 3, &watermark, &offsetX_param, &offsetY_param, &opacity_param);
 	zephir_memory_observe(&_0);
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 234, PH_NOISY_CC);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 233, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1298,7 +1298,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, watermark)
 	ZEPHIR_CALL_METHOD_CACHED(&x, this_ptr, "checkHighLow", &_zephir_call_cache[1], &_3, &_4, &_2);
 	zephir_check_call_status();
 	ZEPHIR_OBS_NVAR(&_0);
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 235, PH_NOISY_CC);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 234, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1352,7 +1352,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, assertPixelLimit)
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	zephir_fetch_params(1, 2, 0, &width_param, &height_param);
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "maxPixels"), 238, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "maxPixels"), 237, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1362,7 +1362,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, assertPixelLimit)
 	}
 	ZEPHIR_INIT_VAR(&pixels);
 	ZVAL_LONG(&pixels, (width * height));
-	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "maxPixels"), 238, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "maxPixels"), 237, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1376,7 +1376,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, assertPixelLimit)
 		ZEPHIR_INIT_VAR(&_3$$4);
 		object_init_ex(&_3$$4, phalcon_image_exceptions_imagetoolarge_ce);
 		zephir_constructor_start(&_3$$4);
-		zephir_read_property_cached(&_4$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "maxPixels"), 238, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_4$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "maxPixels"), 237, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1413,10 +1413,10 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, checkHighLow)
 	zephir_fetch_params(1, 1, 2, &value_param, &min_param, &max_param);
 	ZVAL_LONG(&_0, value);
 	ZVAL_LONG(&_1, min);
-	ZEPHIR_CALL_FUNCTION(&_2, "max", NULL, 67, &_0, &_1);
+	ZEPHIR_CALL_FUNCTION(&_2, "max", NULL, 66, &_0, &_1);
 	zephir_check_call_status();
 	ZVAL_LONG(&_0, max);
-	ZEPHIR_RETURN_CALL_FUNCTION("min", NULL, 68, &_0, &_2);
+	ZEPHIR_RETURN_CALL_FUNCTION("min", NULL, 67, &_0, &_2);
 	zephir_check_call_status();
 	RETURN_MM();
 }
@@ -1667,7 +1667,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, checkResizeMaster)
 	zephir_fetch_params(1, 0, 3, &width_param, &height_param, &master_param);
 	if (master == 4) {
 		ZEPHIR_INIT_VAR(&_0$$3);
-		zephir_read_property_cached(&_1$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 234, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_1$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 233, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1678,7 +1678,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, checkResizeMaster)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_1$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 235, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_1$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 234, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1705,7 +1705,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, checkResizeMaster)
 	}
 	if (master == 5) {
 		ZEPHIR_INIT_VAR(&_5$$4);
-		zephir_read_property_cached(&_6$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 234, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_6$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "width"), 233, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1716,7 +1716,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, checkResizeMaster)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_6$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 235, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_6$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "height"), 234, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1835,11 +1835,11 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, parseColor)
 		return;
 	}
 	ZVAL_LONG(&_11, 2);
-	ZEPHIR_CALL_FUNCTION(&_12, "str_split", NULL, 69, &color, &_11);
+	ZEPHIR_CALL_FUNCTION(&_12, "str_split", NULL, 68, &color, &_11);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_13);
 	ZVAL_STRING(&_13, "hexdec");
-	ZEPHIR_CALL_FUNCTION(&channels, "array_map", NULL, 59, &_13, &_12);
+	ZEPHIR_CALL_FUNCTION(&channels, "array_map", NULL, 58, &_13, &_12);
 	zephir_check_call_status();
 	RETURN_CCTOR(&channels);
 }

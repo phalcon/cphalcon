@@ -111,7 +111,7 @@ PHP_METHOD(Phalcon_Di_Injectable, __get)
 	zephir_check_call_status();
 	ZEPHIR_CPY_WRT(&container, &_0);
 	if (ZEPHIR_IS_STRING_IDENTICAL(&propertyName_zv, "di")) {
-		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "di"), 14, &container);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "di"), 13, &container);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -131,13 +131,13 @@ PHP_METHOD(Phalcon_Di_Injectable, __get)
 		ZVAL_STRING(&_3$$4, "sessionBag");
 		ZEPHIR_CALL_METHOD_CACHED(&_1$$4, &container, "get", &_zephir_call_cache[1], &_3$$4, &_2$$4);
 		zephir_check_call_status();
-		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "persistent"), 15, &_1$$4);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "persistent"), 14, &_1$$4);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 		zephir_memory_observe(&_4$$4);
-		zephir_read_property_cached(&_4$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "persistent"), 15, PH_NOISY_CC);
+		zephir_read_property_cached(&_4$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "persistent"), 14, PH_NOISY_CC);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -149,7 +149,7 @@ PHP_METHOD(Phalcon_Di_Injectable, __get)
 	if (zephir_is_true(&_0)) {
 		ZEPHIR_CALL_METHOD_CACHED(&service, &container, "getShared", &_zephir_call_cache[3], &propertyName_zv);
 		zephir_check_call_status();
-		ZEPHIR_CALL_FUNCTION(&_5$$5, "property_exists", NULL, 7, this_ptr, &propertyName_zv);
+		ZEPHIR_CALL_FUNCTION(&_5$$5, "property_exists", NULL, 6, this_ptr, &propertyName_zv);
 		zephir_check_call_status();
 		if (zephir_is_true(&_5$$5)) {
 			zephir_update_property_zval_zval(this_ptr, &propertyName_zv, &service);
@@ -166,7 +166,7 @@ PHP_METHOD(Phalcon_Di_Injectable, __get)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_CALL_FUNCTION(NULL, "trigger_error", NULL, 8, &_6);
+	ZEPHIR_CALL_FUNCTION(NULL, "trigger_error", NULL, 7, &_6);
 	zephir_check_call_status();
 	RETURN_MM_NULL();
 }
@@ -221,7 +221,7 @@ PHP_METHOD(Phalcon_Di_Injectable, getDI)
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "container"), 16, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "container"), 15, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -261,7 +261,7 @@ PHP_METHOD(Phalcon_Di_Injectable, setDI)
 		Z_PARAM_OBJECT_OF_CLASS(container, phalcon_di_diinterface_ce)
 	ZEND_PARSE_PARAMETERS_END();
 	zephir_fetch_params_without_memory_grow(1, 0, &container);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "container"), 16, container);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "container"), 15, container);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}

@@ -186,3 +186,104 @@ PHP_METHOD(Phalcon_Traits_Factory_ConfigTrait, checkConfigElement)
 	RETURN_CTOR(&config);
 }
 
+/**
+ * Returns the name and the options from the factory configuration. The
+ * options are optional, but they must be an array.
+ *
+ * @return array{mixed, array<array-key, mixed>}
+ */
+PHP_METHOD(Phalcon_Traits_Factory_ConfigTrait, getNameAndOptions)
+{
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[8];
+	zend_class_entry *_3$$5;
+	zend_bool _1;
+	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
+	zend_long ZEPHIR_LAST_CALL_STATUS;
+	zend_string *element = NULL;
+	zval *config = NULL, config_sub, element_zv, exceptionClass, options, _0, _5, _2$$5, _4$$5;
+	zval *this_ptr = getThis();
+
+	ZVAL_UNDEF(&config_sub);
+	ZVAL_UNDEF(&element_zv);
+	ZVAL_UNDEF(&exceptionClass);
+	ZVAL_UNDEF(&options);
+	ZVAL_UNDEF(&_0);
+	ZVAL_UNDEF(&_5);
+	ZVAL_UNDEF(&_2$$5);
+	ZVAL_UNDEF(&_4$$5);
+	ZEND_TLS zend_string *_zephir_interned[2];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[4];
+	ZEND_PARSE_PARAMETERS_START(1, 2)
+		Z_PARAM_ZVAL(config)
+		Z_PARAM_OPTIONAL
+		Z_PARAM_STR(element)
+	ZEND_PARSE_PARAMETERS_END();
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 8, __func__);
+	config = ZEND_CALL_ARG(execute_data, 1);
+	ZEPHIR_SEPARATE_PARAM(config);
+	if (!element) {
+		element = ZEPHIR_INTERNED(_zephir_interned[1], "adapter");
+		ZVAL_STR(&element_zv, element);
+	} else {
+		zephir_memory_observe(&element_zv);
+	ZVAL_STR_COPY(&element_zv, element);
+	}
+	ZEPHIR_CALL_METHOD_CACHED(&_0, this_ptr, "checkConfig", &_zephir_call_cache[0], config);
+	zephir_check_call_status();
+	ZEPHIR_CPY_WRT(config, &_0);
+	ZEPHIR_CALL_METHOD_CACHED(&_0, this_ptr, "checkConfigElement", &_zephir_call_cache[1], config, &element_zv);
+	zephir_check_call_status();
+	ZEPHIR_CPY_WRT(config, &_0);
+	zephir_memory_observe(&options);
+	_1 = zephir_array_isset_key_fetch(&options, config, ZEPHIR_INTERNED(_zephir_interned[0], "options"), 0);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	if (!(_1)) {
+		ZEPHIR_INIT_NVAR(&options);
+		array_init(&options);
+	}
+	if (Z_TYPE_P(&options) == IS_NULL) {
+		ZEPHIR_INIT_NVAR(&options);
+		array_init(&options);
+	}
+	if (Z_TYPE_P(&options) != IS_ARRAY) {
+		ZEPHIR_CALL_METHOD_CACHED(&exceptionClass, this_ptr, "getExceptionClass", &_zephir_call_cache[2]);
+		zephir_check_call_status();
+		ZEPHIR_INIT_VAR(&_2$$5);
+		_3$$5 = zephir_fetch_class(&exceptionClass);
+		if (!_3$$5) {
+			ZEPHIR_MM_RESTORE();
+			return;
+		}
+		object_init_ex(&_2$$5, _3$$5);
+		ZEPHIR_LAST_CALL_STATUS = zephir_check_constructor_access(&_2$$5);
+		zephir_check_call_status();
+		if (zephir_has_constructor(&_2$$5)) {
+			zephir_constructor_start(&_2$$5);
+			ZEPHIR_INIT_VAR(&_4$$5);
+			ZVAL_STRING(&_4$$5, "The 'options' element of the factory config parameter must be an array.");
+			ZEPHIR_CALL_METHOD_CACHED(NULL, &_2$$5, "__construct", &_zephir_call_cache[3], &_4$$5);
+			zephir_check_call_status();
+			zephir_constructor_finish(&_2$$5);
+		}
+
+		zephir_throw_exception_debug(&_2$$5, "phalcon/Traits/Factory/ConfigTrait.zep", 87);
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	zephir_create_array(return_value, 2, 0);
+	zephir_memory_observe(&_5);
+	zephir_array_fetch(&_5, config, &element_zv, PH_NOISY, "phalcon/Traits/Factory/ConfigTrait.zep", 90);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	zephir_array_fast_append(return_value, &_5);
+	zephir_array_fast_append(return_value, &options);
+	RETURN_MM();
+}
+

@@ -284,7 +284,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Confirmation, compare)
 		}
 		ZEPHIR_INIT_NVAR(&_4$$3);
 		ZVAL_STRING(&_4$$3, "utf-8");
-		ZEPHIR_CALL_FUNCTION(&_6$$3, "mb_strtolower", &_7, 9, &a, &_4$$3);
+		ZEPHIR_CALL_FUNCTION(&_6$$3, "mb_strtolower", &_7, 8, &a, &_4$$3);
 		zephir_check_call_status();
 		zephir_get_strval(&a, &_6$$3);
 		if (UNEXPECTED(EG(exception))) {
@@ -293,7 +293,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Confirmation, compare)
 		}
 		ZEPHIR_INIT_NVAR(&_4$$3);
 		ZVAL_STRING(&_4$$3, "utf-8");
-		ZEPHIR_CALL_FUNCTION(&_8$$3, "mb_strtolower", &_7, 9, &b, &_4$$3);
+		ZEPHIR_CALL_FUNCTION(&_8$$3, "mb_strtolower", &_7, 8, &b, &_4$$3);
 		zephir_check_call_status();
 		zephir_get_strval(&b, &_8$$3);
 		if (UNEXPECTED(EG(exception))) {
@@ -332,7 +332,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Confirmation, phpExtensionLoaded)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&name_zv);
 	ZVAL_STR_COPY(&name_zv, name);
-	ZEPHIR_RETURN_CALL_FUNCTION("extension_loaded", NULL, 61, &name_zv);
+	ZEPHIR_RETURN_CALL_FUNCTION("extension_loaded", NULL, 60, &name_zv);
 	zephir_check_call_status();
 	RETURN_MM();
 }

@@ -140,14 +140,14 @@ PHP_METHOD(Phalcon_Support_Helper_Arr_Order, __invoke)
 		ZVAL_LONG(&_7$$4, flags);
 		ZEPHIR_OBSERVE_IF_UNDEF(&values);
 		ZEPHIR_MAKE_REF(&values);
-		ZEPHIR_CALL_FUNCTION(NULL, "asort", NULL, 16, &values, &_7$$4);
+		ZEPHIR_CALL_FUNCTION(NULL, "asort", NULL, 15, &values, &_7$$4);
 		ZEPHIR_UNREF(&values);
 		zephir_check_call_status();
 	} else {
 		ZVAL_LONG(&_8$$5, flags);
 		ZEPHIR_OBSERVE_IF_UNDEF(&values);
 		ZEPHIR_MAKE_REF(&values);
-		ZEPHIR_CALL_FUNCTION(NULL, "arsort", NULL, 15, &values, &_8$$5);
+		ZEPHIR_CALL_FUNCTION(NULL, "arsort", NULL, 14, &values, &_8$$5);
 		ZEPHIR_UNREF(&values);
 		zephir_check_call_status();
 	}

@@ -120,7 +120,6 @@ PHP_METHOD(Phalcon_Encryption_Crypt_PadFactory, padNumberToService)
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *number_param = NULL, _4, _1$$3, _2$$3;
 	zend_long number, ZEPHIR_LAST_CALL_STATUS;
-	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&_4);
 	ZVAL_UNDEF(&_1$$3);
@@ -149,6 +148,9 @@ PHP_METHOD(Phalcon_Encryption_Crypt_PadFactory, padNumberToService)
 		return;
 	}
 	if (UNEXPECTED(!(_0))) {
+		ZEPHIR_INIT_VAR(&_1$$3);
+		object_init_ex(&_1$$3, phalcon_encryption_crypt_exception_exception_ce);
+		zephir_constructor_start(&_1$$3);
 		ZEPHIR_INIT_VAR(&_2$$3);
 		ZVAL_LONG(&_2$$3, number);
 		ZEPHIR_INIT_VAR(&_3$$3);
@@ -157,8 +159,9 @@ PHP_METHOD(Phalcon_Encryption_Crypt_PadFactory, padNumberToService)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		ZEPHIR_CALL_METHOD_CACHED(&_1$$3, this_ptr, "getException", &_zephir_call_cache[0], &_3$$3);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &_1$$3, "__construct", &_zephir_call_cache[0], &_3$$3);
 		zephir_check_call_status();
+		zephir_constructor_finish(&_1$$3);
 		zephir_throw_exception_debug(&_1$$3, "phalcon/Encryption/Crypt/PadFactory.zep", 76);
 		ZEPHIR_MM_RESTORE();
 		return;

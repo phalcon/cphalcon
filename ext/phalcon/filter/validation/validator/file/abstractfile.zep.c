@@ -585,7 +585,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File_AbstractFile, getFileSizeInB
 			return;
 		}
 	}
-	ZEPHIR_CALL_FUNCTION(&_6, "floatval", NULL, 22, &value);
+	ZEPHIR_CALL_FUNCTION(&_6, "floatval", NULL, 21, &value);
 	zephir_check_call_status();
 	zephir_memory_observe(&_7);
 	zephir_array_fetch(&_7, &byteUnits, &unit, PH_NOISY, "phalcon/Filter/Validation/Validator/File/AbstractFile.zep", 255);
@@ -594,7 +594,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File_AbstractFile, getFileSizeInB
 		return;
 	}
 	ZVAL_LONG(&_8, 2);
-	ZEPHIR_CALL_FUNCTION(&_9, "pow", NULL, 23, &_8, &_7);
+	ZEPHIR_CALL_FUNCTION(&_9, "pow", NULL, 22, &_8, &_7);
 	zephir_check_call_status();
 	mul_function(return_value, &_6, &_9);
 	if (UNEXPECTED(EG(exception))) {
@@ -704,7 +704,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File_AbstractFile, setMessageFile
 		Z_PARAM_STR(message)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&message_zv, message);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "messageFileEmpty"), 51, &message_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "messageFileEmpty"), 50, &message_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -725,7 +725,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File_AbstractFile, setMessageIniS
 		Z_PARAM_STR(message)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&message_zv, message);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "messageIniSize"), 52, &message_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "messageIniSize"), 51, &message_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -746,7 +746,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File_AbstractFile, setMessageVali
 		Z_PARAM_STR(message)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&message_zv, message);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "messageValid"), 53, &message_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "messageValid"), 52, &message_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -832,7 +832,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File_AbstractFile, checkIsUploade
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&name_zv);
 	ZVAL_STR_COPY(&name_zv, name);
-	ZEPHIR_RETURN_CALL_FUNCTION("is_uploaded_file", NULL, 24, &name_zv);
+	ZEPHIR_RETURN_CALL_FUNCTION("is_uploaded_file", NULL, 23, &name_zv);
 	zephir_check_call_status();
 	RETURN_MM();
 }
@@ -945,7 +945,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File_AbstractFile, getUploadedIma
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_CALL_FUNCTION(&size, "getimagesize", NULL, 25, &_1);
+	ZEPHIR_CALL_FUNCTION(&size, "getimagesize", NULL, 24, &_1);
 	zephir_check_call_status();
 	if (ZEPHIR_IS_FALSE_IDENTICAL(&size)) {
 		ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "appendMessageValid", &_zephir_call_cache[2], validation, field);

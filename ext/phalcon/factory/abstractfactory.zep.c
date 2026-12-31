@@ -14,9 +14,9 @@
 #include "kernel/main.h"
 #include "kernel/array.h"
 #include "kernel/object.h"
+#include "kernel/fcall.h"
 #include "kernel/exception.h"
 #include "kernel/memory.h"
-#include "kernel/fcall.h"
 #include "kernel/concat.h"
 #include "kernel/operators.h"
 
@@ -30,12 +30,11 @@
  * file that was distributed with this source code.
  */
 /**
- * @phpstan-import-type factory_instances from FactoryTypes
  * @phpstan-import-type factory_services from FactoryTypes
  */
 ZEPHIR_INIT_CLASS(Phalcon_Factory_AbstractFactory)
 {
-	ZEPHIR_REGISTER_CLASS_EX(Phalcon\\Factory, AbstractFactory, phalcon, factory_abstractfactory, phalcon_factory_abstractconfigfactory_ce, phalcon_factory_abstractfactory_method_entry, ZEND_ACC_EXPLICIT_ABSTRACT_CLASS);
+	ZEPHIR_REGISTER_CLASS(Phalcon\\Factory, AbstractFactory, phalcon, factory_abstractfactory, phalcon_factory_abstractfactory_method_entry, ZEND_ACC_EXPLICIT_ABSTRACT_CLASS);
 
 	/**
 	 * @phpstan-var factory_services
@@ -46,16 +45,16 @@ ZEPHIR_INIT_CLASS(Phalcon_Factory_AbstractFactory)
 		zephir_declare_typed_property(phalcon_factory_abstractfactory_ce, SL("mapper"), &_zc0, ZEND_ACC_PROTECTED, MAY_BE_ARRAY, NULL, 0);
 	}
 
-	/**
-	 * @phpstan-var factory_instances
-	 */
-	{
-		zval _zc0;
-		array_init_size(&_zc0, 1);
-		zephir_declare_typed_property(phalcon_factory_abstractfactory_ce, SL("services"), &_zc0, ZEND_ACC_PROTECTED, MAY_BE_ARRAY, NULL, 0);
-	}
-
 	return SUCCESS;
+}
+
+/**
+ * Returns the exception class for the factory
+ *
+ * @return class-string<\Exception>
+ */
+PHP_METHOD(Phalcon_Factory_AbstractFactory, getExceptionClass)
+{
 }
 
 /**
@@ -64,28 +63,31 @@ ZEPHIR_INIT_CLASS(Phalcon_Factory_AbstractFactory)
 PHP_METHOD(Phalcon_Factory_AbstractFactory, getService)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[6];
-	zval _3$$3;
+	zval *ZEPHIR_METHOD_SLOTS[8];
+	zval _4$$3, _5$$3;
+	zend_class_entry *_3$$3;
 	zend_bool _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval name_zv, _0, _4, _5, _2$$3;
+	zval name_zv, exceptionClass, _0, _6, _7, _2$$3;
 	zend_string *name = NULL;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&name_zv);
+	ZVAL_UNDEF(&exceptionClass);
 	ZVAL_UNDEF(&_0);
-	ZVAL_UNDEF(&_4);
-	ZVAL_UNDEF(&_5);
+	ZVAL_UNDEF(&_6);
+	ZVAL_UNDEF(&_7);
 	ZVAL_UNDEF(&_2$$3);
-	ZVAL_UNDEF(&_3$$3);
+	ZVAL_UNDEF(&_4$$3);
+	ZVAL_UNDEF(&_5$$3);
 	ZEND_TLS zend_string *_zephir_interned[1];
-	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(name)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 8, __func__);
 	zephir_memory_observe(&name_zv);
 	ZVAL_STR_COPY(&name_zv, name);
 	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "mapper"), 12, PH_READONLY);
@@ -99,30 +101,55 @@ PHP_METHOD(Phalcon_Factory_AbstractFactory, getService)
 		return;
 	}
 	if (UNEXPECTED(!(_1))) {
-		ZEPHIR_INIT_VAR(&_3$$3);
-		ZEPHIR_CONCAT_SVS(&_3$$3, "Service ", &name_zv, " is not registered");
-		if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_CALL_METHOD_CACHED(&exceptionClass, this_ptr, "getExceptionClass", &_zephir_call_cache[0]);
+		zephir_check_call_status();
+		ZEPHIR_INIT_VAR(&_2$$3);
+		_3$$3 = zephir_fetch_class(&exceptionClass);
+		if (!_3$$3) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		ZEPHIR_CALL_METHOD_CACHED(&_2$$3, this_ptr, "getException", &_zephir_call_cache[0], &_3$$3);
+		object_init_ex(&_2$$3, _3$$3);
+		ZEPHIR_LAST_CALL_STATUS = zephir_check_constructor_access(&_2$$3);
 		zephir_check_call_status();
-		zephir_throw_exception_debug(&_2$$3, "phalcon/Factory/AbstractFactory.zep", 39);
+		if (zephir_has_constructor(&_2$$3)) {
+			zephir_constructor_start(&_2$$3);
+			ZEPHIR_INIT_VAR(&_4$$3);
+			ZEPHIR_CONCAT_SVS(&_4$$3, "Service ", &name_zv, " is not registered");
+			if (UNEXPECTED(EG(exception))) {
+				ZEPHIR_MM_RESTORE();
+				return;
+			}
+			ZEPHIR_CALL_METHOD_CACHED(NULL, &_2$$3, "__construct", &_zephir_call_cache[1], &_4$$3);
+			zephir_check_call_status();
+			zephir_constructor_finish(&_2$$3);
+		} else {
+			zephir_constructor_start(&_2$$3);
+			ZEPHIR_INIT_VAR(&_5$$3);
+			ZEPHIR_CONCAT_SVS(&_5$$3, "Service ", &name_zv, " is not registered");
+			if (UNEXPECTED(EG(exception))) {
+				ZEPHIR_MM_RESTORE();
+				return;
+			}
+			zephir_constructor_finish(&_2$$3);
+		}
+
+		zephir_throw_exception_debug(&_2$$3, "phalcon/Factory/AbstractFactory.zep", 41);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_read_property_cached(&_4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "mapper"), 12, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "mapper"), 12, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_memory_observe(&_5);
-	zephir_array_fetch(&_5, &_4, &name_zv, PH_NOISY, "phalcon/Factory/AbstractFactory.zep", 42);
+	zephir_memory_observe(&_7);
+	zephir_array_fetch(&_7, &_6, &name_zv, PH_NOISY, "phalcon/Factory/AbstractFactory.zep", 44);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	RETURN_CCTOR(&_5);
+	RETURN_CCTOR(&_7);
 }
 
 /**
@@ -142,11 +169,10 @@ PHP_METHOD(Phalcon_Factory_AbstractFactory, getServices)
 PHP_METHOD(Phalcon_Factory_AbstractFactory, init)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[7];
-	zend_bool _3;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *services_param = NULL, adapters, _0, _1, _2, _4$$3, _5$$3;
+	zval *services_param = NULL, adapters, _0, _1, _2;
 	zval services;
 	zval *this_ptr = getThis();
 
@@ -155,16 +181,14 @@ PHP_METHOD(Phalcon_Factory_AbstractFactory, init)
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_2);
-	ZVAL_UNDEF(&_4$$3);
-	ZVAL_UNDEF(&_5$$3);
-	ZEND_TLS zend_string *_zephir_interned[2];
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
 	ZEND_PARSE_PARAMETERS_START(0, 1)
 		Z_PARAM_OPTIONAL
 		ZEPHIR_Z_PARAM_ARRAY(services, services_param)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	zephir_fetch_params(1, 0, 1, &services_param);
 	if (!services_param) {
 		ZEPHIR_INIT_VAR(&services);
@@ -188,25 +212,6 @@ PHP_METHOD(Phalcon_Factory_AbstractFactory, init)
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
-	}
-	_3 = zephir_isempty_property_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "services"), 13);
-	if (UNEXPECTED(EG(exception))) {
-		ZEPHIR_MM_RESTORE();
-		return;
-	}
-	if (!(_3)) {
-		zephir_read_property_cached(&_4$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "services"), 13, PH_NOISY_CC | PH_READONLY);
-		if (UNEXPECTED(EG(exception))) {
-			ZEPHIR_MM_RESTORE();
-			return;
-		}
-		ZEPHIR_CALL_FUNCTION(&_5$$3, "array_diff_key", NULL, 6, &_4$$3, &adapters);
-		zephir_check_call_status();
-		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "services"), 13, &_5$$3);
-		if (UNEXPECTED(EG(exception))) {
-			ZEPHIR_MM_RESTORE();
-			return;
-		}
 	}
 	ZEPHIR_MM_RESTORE();
 }

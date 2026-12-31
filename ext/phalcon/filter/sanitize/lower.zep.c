@@ -102,7 +102,7 @@ PHP_METHOD(Phalcon_Filter_Sanitize_Lower, phpMbConvertCase)
 	ZVAL_LONG(&_0, mode);
 	ZEPHIR_INIT_VAR(&_1);
 	ZVAL_STRING(&_1, "UTF-8");
-	ZEPHIR_RETURN_CALL_FUNCTION("mb_convert_case", NULL, 21, &input_zv, &_0, &_1);
+	ZEPHIR_RETURN_CALL_FUNCTION("mb_convert_case", NULL, 20, &input_zv, &_0, &_1);
 	zephir_check_call_status();
 	RETURN_MM();
 }

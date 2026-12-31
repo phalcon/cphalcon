@@ -74,7 +74,7 @@ PHP_METHOD(Phalcon_Support_Helper_Arr_FirstKey, __invoke)
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&filtered, this_ptr, "toFilter", &_zephir_call_cache[0], &collection, method);
 	zephir_check_call_status();
-	ZEPHIR_RETURN_CALL_FUNCTION("array_key_first", NULL, 11, &filtered);
+	ZEPHIR_RETURN_CALL_FUNCTION("array_key_first", NULL, 10, &filtered);
 	zephir_check_call_status();
 	RETURN_MM();
 }

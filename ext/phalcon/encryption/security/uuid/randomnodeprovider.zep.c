@@ -69,7 +69,7 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_RandomNodeProvider, getNode)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 8, __func__);
 
 	ZVAL_LONG(&_0, 6);
-	ZEPHIR_CALL_FUNCTION(&nodeBytes, "random_bytes", NULL, 70, &_0);
+	ZEPHIR_CALL_FUNCTION(&nodeBytes, "random_bytes", NULL, 69, &_0);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_1);
 	zephir_substr(&_1, &nodeBytes, 0 , 1 , 0);
@@ -94,7 +94,7 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_RandomNodeProvider, getNode)
 		return;
 	}
 	ZEPHIR_CPY_WRT(&nodeBytes, &_6);
-	ZEPHIR_RETURN_CALL_FUNCTION("bin2hex", NULL, 71, &nodeBytes);
+	ZEPHIR_RETURN_CALL_FUNCTION("bin2hex", NULL, 70, &nodeBytes);
 	zephir_check_call_status();
 	RETURN_MM();
 }

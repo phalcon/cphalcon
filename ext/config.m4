@@ -24,7 +24,6 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/di/exception.zep.c
 	phalcon/auth/exception.zep.c
 	phalcon/contracts/support/collection.zep.c
-	phalcon/factory/abstractconfigfactory.zep.c
 	phalcon/filter/validation/exception.zep.c
 	phalcon/support/collection/collectioninterface.zep.c
 	phalcon/di/abstractinjectionaware.zep.c
@@ -1475,7 +1474,6 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/time/clock/frozenclock.zep.c
 	phalcon/time/clock/systemclock.zep.c
 	phalcon/traits/factory/configtrait.zep.c
-	phalcon/traits/factory/factorytrait.zep.c
 	phalcon/traits/php/apcutrait.zep.c
 	phalcon/traits/php/base64trait.zep.c
 	phalcon/traits/php/filetrait.zep.c

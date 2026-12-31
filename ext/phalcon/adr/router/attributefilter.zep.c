@@ -308,7 +308,7 @@ PHP_METHOD(Phalcon_ADR_Router_AttributeFilter, cast)
 	zephir_switch_0_clause_0: ;
 		RETURN_MM_LONG(zephir_get_intval(&value_zv));
 	zephir_switch_0_clause_1: ;
-		ZEPHIR_RETURN_CALL_FUNCTION("floatval", NULL, 22, &value_zv);
+		ZEPHIR_RETURN_CALL_FUNCTION("floatval", NULL, 21, &value_zv);
 		zephir_check_call_status();
 		RETURN_MM();
 	zephir_switch_0_clause_2: ;

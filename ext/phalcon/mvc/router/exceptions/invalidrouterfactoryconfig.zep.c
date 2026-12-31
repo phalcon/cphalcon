@@ -12,9 +12,6 @@
 #include <Zend/zend_interfaces.h>
 
 #include "kernel/main.h"
-#include "kernel/fcall.h"
-#include "kernel/memory.h"
-#include "kernel/object.h"
 
 
 /**
@@ -27,28 +24,8 @@
  */
 ZEPHIR_INIT_CLASS(Phalcon_Mvc_Router_Exceptions_InvalidRouterFactoryConfig)
 {
-	ZEPHIR_REGISTER_CLASS_EX(Phalcon\\Mvc\\Router\\Exceptions, InvalidRouterFactoryConfig, phalcon, mvc_router_exceptions_invalidrouterfactoryconfig, phalcon_mvc_router_exception_ce, phalcon_mvc_router_exceptions_invalidrouterfactoryconfig_method_entry, 0);
+	ZEPHIR_REGISTER_CLASS_EX(Phalcon\\Mvc\\Router\\Exceptions, InvalidRouterFactoryConfig, phalcon, mvc_router_exceptions_invalidrouterfactoryconfig, phalcon_mvc_router_exception_ce, NULL, 0);
 
 	return SUCCESS;
-}
-
-PHP_METHOD(Phalcon_Mvc_Router_Exceptions_InvalidRouterFactoryConfig, __construct)
-{
-	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[1];
-	zval _0;
-	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zend_long ZEPHIR_LAST_CALL_STATUS;
-
-	ZVAL_UNDEF(&_0);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
-
-	ZEPHIR_INIT_VAR(&_0);
-	ZVAL_STRING(&_0, "RouterFactory::load requires an array or Phalcon\\Config\\ConfigInterface instance");
-	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_mvc_router_exceptions_invalidrouterfactoryconfig_ce, getThis(), "__construct", &_zephir_call_cache[0], &_0);
-	zephir_check_call_status();
-	ZEPHIR_MM_RESTORE();
 }
 

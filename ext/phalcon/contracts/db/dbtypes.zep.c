@@ -76,10 +76,6 @@
  * @phpstan-type db_descriptor array<string, mixed>
  * @phpstan-type db_dict array<string, mixed>
  * @phpstan-type db_dsn_defaults array<string, string>
- * @phpstan-type db_factory_config array{
- *     adapter: string,
- *     options?: db_descriptor,
- * }
  * @phpstan-type db_error_info array{0: string, 1?: int|null, 2?: string|null}
  * @phpstan-type db_geometry_coordinates list<float>
  * @phpstan-type db_identifier array<array-key, string>|float|int|string

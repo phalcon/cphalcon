@@ -98,7 +98,7 @@ PHP_METHOD(Phalcon_Support_Helper_Str_PascalCase, __invoke)
 		ZEPHIR_INIT_NVAR(&element);
 		ZVAL_COPY_DEREF(&element, _2);
 			ZEPHIR_INIT_NVAR(&_4$$3);
-			ZEPHIR_CALL_FUNCTION(&_5$$3, "mb_strtolower", &_6, 9, &element);
+			ZEPHIR_CALL_FUNCTION(&_5$$3, "mb_strtolower", &_6, 8, &element);
 			zephir_check_call_status();
 			zephir_ucfirst(&_4$$3, &_5$$3);
 			ZEPHIR_INIT_NVAR(&_7$$3);
@@ -222,7 +222,7 @@ PHP_METHOD(Phalcon_Support_Helper_Str_PascalCase, processArray)
 	}
 	ZVAL_LONG(&_11, -1);
 	ZVAL_LONG(&_12, (2 | 1));
-	ZEPHIR_CALL_FUNCTION(&result, "preg_split", NULL, 58, &_10, &text_zv, &_11, &_12);
+	ZEPHIR_CALL_FUNCTION(&result, "preg_split", NULL, 57, &_10, &text_zv, &_11, &_12);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_13);
 	if (ZEPHIR_IS_FALSE_IDENTICAL(&result)) {
