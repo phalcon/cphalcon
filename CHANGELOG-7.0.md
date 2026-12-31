@@ -16,6 +16,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - `Phalcon\Annotations\AnnotationsFactory::load()` now has the return type `Phalcon\Annotations\Adapter\AdapterInterface`. [#17896](https://github.com/phalcon/cphalcon/issues/17896)
 - `Phalcon\Assets\Manager`, `Phalcon\Forms\Element\AbstractElement` and `Phalcon\Forms\Form` now accept `Phalcon\Contracts\Html\TagLocator`. [#17893](https://github.com/phalcon/cphalcon/issues/17893)
 - `Phalcon\Auth\Guard\Session`, `Phalcon\Encryption\Security\JWT\Validator` and `Phalcon\Logger\AbstractLogger` now accept `Phalcon\Contracts\Time\Clock\Clock`. [#17879](https://github.com/phalcon/cphalcon/issues/17879)
+- `Phalcon\Container\Provider\Cli`, `Phalcon\Container\Provider\Web` and `Phalcon\ADR\Container\AdrProvider` now register the tag locator with `Phalcon\Contracts\Html\TagLocator`. [#17906](https://github.com/phalcon/cphalcon/issues/17906)
 - `Phalcon\Factory\AbstractFactory::getExceptionClass()` is now abstract. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - `Phalcon\Support\AbstractLocator`, `Phalcon\Auth\Adapter\AdapterLocator` and `Phalcon\Auth\Guard\GuardLocator` no longer accept a container. [#17895](https://github.com/phalcon/cphalcon/issues/17895)
 - The `load()` method of the factories now throws the exception of the factory when `options` is not an array. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
@@ -30,6 +31,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - Added `Phalcon\Contracts\Html\TagLocator`. [#17893](https://github.com/phalcon/cphalcon/issues/17893)
 - Added `Phalcon\Contracts\Time\Clock\Clock`, the contract for clocks. `Phalcon\Time\Clock\FrozenClock` and `Phalcon\Time\Clock\SystemClock` implement it. [#17879](https://github.com/phalcon/cphalcon/issues/17879)
 - `Phalcon\Auth\Guard\Session::fromOptions()` now finds a clock: the service that `services.clock` names in the options, then `Phalcon\Contracts\Time\Clock\Clock` from the container, then the system clock in UTC. [#17882](https://github.com/phalcon/cphalcon/issues/17882)
+- `Phalcon\Container\Provider\Cli`, `Phalcon\Container\Provider\Web` and `Phalcon\ADR\Container\AdrProvider` now register `Phalcon\Contracts\Time\Clock\Clock`, a system clock in UTC. [#17906](https://github.com/phalcon/cphalcon/issues/17906)
 - `Phalcon\Logger\LoggerFactory` now accepts a clock: the optional `$clock` parameter of `newInstance()` and the optional `clock` key of `load()`. [#17881](https://github.com/phalcon/cphalcon/issues/17881)
 
 ### Fixed
@@ -66,6 +68,8 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - The time zone that you give to `Phalcon\Logger\Logger` or `Phalcon\Logger\LoggerFactory` is for the default clock. When you give a clock, the clock sets the time zone. [#17881](https://github.com/phalcon/cphalcon/issues/17881)
 - If your code uses the padding name `pjcs7` with `Phalcon\Encryption\Crypt\PadFactory`, change it to `pkcs7`. If you give your own class for this padding to the constructor of the factory, use the key `pkcs7`: with the key `pjcs7`, `Phalcon\Encryption\Crypt` ignores your class. This change is manual. [#17896](https://github.com/phalcon/cphalcon/issues/17896)
 - If your class extends `Phalcon\Annotations\AnnotationsFactory` and replaces `load()`, add the return type `Phalcon\Annotations\Adapter\AdapterInterface`. Without it, PHP stops with a fatal error. `phalcon/rector` makes this change. [#17896](https://github.com/phalcon/cphalcon/issues/17896)
+- If `Phalcon\Container\Container` creates your logger from its class name, for example `$container->set("log", Logger::class)`, and you use `Phalcon\Container\Provider\Cli`, `Phalcon\Container\Provider\Web` or `Phalcon\ADR\Container\AdrProvider`, the logger now gets the clock of the provider: the time of the messages is in UTC, and the logger ignores its `timezone` argument. To keep the time zone, add `->setArgument("clock", null)` to the definition of the logger. A logger that your code creates with `new` or with `Phalcon\Logger\LoggerFactory` does not change. This change is manual. [#17906](https://github.com/phalcon/cphalcon/issues/17906)
+- `getServiceNames()` of a container with one of these providers now gives `Phalcon\Contracts\Html\TagLocator` and not `Phalcon\Html\TagLocator`. The name of the class and the name `tag` still give the same object. [#17906](https://github.com/phalcon/cphalcon/issues/17906)
 - Phalcon now requires PHP 8.3 or later. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 - A `callable` parameter now throws `TypeError` immediately for a value that cannot be called. Before, the error came only when Phalcon called the value. For example, `Phalcon\Support\Collection::each('nope')` now also throws when the collection is empty. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 

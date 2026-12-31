@@ -24,12 +24,18 @@ use Phalcon\Container\ContainerFactory;
 use Phalcon\Contracts\ADR\Responder\Responder;
 use Phalcon\Contracts\Container\Service\Provider;
 use Phalcon\Contracts\Logger\Logger as LoggerContract;
+use Phalcon\Contracts\Time\Clock\Clock as ClockContract;
 use Phalcon\Events\Manager as EventsManager;
 use Phalcon\Html\Escaper;
+use Phalcon\Html\TagLocator;
 use Phalcon\Http\Request;
 use Phalcon\Http\Response;
 use Phalcon\Logger\Logger;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+use Phalcon\Time\Clock\SystemClock;
+
+use function date_default_timezone_get;
+use function date_default_timezone_set;
 
 final class ProvideTest extends AbstractUnitTestCase
 {
@@ -58,6 +64,8 @@ final class ProvideTest extends AbstractUnitTestCase
             Response::class        => 'response',
             Router::class          => 'router',
             SapiEmitter::class     => 'emitter',
+            SystemClock::class     => ClockContract::class,
+            TagLocator::class      => 'tag',
         ];
 
         foreach ($classes as $class => $name) {
@@ -66,6 +74,24 @@ final class ProvideTest extends AbstractUnitTestCase
                 $this->container->get($class),
                 "Class '{$class}' should give the '{$name}' service"
             );
+        }
+    }
+
+    /**
+     * Unit Tests Phalcon\ADR\Container\AdrProvider :: provide() - the clock is in UTC
+     */
+    public function testAdrContainerAdrProviderProvideClockUsesUtc(): void
+    {
+        $timezone = date_default_timezone_get();
+        date_default_timezone_set('Europe/Athens');
+
+        try {
+            $clock = $this->container->get(ClockContract::class);
+
+            $this->assertInstanceOf(SystemClock::class, $clock);
+            $this->assertSame('UTC', $clock->now()->getTimezone()->getName());
+        } finally {
+            date_default_timezone_set($timezone);
         }
     }
 
@@ -82,6 +108,7 @@ final class ProvideTest extends AbstractUnitTestCase
             'responder',
             'response',
             'router',
+            'tag',
         ];
 
         foreach ($names as $name) {
@@ -103,8 +130,10 @@ final class ProvideTest extends AbstractUnitTestCase
             'Phalcon\\Contracts\\ADR\\Responder\\Responder',
             'Phalcon\\Contracts\\ADR\\Router\\Router',
             'Phalcon\\Contracts\\Events\\Manager',
+            'Phalcon\\Contracts\\Html\\TagLocator',
             'Phalcon\\Contracts\\Http\\AttributeRequest',
             'Phalcon\\Contracts\\Logger\\Logger',
+            'Phalcon\\Contracts\\Time\\Clock\\Clock',
             'Phalcon\\Http\\ResponseInterface',
         ];
 

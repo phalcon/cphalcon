@@ -13,6 +13,7 @@
 
 namespace Phalcon\ADR\Container;
 
+use DateTimeZone;
 use Phalcon\ADR\Dispatcher;
 use Phalcon\ADR\Emitter\SapiEmitter;
 use Phalcon\ADR\Responder\JsonResponder;
@@ -26,8 +27,10 @@ use Phalcon\Contracts\ADR\Router\Router as RouterContract;
 use Phalcon\Contracts\Container\Service\Collection;
 use Phalcon\Contracts\Container\Service\Provider;
 use Phalcon\Contracts\Events\Manager as EventsManagerContract;
+use Phalcon\Contracts\Html\TagLocator as TagLocatorContract;
 use Phalcon\Contracts\Http\AttributeRequest as RequestContract;
 use Phalcon\Contracts\Logger\Logger as LoggerContract;
+use Phalcon\Contracts\Time\Clock\Clock as ClockContract;
 use Phalcon\Events\Manager as EventsManager;
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Escaper\EscaperInterface;
@@ -37,6 +40,7 @@ use Phalcon\Http\Response;
 use Phalcon\Http\ResponseInterface;
 use Phalcon\Logger\Adapter\Noop;
 use Phalcon\Logger\Logger;
+use Phalcon\Time\Clock\SystemClock;
 
 /**
  * Registers the ADR seams in the container; concretes autowire.
@@ -54,6 +58,11 @@ class AdrProvider implements Provider
      */
     public function provide(<Collection> services) -> void
     {
+        // Clock in UTC
+        services->bind(ClockContract::class, SystemClock::class)
+            ->setArgument("timezone", new DateTimeZone("UTC"));
+        services->setAlias(ClockContract::class, SystemClock::class);
+
         // Native events manager
         services->bind(EventsManagerContract::class, EventsManager::class);
         services->setAlias(EventsManagerContract::class, "eventsManager");
@@ -74,8 +83,9 @@ class AdrProvider implements Provider
         services->setAlias(EscaperInterface::class, "escaper");
         services->setAlias(EscaperInterface::class, Escaper::class);
 
-        services->set(TagLocator::class, TagLocator::class);
-        services->setAlias(TagLocator::class, "tag");
+        services->bind(TagLocatorContract::class, TagLocator::class);
+        services->setAlias(TagLocatorContract::class, "tag");
+        services->setAlias(TagLocatorContract::class, TagLocator::class);
 
         // Logger default - null sink until the application binds its own
         services->set(

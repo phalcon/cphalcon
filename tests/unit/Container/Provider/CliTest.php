@@ -40,6 +40,8 @@ use Phalcon\Cli\RouterInterface;
 use Phalcon\Container\Container;
 use Phalcon\Container\ContainerFactory;
 use Phalcon\Container\Provider\Cli;
+use Phalcon\Contracts\Html\TagLocator as TagLocatorContract;
+use Phalcon\Contracts\Time\Clock\Clock as ClockContract;
 use Phalcon\Encryption\Security;
 use Phalcon\Events\Manager as EventsManager;
 use Phalcon\Events\ManagerInterface as EventsManagerInterface;
@@ -58,6 +60,10 @@ use Phalcon\Storage\SerializerFactory;
 use Phalcon\Support\HelperLocator;
 use Phalcon\Support\Settings;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+use Phalcon\Time\Clock\SystemClock;
+
+use function date_default_timezone_get;
+use function date_default_timezone_set;
 
 final class CliTest extends AbstractUnitTestCase
 {
@@ -115,6 +121,8 @@ final class CliTest extends AbstractUnitTestCase
             ModelsManager::class  => 'modelsManager',
             Router::class         => 'router',
             Security::class       => 'security',
+            SystemClock::class    => ClockContract::class,
+            TagLocator::class     => 'tag',
         ];
 
         foreach ($classes as $class => $name) {
@@ -130,6 +138,25 @@ final class CliTest extends AbstractUnitTestCase
             TransactionManagerInterface::class,
             $this->container->getAlias(TransactionManager::class)
         );
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     */
+    public function testContainerProviderCliClockUsesUtc(): void
+    {
+        $timezone = date_default_timezone_get();
+        date_default_timezone_set('Europe/Athens');
+
+        try {
+            $clock = $this->container->get(ClockContract::class);
+
+            $this->assertInstanceOf(SystemClock::class, $clock);
+            $this->assertSame('UTC', $clock->now()->getTimezone()->getName());
+        } finally {
+            date_default_timezone_set($timezone);
+        }
     }
 
     /**
@@ -154,6 +181,7 @@ final class CliTest extends AbstractUnitTestCase
     public function testContainerProviderCliInterfacesResolvable(): void
     {
         $interfaces = [
+            ClockContract::class,
             DispatcherInterface::class,
             EscaperInterface::class,
             EventsManagerInterface::class,
@@ -161,6 +189,7 @@ final class CliTest extends AbstractUnitTestCase
             MetaDataInterface::class,
             ModelsManagerInterface::class,
             RouterInterface::class,
+            TagLocatorContract::class,
             TransactionManagerInterface::class,
         ];
 
@@ -303,7 +332,10 @@ final class CliTest extends AbstractUnitTestCase
      */
     public function testContainerProviderCliResolvesTag(): void
     {
-        $this->assertInstanceOf(TagLocator::class, $this->container->get('tag'));
+        $tag = $this->container->get('tag');
+
+        $this->assertInstanceOf(TagLocator::class, $tag);
+        $this->assertSame($tag, $this->container->get(TagLocatorContract::class));
     }
 
     /**
