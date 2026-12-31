@@ -41,7 +41,7 @@ use Phalcon\Container\Container;
 use Phalcon\Container\ContainerFactory;
 use Phalcon\Container\Provider\Cli;
 use Phalcon\Contracts\Html\TagLocator as TagLocatorContract;
-use Phalcon\Contracts\Time\Clock\Clock as ClockContract;
+use Phalcon\Contracts\Time\Clock as ClockContract;
 use Phalcon\Encryption\Security;
 use Phalcon\Events\Manager as EventsManager;
 use Phalcon\Events\ManagerInterface as EventsManagerInterface;

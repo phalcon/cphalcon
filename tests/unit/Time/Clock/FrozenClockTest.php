@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Unit\Time\Clock;
 
 use DateTimeImmutable;
-use Phalcon\Contracts\Time\Clock\Clock;
+use Phalcon\Contracts\Time\Clock;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Time\Clock\Exceptions\InvalidModifier;
 use Phalcon\Time\Clock\FrozenClock;

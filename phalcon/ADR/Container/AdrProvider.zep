@@ -30,7 +30,7 @@ use Phalcon\Contracts\Events\Manager as EventsManagerContract;
 use Phalcon\Contracts\Html\TagLocator as TagLocatorContract;
 use Phalcon\Contracts\Http\AttributeRequest as RequestContract;
 use Phalcon\Contracts\Logger\Logger as LoggerContract;
-use Phalcon\Contracts\Time\Clock\Clock as ClockContract;
+use Phalcon\Contracts\Time\Clock as ClockContract;
 use Phalcon\Events\Manager as EventsManager;
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Escaper\EscaperInterface;

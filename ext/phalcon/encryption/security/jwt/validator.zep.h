@@ -22,7 +22,7 @@ PHP_METHOD(Phalcon_Encryption_Security_JWT_Validator, getTimestamp);
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_encryption_security_jwt_validator___construct, 0, 0, 1)
 	ZEND_ARG_OBJ_INFO(0, token, Phalcon\\Encryption\\Security\\JWT\\Token\\Token, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, timeShift, IS_LONG, 0, "0")
-	ZEND_ARG_OBJ_TYPE_MASK(0, clock, Phalcon\\Contracts\\Time\\Clock\\Clock, MAY_BE_NULL, "null")
+	ZEND_ARG_OBJ_TYPE_MASK(0, clock, Phalcon\\Contracts\\Time\\Clock, MAY_BE_NULL, "null")
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_encryption_security_jwt_validator_get, 0, 1, IS_MIXED, 1)

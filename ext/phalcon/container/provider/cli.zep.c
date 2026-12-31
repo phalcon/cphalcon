@@ -86,7 +86,7 @@ PHP_METHOD(Phalcon_Container_Provider_Cli, provide)
 	ZEPHIR_RESOLVE_METHOD_CACHED(services, "bind", &_zephir_call_cache[0]);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_1);
-	ZVAL_STRING(&_1, "Phalcon\\Contracts\\Time\\Clock\\Clock");
+	ZVAL_STRING(&_1, "Phalcon\\Contracts\\Time\\Clock");
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, "Phalcon\\Time\\Clock\\SystemClock");
 	ZEPHIR_CALL_METHOD_CACHED(&_0, services, "bind", &_zephir_call_cache[0], &_1, &_2);
@@ -108,7 +108,7 @@ PHP_METHOD(Phalcon_Container_Provider_Cli, provide)
 	ZEPHIR_RESOLVE_METHOD_CACHED(services, "setAlias", &_zephir_call_cache[3]);
 	zephir_check_call_status();
 	ZEPHIR_INIT_NVAR(&_2);
-	ZVAL_STRING(&_2, "Phalcon\\Contracts\\Time\\Clock\\Clock");
+	ZVAL_STRING(&_2, "Phalcon\\Contracts\\Time\\Clock");
 	ZEPHIR_INIT_VAR(&_3);
 	ZVAL_STRING(&_3, "Phalcon\\Time\\Clock\\SystemClock");
 	ZEPHIR_CALL_METHOD_CACHED(NULL, services, "setAlias", &_zephir_call_cache[3], &_2, &_3);

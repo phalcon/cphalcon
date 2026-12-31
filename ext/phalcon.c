@@ -136,7 +136,7 @@ zend_class_entry *phalcon_contracts_front_frontcontroller_ce;
 zend_class_entry *phalcon_contracts_html_helper_input_selectdata_ce;
 zend_class_entry *phalcon_contracts_mvc_dispatcher_ce;
 zend_class_entry *phalcon_contracts_paginator_repository_ce;
-zend_class_entry *phalcon_contracts_time_clock_clock_ce;
+zend_class_entry *phalcon_contracts_time_clock_ce;
 zend_class_entry *phalcon_domain_payload_readableinterface_ce;
 zend_class_entry *phalcon_domain_payload_writeableinterface_ce;
 zend_class_entry *phalcon_encryption_security_uuid_nodeproviderinterface_ce;
@@ -1778,7 +1778,7 @@ static PHP_MINIT_FUNCTION(phalcon)
 	ZEPHIR_INIT(Phalcon_Contracts_Html_Helper_Input_SelectData);
 	ZEPHIR_INIT(Phalcon_Contracts_Mvc_Dispatcher);
 	ZEPHIR_INIT(Phalcon_Contracts_Paginator_Repository);
-	ZEPHIR_INIT(Phalcon_Contracts_Time_Clock_Clock);
+	ZEPHIR_INIT(Phalcon_Contracts_Time_Clock);
 	ZEPHIR_INIT(Phalcon_Domain_Payload_ReadableInterface);
 	ZEPHIR_INIT(Phalcon_Domain_Payload_WriteableInterface);
 	ZEPHIR_INIT(Phalcon_Encryption_Security_Uuid_NodeProviderInterface);

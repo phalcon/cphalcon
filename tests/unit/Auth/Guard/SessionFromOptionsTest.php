@@ -22,7 +22,7 @@ use Phalcon\Auth\Adapter\Memory;
 use Phalcon\Auth\Guard\Session;
 use Phalcon\Container\Container;
 use Phalcon\Container\Exceptions\Exception as ContainerException;
-use Phalcon\Contracts\Time\Clock\Clock;
+use Phalcon\Contracts\Time\Clock;
 use Phalcon\Di\Di;
 use Phalcon\Encryption\Security;
 use Phalcon\Http\RequestInterface;

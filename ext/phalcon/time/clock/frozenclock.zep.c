@@ -42,7 +42,7 @@ ZEPHIR_INIT_CLASS(Phalcon_Time_Clock_FrozenClock)
 		zephir_declare_typed_property(phalcon_time_clock_frozenclock_ce, SL("now"), &_zc0, ZEND_ACC_PRIVATE, 0, SL("DateTimeImmutable"));
 	}
 
-	zend_class_implements(phalcon_time_clock_frozenclock_ce, 1, phalcon_contracts_time_clock_clock_ce);
+	zend_class_implements(phalcon_time_clock_frozenclock_ce, 1, phalcon_contracts_time_clock_ce);
 	return SUCCESS;
 }
 

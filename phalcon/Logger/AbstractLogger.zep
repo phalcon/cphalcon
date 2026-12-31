@@ -13,7 +13,7 @@ namespace Phalcon\Logger;
 use DateTimeZone;
 use Exception;
 use Phalcon\Contracts\Logger\LoggerTypes;
-use Phalcon\Contracts\Time\Clock\Clock;
+use Phalcon\Contracts\Time\Clock;
 use Phalcon\Logger\Adapter\AdapterInterface;
 use Phalcon\Logger\Exceptions\AdapterNotFound;
 use Phalcon\Logger\Exceptions\NoAdaptersConfigured;
