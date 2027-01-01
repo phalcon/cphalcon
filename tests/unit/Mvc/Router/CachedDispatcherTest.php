@@ -13,11 +13,15 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Mvc\Router;
 
+use Phalcon\Mvc\Router;
 use Phalcon\Mvc\Router\Exception;
+use Phalcon\Mvc\Router\Group;
+use Phalcon\Mvc\Router\GroupBeforeMatch;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Talon\Talon;
 use Phalcon\Tests\Unit\Mvc\Fake\RouterTrait;
 use PHPUnit\Framework\Attributes\BackupGlobals;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 use function file_put_contents;
 use function glob;
@@ -32,6 +36,22 @@ final class CachedDispatcherTest extends AbstractUnitTestCase
     public static function fakeCallable(): bool
     {
         return true;
+    }
+
+    /**
+     * @return array<string, array{mixed, mixed}>
+     */
+    public static function providerClosures(): array
+    {
+        return [
+            'group' => [static fn (): bool => true, 'is_string'],
+            'route' => ['is_string', static fn (): bool => true],
+        ];
+    }
+
+    public static function returnFalse(): bool
+    {
+        return false;
     }
 
     public static function returnTrue(): bool
@@ -383,6 +403,64 @@ final class CachedDispatcherTest extends AbstractUnitTestCase
 
         $restored->handle('/x');
         $this->assertTrue($restored->wasMatched());
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('providerClosures')]
+    public function testGroupConditionClosureIsRejected(mixed $group, mixed $route): void
+    {
+        $router = $this->getRouterWithGroup($group, $route);
+
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessageMatches('/Closure beforeMatch/i');
+
+        $router->buildDispatcherDump();
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testGroupConditionRoundTrip(): void
+    {
+        $path   = $this->makeCachePath();
+        $accept = [self::class, 'returnTrue'];
+        $other  = [self::class, 'fakeCallable'];
+        $refuse = [self::class, 'returnFalse'];
+
+        try {
+            foreach ([[$accept, $other], [$accept, $refuse], [$refuse, $accept]] as [$group, $route]) {
+                $this->getRouterWithGroup($group, $route)->dumpDispatcher($path);
+
+                $restored = $this->getRouter(false);
+                $restored->loadDispatcher($path);
+                $restored->handle('/x');
+
+                $this->assertSame($other === $route, $restored->wasMatched());
+                $this->assertInstanceOf(
+                    GroupBeforeMatch::class,
+                    $restored->getRoutes()[0]->getBeforeMatch()
+                );
+                @unlink($path);
+            }
+        } finally {
+            @unlink($path);
+        }
+    }
+
+    private function getRouterWithGroup(mixed $groupCondition, mixed $routeCondition): Router
+    {
+        $group = new Group();
+        $group->beforeMatch($groupCondition);
+        $group->add('/x', ['controller' => 'x'])->beforeMatch($routeCondition);
+
+        $router = $this->getRouter(false);
+        $router->mount($group);
+
+        return $router;
     }
 
     private function makeCachePath(): string
