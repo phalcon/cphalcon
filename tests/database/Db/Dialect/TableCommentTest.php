@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Database\Db\Dialect;
 
+use PDO;
 use Phalcon\Db\Column;
 use Phalcon\Db\Dialect\Mysql;
 use Phalcon\Db\Dialect\Postgresql;
@@ -32,6 +33,24 @@ final class TableCommentTest extends AbstractDatabaseTestCase
         );
 
         $this->assertStringContainsString("COMMENT='it''s a robot'", $sql);
+    }
+
+    /**
+     * The comment stays in the quotes, and the server gives the same text
+     */
+    #[Group('mysql')]
+    public function testMysqlCreateTableCommentBackslash(): void
+    {
+        $comment = "x\\' ENGINE=MEMORY, COMMENT='y\\";
+        $dialect = new Mysql();
+        $pdo     = $this->getPdoConnection();
+
+        $pdo->exec('DROP TABLE IF EXISTS `dialect_comment`');
+        $pdo->exec($dialect->createTable('dialect_comment', '', $this->definition(['TABLE_COMMENT' => $comment])));
+        $options = $pdo->query($dialect->tableOptions('dialect_comment'))->fetch(PDO::FETCH_ASSOC);
+        $pdo->exec('DROP TABLE `dialect_comment`');
+
+        $this->assertSame($comment, $options['table_comment']);
     }
 
     #[Group('mysql')]

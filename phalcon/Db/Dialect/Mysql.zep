@@ -1109,7 +1109,7 @@ class Mysql extends Dialect
          */
         if fetch tableComment, options["TABLE_COMMENT"] {
             if tableComment {
-                let tableOptions[] = "COMMENT='" . str_replace("'", "''", tableComment) . "'";
+                let tableOptions[] = "COMMENT='" . this->escapeStringLiteral(tableComment) . "'";
             }
         }
 
