@@ -19,13 +19,28 @@ use Phalcon\Tests\Unit\Translate\Fake\FakeGettextFunctionExists;
 use Phalcon\Tests\Unit\Translate\Fake\TranslateGettextTrait;
 use Phalcon\Translate\Adapter\AdapterInterface;
 use Phalcon\Translate\Adapter\Gettext;
+use Phalcon\Translate\Exceptions\LocaleNotInstalled;
 use Phalcon\Translate\Exceptions\MissingGettextExtension;
 use Phalcon\Translate\Exceptions\MissingRequiredParameter;
 use Phalcon\Translate\InterpolatorFactory;
+use PHPUnit\Framework\Attributes\DataProvider;
+
+use function setlocale;
 
 final class ConstructTest extends AbstractUnitTestCase
 {
     use TranslateGettextTrait;
+
+    /**
+     * @return array<string, array{array<array-key, string> | string}>
+     */
+    public static function emptyDirectories(): array
+    {
+        return [
+            'text' => [''],
+            'list' => [[]],
+        ];
+    }
 
     /**
      * @author Phalcon Team <team@phalcon.io>
@@ -39,6 +54,33 @@ final class ConstructTest extends AbstractUnitTestCase
 
         $this->assertInstanceOf(ArrayAccess::class, $translator);
         $this->assertInstanceOf(AdapterInterface::class, $translator);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @link   https://github.com/phalcon/cphalcon/issues/17916
+     */
+    #[DataProvider('emptyDirectories')]
+    public function testTranslateAdapterGettextConstructEmptyDirectory(array | string $directory): void
+    {
+        $params              = $this->getGettextConfig();
+        $params['locale']    = 'ru_RU.utf8';
+        $params['directory'] = $directory;
+
+        try {
+            new Gettext(new InterpolatorFactory(), $params);
+
+            $this->fail('The exception is missing');
+        } catch (MissingRequiredParameter $ex) {
+            $this->assertSame("Parameter 'directory' is required", $ex->getMessage());
+        }
+
+        /**
+         * The adapter checks the options before it changes the locale.
+         */
+        $this->assertSame('en_US.utf8', setlocale(LC_ALL, '0'));
     }
 
     /**
@@ -60,6 +102,23 @@ final class ConstructTest extends AbstractUnitTestCase
         $expected = 'Hello';
         $actual   = $translator->query('hi');
         $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @link   https://github.com/phalcon/cphalcon/issues/17916
+     */
+    public function testTranslateAdapterGettextConstructLocaleNotInstalled(): void
+    {
+        $this->expectException(LocaleNotInstalled::class);
+        $this->expectExceptionMessage('The locale is not installed: xx_XX.utf8');
+
+        $params           = $this->getGettextConfig();
+        $params['locale'] = 'xx_XX.utf8';
+
+        new Gettext(new InterpolatorFactory(), $params);
     }
 
     /**
