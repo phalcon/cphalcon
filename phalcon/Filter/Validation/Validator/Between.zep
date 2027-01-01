@@ -83,7 +83,7 @@ class Between extends AbstractValidator
      */
     public function validate(<Validation> validation, var field) -> bool
     {
-        var value, minimum, maximum, replacePairs;
+        var value, minimum, maximum, notNumeric, replacePairs;
 
         let value = validation->getValue(field),
             minimum = this->getOption("minimum"),
@@ -101,7 +101,13 @@ class Between extends AbstractValidator
             let maximum = maximum[field];
         }
 
-        if value < minimum || value > maximum {
+        // PHP compares a number with "5 text" as text
+        let notNumeric = value !== null &&
+            !is_numeric(value) &&
+            is_numeric(minimum) &&
+            is_numeric(maximum);
+
+        if notNumeric || value < minimum || value > maximum {
             let replacePairs = [
                 ":min":   minimum,
                 ":max":   maximum
