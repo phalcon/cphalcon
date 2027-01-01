@@ -101,6 +101,23 @@ final class GetTest extends AbstractUnitTestCase
 
     /**
      * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     * @issue  https://github.com/phalcon/cphalcon/issues/17924
+     */
+    public function testGetKeepsLeadingSlashesOfBaseUriWithNoScheme(): void
+    {
+        $url = new Url();
+
+        $url->setBaseUri('//www.example.com/');
+
+        $expected = '//www.example.com/products/edit/1?page=2';
+        $actual   = $url->get('/products//edit/1', ['page' => 2]);
+
+        $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
      * @since  2026-05-04
      */
     public function testGetReplaceArgsMergesNewKeysWithExistingQuery(): void
