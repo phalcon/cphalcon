@@ -121,14 +121,7 @@ class Breadcrumbs extends AbstractHelper
         string icon = "",
         array attributes = []
     ) -> <static> {
-        int index;
-
-        /**
-         * The keys can have gaps after `remove()`
-         */
-        let index = (int) array_key_last(this->data) + 1;
-
-        let this->data[index] = [
+        let this->data[] = [
             "attributes": attributes,
             "icon"      : icon,
             "link"      : link,
@@ -197,21 +190,23 @@ class Breadcrumbs extends AbstractHelper
     }
 
     /**
-     * Removes a crumb by its index. The other crumbs keep their index.
+     * Removes a crumb by its index. The index of the first crumb is 0. The
+     * crumbs after the removed one move one place to the front.
      *
      * ```php
-     * // Remove the crumb with index 2
-     * $breadcrumbs->remove(2);
+     * // Remove the first crumb
+     * $breadcrumbs->remove(0);
      * ```
      */
     public function remove(int index) -> void
     {
-        var elements;
+        var data;
 
-        let elements = this->data;
-        unset elements[index];
+        let data = this->data;
 
-        let this->data = elements;
+        unset data[index];
+
+        let this->data = array_values(data);
     }
 
     /**

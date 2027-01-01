@@ -159,4 +159,28 @@ final class GetSetPrefixTest extends AbstractUnitTestCase
 
         $this->assertSame($expected, $breadcrumbs->render());
     }
+
+    /**
+     * Tests that render() does not use the prefix for a crumb without a link.
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     * @issue  https://github.com/phalcon/cphalcon/issues/17939
+     */
+    public function testHtmlHelperBreadcrumbsRenderWithPrefixNoLink(): void
+    {
+        $breadcrumbs = new Breadcrumbs(new Escaper());
+
+        $breadcrumbs('', '')
+            ->setPrefix('/myapp')
+            ->setTemplate('%items%', '[%link%|%text%]', '[%text%]')
+            ->setSeparator('')
+            ->add('Admin')
+            ->add('List')
+        ;
+
+        $expected = '[|Admin][List]';
+        $actual   = $breadcrumbs->render();
+        $this->assertSame($expected, $actual);
+    }
 }
