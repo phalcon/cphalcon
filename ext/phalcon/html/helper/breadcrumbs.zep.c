@@ -230,22 +230,18 @@ PHP_METHOD(Phalcon_Html_Helper_Breadcrumbs, __invoke)
 PHP_METHOD(Phalcon_Html_Helper_Breadcrumbs, add)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[8];
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zend_long ZEPHIR_LAST_CALL_STATUS, index = 0;
-	zval attributes, _2;
-	zval text_zv, link_zv, icon_zv, *attributes_param = NULL, _0, _1, _3;
+	zval attributes, _0;
+	zval text_zv, link_zv, icon_zv, *attributes_param = NULL;
 	zend_string *text = NULL, *link = NULL, *icon = NULL;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&text_zv);
 	ZVAL_UNDEF(&link_zv);
 	ZVAL_UNDEF(&icon_zv);
-	ZVAL_UNDEF(&_0);
-	ZVAL_UNDEF(&_1);
-	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&attributes);
-	ZVAL_UNDEF(&_2);
+	ZVAL_UNDEF(&_0);
 	ZEND_TLS zend_string *_zephir_interned[6];
 	ZEND_PARSE_PARAMETERS_START(1, 4)
 		Z_PARAM_STR(text)
@@ -255,7 +251,7 @@ PHP_METHOD(Phalcon_Html_Helper_Breadcrumbs, add)
 		ZEPHIR_Z_PARAM_ARRAY(attributes, attributes_param)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 8, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	if (ZEND_NUM_ARGS() > 3) {
 		attributes_param = ZEND_CALL_ARG(execute_data, 4);
 	}
@@ -281,23 +277,13 @@ PHP_METHOD(Phalcon_Html_Helper_Breadcrumbs, add)
 	} else {
 		zephir_get_arrval(&attributes, attributes_param);
 	}
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "data"), 842, PH_NOISY_CC | PH_READONLY);
-	if (UNEXPECTED(EG(exception))) {
-		ZEPHIR_MM_RESTORE();
-		return;
-	}
-	ZEPHIR_CALL_FUNCTION(&_1, "array_key_last", NULL, 11, &_0);
-	zephir_check_call_status();
-	index = (zephir_get_intval(&_1) + 1);
-	ZEPHIR_INIT_VAR(&_2);
-	zephir_create_array(&_2, 4, 0);
-	zephir_array_update_key(&_2, ZEPHIR_INTERNED(_zephir_interned[1], "attributes"), &attributes, PH_COPY | PH_SEPARATE);
-	zephir_array_update_key(&_2, ZEPHIR_INTERNED(_zephir_interned[2], "icon"), &icon_zv, PH_COPY | PH_SEPARATE);
-	zephir_array_update_key(&_2, ZEPHIR_INTERNED(_zephir_interned[3], "link"), &link_zv, PH_COPY | PH_SEPARATE);
-	zephir_array_update_key(&_2, ZEPHIR_INTERNED(_zephir_interned[4], "text"), &text_zv, PH_COPY | PH_SEPARATE);
-	ZEPHIR_INIT_VAR(&_3);
-	ZVAL_LONG(&_3, index);
-	zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "data"), 842, &_3, &_2);
+	ZEPHIR_INIT_VAR(&_0);
+	zephir_create_array(&_0, 4, 0);
+	zephir_array_update_key(&_0, ZEPHIR_INTERNED(_zephir_interned[0], "attributes"), &attributes, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&_0, ZEPHIR_INTERNED(_zephir_interned[1], "icon"), &icon_zv, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&_0, ZEPHIR_INTERNED(_zephir_interned[2], "link"), &link_zv, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&_0, ZEPHIR_INTERNED(_zephir_interned[3], "text"), &text_zv, PH_COPY | PH_SEPARATE);
+	zephir_update_property_array_append_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "data"), 842, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -402,42 +388,47 @@ PHP_METHOD(Phalcon_Html_Helper_Breadcrumbs, getTemplate)
 }
 
 /**
- * Removes a crumb by its index. The other crumbs keep their index.
+ * Removes a crumb by its index. The index of the first crumb is 0. The
+ * crumbs after the removed one move one place to the front.
  *
  * ```php
- * // Remove the crumb with index 2
- * $breadcrumbs->remove(2);
+ * // Remove the first crumb
+ * $breadcrumbs->remove(0);
  * ```
  */
 PHP_METHOD(Phalcon_Html_Helper_Breadcrumbs, remove)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[1];
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zval *index_param = NULL, elements;
-	zend_long index;
+	zval *index_param = NULL, data, _0, _1;
+	zend_long index, ZEPHIR_LAST_CALL_STATUS;
 	zval *this_ptr = getThis();
 
-	ZVAL_UNDEF(&elements);
+	ZVAL_UNDEF(&data);
+	ZVAL_UNDEF(&_0);
+	ZVAL_UNDEF(&_1);
 	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_LONG(index)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_fetch_params(1, 1, 0, &index_param);
-	zephir_memory_observe(&elements);
-	zephir_read_property_cached(&elements, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "data"), 842, PH_NOISY_CC);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "data"), 842, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_array_unset_long(&elements, index, PH_SEPARATE);
+	ZEPHIR_CPY_WRT(&data, &_0);
+	zephir_array_unset_long(&data, index, PH_SEPARATE);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "data"), 842, &elements);
+	ZEPHIR_CALL_FUNCTION(&_1, "array_values", NULL, 17, &data);
+	zephir_check_call_status();
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "data"), 842, &_1);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -512,7 +503,7 @@ PHP_METHOD(Phalcon_Html_Helper_Breadcrumbs, render)
 	ZEPHIR_CALL_FUNCTION(&lastUrl, "array_key_last", NULL, 11, &data);
 	zephir_check_call_status();
 	zephir_memory_observe(&lastElement);
-	zephir_array_fetch(&lastElement, &data, &lastUrl, PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 238);
+	zephir_array_fetch(&lastElement, &data, &lastUrl, PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 233);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -542,14 +533,14 @@ PHP_METHOD(Phalcon_Html_Helper_Breadcrumbs, render)
 				return;
 			}
 			ZEPHIR_OBS_NVAR(&_8$$4);
-			zephir_array_fetch_key(&_8$$4, &_7$$4, ZEPHIR_INTERNED(_zephir_interned[2], "line"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 243);
+			zephir_array_fetch_key(&_8$$4, &_7$$4, ZEPHIR_INTERNED(_zephir_interned[2], "line"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 238);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
 			ZEPHIR_CALL_METHOD_CACHED(&_6$$4, this_ptr, "getLink", &_zephir_call_cache[0], &_8$$4, &element);
 			zephir_check_call_status();
-			zephir_array_append(&output, &_6$$4, PH_SEPARATE, "phalcon/Html/Helper/Breadcrumbs.zep", 243);
+			zephir_array_append(&output, &_6$$4, PH_SEPARATE, "phalcon/Html/Helper/Breadcrumbs.zep", 238);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -566,14 +557,14 @@ PHP_METHOD(Phalcon_Html_Helper_Breadcrumbs, render)
 		return;
 	}
 	zephir_memory_observe(&_10);
-	zephir_array_fetch_key(&_10, &_1, ZEPHIR_INTERNED(_zephir_interned[3], "last"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 249);
+	zephir_array_fetch_key(&_10, &_1, ZEPHIR_INTERNED(_zephir_interned[3], "last"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 244);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&_9, this_ptr, "getLink", &_zephir_call_cache[1], &_10, &lastElement);
 	zephir_check_call_status();
-	zephir_array_append(&output, &_9, PH_SEPARATE, "phalcon/Html/Helper/Breadcrumbs.zep", 249);
+	zephir_array_append(&output, &_9, PH_SEPARATE, "phalcon/Html/Helper/Breadcrumbs.zep", 244);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -584,7 +575,7 @@ PHP_METHOD(Phalcon_Html_Helper_Breadcrumbs, render)
 		return;
 	}
 	zephir_memory_observe(&_12);
-	zephir_array_fetch_key(&_12, &_11, ZEPHIR_INTERNED(_zephir_interned[4], "main"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 252);
+	zephir_array_fetch_key(&_12, &_11, ZEPHIR_INTERNED(_zephir_interned[4], "main"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 247);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -846,7 +837,7 @@ PHP_METHOD(Phalcon_Html_Helper_Breadcrumbs, getLink)
 		ZEPHIR_RESOLVE_METHOD_CACHED(&_6$$3, "get", &_zephir_call_cache[0]);
 		zephir_check_call_status();
 		zephir_memory_observe(&_7$$3);
-		zephir_array_fetch_key(&_7$$3, &element, ZEPHIR_INTERNED(_zephir_interned[0], "link"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 336);
+		zephir_array_fetch_key(&_7$$3, &element, ZEPHIR_INTERNED(_zephir_interned[0], "link"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 331);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -876,7 +867,7 @@ PHP_METHOD(Phalcon_Html_Helper_Breadcrumbs, getLink)
 				return;
 			}
 			zephir_memory_observe(&_9$$4);
-			zephir_array_fetch_key(&_9$$4, &element, ZEPHIR_INTERNED(_zephir_interned[0], "link"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 338);
+			zephir_array_fetch_key(&_9$$4, &element, ZEPHIR_INTERNED(_zephir_interned[0], "link"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 333);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -889,7 +880,7 @@ PHP_METHOD(Phalcon_Html_Helper_Breadcrumbs, getLink)
 			}
 		} else {
 			ZEPHIR_OBS_NVAR(&link);
-			zephir_array_fetch_key(&link, &element, ZEPHIR_INTERNED(_zephir_interned[0], "link"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 340);
+			zephir_array_fetch_key(&link, &element, ZEPHIR_INTERNED(_zephir_interned[0], "link"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 335);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -905,7 +896,7 @@ PHP_METHOD(Phalcon_Html_Helper_Breadcrumbs, getLink)
 	ZEPHIR_INIT_VAR(&_12);
 	zephir_create_array(&_12, 4, 0);
 	zephir_memory_observe(&_14);
-	zephir_array_fetch_key(&_14, &element, ZEPHIR_INTERNED(_zephir_interned[4], "attributes"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 347);
+	zephir_array_fetch_key(&_14, &element, ZEPHIR_INTERNED(_zephir_interned[4], "attributes"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 342);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -914,7 +905,7 @@ PHP_METHOD(Phalcon_Html_Helper_Breadcrumbs, getLink)
 	zephir_check_call_status();
 	zephir_array_update_key(&_12, ZEPHIR_INTERNED(_zephir_interned[4], "attributes"), &_13, PH_COPY | PH_SEPARATE);
 	zephir_memory_observe(&_15);
-	zephir_array_fetch_key(&_15, &element, ZEPHIR_INTERNED(_zephir_interned[5], "icon"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 348);
+	zephir_array_fetch_key(&_15, &element, ZEPHIR_INTERNED(_zephir_interned[5], "icon"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 343);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -929,7 +920,7 @@ PHP_METHOD(Phalcon_Html_Helper_Breadcrumbs, getLink)
 	ZEPHIR_RESOLVE_METHOD_CACHED(&_15, "html", &_zephir_call_cache[2]);
 	zephir_check_call_status();
 	zephir_memory_observe(&_16);
-	zephir_array_fetch_key(&_16, &element, ZEPHIR_INTERNED(_zephir_interned[7], "text"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 349);
+	zephir_array_fetch_key(&_16, &element, ZEPHIR_INTERNED(_zephir_interned[7], "text"), PH_NOISY, "phalcon/Html/Helper/Breadcrumbs.zep", 344);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
