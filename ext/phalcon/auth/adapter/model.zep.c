@@ -188,6 +188,7 @@ PHP_METHOD(Phalcon_Auth_Adapter_Model, retrieveByCredentials)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
 	zval *ZEPHIR_METHOD_SLOTS[15];
+	zend_bool _12, _13;
 	zephir_foreach_cursor _4;
 	HashPosition _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
@@ -211,7 +212,7 @@ PHP_METHOD(Phalcon_Auth_Adapter_Model, retrieveByCredentials)
 	ZVAL_UNDEF(&_7$$3);
 	ZVAL_UNDEF(&_9$$3);
 	ZVAL_UNDEF(&_8$$5);
-	ZEND_TLS zend_string *_zephir_interned[3];
+	ZEND_TLS zend_string *_zephir_interned[4];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		ZEPHIR_Z_PARAM_ARRAY(credentials, credentials_param)
@@ -296,7 +297,18 @@ PHP_METHOD(Phalcon_Auth_Adapter_Model, retrieveByCredentials)
 	zephir_array_update_key(&_10, ZEPHIR_INTERNED(_zephir_interned[2], "bind"), &bind, PH_COPY | PH_SEPARATE);
 	ZEPHIR_CALL_METHOD_CACHED(&found, this_ptr, "findFirstAsAuthUser", &_zephir_call_cache[1], &_10);
 	zephir_check_call_status();
-	if (Z_TYPE_P(&found) == IS_NULL) {
+	_12 = Z_TYPE_P(&found) == IS_NULL;
+	if (_12) {
+		ZEPHIR_INIT_NVAR(&_11);
+		ZVAL_INTERNED_STR(&_11, ZEPHIR_INTERNED(_zephir_interned[3], "password"));
+		_13 = zephir_array_key_exists(&credentials, &_11);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
+		}
+		_12 = _13;
+	}
+	if (_12) {
 		ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "burnHash", &_zephir_call_cache[2]);
 		zephir_check_call_status();
 	}

@@ -51,15 +51,6 @@ ZEPHIR_INIT_CLASS(Phalcon_Auth_Adapter_AbstractAdapter)
 		zephir_declare_typed_property(phalcon_auth_adapter_abstractadapter_ce, SL("hasher"), &_zc0, ZEND_ACC_PROTECTED, 0, SL("Phalcon\\Contracts\\Encryption\\Security\\Security"));
 	}
 
-	/**
-	 * Dummy bcrypt hash used to equalize timing on the user-not-found path so
-	 * a failed lookup costs the same as a real password check (prevents
-	 * login-timing user enumeration).
-	 *
-	 * @var string
-	 */
-	zephir_declare_class_constant_string(phalcon_auth_adapter_abstractadapter_ce, SL("DUMMY_HASH"), "$2y$10$YMmGMSXz.5U3bjjJ2qx45uElzUrlaBiS8L70VaVnmsKYFJVcam8gW");
-
 	zend_class_implements(phalcon_auth_adapter_abstractadapter_ce, 1, phalcon_contracts_auth_adapter_adapter_ce);
 	return SUCCESS;
 }
@@ -139,90 +130,97 @@ PHP_METHOD(Phalcon_Auth_Adapter_AbstractAdapter, getModel)
 PHP_METHOD(Phalcon_Auth_Adapter_AbstractAdapter, validateCredentials)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[5];
-	zend_bool _0;
+	zval *ZEPHIR_METHOD_SLOTS[6];
+	zend_bool _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval credentials;
-	zval *user, user_sub, *credentials_param = NULL, password, _1, _2;
+	zval *user, user_sub, *credentials_param = NULL, password, _0, _2, _3;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&user_sub);
 	ZVAL_UNDEF(&password);
-	ZVAL_UNDEF(&_1);
+	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_2);
+	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&credentials);
 	ZEND_TLS zend_string *_zephir_interned[2];
-	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJECT_OF_CLASS(user, phalcon_contracts_auth_authuser_ce)
 		ZEPHIR_Z_PARAM_ARRAY(credentials, credentials_param)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 	zephir_fetch_params(1, 2, 0, &user, &credentials_param);
 	zephir_get_arrval(&credentials, credentials_param);
-	zephir_memory_observe(&password);
-	_0 = zephir_array_isset_key_fetch(&password, &credentials, ZEPHIR_INTERNED(_zephir_interned[0], "password"), 0);
+	ZEPHIR_INIT_VAR(&_0);
+	ZVAL_INTERNED_STR(&_0, ZEPHIR_INTERNED(_zephir_interned[0], "password"));
+	_1 = zephir_array_key_exists(&credentials, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	if (!(_0)) {
+	if (!(_1)) {
 		RETURN_MM_BOOL(0);
 	}
-	zephir_memory_observe(&_1);
-	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "hasher"), 75, PH_NOISY_CC);
+	zephir_memory_observe(&password);
+	zephir_array_fetch_key(&password, &credentials, ZEPHIR_INTERNED(_zephir_interned[0], "password"), PH_NOISY, "phalcon/Auth/Adapter/AbstractAdapter.zep", 74);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_RESOLVE_METHOD_CACHED(&_1, "checkHash", &_zephir_call_cache[0]);
+	if (Z_TYPE_P(&password) != IS_STRING) {
+		ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "burnHash", &_zephir_call_cache[0]);
+		zephir_check_call_status();
+		RETURN_MM_BOOL(0);
+	}
+	zephir_memory_observe(&_2);
+	zephir_read_property_cached(&_2, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "hasher"), 75, PH_NOISY_CC);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_2, "checkHash", &_zephir_call_cache[1]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(&_2, user, "getAuthPassword", &_zephir_call_cache[1]);
+	ZEPHIR_CALL_METHOD_CACHED(&_3, user, "getAuthPassword", &_zephir_call_cache[2]);
 	zephir_check_call_status();
-	ZEPHIR_RETURN_CALL_METHOD_CACHED(&_1, "checkHash", &_zephir_call_cache[0], &password, &_2);
-	ZEPHIR_INIT_NVAR(&_1);
+	ZEPHIR_RETURN_CALL_METHOD_CACHED(&_2, "checkHash", &_zephir_call_cache[1], &password, &_3);
+	ZEPHIR_INIT_NVAR(&_2);
 	zephir_check_call_status();
 	RETURN_MM();
 }
 
 /**
- * Runs a throwaway password verification against a fixed dummy hash so the
+ * Makes a throwaway hash, which costs the same as a password check, so the
  * user-not-found path performs the same hash work as a found path. Call it
- * when a credential lookup misses to keep response time constant.
+ * when a credential lookup with a password misses to keep response time
+ * constant.
  */
 PHP_METHOD(Phalcon_Auth_Adapter_AbstractAdapter, burnHash)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[3];
-	zval _0, _1, _2;
+	zval *ZEPHIR_METHOD_SLOTS[2];
+	zval _0, _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
-	ZVAL_UNDEF(&_2);
 	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 
-	zephir_memory_observe(&_0);
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "hasher"), 75, PH_NOISY_CC);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "hasher"), 75, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_RESOLVE_METHOD_CACHED(&_0, "checkHash", &_zephir_call_cache[0]);
-	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_1);
 	ZVAL_STRING(&_1, "phalcon-auth-timing");
-	ZEPHIR_INIT_VAR(&_2);
-	ZVAL_STRING(&_2, "$2y$10$YMmGMSXz.5U3bjjJ2qx45uElzUrlaBiS8L70VaVnmsKYFJVcam8gW");
-	ZEPHIR_CALL_METHOD_CACHED(NULL, &_0, "checkHash", &_zephir_call_cache[0], &_1, &_2);
-	ZEPHIR_INIT_NVAR(&_0);
+	ZEPHIR_CALL_METHOD_CACHED(NULL, &_0, "hash", &_zephir_call_cache[0], &_1);
 	zephir_check_call_status();
 	ZEPHIR_MM_RESTORE();
 }

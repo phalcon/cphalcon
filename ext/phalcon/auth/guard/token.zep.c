@@ -402,6 +402,9 @@ PHP_METHOD(Phalcon_Auth_Guard_Token, validate)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
+	if (ZEPHIR_IS_STRING_IDENTICAL(&token, "")) {
+		RETURN_MM_BOOL(0);
+	}
 	zephir_memory_observe(&_2);
 	zephir_read_property_cached(&_2, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "adapter"), 479, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
