@@ -977,6 +977,7 @@ class View extends Injectable implements ViewInterface, EventsAwareInterface
             this->engines         = false,
             this->renderLevel     = self::LEVEL_MAIN_LAYOUT,
             this->content         = "",
+            this->pickView        = null,
             this->templatesBefore = [],
             this->templatesAfter  = [];
 

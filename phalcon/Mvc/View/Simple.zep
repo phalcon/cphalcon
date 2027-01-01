@@ -450,6 +450,8 @@ class Simple extends Injectable implements ViewBaseInterface, EventsAwareInterfa
          */
         if typeof eventsManager == "object" {
             if eventsManager->fire("view:beforeRender", this) === false {
+                let this->content = "";
+
                 return;
             }
         }
