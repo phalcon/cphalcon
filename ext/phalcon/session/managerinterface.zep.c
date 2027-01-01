@@ -106,6 +106,11 @@ ZEPHIR_DOC_METHOD(Phalcon_Session_ManagerInterface, regenerateId);
  */
 ZEPHIR_DOC_METHOD(Phalcon_Session_ManagerInterface, remove);
 /**
+ * Ends the session of a request, in a process that serves more than one
+ * request
+ */
+ZEPHIR_DOC_METHOD(Phalcon_Session_ManagerInterface, reset);
+/**
  * Sets a session variable in an application context
  */
 ZEPHIR_DOC_METHOD(Phalcon_Session_ManagerInterface, set);
