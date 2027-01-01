@@ -29,6 +29,7 @@ use Phalcon\Events\ManagerInterface;
 use Phalcon\Events\Traits\EventsAwareTrait;
 use stdClass;
 use Throwable;
+use TypeError;
 
 /**
  * Provides array quoting, profiling, a new `perform()` method, new `fetch*()`
@@ -1005,13 +1006,17 @@ abstract class AbstractConnection implements ConnectionInterface, EventsAware
         }
 
         if typeof arguments === "array" {
-            if isset arguments[1] {
-                let type = arguments[1];
-            } else {
-                let type = \PDO::PARAM_STR;
+            if !fetch type, arguments[1] {
+                if !fetch type, arguments["type"] {
+                    let type = \PDO::PARAM_STR;
+                }
             }
 
-            if type === \PDO::PARAM_BOOL && typeof arguments[0] === "boolean" {
+            if unlikely typeof type !== "integer" {
+                throw new TypeError("The type of a bound value must be an integer");
+            }
+
+            if type === \PDO::PARAM_BOOL && isset arguments[0] && typeof arguments[0] === "boolean" {
                 let arguments[0] = arguments[0] ? "1" : "0";
             }
 
