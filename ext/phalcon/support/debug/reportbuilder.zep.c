@@ -274,19 +274,19 @@ PHP_METHOD(Phalcon_Support_Debug_ReportBuilder, build)
 	zephir_check_call_status();
 	ZEPHIR_RESOLVE_METHOD_CACHED(&report, "setIncludedFiles", &_zephir_call_cache[19]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&_23, "get_included_files", NULL, 272);
+	ZEPHIR_CALL_FUNCTION(&_23, "get_included_files", NULL, 273);
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &report, "setIncludedFiles", &_zephir_call_cache[19], &_23);
 	zephir_check_call_status();
 	ZEPHIR_RESOLVE_METHOD_CACHED(&report, "setMemoryUsage", &_zephir_call_cache[20]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&_24, "memory_get_usage", NULL, 249, &__$true);
+	ZEPHIR_CALL_FUNCTION(&_24, "memory_get_usage", NULL, 250, &__$true);
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &report, "setMemoryUsage", &_zephir_call_cache[20], &_24);
 	zephir_check_call_status();
 	ZEPHIR_RESOLVE_METHOD_CACHED(&report, "setPeakMemoryUsage", &_zephir_call_cache[21]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&_25, "memory_get_peak_usage", NULL, 273, &__$true);
+	ZEPHIR_CALL_FUNCTION(&_25, "memory_get_peak_usage", NULL, 274, &__$true);
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &report, "setPeakMemoryUsage", &_zephir_call_cache[21], &_25);
 	zephir_check_call_status();
@@ -665,7 +665,7 @@ PHP_METHOD(Phalcon_Support_Debug_ReportBuilder, readLines)
 			_3$$3 = zephir_is_true(&_4$$3);
 		}
 		if (_3$$3) {
-			ZEPHIR_CALL_FUNCTION(&lines, "file", NULL, 274, &file_zv);
+			ZEPHIR_CALL_FUNCTION(&lines, "file", NULL, 275, &file_zv);
 			zephir_check_call_status();
 		}
 		if (ZEPHIR_IS_FALSE_IDENTICAL(&lines)) {

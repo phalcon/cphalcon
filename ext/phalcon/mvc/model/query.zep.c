@@ -2785,7 +2785,7 @@ PHP_METHOD(Phalcon_Mvc_Model_Query, executeSelect)
 		zephir_create_closure_ex(&_66$$48, NULL, phalcon_89__closure_ce, SL("__invoke"));
 		ZEPHIR_OBSERVE_IF_UNDEF(&rawWildcards);
 		ZEPHIR_MAKE_REF(&rawWildcards);
-		ZEPHIR_CALL_FUNCTION(NULL, "usort", NULL, 230, &rawWildcards, &_66$$48);
+		ZEPHIR_CALL_FUNCTION(NULL, "usort", NULL, 231, &rawWildcards, &_66$$48);
 		ZEPHIR_UNREF(&rawWildcards);
 		zephir_check_call_status();
 	}
@@ -3390,7 +3390,7 @@ PHP_METHOD(Phalcon_Mvc_Model_Query, executeUpdate)
 					zephir_create_closure_ex(&_21$$13, NULL, phalcon_91__closure_ce, SL("__invoke"));
 					ZEPHIR_OBSERVE_IF_UNDEF(&paramKeys);
 					ZEPHIR_MAKE_REF(&paramKeys);
-					ZEPHIR_CALL_FUNCTION(NULL, "usort", &_22, 230, &paramKeys, &_21$$13);
+					ZEPHIR_CALL_FUNCTION(NULL, "usort", &_22, 231, &paramKeys, &_21$$13);
 					ZEPHIR_UNREF(&paramKeys);
 					zephir_check_call_status();
 					ZEPHIR_INIT_NVAR(&_23$$13);
