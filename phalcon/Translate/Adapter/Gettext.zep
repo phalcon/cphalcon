@@ -109,12 +109,7 @@ class Gettext extends AbstractAdapter
      */
     public function has(string index) -> bool
     {
-        /**
-         * The translation can be the same as the key. ngettext() gives the
-         * second text only when the key is not in the file. The empty key has
-         * the header of the file.
-         */
-        return index !== "" && ngettext(index, "", 2) !== "";
+        return this->hasInDomain(textdomain(null), index);
     }
 
     /**
@@ -122,7 +117,12 @@ class Gettext extends AbstractAdapter
      * Some languages have more than one form for plural messages dependent on
      * the count.
      *
+     * A missing key gives the singular or the plural text of the call. With
+     * strict mode enabled (the `triggerError` option) it throws `KeyNotFound`.
+     *
      * @phpstan-param translate_placeholders $placeholders
+     *
+     * @throws Exception
      */
     public function nquery(
         string msgid1,
@@ -131,12 +131,22 @@ class Gettext extends AbstractAdapter
         array placeholders = [],
         string domain = null
     ) -> string {
-        var translation;
+        var textDomain, translation;
+
+        let textDomain = domain;
 
         if !domain {
-            let translation = ngettext(msgid1, msgid2, count);
-        } else {
-            let translation = dngettext(domain, msgid1, msgid2, count);
+            let textDomain = textdomain(null);
+        }
+
+        let translation = "";
+
+        if msgid1 !== "" {
+            let translation = dngettext(textDomain, msgid1, msgid2, count);
+        }
+
+        if (translation === msgid1 || translation === msgid2) && !this->hasInDomain(textDomain, msgid1) {
+            let translation = this->notFound(translation);
         }
 
         return this->replacePlaceholders(translation, placeholders);
@@ -302,5 +312,15 @@ class Gettext extends AbstractAdapter
         this->setDefaultDomain(options["defaultDomain"]);
         this->setDirectory(options["directory"]);
         this->setDomain(options["defaultDomain"]);
+    }
+
+    /**
+     * The translation can be the same as the key. dngettext() gives the second
+     * text only when the key is not in the file. The empty key has the header
+     * of the file.
+     */
+    private function hasInDomain(string domain, string index) -> bool
+    {
+        return index !== "" && dngettext(domain, index, "", 2) !== "";
     }
 }

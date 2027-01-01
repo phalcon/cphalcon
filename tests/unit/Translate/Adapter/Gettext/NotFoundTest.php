@@ -75,6 +75,21 @@ final class NotFoundTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-12-31
      *
+     * @link   https://github.com/phalcon/cphalcon/issues/17915
+     */
+    public function testTranslateAdapterGettextNotFoundPlaceholders(): void
+    {
+        $translator = new Gettext(new InterpolatorFactory(), $this->getGettextConfig());
+
+        $expected = 'Bye Ann';
+        $actual   = $translator->query('Bye %name%', ['name' => 'Ann']);
+        $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
      * @link   https://github.com/phalcon/cphalcon/issues/17913
      */
     public function testTranslateAdapterGettextNotFoundTriggerError(): void

@@ -58,6 +58,45 @@ final class NotFoundTest extends AbstractUnitTestCase
 
     /**
      * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @link   https://github.com/phalcon/cphalcon/issues/17915
+     */
+    public function testTranslateAdapterNativearrayNotFoundFormatString(): void
+    {
+        $translator = new NativeArray(
+            new InterpolatorFactory(),
+            [
+                'content'             => $this->getArrayConfig()['en'],
+                'defaultInterpolator' => 'indexedArray',
+            ]
+        );
+
+        $expected = '%9$s';
+        $actual   = $translator->query('%9$s', ['only-one']);
+        $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @link   https://github.com/phalcon/cphalcon/issues/17915
+     */
+    public function testTranslateAdapterNativearrayNotFoundPlaceholders(): void
+    {
+        $translator = new NativeArray(
+            new InterpolatorFactory(),
+            ['content' => $this->getArrayConfig()['en']]
+        );
+
+        $expected = 'Bye Ann';
+        $actual   = $translator->query('Bye %name%', ['name' => 'Ann']);
+        $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
      * @since  2020-09-09
      */
     public function testTranslateAdapterNativearrayNotFoundTriggerError(): void
