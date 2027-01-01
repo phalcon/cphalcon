@@ -13,6 +13,7 @@ namespace Phalcon\Translate\Adapter;
 use Phalcon\Contracts\Translate\TranslateTypes;
 use Phalcon\Traits\Php\InfoTrait;
 use Phalcon\Translate\Exception;
+use Phalcon\Translate\Exceptions\LocaleNotInstalled;
 use Phalcon\Translate\Exceptions\MissingGettextExtension;
 use Phalcon\Translate\Exceptions\MissingRequiredParameter;
 use Phalcon\Translate\InterpolatorFactory;
@@ -54,10 +55,7 @@ class Gettext extends AbstractAdapter
      */
     protected var directory;
 
-    /**
-     * @var false|string
-     */
-    protected var locale;
+    protected string locale = "";
 
     /**
      * Gettext constructor.
@@ -65,6 +63,7 @@ class Gettext extends AbstractAdapter
      * @phpstan-param translate_gettext_options $options
      *
      * @throws Exception
+     * @throws LocaleNotInstalled
      * @throws MissingGettextExtension
      * @throws MissingRequiredParameter
      */
@@ -99,7 +98,7 @@ class Gettext extends AbstractAdapter
         return this->directory;
     }
 
-    public function getLocale() -> false | string
+    public function getLocale() -> string
     {
         return this->locale;
     }
@@ -209,13 +208,15 @@ class Gettext extends AbstractAdapter
      * ```
      *
      * @phpstan-param translate_data|string $directory
+     *
+     * @throws MissingRequiredParameter
      */
-    public function setDirectory(var directory) -> void
+    public function setDirectory(array | string directory) -> void
     {
         var key, value;
 
-        if empty(directory) {
-            return;
+        if unlikely empty(directory) {
+            throw new MissingRequiredParameter("directory");
         }
 
         let this->directory = directory;
@@ -259,20 +260,39 @@ class Gettext extends AbstractAdapter
      * ```
      *
      * @phpstan-param array<array-key, string>|string $localeArray
+     *
+     * @throws LocaleNotInstalled
+     * @throws MissingRequiredParameter
      */
-    public function setLocale(int category, array | string localeArray = []) -> false | string
+    public function setLocale(int category, array | string localeArray) -> string
     {
-        let this->locale   = setlocale(category, localeArray),
-            this->category = category;
+        var locale, names;
 
-        if (false !== this->locale) {
-            putenv("LC_ALL=" . this->locale);
-            putenv("LANG=" . this->locale);
-            putenv("LANGUAGE=" . this->locale);
-            setlocale(LC_ALL, this->locale);
+        let names = localeArray;
+
+        if typeof names === "array" {
+            if unlikely empty(names) {
+                throw new MissingRequiredParameter("locale");
+            }
+
+            let names = implode(", ", names);
         }
 
-        return this->locale;
+        let locale = setlocale(category, localeArray);
+
+        if unlikely false === locale {
+            throw new LocaleNotInstalled(names);
+        }
+
+        let this->locale   = locale,
+            this->category = category;
+
+        putenv("LC_ALL=" . locale);
+        putenv("LANG=" . locale);
+        putenv("LANGUAGE=" . locale);
+        setlocale(LC_ALL, locale);
+
+        return locale;
     }
 
     /**
@@ -299,7 +319,7 @@ class Gettext extends AbstractAdapter
             throw new MissingRequiredParameter("locale");
         }
 
-        if unlikely !isset options["directory"] {
+        if unlikely empty(options["directory"]) {
             throw new MissingRequiredParameter("directory");
         }
 

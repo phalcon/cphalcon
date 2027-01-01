@@ -56,6 +56,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/queue/exceptions/queuethrowable.zep.c
 	phalcon/support/helper/arr/abstractarr.zep.c
 	phalcon/support/helper/str/abstractstr.zep.c
+	phalcon/translate/exception.zep.c
 	phalcon/assets/exception.zep.c
 	phalcon/contracts/adr/responder/responder.zep.c
 	phalcon/contracts/encryption/crypt/padding/pad.zep.c
@@ -65,7 +66,6 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/queue/exceptions/exception.zep.c
 	phalcon/session/exception.zep.c
 	phalcon/storage/serializer/none.zep.c
-	phalcon/translate/exception.zep.c
 	phalcon/cache/adapter/adapterinterface.zep.c
 	phalcon/config/exception.zep.c
 	phalcon/contracts/adr/exceptions/adrthrowable.zep.c
@@ -1509,6 +1509,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/translate/exceptions/interpolatornotregistered.zep.c
 	phalcon/translate/exceptions/invaliddatatype.zep.c
 	phalcon/translate/exceptions/keynotfound.zep.c
+	phalcon/translate/exceptions/localenotinstalled.zep.c
 	phalcon/translate/exceptions/missinggettextextension.zep.c
 	phalcon/translate/exceptions/missingrequiredparameter.zep.c
 	phalcon/translate/exceptions/translatornotregistered.zep.c

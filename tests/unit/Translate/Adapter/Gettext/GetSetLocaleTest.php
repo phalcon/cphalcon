@@ -13,9 +13,12 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Translate\Adapter\Gettext;
 
+use ArgumentCountError;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Unit\Translate\Fake\TranslateGettextTrait;
 use Phalcon\Translate\Adapter\Gettext;
+use Phalcon\Translate\Exceptions\LocaleNotInstalled;
+use Phalcon\Translate\Exceptions\MissingRequiredParameter;
 use Phalcon\Translate\InterpolatorFactory;
 
 use function getenv;
@@ -41,16 +44,6 @@ final class GetSetLocaleTest extends AbstractUnitTestCase
         /**
          * The constructor's locale is propagated to the environment.
          */
-        $this->assertSame('en_US.utf8', getenv('LC_ALL'));
-
-        /**
-         * An unavailable locale must leave the environment untouched.
-         */
-        $translator->setLocale(1, ['ru']);
-
-        $expected = '';
-        $actual   = $translator->getLocale();
-        $this->assertEquals($expected, $actual);
         $this->assertSame('en_US.utf8', getenv('LC_ALL'));
 
         $translator->setLocale(1, ['ru_RU.utf8']);
@@ -83,5 +76,63 @@ final class GetSetLocaleTest extends AbstractUnitTestCase
 
         $actual = $translator->getLocale();
         $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @link   https://github.com/phalcon/cphalcon/issues/17916
+     */
+    public function testTranslateAdapterGettextSetLocaleEmptyList(): void
+    {
+        $translator = new Gettext(new InterpolatorFactory(), $this->getGettextConfig());
+
+        $this->expectException(MissingRequiredParameter::class);
+        $this->expectExceptionMessage("Parameter 'locale' is required");
+
+        $translator->setLocale(LC_ALL, []);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @link   https://github.com/phalcon/cphalcon/issues/17916
+     */
+    public function testTranslateAdapterGettextSetLocaleNotInstalled(): void
+    {
+        $translator = new Gettext(new InterpolatorFactory(), $this->getGettextConfig());
+
+        try {
+            $translator->setLocale(LC_ALL, ['xx_XX.utf8', 'xx_XX']);
+
+            $this->fail('The exception is missing');
+        } catch (LocaleNotInstalled $ex) {
+            $this->assertSame('The locale is not installed: xx_XX.utf8, xx_XX', $ex->getMessage());
+        }
+
+        /**
+         * A locale that is not installed changes nothing.
+         */
+        $this->assertSame('en_US.utf8', $translator->getLocale());
+        $this->assertSame(LC_MESSAGES, $translator->getCategory());
+        $this->assertSame('en_US.utf8', getenv('LC_ALL'));
+        $this->assertSame('Hello', $translator->query('hi'));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @link   https://github.com/phalcon/cphalcon/issues/17916
+     */
+    public function testTranslateAdapterGettextSetLocaleWithoutLocale(): void
+    {
+        $translator = new Gettext(new InterpolatorFactory(), $this->getGettextConfig());
+
+        $this->expectException(ArgumentCountError::class);
+
+        $translator->setLocale(LC_ALL);
     }
 }

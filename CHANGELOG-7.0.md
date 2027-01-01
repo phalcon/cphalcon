@@ -19,8 +19,11 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - `Phalcon\Container\Provider\Cli`, `Phalcon\Container\Provider\Web` and `Phalcon\ADR\Container\AdrProvider` now register the tag locator with `Phalcon\Contracts\Html\TagLocator`. [#17906](https://github.com/phalcon/cphalcon/issues/17906)
 - `Phalcon\Factory\AbstractFactory::getExceptionClass()` is now abstract. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - `Phalcon\Support\AbstractLocator`, `Phalcon\Auth\Adapter\AdapterLocator` and `Phalcon\Auth\Guard\GuardLocator` no longer accept a container. [#17895](https://github.com/phalcon/cphalcon/issues/17895)
-- `Phalcon\Translate\Adapter\Gettext::setLocale()` now also accepts the locale as a string. [#17912](https://github.com/phalcon/cphalcon/issues/17912)
+- `Phalcon\Translate\Adapter\Gettext` now throws an exception for a locale that is not installed, and for an empty `directory`. [#17916](https://github.com/phalcon/cphalcon/issues/17916)
+- `Phalcon\Translate\Adapter\Gettext::getLocale()` and `setLocale()` now always return a string. [#17916](https://github.com/phalcon/cphalcon/issues/17916)
 - `Phalcon\Translate\Adapter\Gettext::nquery()` now calls `notFound()` for a missing key, and throws in strict mode. [#17915](https://github.com/phalcon/cphalcon/issues/17915)
+- `Phalcon\Translate\Adapter\Gettext::setLocale()` now also accepts the locale as a string. [#17912](https://github.com/phalcon/cphalcon/issues/17912)
+- `Phalcon\Translate\Adapter\Gettext::setLocale()` now requires the locale. [#17916](https://github.com/phalcon/cphalcon/issues/17916)
 - `Phalcon\Translate\Adapter\NativeArray` now replaces the placeholders in a missing key. [#17915](https://github.com/phalcon/cphalcon/issues/17915)
 - `Phalcon\Translate\Adapter\NativeArray` now throws `Phalcon\Translate\Exceptions\MissingRequiredParameter` for a missing `content`. [#17914](https://github.com/phalcon/cphalcon/issues/17914)
 - The `load()` method of the factories now throws the exception of the factory when `options` is not an array. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
@@ -34,6 +37,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 - Added `Phalcon\Contracts\Html\TagLocator`. [#17893](https://github.com/phalcon/cphalcon/issues/17893)
 - Added `Phalcon\Contracts\Time\Clock`, the contract for clocks. `Phalcon\Time\Clock\FrozenClock` and `Phalcon\Time\Clock\SystemClock` implement it. [#17879](https://github.com/phalcon/cphalcon/issues/17879) [#17919](https://github.com/phalcon/cphalcon/issues/17919)
+- Added `Phalcon\Translate\Exceptions\LocaleNotInstalled`. [#17916](https://github.com/phalcon/cphalcon/issues/17916)
 - `Phalcon\Auth\Guard\Session::fromOptions()` now finds a clock: the service that `services.clock` names in the options, then `Phalcon\Contracts\Time\Clock` from the container, then the system clock in UTC. [#17882](https://github.com/phalcon/cphalcon/issues/17882)
 - `Phalcon\Container\Provider\Cli`, `Phalcon\Container\Provider\Web` and `Phalcon\ADR\Container\AdrProvider` now register `Phalcon\Contracts\Time\Clock`, a system clock in UTC. [#17906](https://github.com/phalcon/cphalcon/issues/17906)
 - `Phalcon\Logger\LoggerFactory` now accepts a clock: the optional `$clock` parameter of `newInstance()` and the optional `clock` key of `load()`. [#17881](https://github.com/phalcon/cphalcon/issues/17881)
@@ -83,5 +87,8 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - If your code catches `Phalcon\Translate\Exceptions\MissingContent`, change the name to `Phalcon\Translate\Exceptions\MissingRequiredParameter`. The message is now `Parameter 'content' is required`. The parent class `Phalcon\Translate\Exception` does not change. [#17914](https://github.com/phalcon/cphalcon/issues/17914)
 - If you use `Phalcon\Translate\Adapter\NativeArray` and a key with placeholders has no translation, the text now has the values. Before, `t('Bye %name%', ['name' => 'Ann'])` gave `Bye %name%`, now it gives `Bye Ann`, as `Csv` and `Gettext` do. [#17915](https://github.com/phalcon/cphalcon/issues/17915)
 - If you use `Phalcon\Translate\Adapter\Gettext` with the option `triggerError`, `nquery()` now throws `Phalcon\Translate\Exceptions\KeyNotFound` for a missing key. Before, it gave the singular or the plural text of the call. Without `triggerError` the result does not change. [#17915](https://github.com/phalcon/cphalcon/issues/17915)
+- If you use `Phalcon\Translate\Adapter\Gettext`, install each locale of your application on the server. A locale that is not installed now throws `Phalcon\Translate\Exceptions\LocaleNotInstalled`. Before, `getLocale()` gave `false`, and the users saw the keys. [#17916](https://github.com/phalcon/cphalcon/issues/17916)
+- If your class extends `Phalcon\Translate\Adapter\Gettext` and replaces `getLocale()` or `setLocale()`, change the return type to `string`. Without it, PHP stops with a fatal error. [#17916](https://github.com/phalcon/cphalcon/issues/17916)
+- If your code calls `setLocale()` of `Phalcon\Translate\Adapter\Gettext` without the locale, or checks the result for `false`, give the locale and catch the exception. [#17916](https://github.com/phalcon/cphalcon/issues/17916)
 
 
