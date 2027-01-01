@@ -26,15 +26,6 @@ use Phalcon\Contracts\Encryption\Security\Security;
  */
 abstract class AbstractAdapter implements Adapter
 {
-    /**
-     * Dummy bcrypt hash used to equalize timing on the user-not-found path so
-     * a failed lookup costs the same as a real password check (prevents
-     * login-timing user enumeration).
-     *
-     * @var string
-     */
-    const DUMMY_HASH = "$2y$10$YMmGMSXz.5U3bjjJ2qx45uElzUrlaBiS8L70VaVnmsKYFJVcam8gW";
-
     protected <AdapterConfig> config;
     protected <Security> hasher;
 
@@ -76,7 +67,15 @@ abstract class AbstractAdapter implements Adapter
     {
         var password;
 
-        if !fetch password, credentials["password"] {
+        if !array_key_exists("password", credentials) {
+            return false;
+        }
+
+        let password = credentials["password"];
+
+        if typeof password !== "string" {
+            this->burnHash();
+
             return false;
         }
 
@@ -84,12 +83,13 @@ abstract class AbstractAdapter implements Adapter
     }
 
     /**
-     * Runs a throwaway password verification against a fixed dummy hash so the
+     * Makes a throwaway hash, which costs the same as a password check, so the
      * user-not-found path performs the same hash work as a found path. Call it
-     * when a credential lookup misses to keep response time constant.
+     * when a credential lookup with a password misses to keep response time
+     * constant.
      */
     protected function burnHash() -> void
     {
-        this->hasher->checkHash("phalcon-auth-timing", self::DUMMY_HASH);
+        this->hasher->hash("phalcon-auth-timing");
     }
 }

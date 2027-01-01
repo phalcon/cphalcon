@@ -145,6 +145,10 @@ class Token extends AbstractGuard
 
         let token = credentials[inputKey];
 
+        if token === "" {
+            return false;
+        }
+
         return this->adapter->retrieveByCredentials(
             [
                 this->config->getStorageKey() : token

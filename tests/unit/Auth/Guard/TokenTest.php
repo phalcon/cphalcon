@@ -230,4 +230,26 @@ final class TokenTest extends AbstractUnitTestCase
 
         $this->assertFalse($guard->validate(['other' => 'something']));
     }
+
+    public function testValidateReturnsFalseWhenTokenEmpty(): void
+    {
+        $adapter = new Memory(
+            new Security(),
+            new MemoryAdapterConfig([
+                [
+                    'id'        => 1,
+                    'email'     => 'a@b',
+                    'password'  => 'unused',
+                    'api_token' => '',
+                ],
+            ])
+        );
+        $guard   = new Token(
+            $adapter,
+            $this->request,
+            new TokenGuardConfig('api_token', 'api_token')
+        );
+
+        $this->assertFalse($guard->validate(['api_token' => '']));
+    }
 }
