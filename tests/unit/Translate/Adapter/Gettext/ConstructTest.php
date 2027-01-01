@@ -60,6 +60,25 @@ final class ConstructTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-12-31
      *
+     * @link   https://github.com/phalcon/cphalcon/issues/17917
+     */
+    public function testTranslateAdapterGettextConstructDefaultDomain(): void
+    {
+        new Gettext(new InterpolatorFactory(), $this->getGettextConfig());
+
+        $params                  = $this->getGettextConfig();
+        $params['defaultDomain'] = 'other';
+        $translator              = new Gettext(new InterpolatorFactory(), $params);
+
+        $expected = 'Heya';
+        $actual   = $translator->query('hi');
+        $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
      * @link   https://github.com/phalcon/cphalcon/issues/17916
      */
     #[DataProvider('emptyDirectories')]

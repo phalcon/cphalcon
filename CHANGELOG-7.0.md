@@ -19,6 +19,8 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - `Phalcon\Container\Provider\Cli`, `Phalcon\Container\Provider\Web` and `Phalcon\ADR\Container\AdrProvider` now register the tag locator with `Phalcon\Contracts\Html\TagLocator`. [#17906](https://github.com/phalcon/cphalcon/issues/17906)
 - `Phalcon\Factory\AbstractFactory::getExceptionClass()` is now abstract. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - `Phalcon\Support\AbstractLocator`, `Phalcon\Auth\Adapter\AdapterLocator` and `Phalcon\Auth\Guard\GuardLocator` no longer accept a container. [#17895](https://github.com/phalcon/cphalcon/issues/17895)
+- `Phalcon\Translate\Adapter\Gettext` now changes only the locale of its `category`. The default is now `LC_MESSAGES`. [#17917](https://github.com/phalcon/cphalcon/issues/17917)
+- `Phalcon\Translate\Adapter\Gettext` now gives all translations in UTF-8. [#17917](https://github.com/phalcon/cphalcon/issues/17917)
 - `Phalcon\Translate\Adapter\Gettext` now throws an exception for a locale that is not installed, and for an empty `directory`. [#17916](https://github.com/phalcon/cphalcon/issues/17916)
 - `Phalcon\Translate\Adapter\Gettext::getLocale()` and `setLocale()` now always return a string. [#17916](https://github.com/phalcon/cphalcon/issues/17916)
 - `Phalcon\Translate\Adapter\Gettext::nquery()` now calls `notFound()` for a missing key, and throws in strict mode. [#17915](https://github.com/phalcon/cphalcon/issues/17915)
@@ -90,5 +92,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - If you use `Phalcon\Translate\Adapter\Gettext`, install each locale of your application on the server. A locale that is not installed now throws `Phalcon\Translate\Exceptions\LocaleNotInstalled`. Before, `getLocale()` gave `false`, and the users saw the keys. [#17916](https://github.com/phalcon/cphalcon/issues/17916)
 - If your class extends `Phalcon\Translate\Adapter\Gettext` and replaces `getLocale()` or `setLocale()`, change the return type to `string`. Without it, PHP stops with a fatal error. [#17916](https://github.com/phalcon/cphalcon/issues/17916)
 - If your code calls `setLocale()` of `Phalcon\Translate\Adapter\Gettext` without the locale, or checks the result for `false`, give the locale and catch the exception. [#17916](https://github.com/phalcon/cphalcon/issues/17916)
+- If your application uses `Phalcon\Translate\Adapter\Gettext` to set the locale for numbers or dates, add the option `'category' => LC_ALL`, or call `setlocale()`. The adapter now changes only the locale of its `category`, and the default is `LC_MESSAGES`. It no longer sets the environment variables `LC_ALL` and `LANG`. [#17917](https://github.com/phalcon/cphalcon/issues/17917)
+- If the option `category` of `Phalcon\Translate\Adapter\Gettext` is not `LC_MESSAGES` or `LC_ALL`, change it. With a different category, the language of the translations does not change. [#17917](https://github.com/phalcon/cphalcon/issues/17917)
 
 

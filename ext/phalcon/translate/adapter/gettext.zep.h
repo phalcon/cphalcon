@@ -18,6 +18,7 @@ PHP_METHOD(Phalcon_Translate_Adapter_Gettext, setDomain);
 PHP_METHOD(Phalcon_Translate_Adapter_Gettext, setLocale);
 PHP_METHOD(Phalcon_Translate_Adapter_Gettext, getOptionsDefault);
 PHP_METHOD(Phalcon_Translate_Adapter_Gettext, prepareOptions);
+PHP_METHOD(Phalcon_Translate_Adapter_Gettext, getMessagesCategory);
 PHP_METHOD(Phalcon_Translate_Adapter_Gettext, hasInDomain);
 PHP_METHOD(Phalcon_Translate_Adapter_Gettext, phpExtensionLoaded);
 PHP_METHOD(Phalcon_Translate_Adapter_Gettext, phpFunctionExists);
@@ -86,6 +87,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_translate_adapter_gettex
 	ZEND_ARG_ARRAY_INFO(0, options, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_translate_adapter_gettext_getmessagescategory, 0, 0, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_translate_adapter_gettext_hasindomain, 0, 2, _IS_BOOL, 0)
 	ZEND_ARG_TYPE_INFO(0, domain, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO(0, index, IS_STRING, 0)
@@ -115,6 +119,7 @@ ZEPHIR_INIT_FUNCS(phalcon_translate_adapter_gettext_method_entry) {
 	PHP_ME(Phalcon_Translate_Adapter_Gettext, setLocale, arginfo_phalcon_translate_adapter_gettext_setlocale, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Translate_Adapter_Gettext, getOptionsDefault, arginfo_phalcon_translate_adapter_gettext_getoptionsdefault, ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_Translate_Adapter_Gettext, prepareOptions, arginfo_phalcon_translate_adapter_gettext_prepareoptions, ZEND_ACC_PROTECTED)
+	PHP_ME(Phalcon_Translate_Adapter_Gettext, getMessagesCategory, arginfo_phalcon_translate_adapter_gettext_getmessagescategory, ZEND_ACC_PRIVATE)
 	PHP_ME(Phalcon_Translate_Adapter_Gettext, hasInDomain, arginfo_phalcon_translate_adapter_gettext_hasindomain, ZEND_ACC_PRIVATE)
 	PHP_ME(Phalcon_Translate_Adapter_Gettext, phpExtensionLoaded, arginfo_phalcon_translate_adapter_gettext_phpextensionloaded, ZEND_ACC_PROTECTED|ZEND_ACC_STATIC)
 	PHP_ME(Phalcon_Translate_Adapter_Gettext, phpFunctionExists, arginfo_phalcon_translate_adapter_gettext_phpfunctionexists, ZEND_ACC_PROTECTED|ZEND_ACC_STATIC)
