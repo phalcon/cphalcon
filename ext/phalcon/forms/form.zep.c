@@ -411,15 +411,15 @@ PHP_METHOD(Phalcon_Forms_Form, add)
 PHP_METHOD(Phalcon_Forms_Form, bind)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[40];
+	zval *ZEPHIR_METHOD_SLOTS[42];
 	zephir_foreach_cursor _10, _20, _27$$11;
 	HashPosition _7, _17, _25$$11;
-	zend_bool _0, _2, _11$$6, _14$$7, _22$$10, _30$$10, _31$$10;
-	zval method;
+	zend_bool _0, _2, _11$$6, _14$$7, _22$$10, _30$$10, _31$$10, _37$$19;
+	zval method, _39$$19;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zephir_fcall_cache_entry *_40 = NULL;
+	zephir_fcall_cache_entry *_43 = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *data_param = NULL, *entity = NULL, entity_sub, *whitelist_param = NULL, __$null, filter, key, value, element, candidate, filters, container, filteredValue, elementName, dataKey, _3, _5, _6, *_8, _9, _16, *_18, _19, _1$$3, _4$$5, _12$$6, _13$$7, _15$$9, _21$$10, _23$$11, _24$$11, *_26$$11, _28$$12, _29$$12, _32$$17, _33$$17, _34$$20, _35$$19, _36$$19, _37$$19, _38$$19, _39$$19;
+	zval *data_param = NULL, *entity = NULL, entity_sub, *whitelist_param = NULL, __$null, filter, key, value, element, candidate, filters, container, filteredValue, elementName, dataKey, _3, _5, _6, *_8, _9, _16, *_18, _19, _1$$3, _4$$5, _12$$6, _13$$7, _15$$9, _21$$10, _23$$11, _24$$11, *_26$$11, _28$$12, _29$$12, _32$$17, _33$$17, _34$$20, _35$$19, _36$$19, _38$$19, _40$$19, _41$$19, _42$$19;
 	zval data, whitelist, assignData, filteredData;
 	zval *this_ptr = getThis();
 
@@ -460,12 +460,14 @@ PHP_METHOD(Phalcon_Forms_Form, bind)
 	ZVAL_UNDEF(&_34$$20);
 	ZVAL_UNDEF(&_35$$19);
 	ZVAL_UNDEF(&_36$$19);
-	ZVAL_UNDEF(&_37$$19);
 	ZVAL_UNDEF(&_38$$19);
-	ZVAL_UNDEF(&_39$$19);
+	ZVAL_UNDEF(&_40$$19);
+	ZVAL_UNDEF(&_41$$19);
+	ZVAL_UNDEF(&_42$$19);
 	ZVAL_UNDEF(&method);
+	ZVAL_UNDEF(&_39$$19);
 	ZEND_TLS zend_string *_zephir_interned[4];
-	ZEND_TLS zephir_method_cache _zephir_call_cache[13];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[14];
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(1, 3)
 		ZEPHIR_Z_PARAM_ARRAY(data, data_param)
@@ -474,7 +476,7 @@ PHP_METHOD(Phalcon_Forms_Form, bind)
 		ZEPHIR_Z_PARAM_ARRAY(whitelist, whitelist_param)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 40, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 42, __func__);
 	zephir_fetch_params(1, 1, 2, &data_param, &entity, &whitelist_param);
 	zephir_get_arrval(&data, data_param);
 	if (!entity) {
@@ -720,16 +722,29 @@ PHP_METHOD(Phalcon_Forms_Form, bind)
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				if ((zephir_method_exists(entity, &method)  == SUCCESS)) {
+				_37$$19 = (zephir_method_exists(entity, &method)  == SUCCESS);
+				if (_37$$19) {
+					ZEPHIR_RESOLVE_METHOD_CACHED(this_ptr, "isInternalField", &_zephir_call_cache[11]);
+					zephir_check_call_status();
+					zephir_cast_to_string(&_39$$19, &key);
+					if (UNEXPECTED(EG(exception))) {
+						ZEPHIR_MM_RESTORE();
+						return;
+					}
+					ZEPHIR_CALL_METHOD_CACHED(&_38$$19, this_ptr, "isInternalField", &_zephir_call_cache[11], entity, &_39$$19);
+					zephir_check_call_status();
+					_37$$19 = !zephir_is_true(&_38$$19);
+				}
+				if (_37$$19) {
 					ZEPHIR_CALL_METHOD_ZVAL(NULL, entity, &method, NULL, 0, &filteredValue);
 					zephir_check_call_status();
 					continue;
 				}
-				ZEPHIR_INIT_NVAR(&_38$$19);
-				ZVAL_STRING(&_38$$19, "form.strict_entity_property_check");
-				ZEPHIR_CALL_CE_STATIC_CACHED(&_37$$19, phalcon_support_settings_ce, "get", &_zephir_call_cache[11], &_38$$19);
+				ZEPHIR_INIT_NVAR(&_41$$19);
+				ZVAL_STRING(&_41$$19, "form.strict_entity_property_check");
+				ZEPHIR_CALL_CE_STATIC_CACHED(&_40$$19, phalcon_support_settings_ce, "get", &_zephir_call_cache[12], &_41$$19);
 				zephir_check_call_status();
-				if (!zephir_is_true(&_37$$19)) {
+				if (!zephir_is_true(&_40$$19)) {
 					zephir_update_property_zval_zval(entity, &key, &filteredValue);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
@@ -737,9 +752,9 @@ PHP_METHOD(Phalcon_Forms_Form, bind)
 					}
 					continue;
 				}
-				ZEPHIR_CALL_FUNCTION(&_39$$19, "property_exists", &_40, 7, entity, &key);
+				ZEPHIR_CALL_FUNCTION(&_42$$19, "property_exists", &_43, 7, entity, &key);
 				zephir_check_call_status();
-				if (zephir_is_true(&_39$$19)) {
+				if (zephir_is_true(&_42$$19)) {
 					zephir_update_property_zval_zval(entity, &key, &filteredValue);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
@@ -764,7 +779,7 @@ PHP_METHOD(Phalcon_Forms_Form, bind)
 		return;
 	}
 	if ((zephir_method_exists_ex(this_ptr, ZEND_STRL("afterbind")) == SUCCESS)) {
-		ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "afterBind", &_zephir_call_cache[12], entity);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "afterBind", &_zephir_call_cache[13], entity);
 		zephir_check_call_status();
 	}
 	RETURN_THIS();
@@ -1389,13 +1404,13 @@ PHP_METHOD(Phalcon_Forms_Form, getValidation)
 PHP_METHOD(Phalcon_Forms_Form, getValue)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[14];
-	zend_bool _5, _6, _9, _3$$4, _4$$7;
+	zval *ZEPHIR_METHOD_SLOTS[15];
+	zend_bool _7, _8, _11, _3$$4, _5$$4, _6$$7;
 	zval method;
 	zval forbidden;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval name_zv, _POST, __$true, entity, value, data, internalEntity, element, _0, _7, _8, _1$$4, _2$$4;
+	zval name_zv, _POST, __$true, entity, value, data, internalEntity, element, _0, _9, _10, _1$$4, _2$$4, _4$$4;
 	zend_string *name = NULL;
 	zval *this_ptr = getThis();
 
@@ -1408,19 +1423,20 @@ PHP_METHOD(Phalcon_Forms_Form, getValue)
 	ZVAL_UNDEF(&internalEntity);
 	ZVAL_UNDEF(&element);
 	ZVAL_UNDEF(&_0);
-	ZVAL_UNDEF(&_7);
-	ZVAL_UNDEF(&_8);
+	ZVAL_UNDEF(&_9);
+	ZVAL_UNDEF(&_10);
 	ZVAL_UNDEF(&_1$$4);
 	ZVAL_UNDEF(&_2$$4);
+	ZVAL_UNDEF(&_4$$4);
 	ZVAL_UNDEF(&forbidden);
 	ZVAL_UNDEF(&method);
 	ZEND_TLS zend_string *_zephir_interned[16];
-	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(name)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 14, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 15, __func__);
 	zephir_get_global_fast(&_POST, ZEPHIR_INTERNED(_zephir_interned[15], "_POST"));
 	zephir_memory_observe(&name_zv);
 	ZVAL_STR_COPY(&name_zv, name);
@@ -1455,39 +1471,45 @@ PHP_METHOD(Phalcon_Forms_Form, getValue)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		if ((zephir_method_exists(&entity, &method)  == SUCCESS)) {
+		_3$$4 = (zephir_method_exists(&entity, &method)  == SUCCESS);
+		if (_3$$4) {
+			ZEPHIR_CALL_METHOD_CACHED(&_4$$4, this_ptr, "isInternalField", &_zephir_call_cache[1], &entity, &name_zv);
+			zephir_check_call_status();
+			_3$$4 = !zephir_is_true(&_4$$4);
+		}
+		if (_3$$4) {
 			ZEPHIR_RETURN_CALL_METHOD_ZVAL(&entity, &method, NULL, 0);
 			zephir_check_call_status();
 			RETURN_MM();
 		}
 		zephir_memory_observe(&value);
-		_3$$4 = zephir_fetch_property_zval(&value, &entity, &name_zv, PH_SILENT_CC);
+		_5$$4 = zephir_fetch_property_zval(&value, &entity, &name_zv, PH_SILENT_CC);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		if (_3$$4) {
+		if (_5$$4) {
 			RETURN_CCTOR(&value);
 		}
 	}
 	if (Z_TYPE_P(&data) == IS_ARRAY) {
 		ZEPHIR_OBS_NVAR(&value);
-		_4$$7 = zephir_array_isset_fetch(&value, &data, &name_zv, 0);
+		_6$$7 = zephir_array_isset_fetch(&value, &data, &name_zv, 0);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		if (_4$$7) {
+		if (_6$$7) {
 			RETURN_CCTOR(&value);
 		}
 	}
 	ZEPHIR_OBS_NVAR(&value);
-	_5 = zephir_array_isset_fetch(&value, &_POST, &name_zv, 0);
+	_7 = zephir_array_isset_fetch(&value, &_POST, &name_zv, 0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	if (_5) {
+	if (_7) {
 		RETURN_CCTOR(&value);
 	}
 	ZEPHIR_INIT_VAR(&forbidden);
@@ -1508,23 +1530,23 @@ PHP_METHOD(Phalcon_Forms_Form, getValue)
 	zephir_array_update_key(&forbidden, ZEPHIR_INTERNED(_zephir_interned[14], "value"), &__$true, PH_COPY | PH_SEPARATE);
 	ZEPHIR_INIT_VAR(&internalEntity);
 	zephir_fast_strtolower(&internalEntity, &name_zv);
-	_6 = zephir_array_isset_value(&forbidden, &internalEntity);
+	_8 = zephir_array_isset_value(&forbidden, &internalEntity);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	if (_6) {
+	if (_8) {
 		RETURN_MM_NULL();
 	}
-	ZEPHIR_INIT_VAR(&_7);
-	zephir_camelize(&_7, &name_zv, NULL );
-	ZEPHIR_INIT_VAR(&_8);
-	ZEPHIR_CONCAT_SV(&_8, "get", &_7);
+	ZEPHIR_INIT_VAR(&_9);
+	zephir_camelize(&_9, &name_zv, NULL );
+	ZEPHIR_INIT_VAR(&_10);
+	ZEPHIR_CONCAT_SV(&_10, "get", &_9);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_get_strval(&method, &_8);
+	zephir_get_strval(&method, &_10);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1540,13 +1562,13 @@ PHP_METHOD(Phalcon_Forms_Form, getValue)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	_9 = zephir_array_isset_fetch(&element, &_0, &name_zv, 0);
+	_11 = zephir_array_isset_fetch(&element, &_0, &name_zv, 0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	if (_9) {
-		ZEPHIR_RETURN_CALL_METHOD_CACHED(&element, "getDefault", &_zephir_call_cache[1]);
+	if (_11) {
+		ZEPHIR_RETURN_CALL_METHOD_CACHED(&element, "getDefault", &_zephir_call_cache[2]);
 		zephir_check_call_status();
 		RETURN_MM();
 	}
@@ -2624,5 +2646,54 @@ PHP_METHOD(Phalcon_Forms_Form, valid)
 		return;
 	}
 	RETURN_BOOL(_2);
+}
+
+/**
+ * Checks if the name of the field belongs to the entity itself. A model
+ * has getters and setters for its own state, such as `setSource()`. They
+ * are not for the data of the record.
+ */
+PHP_METHOD(Phalcon_Forms_Form, isInternalField)
+{
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
+	zend_bool _0;
+	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
+	zend_long ZEPHIR_LAST_CALL_STATUS;
+	zend_string *field = NULL;
+	zval *entity, entity_sub, field_zv, _1, _2, _3;
+
+	ZVAL_UNDEF(&entity_sub);
+	ZVAL_UNDEF(&field_zv);
+	ZVAL_UNDEF(&_1);
+	ZVAL_UNDEF(&_2);
+	ZVAL_UNDEF(&_3);
+	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJECT(entity)
+		Z_PARAM_STR(field)
+	ZEND_PARSE_PARAMETERS_END();
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
+	entity = ZEND_CALL_ARG(execute_data, 1);
+	zephir_memory_observe(&field_zv);
+	ZVAL_STR_COPY(&field_zv, field);
+	_0 = (zephir_method_exists_ex(entity, ZEND_STRL("isinternalsetter")) == SUCCESS);
+	if (_0) {
+		ZEPHIR_RESOLVE_METHOD_CACHED(entity, "isInternalSetter", &_zephir_call_cache[0]);
+		zephir_check_call_status();
+		ZEPHIR_INIT_VAR(&_2);
+		zephir_camelize(&_2, &field_zv, NULL );
+		ZEPHIR_INIT_VAR(&_3);
+		ZEPHIR_CONCAT_SV(&_3, "set", &_2);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
+		}
+		ZEPHIR_CALL_METHOD_CACHED(&_1, entity, "isInternalSetter", &_zephir_call_cache[0], &_3);
+		zephir_check_call_status();
+		_0 = zephir_is_true(&_1);
+	}
+	RETURN_MM_BOOL(_0);
 }
 
