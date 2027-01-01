@@ -18,9 +18,27 @@ use Phalcon\Http\Request;
 use Phalcon\Tests\Support\Page\Http;
 use Phalcon\Tests\Unit\Http\Fake\FakeRequest;
 use Phalcon\Tests\Unit\Http\Helper\AbstractHttpBase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class GetClientAddressTest extends AbstractHttpBase
 {
+    /**
+     * @return array<string, array{string, list<string>, string, string}>
+     */
+    public static function providerProxyHeader(): array
+    {
+        return [
+            'sender in the list'      => ['10.0.0.1', ['10.0.0.0/24'], '8.8.8.8', '8.8.8.8'],
+            'sender not in the list'  => ['25.25.25.1', ['10.0.0.0/24'], '8.8.8.8', '25.25.25.1'],
+            'private address'         => ['10.0.0.1', ['10.0.0.1'], '192.168.1.5', '192.168.1.5'],
+            'IPv6'                    => ['10.0.0.1', ['10.0.0.1'], '2001:db8::1', '2001:db8::1'],
+            'text'                    => ['10.0.0.1', ['10.0.0.1'], 'any text', '10.0.0.1'],
+            'text, no list'           => ['10.0.0.1', [], "1' OR 1=1", '10.0.0.1'],
+            'more than one address'   => ['10.0.0.1', ['10.0.0.1'], '8.8.8.8, 8.8.4.4', '10.0.0.1'],
+            'empty'                   => ['10.0.0.1', ['10.0.0.1'], '', '10.0.0.1'],
+        ];
+    }
+
     /**
      * @author Phalcon Team <team@phalcon.io>
      * @since  2020-03-17
@@ -63,6 +81,51 @@ final class GetClientAddressTest extends AbstractHttpBase
         $expected = Http::TEST_IP_IPV6;
         $actual   = $request->getClientAddress();
         $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * The header is used only from a trusted proxy, and only if it is an address
+     *
+     * @param list<string> $proxies
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('providerProxyHeader')]
+    public function testHttpRequestGetClientAddressProxyHeader(
+        string $remote,
+        array $proxies,
+        string $header,
+        string $expected
+    ): void {
+        $_SERVER['REMOTE_ADDR']    = $remote;
+        $_SERVER['HTTP_X_REAL_IP'] = $header;
+
+        $request = new Request();
+        $request->setDI(new FactoryDefault());
+        $request->setTrustedProxies($proxies);
+        $request->setTrustedProxyHeader('HTTP_X_REAL_IP');
+
+        $this->assertSame($expected, $request->getClientAddress(true));
+        $this->assertSame($remote, $request->getClientAddress());
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testHttpRequestGetClientAddressProxyHeaderIncorrect(): void
+    {
+        $_SERVER['REMOTE_ADDR']          = '10.0.0.1';
+        $_SERVER['HTTP_X_FORWARDED_FOR'] = '8.8.8.8, 10.0.0.1';
+        $_SERVER['HTTP_X_REAL_IP']       = 'any text';
+
+        $request = new Request();
+        $request->setDI(new FactoryDefault());
+        $request->setTrustedProxies(['10.0.0.1']);
+        $request->setTrustedProxyHeader('HTTP_X_REAL_IP');
+
+        $this->assertSame('8.8.8.8', $request->getClientAddress(true));
     }
 
     /**
