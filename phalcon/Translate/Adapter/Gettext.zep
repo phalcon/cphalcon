@@ -22,8 +22,10 @@ use Phalcon\Translate\InterpolatorFactory;
  *
  * ```php
  * use Phalcon\Translate\Adapter\Gettext;
+ * use Phalcon\Translate\InterpolatorFactory;
  *
  * $adapter = new Gettext(
+ *     new InterpolatorFactory(),
  *     [
  *         "locale"        => "de_DE.UTF-8",
  *         "defaultDomain" => "translations",
@@ -288,6 +290,8 @@ class Gettext extends AbstractAdapter
      */
     protected function prepareOptions(array options) -> void
     {
+        var locale;
+
         if unlikely !isset options["locale"] {
             throw new MissingRequiredParameter("locale");
         }
@@ -301,7 +305,13 @@ class Gettext extends AbstractAdapter
             options
         );
 
-        this->setLocale(options["category"], options["locale"]);
+        let locale = options["locale"];
+
+        if typeof locale === "string" {
+            let locale = [locale];
+        }
+
+        this->setLocale(options["category"], locale);
         this->setDefaultDomain(options["defaultDomain"]);
         this->setDirectory(options["directory"]);
         this->setDomain(options["defaultDomain"]);

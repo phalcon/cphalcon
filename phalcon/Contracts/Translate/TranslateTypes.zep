@@ -35,7 +35,7 @@ namespace Phalcon\Contracts\Translate;
  * @phpstan-type translate_gettext_options array{
  *     defaultInterpolator?: string,
  *     triggerError?: bool,
- *     locale?: array<array-key, string>,
+ *     locale?: array<array-key, string>|string,
  *     defaultDomain?: string,
  *     directory?: translate_data|string,
  *     category?: int,

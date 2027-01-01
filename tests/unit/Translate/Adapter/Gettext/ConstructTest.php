@@ -43,6 +43,27 @@ final class ConstructTest extends AbstractUnitTestCase
 
     /**
      * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @link   https://github.com/phalcon/cphalcon/issues/17912
+     */
+    public function testTranslateAdapterGettextConstructLocaleAsString(): void
+    {
+        $params           = $this->getGettextConfig();
+        $params['locale'] = 'en_US.utf8';
+        $translator       = new Gettext(new InterpolatorFactory(), $params);
+
+        $expected = 'en_US.utf8';
+        $actual   = $translator->getLocale();
+        $this->assertSame($expected, $actual);
+
+        $expected = 'Hello';
+        $actual   = $translator->query('hi');
+        $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
      * @since  2020-09-09
      */
     public function testTranslateAdapterGettextConstructNoGettextException(): void
