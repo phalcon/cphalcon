@@ -808,8 +808,11 @@ class Manager implements ManagerInterface, Enumerable
      * Manager-level kill switch. After halt(), every fire()/fireAll()/
      * fireQueue() call returns immediately without dispatching, until
      * resume() is called. Use this when a listener needs to abort all
-     * subsequent event activity for the lifetime of the manager (e.g.
-     * a security check that cancels everything downstream).
+     * subsequent event activity for the lifetime of the manager.
+     *
+     * It does not stop an action: the listeners that check the access do not
+     * run, and the action runs. To refuse a request, return `false` or throw
+     * an exception in a listener of `dispatch:beforeExecuteRoute`.
      */
     public function halt() -> void
     {
