@@ -165,12 +165,13 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, isAllowEmpty)
 PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, validate)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[15];
-	zephir_foreach_cursor _4, _10$$4;
-	HashPosition _2, _8$$4;
+	zval *ZEPHIR_METHOD_SLOTS[16];
+	zval _6$$3;
+	zephir_foreach_cursor _4, _11$$4;
+	HashPosition _2, _9$$4;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *validation, validation_sub, *field, field_sub, value, files, single, validator, inner, messages, message, data, _0, _1, *_3, _5$$3, _6$$3, _7$$4, *_9$$4;
+	zval *validation, validation_sub, *field, field_sub, value, files, single, validator, inner, messages, message, data, _0, _1, *_3, _5$$3, _7$$3, _8$$4, *_10$$4;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&validation_sub);
@@ -186,16 +187,17 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, validate)
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_5$$3);
+	ZVAL_UNDEF(&_7$$3);
+	ZVAL_UNDEF(&_8$$4);
 	ZVAL_UNDEF(&_6$$3);
-	ZVAL_UNDEF(&_7$$4);
 	ZEND_TLS zend_string *_zephir_interned[1];
-	ZEND_TLS zephir_method_cache _zephir_call_cache[8];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[10];
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJECT_OF_CLASS(validation, phalcon_filter_validation_ce)
 		Z_PARAM_ZVAL(field)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 15, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 16, __func__);
 	zephir_fetch_params(1, 2, 0, &validation, &field);
 	ZEPHIR_CALL_METHOD_CACHED(&value, validation, "getValue", &_zephir_call_cache[0], field);
 	zephir_check_call_status();
@@ -236,7 +238,20 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, validate)
 			zephir_constructor_finish(&_5$$3);
 			ZEPHIR_CPY_WRT(&inner, &_5$$3);
 			ZEPHIR_INIT_NVAR(&_5$$3);
-			ZEPHIR_CALL_METHOD_CACHED(NULL, &inner, "add", &_zephir_call_cache[4], field, &validator);
+			ZEPHIR_RESOLVE_METHOD_CACHED(&inner, "setLabels", &_zephir_call_cache[4]);
+			zephir_check_call_status();
+			ZEPHIR_INIT_NVAR(&_6$$3);
+			zephir_create_array(&_6$$3, 1, 0);
+			ZEPHIR_CALL_METHOD_CACHED(&_7$$3, validation, "getLabel", &_zephir_call_cache[5], field);
+			zephir_check_call_status();
+			zephir_array_update_zval(&_6$$3, field, &_7$$3, PH_COPY);
+			if (UNEXPECTED(EG(exception))) {
+				ZEPHIR_MM_RESTORE();
+				return;
+			}
+			ZEPHIR_CALL_METHOD_CACHED(NULL, &inner, "setLabels", &_zephir_call_cache[4], &_6$$3);
+			zephir_check_call_status();
+			ZEPHIR_CALL_METHOD_CACHED(NULL, &inner, "add", &_zephir_call_cache[6], field, &validator);
 			zephir_check_call_status();
 			ZEPHIR_INIT_NVAR(&data);
 			array_init(&data);
@@ -245,29 +260,29 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, validate)
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			ZEPHIR_CALL_METHOD_CACHED(&messages, &inner, "validate", &_zephir_call_cache[5], &data);
+			ZEPHIR_CALL_METHOD_CACHED(&messages, &inner, "validate", &_zephir_call_cache[7], &data);
 			zephir_check_call_status();
-			ZEPHIR_CALL_METHOD_CACHED(&_6$$3, &messages, "count", &_zephir_call_cache[6]);
+			ZEPHIR_CALL_METHOD_CACHED(&_7$$3, &messages, "count", &_zephir_call_cache[8]);
 			zephir_check_call_status();
-			if (ZEPHIR_GT_LONG(&_6$$3, 0)) {
-				ZEPHIR_INIT_NVAR(&_7$$4);
-				_8$$4 = zephir_foreach_init(&_7$$4, &messages, ZEPHIR_FOREACH_TRAVERSABLE);
+			if (ZEPHIR_GT_LONG(&_7$$3, 0)) {
+				ZEPHIR_INIT_NVAR(&_8$$4);
+				_9$$4 = zephir_foreach_init(&_8$$4, &messages, ZEPHIR_FOREACH_TRAVERSABLE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				_10$$4 = zephir_foreach_cursor_at(&_7$$4, _8$$4, 0);
+				_11$$4 = zephir_foreach_cursor_at(&_8$$4, _9$$4, 0);
 				while (1) {
-					_9$$4 = zephir_foreach_next(&_7$$4, &_10$$4, 0, NULL);
-					if (!_9$$4) {
+					_10$$4 = zephir_foreach_next(&_8$$4, &_11$$4, 0, NULL);
+					if (!_10$$4) {
 						break;
 					}
 					ZEPHIR_INIT_NVAR(&message);
-					ZVAL_COPY_DEREF(&message, _9$$4);
-						ZEPHIR_CALL_METHOD_CACHED(NULL, validation, "appendMessage", &_zephir_call_cache[7], &message);
+					ZVAL_COPY_DEREF(&message, _10$$4);
+						ZEPHIR_CALL_METHOD_CACHED(NULL, validation, "appendMessage", &_zephir_call_cache[9], &message);
 						zephir_check_call_status();
 				}
-				ZEPHIR_INIT_NVAR(&_7$$4);
+				ZEPHIR_INIT_NVAR(&_8$$4);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -339,7 +354,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, normalizeFiles)
 	_1 = !(_0);
 	if (!(_1)) {
 		zephir_memory_observe(&_2);
-		zephir_array_fetch_key(&_2, value, ZEPHIR_INTERNED(_zephir_interned[0], "name"), PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 135);
+		zephir_array_fetch_key(&_2, value, ZEPHIR_INTERNED(_zephir_interned[0], "name"), PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 136);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -352,7 +367,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, normalizeFiles)
 		RETURN_MM();
 	}
 	zephir_memory_observe(&names);
-	zephir_array_fetch_key(&names, value, ZEPHIR_INTERNED(_zephir_interned[0], "name"), PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 139);
+	zephir_array_fetch_key(&names, value, ZEPHIR_INTERNED(_zephir_interned[0], "name"), PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 140);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -364,7 +379,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, normalizeFiles)
 	}
 	if (_3) {
 		zephir_memory_observe(&types);
-		zephir_array_fetch_key(&types, value, ZEPHIR_INTERNED(_zephir_interned[1], "type"), PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 140);
+		zephir_array_fetch_key(&types, value, ZEPHIR_INTERNED(_zephir_interned[1], "type"), PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 141);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -380,7 +395,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, normalizeFiles)
 	}
 	if (_4) {
 		zephir_memory_observe(&tmpNames);
-		zephir_array_fetch_key(&tmpNames, value, ZEPHIR_INTERNED(_zephir_interned[2], "tmp_name"), PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 141);
+		zephir_array_fetch_key(&tmpNames, value, ZEPHIR_INTERNED(_zephir_interned[2], "tmp_name"), PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 142);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -396,7 +411,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, normalizeFiles)
 	}
 	if (_5) {
 		zephir_memory_observe(&sizes);
-		zephir_array_fetch_key(&sizes, value, ZEPHIR_INTERNED(_zephir_interned[3], "size"), PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 142);
+		zephir_array_fetch_key(&sizes, value, ZEPHIR_INTERNED(_zephir_interned[3], "size"), PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 143);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -412,7 +427,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, normalizeFiles)
 	}
 	if (_6) {
 		zephir_memory_observe(&errors);
-		zephir_array_fetch_key(&errors, value, ZEPHIR_INTERNED(_zephir_interned[4], "error"), PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 143);
+		zephir_array_fetch_key(&errors, value, ZEPHIR_INTERNED(_zephir_interned[4], "error"), PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 144);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -454,7 +469,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, normalizeFiles)
 			}
 			if (_12$$5) {
 				ZEPHIR_OBS_NVAR(&type);
-				zephir_array_fetch(&type, &types, &index, PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 153);
+				zephir_array_fetch(&type, &types, &index, PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 154);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -467,7 +482,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, normalizeFiles)
 			}
 			if (_13$$5) {
 				ZEPHIR_OBS_NVAR(&tmpName);
-				zephir_array_fetch(&tmpName, &tmpNames, &index, PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 157);
+				zephir_array_fetch(&tmpName, &tmpNames, &index, PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 158);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -480,7 +495,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, normalizeFiles)
 			}
 			if (_14$$5) {
 				ZEPHIR_OBS_NVAR(&size);
-				zephir_array_fetch(&size, &sizes, &index, PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 161);
+				zephir_array_fetch(&size, &sizes, &index, PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 162);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -493,7 +508,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, normalizeFiles)
 			}
 			if (_15$$5) {
 				ZEPHIR_OBS_NVAR(&error);
-				zephir_array_fetch(&error, &errors, &index, PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 165);
+				zephir_array_fetch(&error, &errors, &index, PH_NOISY, "phalcon/Filter/Validation/Validator/Files.zep", 166);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -506,7 +521,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Files, normalizeFiles)
 			zephir_array_update_key(&_16$$5, ZEPHIR_INTERNED(_zephir_interned[2], "tmp_name"), &tmpName, PH_COPY | PH_SEPARATE);
 			zephir_array_update_key(&_16$$5, ZEPHIR_INTERNED(_zephir_interned[3], "size"), &size, PH_COPY | PH_SEPARATE);
 			zephir_array_update_key(&_16$$5, ZEPHIR_INTERNED(_zephir_interned[4], "error"), &error, PH_COPY | PH_SEPARATE);
-			zephir_array_append(&files, &_16$$5, PH_SEPARATE, "phalcon/Filter/Validation/Validator/Files.zep", 174);
+			zephir_array_append(&files, &_16$$5, PH_SEPARATE, "phalcon/Filter/Validation/Validator/Files.zep", 175);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
