@@ -87,6 +87,37 @@ final class CheckTokenTest extends AbstractUnitTestCase
     }
 
     /**
+     * A form can send more than one value with `token[]`
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testEncryptionSecurityCheckTokenArray(): void
+    {
+        /** @var Manager $session */
+        $session = $this->container->getShared('session');
+        $session->start();
+
+        $security = new Security();
+        $security->setDI($this->container);
+
+        $tokenKey = $security->getTokenKey();
+        $token    = $security->getToken();
+
+        $_POST = [$tokenKey => [$token]];
+
+        $this->assertFalse($security->checkToken());
+        $this->assertFalse($security->checkToken($tokenKey, [$token]));
+        $this->assertFalse($security->checkToken($tokenKey, []));
+
+        $_POST = [$tokenKey => $token];
+
+        $this->assertTrue($security->checkToken());
+
+        $session->destroy();
+    }
+
+    /**
      * @author Phalcon Team <team@phalcon.io>
      * @since  2020-09-09
      */
