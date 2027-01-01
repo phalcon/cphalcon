@@ -112,6 +112,11 @@ final class PlainManager implements ManagerInterface
         unset($this->data[$key]);
     }
 
+    public function reset(): void
+    {
+        $this->data = [];
+    }
+
     public function set(string $key, $value): void
     {
         $this->data[$key] = $value;

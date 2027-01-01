@@ -115,6 +115,11 @@ final class FakeSessionManager implements ManagerInterface
         unset($this->data[$key]);
     }
 
+    public function reset(): void
+    {
+        $this->data = [];
+    }
+
     public function set(string $key, mixed $value): void
     {
         $this->data[$key] = $value;
