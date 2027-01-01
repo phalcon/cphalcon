@@ -18,8 +18,10 @@ use Phalcon\Mvc\Model\Exceptions\HandlerMustImplementBindable;
 use Phalcon\Mvc\Model\Exceptions\InvalidGetModelNameReturn;
 use Phalcon\Mvc\Model\Exceptions\MissingMethodName;
 use Phalcon\Mvc\Model\Exceptions\MissingModelClassName;
+use Phalcon\Mvc\Model\Query\Exceptions\Builder\NoPrimaryKey;
 use Phalcon\Mvc\Model;
 use Phalcon\Mvc\ModelInterface;
+use Phalcon\Support\Settings;
 use ReflectionFunction;
 use ReflectionMethod;
 use ReflectionNamedType;
@@ -147,11 +149,62 @@ class Binder implements BinderInterface
     /**
      * Find the model by param value.
      *
+     * A text is the value of the primary key. It can come from the URL, so it
+     * is never a condition. To use a condition, the parameter must be an array
+     * with the parameters of `findFirst()`.
+     *
      * @return mixed
      */
-    protected function findBoundModel(var paramValue, string className) -> var | bool
+    protected function findBoundModel(var paramValue, string className) -> var | bool | null
     {
-        return {className}::findFirst(paramValue);
+        var columnMap, metaData, model, numericTypes, primaryKey, primaryKeys,
+            renamedKey;
+
+        if paramValue === null {
+            return null;
+        }
+
+        if typeof paramValue != "string" || is_numeric(paramValue) {
+            return {className}::findFirst(paramValue);
+        }
+
+        let model       = new {className}(),
+            metaData    = model->getModelsMetaData(),
+            primaryKeys = metaData->getPrimaryKeyAttributes(model);
+
+        if unlikely !fetch primaryKey, primaryKeys[0] {
+            throw new NoPrimaryKey();
+        }
+
+        /**
+         * A numeric column cannot have this value. Some databases give an error
+         * for the comparison, others use only the digits at the start.
+         */
+        let numericTypes = metaData->getDataTypesNumeric(model);
+
+        if isset numericTypes[primaryKey] {
+            return null;
+        }
+
+        /**
+         * The PHQL contains the renamed columns if available
+         */
+        if Settings::get("orm.column_renaming") {
+            let columnMap = metaData->getColumnMap(model);
+
+            if typeof columnMap == "array" {
+                if fetch renamedKey, columnMap[primaryKey] {
+                    let primaryKey = renamedKey;
+                }
+            }
+        }
+
+        return {className}::findFirst(
+            [
+                "conditions" : "[" . primaryKey . "] = :APK0:",
+                "bind"       : ["APK0" : paramValue]
+            ]
+        );
     }
 
     /**
