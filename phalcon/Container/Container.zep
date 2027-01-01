@@ -645,32 +645,36 @@ class Container implements Collection, Enumerable
      */
     private function resolve(string name, bool cache) -> mixed
     {
-        var definition, exception, instance, lifetime;
+        var definition, exception, instance = null, lifetime;
+        bool isNew;
 
-        if (!array_key_exists(name, this->services)) {
-            if (this->autowire && class_exists(name)) {
-                this->set(name, name);
+        let isNew = !array_key_exists(name, this->services);
 
-                /**
-                 * Remove the definition when its parameters do not resolve.
-                 * If it stays, the class looks like a registered service.
-                 */
-                try {
-                    this->services[name]->freeze(this);
-                } catch Throwable, exception {
-                    unset(this->services[name]);
-
-                    throw exception;
-                }
-            } else {
+        if (isNew) {
+            if (!this->autowire || !class_exists(name)) {
                 throw new ServiceNotFound(name);
             }
+
+            this->set(name, name);
         }
 
         let definition = this->services[name];
-        definition->freeze(this);
 
-        let instance = definition->buildService(this);
+        /**
+         * Remove a new definition when its parameters do not resolve. If it
+         * stays, the class looks like a registered service.
+         */
+        try {
+            definition->freeze(this);
+
+            let instance = definition->buildService(this);
+        } catch Throwable, exception {
+            if (isNew) {
+                unset(this->services[name]);
+            }
+
+            throw exception;
+        }
 
         /**
          * `setDI()` only accepts a `Phalcon\Di\DiInterface` and this container
