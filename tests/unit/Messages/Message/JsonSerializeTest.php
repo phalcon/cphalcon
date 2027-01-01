@@ -13,9 +13,14 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Messages\Message;
 
+use ArrayObject;
 use JsonSerializable;
 use Phalcon\Messages\Message;
+use Phalcon\Messages\Messages;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+use stdClass;
+
+use function json_encode;
 
 final class JsonSerializeTest extends AbstractUnitTestCase
 {
@@ -49,5 +54,39 @@ final class JsonSerializeTest extends AbstractUnitTestCase
         ];
         $actual   = $message->jsonSerialize();
         $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testMessagesMessageJsonSerializeObjects(): void
+    {
+        $record    = new class () extends ArrayObject implements JsonSerializable {
+            public string $password = 'secret';
+
+            public function jsonSerialize(): array
+            {
+                return ['password' => $this->password];
+            }
+        };
+        $plain     = new stdClass();
+        $plain->id = 1;
+        $metaData  = [
+            'count'  => 2,
+            'nested' => ['deep' => ['plain' => $plain], 'text' => 'one'],
+            'record' => $record,
+        ];
+
+        $message  = new Message('The record is not valid', 'id', 'Invalid', 1, $metaData);
+        $expected = [
+            'count'  => 2,
+            'nested' => ['deep' => ['plain' => 'stdClass'], 'text' => 'one'],
+            'record' => 'ArrayObject@anonymous',
+        ];
+
+        $this->assertSame($expected, $message->jsonSerialize()['metaData']);
+        $this->assertSame($metaData, $message->getMetaData());
+        $this->assertStringNotContainsString('secret', (string) json_encode(new Messages([$message])));
     }
 }

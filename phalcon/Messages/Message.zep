@@ -85,7 +85,8 @@ class Message implements MessageInterface, JsonSerializable
     }
 
     /**
-     * Serializes the object for json_encode
+     * Serializes the object for json_encode. An object in the metadata, such
+     * as a model, gives only the name of its class.
      *
      * @return messages_message
      */
@@ -96,7 +97,7 @@ class Message implements MessageInterface, JsonSerializable
             "message"  : this->message,
             "type"     : this->type,
             "code"     : this->code,
-            "metaData" : this->metaData
+            "metaData" : this->replaceObjects(this->metaData)
         ];
     }
 
@@ -150,5 +151,32 @@ class Message implements MessageInterface, JsonSerializable
         let this->type = type;
 
         return this;
+    }
+
+    /**
+     * Replaces each object with the name of its class
+     *
+     * @param messages_metadata $metaData
+     *
+     * @return messages_metadata
+     */
+    private function replaceObjects(array metaData) -> array
+    {
+        var key, value;
+        array result;
+
+        let result = [];
+
+        for key, value in metaData {
+            if typeof value == "object" {
+                let result[key] = get_debug_type(value);
+            } elseif typeof value == "array" {
+                let result[key] = this->replaceObjects(value);
+            } else {
+                let result[key] = value;
+            }
+        }
+
+        return result;
     }
 }
