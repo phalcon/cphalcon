@@ -262,7 +262,7 @@ PHP_METHOD(Phalcon_Config_Adapter_Grouped, __construct)
 				ZEPHIR_INIT_NVAR(&_15$$9);
 				object_init_ex(&_15$$9, phalcon_config_config_ce);
 				zephir_constructor_start(&_15$$9);
-				zephir_read_property_cached(&_16$$9, this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "insensitive"), 540, PH_NOISY_CC | PH_READONLY);
+				zephir_read_property_cached(&_16$$9, this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "insensitive"), 541, PH_NOISY_CC | PH_READONLY);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;

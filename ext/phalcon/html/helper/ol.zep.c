@@ -83,13 +83,13 @@ PHP_METHOD(Phalcon_Html_Helper_Ol, __construct)
 	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_html_helper_ol_ce, getThis(), "__construct", &_zephir_call_cache[0], escaper, doctype);
 	zephir_check_call_status();
 	if (forceRaw) {
-		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "forceRaw"), 280, &__$true);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "forceRaw"), 281, &__$true);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	} else {
-		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "forceRaw"), 280, &__$false);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "forceRaw"), 281, &__$false);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -154,7 +154,7 @@ PHP_METHOD(Phalcon_Html_Helper_Ol, add)
 	ZEPHIR_INIT_VAR(&_2);
 	zephir_create_array(&_2, 4, 0);
 	zephir_memory_observe(&_3);
-	zephir_read_property_cached(&_3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "elementTag"), 281, PH_NOISY_CC);
+	zephir_read_property_cached(&_3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "elementTag"), 282, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -165,7 +165,7 @@ PHP_METHOD(Phalcon_Html_Helper_Ol, add)
 	_4 = raw;
 	if (!(_4)) {
 		ZEPHIR_OBS_NVAR(&_3);
-		zephir_read_property_cached(&_3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "forceRaw"), 280, PH_NOISY_CC);
+		zephir_read_property_cached(&_3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "forceRaw"), 281, PH_NOISY_CC);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -179,7 +179,7 @@ PHP_METHOD(Phalcon_Html_Helper_Ol, add)
 	ZEPHIR_CALL_METHOD_CACHED(&_5, this_ptr, "indent", &_zephir_call_cache[0]);
 	zephir_check_call_status();
 	zephir_array_fast_append(&_0, &_5);
-	zephir_update_property_array_append_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "store"), 282, &_0);
+	zephir_update_property_array_append_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "store"), 283, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

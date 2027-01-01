@@ -1250,6 +1250,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/mvc/router/exceptions/unknownhttpmethod.zep.c
 	phalcon/mvc/router/exceptions/wrongpathskey.zep.c
 	phalcon/mvc/router/group.zep.c
+	phalcon/mvc/router/groupbeforematch.zep.c
 	phalcon/mvc/router/route.zep.c
 	phalcon/mvc/router/routerfactory.zep.c
 	phalcon/mvc/url.zep.c

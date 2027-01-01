@@ -7,6 +7,7 @@ PHP_METHOD(Phalcon_Mvc_Application, handle);
 PHP_METHOD(Phalcon_Mvc_Application, sendCookiesOnHandleRequest);
 PHP_METHOD(Phalcon_Mvc_Application, sendHeadersOnHandleRequest);
 PHP_METHOD(Phalcon_Mvc_Application, useImplicitView);
+PHP_METHOD(Phalcon_Mvc_Application, isViewCanceled);
 PHP_METHOD(Phalcon_Mvc_Application, phpFclose);
 PHP_METHOD(Phalcon_Mvc_Application, phpFgetCsv);
 PHP_METHOD(Phalcon_Mvc_Application, phpFileExists);
@@ -33,6 +34,11 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_phalcon_mvc_application_useimplicitview, 0, 1, MAY_BE_STATIC)
 	ZEND_ARG_TYPE_INFO(0, implicitView, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_application_isviewcanceled, 0, 2, _IS_BOOL, 0)
+	ZEND_ARG_INFO(0, dispatcher)
+	ZEND_ARG_INFO(0, view)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_application_phpfclose, 0, 1, _IS_BOOL, 0)
@@ -104,6 +110,7 @@ ZEPHIR_INIT_FUNCS(phalcon_mvc_application_method_entry) {
 	PHP_ME(Phalcon_Mvc_Application, sendCookiesOnHandleRequest, arginfo_phalcon_mvc_application_sendcookiesonhandlerequest, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Application, sendHeadersOnHandleRequest, arginfo_phalcon_mvc_application_sendheadersonhandlerequest, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Application, useImplicitView, arginfo_phalcon_mvc_application_useimplicitview, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Mvc_Application, isViewCanceled, arginfo_phalcon_mvc_application_isviewcanceled, ZEND_ACC_PRIVATE)
 	PHP_ME(Phalcon_Mvc_Application, phpFclose, arginfo_phalcon_mvc_application_phpfclose, ZEND_ACC_PROTECTED|ZEND_ACC_STATIC)
 	PHP_ME(Phalcon_Mvc_Application, phpFgetCsv, arginfo_phalcon_mvc_application_phpfgetcsv, ZEND_ACC_PROTECTED|ZEND_ACC_STATIC)
 	PHP_ME(Phalcon_Mvc_Application, phpFileExists, arginfo_phalcon_mvc_application_phpfileexists, ZEND_ACC_PROTECTED|ZEND_ACC_STATIC)
