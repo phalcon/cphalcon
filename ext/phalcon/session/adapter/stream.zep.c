@@ -320,7 +320,7 @@ PHP_METHOD(Phalcon_Session_Adapter_Stream, gc)
 	ZEPHIR_CALL_METHOD_CACHED(&glob, this_ptr, "getGlobFiles", &_zephir_call_cache[0], &pattern);
 	zephir_check_call_status();
 	if (ZEPHIR_IS_FALSE_IDENTICAL(&glob)) {
-		ZEPHIR_CALL_FUNCTION(&last, "error_get_last", NULL, 253);
+		ZEPHIR_CALL_FUNCTION(&last, "error_get_last", NULL, 254);
 		zephir_check_call_status();
 		_3$$3 = zephir_array_isset_value_key(&last, ZEPHIR_INTERNED(_zephir_interned[2], "message"));
 		if (UNEXPECTED(EG(exception))) {
@@ -529,7 +529,7 @@ PHP_METHOD(Phalcon_Session_Adapter_Stream, updateTimestamp)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_RETURN_CALL_FUNCTION("touch", NULL, 254, &name);
+	ZEPHIR_RETURN_CALL_FUNCTION("touch", NULL, 255, &name);
 	zephir_check_call_status();
 	RETURN_MM();
 }

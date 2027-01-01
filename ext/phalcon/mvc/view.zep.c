@@ -591,7 +591,7 @@ PHP_METHOD(Phalcon_Mvc_View, finish)
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, NULL, 0, __func__);
 
-	ZEPHIR_CALL_FUNCTION(NULL, "ob_end_clean", NULL, 236);
+	ZEPHIR_CALL_FUNCTION(NULL, "ob_end_clean", NULL, 237);
 	zephir_check_call_status();
 	RETURN_THIS();
 }
@@ -1382,7 +1382,7 @@ PHP_METHOD(Phalcon_Mvc_View, processRender)
 		return;
 	}
 	if (!ZEPHIR_IS_FALSE_IDENTICAL(&_0)) {
-		ZEPHIR_CALL_FUNCTION(&_1$$3, "ob_get_contents", &_2, 237);
+		ZEPHIR_CALL_FUNCTION(&_1$$3, "ob_get_contents", &_2, 238);
 		zephir_check_call_status();
 		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "content"), 1202, &_1$$3);
 		if (UNEXPECTED(EG(exception))) {
@@ -1481,7 +1481,7 @@ PHP_METHOD(Phalcon_Mvc_View, processRender)
 			RETURN_MM_BOOL(0);
 		}
 	}
-	ZEPHIR_CALL_FUNCTION(&_10, "ob_get_contents", &_2, 237);
+	ZEPHIR_CALL_FUNCTION(&_10, "ob_get_contents", &_2, 238);
 	zephir_check_call_status();
 	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "content"), 1202, &_10);
 	if (UNEXPECTED(EG(exception))) {

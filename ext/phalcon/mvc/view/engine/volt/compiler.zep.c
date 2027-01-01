@@ -5716,7 +5716,7 @@ PHP_METHOD(Phalcon_Mvc_View_Engine_Volt_Compiler, getFinalPath)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		ZEPHIR_CALL_FUNCTION(&_3$$4, "dirname", NULL, 239, &_2$$4);
+		ZEPHIR_CALL_FUNCTION(&_3$$4, "dirname", NULL, 240, &_2$$4);
 		zephir_check_call_status();
 		ZEPHIR_CONCAT_VSV(return_value, &_3$$4, "/", &path_zv);
 		if (UNEXPECTED(EG(exception))) {
@@ -7271,7 +7271,7 @@ PHP_METHOD(Phalcon_Mvc_View_Engine_Volt_Compiler, isAbsolutePath)
 	if (_1) {
 		ZEPHIR_INIT_VAR(&_2);
 		zephir_substr(&_2, &path_zv, 0 , 1 , 0);
-		ZEPHIR_CALL_FUNCTION(&_3, "ctype_alpha", NULL, 240, &_2);
+		ZEPHIR_CALL_FUNCTION(&_3, "ctype_alpha", NULL, 241, &_2);
 		zephir_check_call_status();
 		_1 = zephir_is_true(&_3);
 	}
