@@ -33,6 +33,8 @@ class Validator
      */
     private array claims = [];
 
+    private ?<Clock> clock = null;
+
     /**
      * @phpstan-var encryption_jwt_errors
      */
@@ -49,42 +51,39 @@ class Validator
      *                              added to validated timestamps.
      *                              Prefer injecting a Clock
      *                              for testable time; retained for BC.
-     * @param Clock|null $clock     Clock used to read "now" at
-     *                              construction. Defaults to the
-     *                              system wall clock (time()).
+     * @param Clock|null $clock     Clock used to read "now" for the
+     *                              time claims that are not set.
+     *                              Defaults to the system wall clock
+     *                              (time()).
      */
     public function __construct(
         <Token> token,
         int timeShift = 0,
         <Clock> clock = null
     ) {
-        var now;
-
-        let now = time();
-        if (null !== clock) {
-            let now = clock->now()->getTimestamp();
-        }
-
-        let this->token     = token,
-            this->timeShift = timeShift,
-            this->claims    = [
-                Enum::AUDIENCE        : null,
-                Enum::EXPIRATION_TIME : now,
-                Enum::ID              : null,
-                Enum::ISSUED_AT       : now,
-                Enum::ISSUER          : null,
-                Enum::NOT_BEFORE      : now,
-                Enum::SUBJECT         : null
-            ];
+        let this->clock     = clock,
+            this->token     = token,
+            this->timeShift = timeShift;
     }
 
     /**
-     * Return the value of a claim
+     * Return the value of a claim. A time claim that is not set is "now".
      */
     public function get(string claim) -> mixed | null
     {
-        if isset this->claims[claim] {
+        if array_key_exists(claim, this->claims) {
             return this->claims[claim];
+        }
+
+        switch claim {
+            case Enum::EXPIRATION_TIME:
+            case Enum::ISSUED_AT:
+            case Enum::NOT_BEFORE:
+                if this->clock !== null {
+                    return this->clock->now()->getTimestamp();
+                }
+
+                return time();
         }
 
         return null;
@@ -111,11 +110,12 @@ class Validator
     }
 
     /**
-     * Set the token to be validated
+     * Set the token to be validated. The errors of the last token are removed.
      */
     public function setToken(<Token> token) -> <static>
     {
-        let this->token = token;
+        let this->errors = [],
+            this->token  = token;
 
         return this;
     }
