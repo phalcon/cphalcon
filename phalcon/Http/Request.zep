@@ -248,16 +248,20 @@ class Request extends AbstractInjectionAware implements RequestInterface, Reques
 
         // if trustForwardedHeader == true, the $address is deemed a proxy IP, or we get it from a trusted header
         if trustForwardedHeader {
-            // If trustedProxyHeader is not empty, it takes priority before we check for X-Forwarded-For
-            if this->trustedProxyHeader !== "" {
-                if fetch trustedProxyHeaderIp, server[this->trustedProxyHeader] {
-                    return trustedProxyHeaderIp;
-                }
-            }
             // if $this->trustedProxies is not empty, we verify if the REMOTE_ADDR is a trusted proxy,
-            // and if not, we do not parse the X-Forwarded-For proxy header, return REMOTE_ADDR directly
+            // and if not, we do not read the proxy headers, return REMOTE_ADDR directly
             if !empty(this->trustedProxies) && !this->isProxyTrusted(address) {
                 return address;
+            }
+            // If trustedProxyHeader is not empty, it takes priority before we check for X-Forwarded-For.
+            // A value that is not an address is ignored
+            if this->trustedProxyHeader !== "" {
+                if fetch trustedProxyHeaderIp, server[this->trustedProxyHeader] {
+                    let trustedProxyHeaderIp = filter_var(trustedProxyHeaderIp, FILTER_VALIDATE_IP);
+                    if trustedProxyHeaderIp !== false {
+                        return trustedProxyHeaderIp;
+                    }
+                }
             }
             // if either trustedProxies are empty or we trust the proxy, parse the header HTTP_X_FORWARDED_FOR
             fetch forwarded, server["HTTP_X_FORWARDED_FOR"];
