@@ -14,11 +14,13 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Database\Mvc\Model;
 
 use PDO;
+use Phalcon\Mvc\Model;
 use Phalcon\Tests\AbstractDatabaseTestCase;
 use Phalcon\Tests\Support\Migrations\InvoicesMigration;
 use Phalcon\Tests\Support\Models\Invoices;
 use Phalcon\Tests\Support\Traits\DiTrait;
 use PHPUnit\Framework\Attributes\Group;
+use ReflectionClass;
 
 use function uniqid;
 
@@ -64,6 +66,30 @@ final class ReadWriteAttributeTest extends AbstractDatabaseTestCase
             ],
             $invoice->toArray()
         );
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[Group('mysql')]
+    #[Group('pgsql')]
+    #[Group('sqlite')]
+    public function testMvcModelWriteAttributeInternalProperties(): void
+    {
+        $invoice    = new Invoices();
+        $properties = (new ReflectionClass(Model::class))->getProperties();
+
+        $this->assertNotEmpty($properties);
+
+        foreach ($properties as $property) {
+            $name     = $property->getName();
+            $expected = $property->getValue($invoice);
+
+            $invoice->writeAttribute($name, 'changed');
+
+            $this->assertSame($expected, $property->getValue($invoice), $name);
+        }
     }
 
     /**
