@@ -68,17 +68,7 @@ class Csv extends AbstractAdapter
             let escape = "\\";
         }
 
-        this->load(options["content"], 0, delimiter, enclosure, escape);
-    }
-
-    /**
-     * Check whether is defined a translation key in the internal array
-     *
-     * @deprecated
-     */
-    public function exists(string index) -> bool
-    {
-        return this->has(index);
+        this->load(options["content"], delimiter, enclosure, escape);
     }
 
     /**
@@ -121,13 +111,10 @@ class Csv extends AbstractAdapter
      * Lines whose first column begins with a `#` are treated as comments
      * and skipped.
      *
-     * @phpstan-param int<0, max> $length
-     *
      * @throws FileOpenError
      */
     private function load(
         string file,
-        int length,
         string delimiter,
         string enclosure,
         string escape
@@ -141,7 +128,7 @@ class Csv extends AbstractAdapter
         }
 
         loop {
-            let data = this->phpFgetCsv(fileHandler, length, delimiter, enclosure, escape);
+            let data = this->phpFgetCsv(fileHandler, 0, delimiter, enclosure, escape);
 
             if data === false {
                 break;

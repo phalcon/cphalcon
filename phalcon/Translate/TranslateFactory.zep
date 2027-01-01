@@ -21,8 +21,6 @@ use Phalcon\Translate\Adapter\NativeArray;
 use Phalcon\Translate\Exceptions\TranslatorNotRegistered;
 
 /**
- * @property InterpolatorFactory $interpolator
- *
  * @phpstan-import-type translate_factory_config from TranslateTypes
  */
 class TranslateFactory extends AbstractFactory
