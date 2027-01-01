@@ -40,6 +40,7 @@ use Phalcon\Mvc\Router\Exceptions\RequestServiceUnavailable;
 use Phalcon\Mvc\Router\Exceptions\UnknownHttpMethod;
 use Phalcon\Mvc\Router\Exceptions\WrongPathsKey;
 use Phalcon\Mvc\Router\Group;
+use Phalcon\Mvc\Router\GroupBeforeMatch;
 use Phalcon\Mvc\Router\GroupInterface;
 use Phalcon\Mvc\Router\Route;
 use Phalcon\Mvc\Router\RouteInterface;
@@ -657,7 +658,7 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
     /**
      * Produces a pure-data array describing every piece of state needed
      * to reconstruct this router. The returned array is var_export-able
-     * (no objects, no closures). Used by dumpDispatcher() and by
+     * (no closures). Used by dumpDispatcher() and by
      * Phalcon\Cache integration via useCache().
      *
      * Throws when a route has a Closure beforeMatch or converter - those
@@ -685,7 +686,10 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
             let routeToIdx[spl_object_id(route)] = scalarIdx;
 
             let cb = route->getBeforeMatch();
-            if cb !== null && cb instanceof \Closure {
+            if typeof cb == "object" && (
+                cb instanceof \Closure ||
+                (cb instanceof GroupBeforeMatch && cb->hasClosure())
+            ) {
                 throw new Exception(
                     "Cannot cache router: route id '" . route->getRouteId() .
                     "' has a Closure beforeMatch - only string/array callables are cacheable"
@@ -1807,7 +1811,8 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
      */
     public function mount(<GroupInterface> group) -> <static>
     {
-        var groupRoutes, beforeMatch, hostname, route, eventsManager;
+        var groupRoutes, beforeMatch, hostname, route, routeCondition,
+            eventsManager;
 
         let eventsManager = this->eventsManager;
 
@@ -1828,7 +1833,24 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
 
         if beforeMatch !== null {
             for route in groupRoutes {
-                route->beforeMatch(beforeMatch);
+                let routeCondition = route->getBeforeMatch();
+
+                // The group is mounted again
+                if typeof routeCondition == "object" && routeCondition instanceof GroupBeforeMatch {
+                    let routeCondition = routeCondition->getRouteCondition();
+                }
+
+                /**
+                 * The condition of the group does not replace the one of the
+                 * route
+                 */
+                if routeCondition !== null && beforeMatch !== routeCondition {
+                    route->beforeMatch(
+                        new GroupBeforeMatch(beforeMatch, routeCondition)
+                    );
+                } else {
+                    route->beforeMatch(beforeMatch);
+                }
             }
         }
 
@@ -1837,7 +1859,9 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
 
         if hostname !== null {
             for route in groupRoutes {
-                route->setHostName(hostname);
+                if route->getHostName() === null {
+                    route->setHostName(hostname);
+                }
             }
         }
 
