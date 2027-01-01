@@ -63,7 +63,7 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, __construct)
 		Z_PARAM_STR(source)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&source_zv, source);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "source"), 823, &source_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "source"), 824, &source_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -108,7 +108,7 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, load)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 18, __func__);
 
 	zephir_memory_observe(&json);
-	zephir_read_property_cached(&json, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "source"), 823, PH_NOISY_CC);
+	zephir_read_property_cached(&json, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "source"), 824, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -117,7 +117,7 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, load)
 	zephir_check_call_status();
 	_1 = zephir_is_true(&_0);
 	if (_1) {
-		ZEPHIR_CALL_FUNCTION(&_2, "is_readable", NULL, 163, &json);
+		ZEPHIR_CALL_FUNCTION(&_2, "is_readable", NULL, 164, &json);
 		zephir_check_call_status();
 		_1 = zephir_is_true(&_2);
 	}
@@ -178,7 +178,7 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, load)
 	}
 	_12 = Z_TYPE_P(&definitions) != IS_ARRAY;
 	if (!(_12)) {
-		ZEPHIR_CALL_FUNCTION(&_13, "array_is_list", NULL, 164, &definitions);
+		ZEPHIR_CALL_FUNCTION(&_13, "array_is_list", NULL, 165, &definitions);
 		zephir_check_call_status();
 		_12 = !zephir_is_true(&_13);
 	}

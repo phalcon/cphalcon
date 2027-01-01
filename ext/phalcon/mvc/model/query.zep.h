@@ -55,7 +55,10 @@ PHP_METHOD(Phalcon_Mvc_Model_Query, prepareDelete);
 PHP_METHOD(Phalcon_Mvc_Model_Query, prepareInsert);
 PHP_METHOD(Phalcon_Mvc_Model_Query, prepareSelect);
 PHP_METHOD(Phalcon_Mvc_Model_Query, prepareUpdate);
-PHP_METHOD(Phalcon_Mvc_Model_Query, refreshSchemasInIntermediate);
+PHP_METHOD(Phalcon_Mvc_Model_Query, getPlaceholderNames);
+PHP_METHOD(Phalcon_Mvc_Model_Query, hasSameSources);
+PHP_METHOD(Phalcon_Mvc_Model_Query, loadModel);
+PHP_METHOD(Phalcon_Mvc_Model_Query, replacePlaceholders);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_mvc_model_query___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, phql, IS_STRING, 1, "null")
@@ -286,8 +289,23 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_model_query_prepareupdate, 0, 0, IS_ARRAY, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_model_query_refreshschemasinintermediate, 0, 1, IS_ARRAY, 0)
-	ZEND_ARG_ARRAY_INFO(0, irPhql, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_model_query_getplaceholdernames, 0, 1, IS_ARRAY, 0)
+	ZEND_ARG_ARRAY_INFO(0, expression, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_model_query_hassamesources, 0, 1, _IS_BOOL, 0)
+	ZEND_ARG_TYPE_INFO(0, cacheKey, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_phalcon_mvc_model_query_loadmodel, 0, 2, Phalcon\\Mvc\\ModelInterface, 0)
+	ZEND_ARG_OBJ_INFO(0, manager, Phalcon\\Mvc\\Model\\ManagerInterface, 0)
+	ZEND_ARG_TYPE_INFO(0, modelName, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_model_query_replaceplaceholders, 0, 3, IS_ARRAY, 0)
+	ZEND_ARG_OBJ_INFO(0, connection, Phalcon\\Db\\Adapter\\AdapterInterface, 0)
+	ZEND_ARG_ARRAY_INFO(0, expression, 0)
+	ZEND_ARG_ARRAY_INFO(0, bindParams, 0)
 ZEND_END_ARG_INFO()
 
 ZEPHIR_INIT_FUNCS(phalcon_mvc_model_query_method_entry) {
@@ -343,6 +361,9 @@ ZEPHIR_INIT_FUNCS(phalcon_mvc_model_query_method_entry) {
 	PHP_ME(Phalcon_Mvc_Model_Query, prepareInsert, arginfo_phalcon_mvc_model_query_prepareinsert, ZEND_ACC_FINAL|ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_Mvc_Model_Query, prepareSelect, arginfo_phalcon_mvc_model_query_prepareselect, ZEND_ACC_FINAL|ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_Mvc_Model_Query, prepareUpdate, arginfo_phalcon_mvc_model_query_prepareupdate, ZEND_ACC_FINAL|ZEND_ACC_PROTECTED)
-	PHP_ME(Phalcon_Mvc_Model_Query, refreshSchemasInIntermediate, arginfo_phalcon_mvc_model_query_refreshschemasinintermediate, ZEND_ACC_FINAL|ZEND_ACC_PROTECTED)
+	PHP_ME(Phalcon_Mvc_Model_Query, getPlaceholderNames, arginfo_phalcon_mvc_model_query_getplaceholdernames, ZEND_ACC_PRIVATE)
+	PHP_ME(Phalcon_Mvc_Model_Query, hasSameSources, arginfo_phalcon_mvc_model_query_hassamesources, ZEND_ACC_PRIVATE)
+	PHP_ME(Phalcon_Mvc_Model_Query, loadModel, arginfo_phalcon_mvc_model_query_loadmodel, ZEND_ACC_PRIVATE)
+	PHP_ME(Phalcon_Mvc_Model_Query, replacePlaceholders, arginfo_phalcon_mvc_model_query_replaceplaceholders, ZEND_ACC_PRIVATE)
 	PHP_FE_END
 };

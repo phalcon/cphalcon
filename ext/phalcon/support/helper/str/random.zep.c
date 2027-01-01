@@ -213,7 +213,7 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Random, __invoke)
 			break;
 		}
 		ZVAL_LONG(&_18$$3, 0);
-		ZEPHIR_CALL_FUNCTION(&_19$$3, "mt_rand", &_20, 283, &_18$$3, &end);
+		ZEPHIR_CALL_FUNCTION(&_19$$3, "mt_rand", &_20, 284, &_18$$3, &end);
 		zephir_check_call_status();
 		zephir_array_fetch_long(&_21$$3, &pools, type, PH_NOISY | PH_READONLY, "phalcon/Support/Helper/Str/Random.zep", 87);
 		if (UNEXPECTED(EG(exception))) {

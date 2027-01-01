@@ -64,7 +64,7 @@ PHP_METHOD(Phalcon_Forms_Loader_YamlLoader, __construct)
 		Z_PARAM_STR(source)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&source_zv, source);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "source"), 824, &source_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "source"), 825, &source_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -114,7 +114,7 @@ PHP_METHOD(Phalcon_Forms_Loader_YamlLoader, load)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_read_property_cached(&_3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "source"), 824, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "source"), 825, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -124,7 +124,7 @@ PHP_METHOD(Phalcon_Forms_Loader_YamlLoader, load)
 	zephir_check_call_status();
 	_5 = zephir_is_true(&_4);
 	if (_5) {
-		ZEPHIR_CALL_FUNCTION(&_6, "is_readable", NULL, 163, &source);
+		ZEPHIR_CALL_FUNCTION(&_6, "is_readable", NULL, 164, &source);
 		zephir_check_call_status();
 		_5 = zephir_is_true(&_6);
 	}
@@ -132,7 +132,7 @@ PHP_METHOD(Phalcon_Forms_Loader_YamlLoader, load)
 		ZEPHIR_CALL_FUNCTION(&definitions, "yaml_parse_file", NULL, 118, &source);
 		zephir_check_call_status();
 	} else {
-		ZEPHIR_CALL_FUNCTION(&definitions, "yaml_parse", NULL, 165, &source);
+		ZEPHIR_CALL_FUNCTION(&definitions, "yaml_parse", NULL, 166, &source);
 		zephir_check_call_status();
 	}
 	if (Z_TYPE_P(&definitions) != IS_ARRAY) {

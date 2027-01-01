@@ -106,6 +106,18 @@ ZEPHIR_DOC_METHOD(Phalcon_Filter_Validation_ValidationInterface, rule);
  */
 ZEPHIR_DOC_METHOD(Phalcon_Filter_Validation_ValidationInterface, rules);
 /**
+ * Sets the keys of the data for the fields that have a different name
+ *
+ * @param array<array-key, string> $dataKeys
+ */
+ZEPHIR_DOC_METHOD(Phalcon_Filter_Validation_ValidationInterface, setDataKeys);
+/**
+ * Sets the bound entity
+ *
+ * @param object $entity
+ */
+ZEPHIR_DOC_METHOD(Phalcon_Filter_Validation_ValidationInterface, setEntity);
+/**
  * Adds filters to the field
  *
  * @param array|string $filters

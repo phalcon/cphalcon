@@ -85,7 +85,7 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Decrement, __invoke)
 	}
 	ZEPHIR_OBSERVE_IF_UNDEF(&parts);
 	ZEPHIR_MAKE_REF(&parts);
-	ZEPHIR_CALL_FUNCTION(&last, "end", NULL, 277, &parts);
+	ZEPHIR_CALL_FUNCTION(&last, "end", NULL, 278, &parts);
 	ZEPHIR_UNREF(&parts);
 	zephir_check_call_status();
 	_0 = zephir_fast_count_int(&parts) < 2;
