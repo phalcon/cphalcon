@@ -938,7 +938,6 @@
 #include "phalcon/forms/loader/yamlloader.zep.h"
 #include "phalcon/forms/manager.zep.h"
 #include "phalcon/html/attributes.zep.h"
-#include "phalcon/html/breadcrumbs.zep.h"
 #include "phalcon/html/escaper.zep.h"
 #include "phalcon/html/escaper/attributeescaper.zep.h"
 #include "phalcon/html/escaper/cssescaper.zep.h"
