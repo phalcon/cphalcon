@@ -696,9 +696,17 @@ class Crypt implements CryptInterface
         if true === this->checkIsMode(["ccm", "gcm"], mode) {
             let authData      = this->authData,
                 authTagLength = this->authTagLength,
-                cipherLength  = strlen(cipherText),
-                authTag       = substr(cipherText, cipherLength - authTagLength),
-                encrypted     = substr(cipherText, 0, cipherLength - authTagLength);
+                cipherLength  = strlen(cipherText);
+
+            /**
+             * OpenSSL also accepts a tag that is too short
+             */
+            if cipherLength < authTagLength {
+                throw new DecryptionFailed();
+            }
+
+            let authTag   = substr(cipherText, cipherLength - authTagLength),
+                encrypted = substr(cipherText, 0, cipherLength - authTagLength);
 
             let decrypted = openssl_decrypt(
                 encrypted,

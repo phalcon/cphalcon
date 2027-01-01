@@ -14,16 +14,91 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Unit\Encryption\Crypt;
 
 use Phalcon\Encryption\Crypt;
+use Phalcon\Encryption\Crypt\Exception\DecryptionFailed;
 use Phalcon\Encryption\Crypt\Exception\Exception;
 use Phalcon\Encryption\Crypt\Exception\InvalidDecryptLength;
 use Phalcon\Encryption\Crypt\Exception\Mismatch;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Unit\Encryption\Fake\Crypt\FakeCrypt;
+use PHPUnit\Framework\Attributes\DataProvider;
 
+use function hash_hmac;
+use function openssl_encrypt;
 use function str_repeat;
+use function substr;
+
+use const OPENSSL_RAW_DATA;
 
 final class DecryptTest extends AbstractUnitTestCase
 {
+    private const KEY = '12345678901234567890123456789012';
+
+    public static function authTagLengthProvider(): array
+    {
+        $examples = [];
+        foreach (['aes-256-ccm', 'aes-256-gcm'] as $cipher) {
+            for ($length = 0; $length < 16; $length++) {
+                $examples[$cipher . ', ' . $length] = [$cipher, $length];
+            }
+        }
+
+        return $examples;
+    }
+
+    public static function authTagProvider(): array
+    {
+        return [
+            'aes-256-ccm' => ['aes-256-ccm'],
+            'aes-256-gcm' => ['aes-256-gcm'],
+        ];
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('authTagProvider')]
+    public function testEncryptionCryptDecryptAuthTag(string $cipher): void
+    {
+        [$iv, $tag] = $this->getAuthTag($cipher, 16);
+
+        $crypt = $this->getCryptWithAuthData($cipher, false);
+
+        $this->assertSame('', $crypt->decrypt($iv . $tag));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('authTagLengthProvider')]
+    public function testEncryptionCryptDecryptAuthTagTooShort(string $cipher, int $length): void
+    {
+        [$iv, $tag] = $this->getAuthTag($cipher, $length);
+
+        $crypt = $this->getCryptWithAuthData($cipher, false);
+
+        $this->expectException(DecryptionFailed::class);
+
+        $crypt->decrypt($iv . $tag);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('authTagLengthProvider')]
+    public function testEncryptionCryptDecryptAuthTagTooShortWithSigning(string $cipher, int $length): void
+    {
+        [$iv, $tag] = $this->getAuthTag($cipher, $length);
+
+        $crypt = $this->getCryptWithAuthData($cipher, true);
+
+        $this->expectException(Mismatch::class);
+
+        $crypt->decrypt($iv . hash_hmac('sha256', '', self::KEY, true) . $tag);
+    }
+
     /**
      * @author Phalcon Team <team@phalcon.io>
      * @since  2021-10-18
@@ -120,5 +195,38 @@ final class DecryptTest extends AbstractUnitTestCase
         );
 
         $this->assertNotEmpty($actual);
+    }
+
+    /**
+     * The tag of an empty text. CCM has tags of 4, 6, 8, 10, 12, 14 and 16
+     * bytes only. For the other lengths, the tag of 16 bytes is cut.
+     */
+    private function getAuthTag(string $cipher, int $length): array
+    {
+        $isValid = $length >= 4 && 0 === $length % 2;
+        $iv      = str_repeat('i', 12);
+        $tag     = '';
+
+        openssl_encrypt(
+            '',
+            $cipher,
+            self::KEY,
+            OPENSSL_RAW_DATA,
+            $iv,
+            $tag,
+            'abcd',
+            $isValid ? $length : 16
+        );
+
+        return [$iv, substr($tag, 0, $length)];
+    }
+
+    private function getCryptWithAuthData(string $cipher, bool $useSigning): Crypt
+    {
+        $crypt = new Crypt($cipher, $useSigning);
+        $crypt->setKey(self::KEY);
+        $crypt->setAuthData('abcd');
+
+        return $crypt;
     }
 }
