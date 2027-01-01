@@ -36,6 +36,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - `Phalcon\Support\Registry::filter()`, `map()`, `sort()` and `where()` throwing an `ArgumentCountError`. [#17867](https://github.com/phalcon/cphalcon/issues/17867) [[doc]](https://docs.phalcon.io/5.26/support-registry/)
 - `Phalcon\Translate\Adapter\Gettext` throwing a `TypeError` for a `locale` option that is a string. [#17912](https://github.com/phalcon/cphalcon/issues/17912) [[doc]](https://docs.phalcon.io/5.26/translate/)
 - `Phalcon\Translate\Adapter\Gettext::has()` and `query()` giving an incorrect result for a translation that is the same as its key, and for an empty key. [#17913](https://github.com/phalcon/cphalcon/issues/17913) [[doc]](https://docs.phalcon.io/5.26/translate/)
+- `Phalcon\Translate\Interpolator\IndexedArray` using all the memory for a format specifier with a very large width. [#17932](https://github.com/phalcon/cphalcon/issues/17932) [[doc]](https://docs.phalcon.io/5.26/translate/)
 
 ### Removed
 

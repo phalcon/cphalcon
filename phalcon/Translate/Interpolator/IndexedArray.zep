@@ -21,7 +21,19 @@ class IndexedArray implements InterpolatorInterface
          string translation,
         array placeholders = []
     ) -> string {
-        if true !== empty(placeholders) {
+        /**
+         * vsprintf() fills the text with spaces to the width. A large width in
+         * a short key would use all the memory (CWE-134).
+         *
+         * The pattern finds a format specifier with a width of more than three
+         * digits, or with a width that comes from a value (`*`). It skips each
+         * other specifier as a whole: argument number, flags, width, precision
+         * and type.
+         */
+        if true !== empty(placeholders) && preg_match(
+            "/%(?:\\d+\\$)?+(?:[-+ 0]|'.)*+(?:\\*|\\d{4}|\\d*+(?:\\.(?:\\*(?:\\d+\\$)?+|\\d*+))?+l?+.(*SKIP)(*FAIL))/s",
+            translation
+        ) === 0 {
             /**
              * vsprintf() treats the translation as a format string. When the
              * translation is a fallback (e.g. a missing, possibly
