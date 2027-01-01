@@ -177,9 +177,10 @@ class Security extends AbstractInjectionAware implements SecurityContract
         let tokenKey = this->processTokenKey(tokenKey);
 
         /**
-         * If tokenKey does not exist in session return false
+         * If tokenKey does not exist in session, or there is more than one
+         * value, return false
          */
-        if !tokenKey {
+        if !tokenKey || typeof tokenValue === "array" {
             return false;
         }
 
@@ -714,6 +715,11 @@ class Security extends AbstractInjectionAware implements SecurityContract
                 /** @var string|null $userToken */
                 let userToken = request->getPost(tokenKey, "string");
             }
+        }
+
+        // A form can send more than one value
+        if typeof userToken === "array" {
+            return null;
         }
 
         return userToken;
