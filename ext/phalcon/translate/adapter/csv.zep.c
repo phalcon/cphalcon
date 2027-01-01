@@ -61,12 +61,12 @@ ZEPHIR_INIT_CLASS(Phalcon_Translate_Adapter_Csv)
 PHP_METHOD(Phalcon_Translate_Adapter_Csv, __construct)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[7];
+	zval *ZEPHIR_METHOD_SLOTS[6];
 	zend_bool _0, _1, _2, _3;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval options;
-	zval *interpolator, interpolator_sub, *options_param = NULL, delimiter, enclosure, escape, _4, _5;
+	zval *interpolator, interpolator_sub, *options_param = NULL, delimiter, enclosure, escape, _4;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&interpolator_sub);
@@ -74,7 +74,6 @@ PHP_METHOD(Phalcon_Translate_Adapter_Csv, __construct)
 	ZVAL_UNDEF(&enclosure);
 	ZVAL_UNDEF(&escape);
 	ZVAL_UNDEF(&_4);
-	ZVAL_UNDEF(&_5);
 	ZVAL_UNDEF(&options);
 	ZEND_TLS zend_string *_zephir_interned[4];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
@@ -83,7 +82,7 @@ PHP_METHOD(Phalcon_Translate_Adapter_Csv, __construct)
 		ZEPHIR_Z_PARAM_ARRAY(options, options_param)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 	zephir_fetch_params(1, 2, 0, &interpolator, &options_param);
 	zephir_get_arrval(&options, options_param);
 	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_translate_adapter_csv_ce, getThis(), "__construct", &_zephir_call_cache[0], interpolator, &options);
@@ -151,39 +150,9 @@ PHP_METHOD(Phalcon_Translate_Adapter_Csv, __construct)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZVAL_LONG(&_5, 0);
-	ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "load", &_zephir_call_cache[1], &_4, &_5, &delimiter, &enclosure, &escape);
+	ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "load", &_zephir_call_cache[1], &_4, &delimiter, &enclosure, &escape);
 	zephir_check_call_status();
 	ZEPHIR_MM_RESTORE();
-}
-
-/**
- * Check whether is defined a translation key in the internal array
- *
- * @deprecated
- */
-PHP_METHOD(Phalcon_Translate_Adapter_Csv, exists)
-{
-	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[1];
-	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval index_zv;
-	zend_string *index = NULL;
-	zval *this_ptr = getThis();
-
-	ZVAL_UNDEF(&index_zv);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_STR(index)
-	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
-	zephir_memory_observe(&index_zv);
-	ZVAL_STR_COPY(&index_zv, index);
-	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "has", &_zephir_call_cache[0], &index_zv);
-	zephir_check_call_status();
-	RETURN_MM();
 }
 
 /**
@@ -292,8 +261,6 @@ PHP_METHOD(Phalcon_Translate_Adapter_Csv, toArray)
  * Lines whose first column begins with a `#` are treated as comments
  * and skipped.
  *
- * @phpstan-param int<0, max> $length
- *
  * @throws FileOpenError
  */
 PHP_METHOD(Phalcon_Translate_Adapter_Csv, load)
@@ -302,8 +269,8 @@ PHP_METHOD(Phalcon_Translate_Adapter_Csv, load)
 	zval *ZEPHIR_METHOD_SLOTS[13];
 	zend_bool _5$$4, _6$$4;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zend_long length, ZEPHIR_LAST_CALL_STATUS;
-	zval file_zv, *length_param = NULL, delimiter_zv, enclosure_zv, escape_zv, data, fileHandler, _0, _1$$3, _2$$4, _3$$4, _4$$4, _7$$4, _8$$4;
+	zend_long ZEPHIR_LAST_CALL_STATUS;
+	zval file_zv, delimiter_zv, enclosure_zv, escape_zv, data, fileHandler, _0, _1$$3, _2$$4, _3$$4, _4$$4, _7$$4, _8$$4;
 	zend_string *file = NULL, *delimiter = NULL, *enclosure = NULL, *escape = NULL;
 	zval *this_ptr = getThis();
 
@@ -322,16 +289,14 @@ PHP_METHOD(Phalcon_Translate_Adapter_Csv, load)
 	ZVAL_UNDEF(&_8$$4);
 	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[4];
-	ZEND_PARSE_PARAMETERS_START(5, 5)
+	ZEND_PARSE_PARAMETERS_START(4, 4)
 		Z_PARAM_STR(file)
-		Z_PARAM_LONG(length)
 		Z_PARAM_STR(delimiter)
 		Z_PARAM_STR(enclosure)
 		Z_PARAM_STR(escape)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 13, __func__);
-	length_param = ZEND_CALL_ARG(execute_data, 2);
 	zephir_memory_observe(&file_zv);
 	ZVAL_STR_COPY(&file_zv, file);
 	zephir_memory_observe(&delimiter_zv);
@@ -351,19 +316,19 @@ PHP_METHOD(Phalcon_Translate_Adapter_Csv, load)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_1$$3, "__construct", &_zephir_call_cache[1], &file_zv);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_1$$3);
-		zephir_throw_exception_debug(&_1$$3, "phalcon/Translate/Adapter/Csv.zep", 140);
+		zephir_throw_exception_debug(&_1$$3, "phalcon/Translate/Adapter/Csv.zep", 127);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	while (1) {
-		ZVAL_LONG(&_2$$4, length);
+		ZVAL_LONG(&_2$$4, 0);
 		ZEPHIR_CALL_METHOD_CACHED(&data, this_ptr, "phpFgetCsv", &_zephir_call_cache[2], &fileHandler, &_2$$4, &delimiter_zv, &enclosure_zv, &escape_zv);
 		zephir_check_call_status();
 		if (ZEPHIR_IS_FALSE_IDENTICAL(&data)) {
 			break;
 		}
 		ZEPHIR_OBS_NVAR(&_3$$4);
-		zephir_array_fetch_long(&_3$$4, &data, 0, PH_NOISY, "phalcon/Translate/Adapter/Csv.zep", 150);
+		zephir_array_fetch_long(&_3$$4, &data, 0, PH_NOISY, "phalcon/Translate/Adapter/Csv.zep", 137);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -383,13 +348,13 @@ PHP_METHOD(Phalcon_Translate_Adapter_Csv, load)
 			continue;
 		}
 		ZEPHIR_OBS_NVAR(&_7$$4);
-		zephir_array_fetch_long(&_7$$4, &data, 0, PH_NOISY, "phalcon/Translate/Adapter/Csv.zep", 154);
+		zephir_array_fetch_long(&_7$$4, &data, 0, PH_NOISY, "phalcon/Translate/Adapter/Csv.zep", 141);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 		ZEPHIR_OBS_NVAR(&_8$$4);
-		zephir_array_fetch_long(&_8$$4, &data, 1, PH_NOISY, "phalcon/Translate/Adapter/Csv.zep", 154);
+		zephir_array_fetch_long(&_8$$4, &data, 1, PH_NOISY, "phalcon/Translate/Adapter/Csv.zep", 141);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;

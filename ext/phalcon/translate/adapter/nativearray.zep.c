@@ -57,32 +57,31 @@ ZEPHIR_INIT_CLASS(Phalcon_Translate_Adapter_NativeArray)
  * @phpstan-param translate_array_options $options
  *
  * @throws InvalidDataType
- * @throws MissingContent
+ * @throws MissingRequiredParameter
  */
 PHP_METHOD(Phalcon_Translate_Adapter_NativeArray, __construct)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[5];
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval options;
-	zval *interpolator, interpolator_sub, *options_param = NULL, data, _1$$3, _2$$4;
+	zval *interpolator, interpolator_sub, *options_param = NULL, data, _1$$4;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&interpolator_sub);
 	ZVAL_UNDEF(&data);
-	ZVAL_UNDEF(&_1$$3);
-	ZVAL_UNDEF(&_2$$4);
+	ZVAL_UNDEF(&_1$$4);
 	ZVAL_UNDEF(&options);
 	ZEND_TLS zend_string *_zephir_interned[2];
-	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJECT_OF_CLASS(interpolator, phalcon_translate_interpolatorfactory_ce)
 		ZEPHIR_Z_PARAM_ARRAY(options, options_param)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 2, 0, &interpolator, &options_param);
 	zephir_get_arrval(&options, options_param);
 	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_translate_adapter_nativearray_ce, getThis(), "__construct", &_zephir_call_cache[0], interpolator, &options);
@@ -94,24 +93,17 @@ PHP_METHOD(Phalcon_Translate_Adapter_NativeArray, __construct)
 		return;
 	}
 	if (UNEXPECTED(!(_0))) {
-		ZEPHIR_INIT_VAR(&_1$$3);
-		object_init_ex(&_1$$3, phalcon_translate_exceptions_missingcontent_ce);
-		zephir_constructor_start(&_1$$3);
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &_1$$3, "__construct", &_zephir_call_cache[1]);
-		zephir_check_call_status();
-		zephir_constructor_finish(&_1$$3);
-		zephir_throw_exception_debug(&_1$$3, "phalcon/Translate/Adapter/NativeArray.zep", 50);
-		ZEPHIR_MM_RESTORE();
+		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_translate_exceptions_missingrequiredparameter_ce, "content", "phalcon/Translate/Adapter/NativeArray.zep", 50);
 		return;
 	}
 	if (UNEXPECTED(Z_TYPE_P(&data) != IS_ARRAY)) {
-		ZEPHIR_INIT_VAR(&_2$$4);
-		object_init_ex(&_2$$4, phalcon_translate_exceptions_invaliddatatype_ce);
-		zephir_constructor_start(&_2$$4);
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &_2$$4, "__construct", &_zephir_call_cache[2]);
+		ZEPHIR_INIT_VAR(&_1$$4);
+		object_init_ex(&_1$$4, phalcon_translate_exceptions_invaliddatatype_ce);
+		zephir_constructor_start(&_1$$4);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &_1$$4, "__construct", &_zephir_call_cache[1]);
 		zephir_check_call_status();
-		zephir_constructor_finish(&_2$$4);
-		zephir_throw_exception_debug(&_2$$4, "phalcon/Translate/Adapter/NativeArray.zep", 54);
+		zephir_constructor_finish(&_1$$4);
+		zephir_throw_exception_debug(&_1$$4, "phalcon/Translate/Adapter/NativeArray.zep", 54);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
@@ -121,35 +113,6 @@ PHP_METHOD(Phalcon_Translate_Adapter_NativeArray, __construct)
 		return;
 	}
 	ZEPHIR_MM_RESTORE();
-}
-
-/**
- * Check whether is defined a translation key in the internal array
- *
- * @deprecated
- */
-PHP_METHOD(Phalcon_Translate_Adapter_NativeArray, exists)
-{
-	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[1];
-	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval index_zv;
-	zend_string *index = NULL;
-	zval *this_ptr = getThis();
-
-	ZVAL_UNDEF(&index_zv);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_STR(index)
-	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
-	zephir_memory_observe(&index_zv);
-	ZVAL_STR_COPY(&index_zv, index);
-	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "has", &_zephir_call_cache[0], &index_zv);
-	zephir_check_call_status();
-	RETURN_MM();
 }
 
 /**

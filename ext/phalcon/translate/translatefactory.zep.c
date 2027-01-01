@@ -30,8 +30,6 @@
  * file that was distributed with this source code.
  */
 /**
- * @property InterpolatorFactory $interpolator
- *
  * @phpstan-import-type translate_factory_config from TranslateTypes
  */
 ZEPHIR_INIT_CLASS(Phalcon_Translate_TranslateFactory)
@@ -119,13 +117,13 @@ PHP_METHOD(Phalcon_Translate_TranslateFactory, load)
 	ZEPHIR_CALL_METHOD_CACHED(&nameAndOptions, this_ptr, "getNameAndOptions", &_zephir_call_cache[0], config);
 	zephir_check_call_status();
 	zephir_memory_observe(&_0);
-	zephir_array_fetch_long(&_0, &nameAndOptions, 0, PH_NOISY, "phalcon/Translate/TranslateFactory.zep", 60);
+	zephir_array_fetch_long(&_0, &nameAndOptions, 0, PH_NOISY, "phalcon/Translate/TranslateFactory.zep", 58);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&_1);
-	zephir_array_fetch_long(&_1, &nameAndOptions, 1, PH_NOISY, "phalcon/Translate/TranslateFactory.zep", 60);
+	zephir_array_fetch_long(&_1, &nameAndOptions, 1, PH_NOISY, "phalcon/Translate/TranslateFactory.zep", 58);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
