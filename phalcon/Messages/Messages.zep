@@ -10,8 +10,6 @@
 
 namespace Phalcon\Messages;
 
-use Iterator;
-use IteratorAggregate;
 use JsonSerializable;
 use Phalcon\Contracts\Messages\Messages as MessagesContract;
 use Phalcon\Contracts\Messages\MessagesTypes;
@@ -79,7 +77,7 @@ class Messages implements MessagesContract, JsonSerializable
      */
     public function appendMessages(var messages)
     {
-        var currentMessages, finalMessages, message;
+        var currentMessages, finalMessages, message, newMessages;
 
         if typeof messages !== "array" && !(typeof messages === "object" && messages instanceof Traversable) {
             throw new MessagesNotIterable();
@@ -96,19 +94,13 @@ class Messages implements MessagesContract, JsonSerializable
             let this->messages = finalMessages;
         } else {
             /**
-             * A collection of messages is iterated and appended one-by-one to
-             * the current list
+             * Read all the messages before the first one is appended, because
+             * the source can read this same collection
              */
-            while messages instanceof IteratorAggregate {
-                let messages = messages->getIterator();
-            }
+            let newMessages = iterator_to_array(messages, false);
 
-            messages->rewind();
-
-            while messages->valid() {
-                let message = messages->current();
+            for message in newMessages {
                 this->appendMessage(message);
-                messages->next();
             }
         }
     }
