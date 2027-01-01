@@ -320,16 +320,12 @@ abstract class AbstractAdapter implements AdapterInterface
      */
     public function rotate(int degrees) -> <AdapterInterface>
     {
-        if (degrees > 180) {
-            let degrees %= 360;
+        let degrees %= 360;
 
-            if (degrees > 180) {
-                let degrees -= 360;
-            }
-        } else {
-            while (degrees < -180) {
-                let degrees += 360;
-            }
+        if (degrees > 180) {
+            let degrees -= 360;
+        } elseif (degrees < -180) {
+            let degrees += 360;
         }
 
         this->processRotate(degrees);
