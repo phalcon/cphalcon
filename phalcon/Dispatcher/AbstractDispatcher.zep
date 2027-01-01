@@ -23,6 +23,7 @@ use Phalcon\Filter\FilterInterface;
 use Phalcon\Mvc\Model\Binder;
 use Phalcon\Mvc\Model\BinderInterface;
 use Phalcon\Support\Collection;
+use WeakMap;
 
 /**
  * This is the base class for Phalcon\Mvc\Dispatcher and Phalcon\Cli\Dispatcher.
@@ -58,7 +59,6 @@ use Phalcon\Support\Collection;
  *
  * @phpstan-import-type dispatcher_bound_models from DispatcherTypes
  * @phpstan-import-type dispatcher_forward from DispatcherTypes
- * @phpstan-import-type dispatcher_handler_hashes from DispatcherTypes
  * @phpstan-import-type dispatcher_hook_cache from DispatcherTypes
  * @phpstan-import-type dispatcher_method_map from DispatcherTypes
  * @phpstan-import-type dispatcher_params from DispatcherTypes
@@ -86,10 +86,6 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
     protected string defaultNamespace = "";
     protected bool finished = false;
     protected bool forwarded = false;
-    /**
-     * @phpstan-var dispatcher_handler_hashes
-     */
-    protected array handlerHashes = [];
     /**
      * @phpstan-var dispatcher_hook_cache
      */
@@ -125,6 +121,12 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
      * @var string|null
      */
     protected returnedValue = null;
+    /**
+     * The handlers whose `initialize()` was called
+     *
+     * @phpstan-var WeakMap<object, bool>|null
+     */
+    private ?<WeakMap> initializedHandlers = null;
 
     /**
      * @phpstan-param dispatcher_params $params
@@ -220,7 +222,7 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
         int numberDispatches;
         var value, handler, container, namespaceName, handlerName, actionName,
             eventsManager, handlerClass, status, actionMethod,
-            modelBinder, bindCacheKey, isNewHandler, handlerHash, hookCache, e;
+            modelBinder, bindCacheKey, initializedHandlers, hookCache, e;
 
         let container = <DiInterface> this->container;
 
@@ -233,6 +235,11 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
             return false;
         }
 
+        if this->initializedHandlers === null {
+            let this->initializedHandlers = new WeakMap();
+        }
+
+        let initializedHandlers = this->initializedHandlers;
         let eventsManager = <ManagerInterface> this->eventsManager;
         let hasEventsManager = typeof eventsManager == "object";
         let this->finished = true;
@@ -368,14 +375,6 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
                 break;
             }
 
-            // Check if the handler is new (hasn't been initialized).
-            let handlerHash = spl_object_id(handler);
-            let isNewHandler = !(isset this->handlerHashes[handlerHash]);
-
-            if isNewHandler {
-                let this->handlerHashes[handlerHash] = true;
-            }
-
             let this->activeHandler = handler;
 
             if !isset this->handlerHookCache[handlerClass] {
@@ -442,18 +441,6 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
                 break;
             }
 
-            /**
-             * In order to ensure that the `initialize()` gets called we'll
-             * destroy the current handlerClass from the DI container in the
-             * event that an error occurs and we continue out of this block.
-             * This is necessary because there is a disjoin between retrieval of
-             * the instance and the execution of the `initialize()` event. From
-             * a coding perspective, it would have made more sense to probably
-             * put the `initialize()` prior to the beforeExecuteRoute which
-             * would have solved this. However, for posterity, and to remain
-             * consistency, we'll ensure the default and documented behavior
-             * works correctly.
-             */
             if hasEventsManager {
                 try {
                     // Calling "dispatch:beforeExecuteRoute" event
@@ -461,7 +448,6 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
                         this->fireManagerEvent("dispatch:beforeExecuteRoute", null, true, true) === false ||
                         this->finished === false
                     ) {
-                        container->remove(handlerClass);
                         continue;
                     }
                 } catch Exception, e {
@@ -469,7 +455,6 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
                         this->handleException(e) === false ||
                         this->finished === false
                     ) {
-                        container->remove(handlerClass);
                         continue;
                     }
 
@@ -484,7 +469,6 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
                         handler->beforeExecuteRoute(this) === false ||
                         this->finished === false
                     ) {
-                        container->remove(handlerClass);
                         continue;
                     }
                 } catch Exception, e {
@@ -492,7 +476,6 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
                         this->handleException(e) === false ||
                         this->finished === false
                     ) {
-                        container->remove(handlerClass);
                         continue;
                     }
 
@@ -514,12 +497,13 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
              * original design that could not be changed due to widespread
              * implementation. The reordering was once slated for 4.0 but never
              * shipped; it remains deferred to a future major version, where the
-             * BC break is acceptable and the container-eviction workaround below
-             * can be removed along with it.
+             * BC break is acceptable.
              *
              * @see https://github.com/phalcon/cphalcon/pull/13112
              */
-            if isNewHandler {
+            if !initializedHandlers->offsetExists(handler) {
+                initializedHandlers->offsetSet(handler, true);
+
                 if hookCache[1] {
                     try {
                         let this->isControllerInitialize = true;
