@@ -483,7 +483,7 @@ PHP_METHOD(Phalcon_Mvc_Url, get)
 			ZEPHIR_INIT_NVAR(&queryPos);
 			ZVAL_BOOL(&queryPos, 0);
 		}
-		ZEPHIR_CALL_FUNCTION(&queryString, "http_build_query", NULL, 234, arguments);
+		ZEPHIR_CALL_FUNCTION(&queryString, "http_build_query", NULL, 235, arguments);
 		zephir_check_call_status();
 		_38$$20 = Z_TYPE_P(&queryString) == IS_STRING;
 		if (_38$$20) {

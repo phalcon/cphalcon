@@ -86,4 +86,19 @@ final class ConstructTest extends AbstractUnitTestCase
             $message->getCode()
         );
     }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     * @issue  https://github.com/phalcon/cphalcon/issues/17940
+     */
+    public function testMessagesMessageConstructDefaults(): void
+    {
+        $message = new Message('This is a message #1');
+
+        $this->assertSame('', $message->getField());
+        $this->assertSame('', $message->getType());
+        $this->assertSame(0, $message->getCode());
+        $this->assertSame([], $message->getMetaData());
+    }
 }
