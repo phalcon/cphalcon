@@ -15,11 +15,12 @@ namespace Phalcon\Tests\Unit\Mvc\Dispatcher\Helper;
 
 use ArrayObject;
 use Closure;
+use Phalcon\Mvc\ControllerInterface;
 
 /**
  * A handler that records its steps. The closures run in its methods.
  */
-final class StepsHandler
+final class StepsHandler implements ControllerInterface
 {
     public function __construct(
         private ArrayObject $steps,
