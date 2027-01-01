@@ -18,6 +18,7 @@ PHP_METHOD(Phalcon_Session_Manager, getOptions);
 PHP_METHOD(Phalcon_Session_Manager, has);
 PHP_METHOD(Phalcon_Session_Manager, regenerateId);
 PHP_METHOD(Phalcon_Session_Manager, remove);
+PHP_METHOD(Phalcon_Session_Manager, reset);
 PHP_METHOD(Phalcon_Session_Manager, set);
 PHP_METHOD(Phalcon_Session_Manager, setAdapter);
 PHP_METHOD(Phalcon_Session_Manager, setId);
@@ -89,6 +90,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_session_manager_remove, 
 	ZEND_ARG_TYPE_INFO(0, key, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_session_manager_reset, 0, 0, IS_VOID, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_session_manager_set, 0, 2, IS_VOID, 0)
 
 	ZEND_ARG_TYPE_INFO(0, key, IS_STRING, 0)
@@ -148,6 +152,7 @@ ZEPHIR_INIT_FUNCS(phalcon_session_manager_method_entry) {
 	PHP_ME(Phalcon_Session_Manager, has, arginfo_phalcon_session_manager_has, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Session_Manager, regenerateId, arginfo_phalcon_session_manager_regenerateid, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Session_Manager, remove, arginfo_phalcon_session_manager_remove, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Session_Manager, reset, arginfo_phalcon_session_manager_reset, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Session_Manager, set, arginfo_phalcon_session_manager_set, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Session_Manager, setAdapter, arginfo_phalcon_session_manager_setadapter, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Session_Manager, setId, arginfo_phalcon_session_manager_setid, ZEND_ACC_PUBLIC)

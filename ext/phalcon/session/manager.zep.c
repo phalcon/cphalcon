@@ -18,6 +18,7 @@
 #include "kernel/object.h"
 #include "kernel/array.h"
 #include "kernel/main.h"
+#include "kernel/iterator.h"
 #include "ext/session/php_session.h"
 #include "kernel/exception.h"
 #include "kernel/string.h"
@@ -40,6 +41,16 @@
 ZEPHIR_INIT_CLASS(Phalcon_Session_Manager)
 {
 	ZEPHIR_REGISTER_CLASS_EX(Phalcon\\Session, Manager, phalcon, session_manager, phalcon_di_abstractinjectionaware_ce, phalcon_session_manager_method_entry, 0);
+
+	/**
+	 * The id of the last request is not valid after reset(). The session
+	 * belongs to the process, so the mark is the same for all managers.
+	 */
+	{
+		zval _zc0;
+		ZVAL_BOOL(&_zc0, 0);
+		zephir_declare_typed_property(phalcon_session_manager_ce, SL("isReset"), &_zc0, ZEND_ACC_PRIVATE|ZEND_ACC_STATIC, MAY_BE_BOOL, NULL, 0);
+	}
 
 	{
 		zval _zc0;
@@ -371,11 +382,24 @@ PHP_METHOD(Phalcon_Session_Manager, getAdapter)
 PHP_METHOD(Phalcon_Session_Manager, getId)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
+	zval _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, NULL, 0, __func__);
 
+	ZVAL_UNDEF(&_0);
+	ZEND_TLS zephir_static_property_cache _zephir_sprop_cache[1];
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
+
+	zephir_read_static_property_cached(&_0, phalcon_session_manager_ce, phalcon_session_manager_ce, SL("isReset"), &_zephir_sprop_cache[0], PH_NOISY_CC | PH_READONLY);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	if (zephir_is_true(&_0)) {
+		RETURN_MM_STRING("");
+	}
 	ZEPHIR_RETURN_CALL_FUNCTION("session_id", NULL, 259);
 	zephir_check_call_status();
 	RETURN_MM();
@@ -400,7 +424,7 @@ PHP_METHOD(Phalcon_Session_Manager, getName)
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "name"), 1354, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "name"), 1361, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -410,7 +434,7 @@ PHP_METHOD(Phalcon_Session_Manager, getName)
 	if (ZEPHIR_IS_IDENTICAL(&_1, &_0)) {
 		ZEPHIR_CALL_FUNCTION(&_2$$3, "session_name", NULL, 260);
 		zephir_check_call_status();
-		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "name"), 1354, &_2$$3);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "name"), 1361, &_2$$3);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -551,6 +575,72 @@ PHP_METHOD(Phalcon_Session_Manager, remove)
 }
 
 /**
+ * Ends the session of a request, in a process that serves more than one
+ * request. It writes and closes the session. The next start() uses the id
+ * of the cookie of the next request, or a new id.
+ */
+PHP_METHOD(Phalcon_Session_Manager, reset)
+{
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
+	zephir_foreach_cursor _4$$3;
+	HashPosition _2$$3;
+	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
+	zval _SESSION, __$true, key, _0$$3, _1$$3, *_3$$3;
+	zend_long ZEPHIR_LAST_CALL_STATUS;
+
+	ZVAL_UNDEF(&_SESSION);
+	ZVAL_BOOL(&__$true, 1);
+	ZVAL_UNDEF(&key);
+	ZVAL_UNDEF(&_0$$3);
+	ZVAL_UNDEF(&_1$$3);
+	ZEND_TLS zend_string *_zephir_interned[1];
+	ZEND_TLS zephir_static_property_cache _zephir_sprop_cache[1];
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
+	zephir_get_global_fast(&_SESSION, ZEPHIR_INTERNED(_zephir_interned[0], "_SESSION"));
+
+	ZEPHIR_CALL_FUNCTION(NULL, "session_write_close", NULL, 262);
+	zephir_check_call_status();
+	if (Z_TYPE_P(&_SESSION) == IS_ARRAY) {
+		ZEPHIR_INIT_VAR(&_0$$3);
+		zephir_array_keys(&_0$$3, &_SESSION);
+		ZEPHIR_INIT_NVAR(&_1$$3);
+		_2$$3 = zephir_foreach_init(&_1$$3, &_0$$3, 0);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
+		}
+		_4$$3 = zephir_foreach_cursor_at(&_1$$3, _2$$3, 0);
+		while (1) {
+			_3$$3 = zephir_foreach_next(&_1$$3, &_4$$3, 0, NULL);
+			if (!_3$$3) {
+				break;
+			}
+			ZEPHIR_INIT_NVAR(&key);
+			ZVAL_COPY_DEREF(&key, _3$$3);
+				zephir_get_global_fast(&_SESSION, ZEPHIR_INTERNED(_zephir_interned[0], "_SESSION"));
+				zephir_array_unset(&_SESSION, &key, PH_SEPARATE);
+				if (UNEXPECTED(EG(exception))) {
+					ZEPHIR_MM_RESTORE();
+					return;
+				}
+		}
+		ZEPHIR_INIT_NVAR(&_1$$3);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
+		}
+	}
+	zephir_update_static_property_cached(phalcon_session_manager_ce, phalcon_session_manager_ce, SL("isReset"), &_zephir_sprop_cache[0], &__$true);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	ZEPHIR_MM_RESTORE();
+}
+
+/**
  * Sets a session variable in an application context
  */
 PHP_METHOD(Phalcon_Session_Manager, set)
@@ -609,7 +699,7 @@ PHP_METHOD(Phalcon_Session_Manager, setAdapter)
 		Z_PARAM_OBJECT_OF_CLASS(adapter, php_session_iface_entry)
 	ZEND_PARSE_PARAMETERS_END();
 	zephir_fetch_params_without_memory_grow(1, 0, &adapter);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "adapter"), 1355, adapter);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "adapter"), 1362, adapter);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -629,11 +719,12 @@ PHP_METHOD(Phalcon_Session_Manager, setId)
 	zval *ZEPHIR_METHOD_SLOTS[7];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval sessionId_zv, _0, _2, _3, _4, _1$$3, _5$$4;
+	zval sessionId_zv, __$false, _0, _2, _3, _4, _1$$3, _5$$4;
 	zend_string *sessionId = NULL;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&sessionId_zv);
+	ZVAL_BOOL(&__$false, 0);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_3);
@@ -641,6 +732,7 @@ PHP_METHOD(Phalcon_Session_Manager, setId)
 	ZVAL_UNDEF(&_1$$3);
 	ZVAL_UNDEF(&_5$$4);
 	ZEND_TLS zend_string *_zephir_interned[1];
+	ZEND_TLS zephir_static_property_cache _zephir_sprop_cache[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(sessionId)
@@ -658,7 +750,7 @@ PHP_METHOD(Phalcon_Session_Manager, setId)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_1$$3, "__construct", &_zephir_call_cache[1]);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_1$$3);
-		zephir_throw_exception_debug(&_1$$3, "phalcon/Session/Manager.zep", 274);
+		zephir_throw_exception_debug(&_1$$3, "phalcon/Session/Manager.zep", 303);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
@@ -678,12 +770,17 @@ PHP_METHOD(Phalcon_Session_Manager, setId)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_5$$4, "__construct", &_zephir_call_cache[2]);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_5$$4);
-		zephir_throw_exception_debug(&_5$$4, "phalcon/Session/Manager.zep", 278);
+		zephir_throw_exception_debug(&_5$$4, "phalcon/Session/Manager.zep", 307);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_CALL_FUNCTION(NULL, "session_id", NULL, 259, &sessionId_zv);
 	zephir_check_call_status();
+	zephir_update_static_property_cached(phalcon_session_manager_ce, phalcon_session_manager_ce, SL("isReset"), &_zephir_sprop_cache[0], &__$false);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
 	RETURN_THIS();
 }
 
@@ -736,7 +833,7 @@ PHP_METHOD(Phalcon_Session_Manager, setName)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_1$$3, "__construct", &_zephir_call_cache[1]);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_1$$3);
-		zephir_throw_exception_debug(&_1$$3, "phalcon/Session/Manager.zep", 299);
+		zephir_throw_exception_debug(&_1$$3, "phalcon/Session/Manager.zep", 330);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
@@ -769,11 +866,11 @@ PHP_METHOD(Phalcon_Session_Manager, setName)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_9$$4, "__construct", &_zephir_call_cache[2]);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_9$$4);
-		zephir_throw_exception_debug(&_9$$4, "phalcon/Session/Manager.zep", 306);
+		zephir_throw_exception_debug(&_9$$4, "phalcon/Session/Manager.zep", 337);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "name"), 1354, &name_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "name"), 1361, &name_zv);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -817,12 +914,12 @@ PHP_METHOD(Phalcon_Session_Manager, setOptions)
 	ZVAL_STRING(&_2, "");
 	ZEPHIR_CALL_METHOD_CACHED(&_0, this_ptr, "getArrVal", &_zephir_call_cache[0], &options, &_1, &_2);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "uniqueId"), 1356, &_0);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "uniqueId"), 1363, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "options"), 1357, &options);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "options"), 1364, &options);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -837,28 +934,32 @@ PHP_METHOD(Phalcon_Session_Manager, setOptions)
 PHP_METHOD(Phalcon_Session_Manager, start)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[11];
-	zend_bool _2;
+	zval *ZEPHIR_METHOD_SLOTS[13];
+	zend_bool _2, _10$$8;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zval _COOKIE, name, value, _0, _1, _6, _8, _3$$5, _4$$5, _5$$5, _7$$7;
+	zval _COOKIE, __$false, name, sessionId, value, _0, _1, _6, _8, _9, _3$$5, _4$$5, _5$$5, _7$$7;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&_COOKIE);
+	ZVAL_BOOL(&__$false, 0);
 	ZVAL_UNDEF(&name);
+	ZVAL_UNDEF(&sessionId);
 	ZVAL_UNDEF(&value);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_6);
 	ZVAL_UNDEF(&_8);
+	ZVAL_UNDEF(&_9);
 	ZVAL_UNDEF(&_3$$5);
 	ZVAL_UNDEF(&_4$$5);
 	ZVAL_UNDEF(&_5$$5);
 	ZVAL_UNDEF(&_7$$7);
 	ZEND_TLS zend_string *_zephir_interned[3];
+	ZEND_TLS zephir_static_property_cache _zephir_sprop_cache[2];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[4];
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 11, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 13, __func__);
 	zephir_get_global_fast(&_COOKIE, ZEPHIR_INTERNED(_zephir_interned[1], "_COOKIE"));
 
 	ZEPHIR_CALL_METHOD_CACHED(&_0, this_ptr, "exists", &_zephir_call_cache[0]);
@@ -899,7 +1000,7 @@ PHP_METHOD(Phalcon_Session_Manager, start)
 		}
 	}
 	zephir_memory_observe(&_6);
-	zephir_read_property_cached(&_6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "adapter"), 1355, PH_NOISY_CC);
+	zephir_read_property_cached(&_6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "adapter"), 1362, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -911,18 +1012,42 @@ PHP_METHOD(Phalcon_Session_Manager, start)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_7$$7, "__construct", &_zephir_call_cache[3]);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_7$$7);
-		zephir_throw_exception_debug(&_7$$7, "phalcon/Session/Manager.zep", 364);
+		zephir_throw_exception_debug(&_7$$7, "phalcon/Session/Manager.zep", 395);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_read_property_cached(&_8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "adapter"), 1355, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "adapter"), 1362, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_CALL_FUNCTION(NULL, "session_set_save_handler", NULL, 262, &_8);
+	ZEPHIR_CALL_FUNCTION(NULL, "session_set_save_handler", NULL, 263, &_8);
 	zephir_check_call_status();
-	ZEPHIR_RETURN_CALL_FUNCTION("session_start", NULL, 263);
+	zephir_read_static_property_cached(&_9, phalcon_session_manager_ce, phalcon_session_manager_ce, SL("isReset"), &_zephir_sprop_cache[0], PH_NOISY_CC | PH_READONLY);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	if (zephir_is_true(&_9)) {
+		zephir_memory_observe(&sessionId);
+		_10$$8 = zephir_array_isset_fetch(&sessionId, &_COOKIE, &name, 0);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
+		}
+		if (!(_10$$8)) {
+			ZEPHIR_INIT_NVAR(&sessionId);
+			ZVAL_STRING(&sessionId, "");
+		}
+		ZEPHIR_CALL_FUNCTION(NULL, "session_id", NULL, 259, &sessionId);
+		zephir_check_call_status();
+		zephir_update_static_property_cached(phalcon_session_manager_ce, phalcon_session_manager_ce, SL("isReset"), &_zephir_sprop_cache[1], &__$false);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
+		}
+	}
+	ZEPHIR_RETURN_CALL_FUNCTION("session_start", NULL, 264);
 	zephir_check_call_status();
 	RETURN_MM();
 }
@@ -984,13 +1109,13 @@ PHP_METHOD(Phalcon_Session_Manager, getUniqueKey)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_memory_observe(&key_zv);
 	ZVAL_STR_COPY(&key_zv, key);
-	_0 = zephir_isempty_property_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "uniqueId"), 1356);
+	_0 = zephir_isempty_property_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "uniqueId"), 1363);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	if (1 != _0) {
-		zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "uniqueId"), 1356, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "uniqueId"), 1363, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;

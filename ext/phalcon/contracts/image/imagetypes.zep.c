@@ -45,6 +45,7 @@
  *     adapter: string,
  *     file: string,
  *     height?: int|null,
+ *     maxPixels?: int,
  *     width?: int|null,
  * }
  * @phpstan-type image_factory_services array<string, class-string<AdapterInterface>>

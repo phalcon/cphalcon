@@ -143,7 +143,7 @@ PHP_METHOD(Phalcon_Support_Debug_ReportBuilder, build)
 	zephir_get_arrval(&data, data_param);
 	ZEPHIR_INIT_VAR(&_0);
 	array_init(&_0);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "fileLines"), 1407, &_0);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "fileLines"), 1414, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -274,7 +274,7 @@ PHP_METHOD(Phalcon_Support_Debug_ReportBuilder, build)
 	zephir_check_call_status();
 	ZEPHIR_RESOLVE_METHOD_CACHED(&report, "setIncludedFiles", &_zephir_call_cache[19]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&_23, "get_included_files", NULL, 274);
+	ZEPHIR_CALL_FUNCTION(&_23, "get_included_files", NULL, 275);
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &report, "setIncludedFiles", &_zephir_call_cache[19], &_23);
 	zephir_check_call_status();
@@ -286,7 +286,7 @@ PHP_METHOD(Phalcon_Support_Debug_ReportBuilder, build)
 	zephir_check_call_status();
 	ZEPHIR_RESOLVE_METHOD_CACHED(&report, "setPeakMemoryUsage", &_zephir_call_cache[21]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&_25, "memory_get_peak_usage", NULL, 275, &__$true);
+	ZEPHIR_CALL_FUNCTION(&_25, "memory_get_peak_usage", NULL, 276, &__$true);
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &report, "setPeakMemoryUsage", &_zephir_call_cache[21], &_25);
 	zephir_check_call_status();
@@ -643,7 +643,7 @@ PHP_METHOD(Phalcon_Support_Debug_ReportBuilder, readLines)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	zephir_memory_observe(&file_zv);
 	ZVAL_STR_COPY(&file_zv, file);
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "fileLines"), 1407, PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "fileLines"), 1414, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -665,20 +665,20 @@ PHP_METHOD(Phalcon_Support_Debug_ReportBuilder, readLines)
 			_3$$3 = zephir_is_true(&_4$$3);
 		}
 		if (_3$$3) {
-			ZEPHIR_CALL_FUNCTION(&lines, "file", NULL, 276, &file_zv);
+			ZEPHIR_CALL_FUNCTION(&lines, "file", NULL, 277, &file_zv);
 			zephir_check_call_status();
 		}
 		if (ZEPHIR_IS_FALSE_IDENTICAL(&lines)) {
 			ZEPHIR_INIT_NVAR(&lines);
 			array_init(&lines);
 		}
-		zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "fileLines"), 1407, &file_zv, &lines);
+		zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "fileLines"), 1414, &file_zv, &lines);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	}
-	zephir_read_property_cached(&_5, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "fileLines"), 1407, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_5, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "fileLines"), 1414, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

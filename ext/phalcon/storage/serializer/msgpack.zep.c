@@ -104,7 +104,7 @@ PHP_METHOD(Phalcon_Storage_Serializer_Msgpack, phpMsgpackPack)
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 1, 0, &value);
-	ZEPHIR_RETURN_CALL_FUNCTION("msgpack_pack", NULL, 264, value);
+	ZEPHIR_RETURN_CALL_FUNCTION("msgpack_pack", NULL, 265, value);
 	zephir_check_call_status();
 	RETURN_MM();
 }
@@ -131,7 +131,7 @@ PHP_METHOD(Phalcon_Storage_Serializer_Msgpack, phpMsgpackUnpack)
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 1, 0, &value);
-	ZEPHIR_RETURN_CALL_FUNCTION("msgpack_unpack", NULL, 265, value);
+	ZEPHIR_RETURN_CALL_FUNCTION("msgpack_unpack", NULL, 266, value);
 	zephir_check_call_status();
 	RETURN_MM();
 }
