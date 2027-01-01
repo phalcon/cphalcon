@@ -41,4 +41,23 @@ final class LabelCodeTest extends AbstractUnitTestCase
         $this->assertSame('Field Profile picture must not be empty', $messages[0]->getMessage());
         $this->assertSame(42, $messages[0]->getCode());
     }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @issue  https://github.com/phalcon/cphalcon/issues/17945
+     * @since  2027-01-01
+     */
+    public function testFilterValidationValidatorFilesSetLabels(): void
+    {
+        $validation = new Validation();
+        $validation->setLabels(['picture' => 'Profile picture']);
+        $validation->add('picture', new Files(['maxSize' => '1M']));
+        $validation->add('picture', new Files(['maxSize' => '1M', 'label' => 'Avatar']));
+
+        $messages = $validation->validate(['picture' => 'not an upload']);
+
+        $this->assertCount(2, $messages);
+        $this->assertSame('Field Profile picture must not be empty', $messages[0]->getMessage());
+        $this->assertSame('Field Avatar must not be empty', $messages[1]->getMessage());
+    }
 }
