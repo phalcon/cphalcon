@@ -223,12 +223,12 @@ PHP_METHOD(Phalcon_Html_Escaper_AbstractEscaper, setDoubleEncode)
 	ZEND_PARSE_PARAMETERS_END();
 	zephir_fetch_params_without_memory_grow(1, 0, &doubleEncode_param);
 	if (doubleEncode) {
-		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "doubleEncode"), 64, &__$true);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "doubleEncode"), 65, &__$true);
 		if (UNEXPECTED(EG(exception))) {
 			return;
 		}
 	} else {
-		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "doubleEncode"), 64, &__$false);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "doubleEncode"), 65, &__$false);
 		if (UNEXPECTED(EG(exception))) {
 			return;
 		}
@@ -251,7 +251,7 @@ PHP_METHOD(Phalcon_Html_Escaper_AbstractEscaper, setEncoding)
 		Z_PARAM_STR(encoding)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&encoding_zv, encoding);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "encoding"), 65, &encoding_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "encoding"), 66, &encoding_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -275,7 +275,7 @@ PHP_METHOD(Phalcon_Html_Escaper_AbstractEscaper, setFlags)
 	zephir_fetch_params_without_memory_grow(1, 0, &flags_param);
 	ZVAL_UNDEF(&_0);
 	ZVAL_LONG(&_0, flags);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "flags"), 66, &_0);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "flags"), 67, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}

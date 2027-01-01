@@ -107,7 +107,7 @@ PHP_METHOD(Phalcon_Annotations_Adapter_Stream, __construct)
 		return;
 	}
 	if (_0) {
-		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "annotationsDir"), 411, &annotationsDir);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "annotationsDir"), 412, &annotationsDir);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -333,7 +333,7 @@ PHP_METHOD(Phalcon_Annotations_Adapter_Stream, getFilePath)
 		}
 		ZEPHIR_CPY_WRT(&name, &_3$$3);
 	}
-	zephir_read_property_cached(&_4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "annotationsDir"), 411, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "annotationsDir"), 412, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

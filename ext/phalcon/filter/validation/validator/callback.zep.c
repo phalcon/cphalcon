@@ -168,19 +168,19 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Callback, validate)
 			zephir_check_call_status();
 		}
 		zephir_memory_observe(&savedTemplate);
-		zephir_read_property_cached(&savedTemplate, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "template"), 789, PH_NOISY_CC);
+		zephir_read_property_cached(&savedTemplate, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "template"), 790, PH_NOISY_CC);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 		zephir_memory_observe(&savedChanged);
-		zephir_read_property_cached(&savedChanged, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "templateChanged"), 790, PH_NOISY_CC);
+		zephir_read_property_cached(&savedChanged, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "templateChanged"), 791, PH_NOISY_CC);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 		zephir_memory_observe(&savedTemplates);
-		zephir_read_property_cached(&savedTemplates, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "templates"), 791, PH_NOISY_CC);
+		zephir_read_property_cached(&savedTemplates, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "templates"), 792, PH_NOISY_CC);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -222,17 +222,17 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Callback, validate)
 			ZEPHIR_CALL_METHOD_CACHED(NULL, validation, "appendMessage", &_zephir_call_cache[5], &_4$$7);
 			zephir_check_call_status();
 		}
-		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "template"), 789, &savedTemplate);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "template"), 790, &savedTemplate);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "templateChanged"), 790, &savedChanged);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "templateChanged"), 791, &savedChanged);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "templates"), 791, &savedTemplates);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "templates"), 792, &savedTemplates);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;

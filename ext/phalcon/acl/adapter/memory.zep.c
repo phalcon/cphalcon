@@ -300,7 +300,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addComponent)
 		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_acl_exceptions_forbiddendelimiter_ce, "component", "phalcon/Acl/Adapter/Memory.zep", 229);
 		return;
 	}
-	zephir_read_property_cached(&_2, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "componentsNames"), 260, PH_READONLY);
+	zephir_read_property_cached(&_2, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "componentsNames"), 261, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -311,12 +311,12 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addComponent)
 		return;
 	}
 	if (!(_3)) {
-		zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "components"), 261, &componentName, &componentObject);
+		zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "components"), 262, &componentName, &componentObject);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "componentsNames"), 260, &componentName, &__$true);
+		zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "componentsNames"), 261, &componentName, &__$true);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -372,7 +372,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addComponentAccess)
 	accessList = ZEND_CALL_ARG(execute_data, 2);
 	zephir_memory_observe(&componentName_zv);
 	ZVAL_STR_COPY(&componentName_zv, componentName);
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "componentsNames"), 260, PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "componentsNames"), 261, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -383,7 +383,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addComponentAccess)
 		return;
 	}
 	if (UNEXPECTED(!(_1))) {
-		zephir_read_property_cached(&_2$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "componentsNames"), 260, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_2$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "componentsNames"), 261, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -430,7 +430,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addComponentAccess)
 				}
 				ZEPHIR_CALL_METHOD_CACHED(&accessKey, this_ptr, "buildAccessKey", &_zephir_call_cache[2], &componentName_zv, &accessName);
 				zephir_check_call_status();
-				zephir_read_property_cached(&_10$$6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "accessList"), 262, PH_READONLY);
+				zephir_read_property_cached(&_10$$6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "accessList"), 263, PH_READONLY);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -443,7 +443,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addComponentAccess)
 				if (!(_11$$6)) {
 					ZEPHIR_INIT_NVAR(&_12$$8);
 					ZVAL_BOOL(&_12$$8, exists);
-					zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "accessList"), 262, &accessKey, &_12$$8);
+					zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "accessList"), 263, &accessKey, &_12$$8);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -462,7 +462,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addComponentAccess)
 		}
 		ZEPHIR_CALL_METHOD_CACHED(&accessKey, this_ptr, "buildAccessKey", &_zephir_call_cache[3], &componentName_zv, accessList);
 		zephir_check_call_status();
-		zephir_read_property_cached(&_13$$9, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "accessList"), 262, PH_READONLY);
+		zephir_read_property_cached(&_13$$9, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "accessList"), 263, PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -475,7 +475,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addComponentAccess)
 		if (!(_14$$9)) {
 			ZEPHIR_INIT_VAR(&_15$$11);
 			ZVAL_BOOL(&_15$$11, exists);
-			zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "accessList"), 262, &accessKey, &_15$$11);
+			zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "accessList"), 263, &accessKey, &_15$$11);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -552,7 +552,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addInherit)
 	roleToInherits = ZEND_CALL_ARG(execute_data, 2);
 	zephir_memory_observe(&roleName_zv);
 	ZVAL_STR_COPY(&roleName_zv, roleName);
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 263, PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 264, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -563,7 +563,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addInherit)
 		return;
 	}
 	if (UNEXPECTED(!(_1))) {
-		zephir_read_property_cached(&_2$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 263, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_2$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 264, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -575,7 +575,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addInherit)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "checkExists", &_zephir_call_cache[0], &_2$$3, &roleName_zv, &_3$$3, &_4$$3);
 		zephir_check_call_status();
 	}
-	zephir_read_property_cached(&_5, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 264, PH_READONLY);
+	zephir_read_property_cached(&_5, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 265, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -588,7 +588,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addInherit)
 	if (!(_6)) {
 		ZEPHIR_INIT_VAR(&_7$$4);
 		array_init(&_7$$4);
-		zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 264, &roleName_zv, &_7$$4);
+		zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 265, &roleName_zv, &_7$$4);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -640,7 +640,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addInherit)
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			zephir_read_property_cached(&_15$$7, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 264, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_15$$7, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 265, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -659,7 +659,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addInherit)
 			if (_17$$7) {
 				continue;
 			}
-			zephir_read_property_cached(&_18$$7, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 263, PH_READONLY);
+			zephir_read_property_cached(&_18$$7, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 264, PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -688,7 +688,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addInherit)
 			if (_21$$7) {
 				RETURN_MM_BOOL(0);
 			}
-			zephir_read_property_cached(&_22$$7, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 264, PH_READONLY);
+			zephir_read_property_cached(&_22$$7, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 265, PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -701,7 +701,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addInherit)
 			if (_23$$7) {
 				ZEPHIR_INIT_NVAR(&checkRoleToInherits);
 				array_init(&checkRoleToInherits);
-				zephir_read_property_cached(&_24$$14, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 264, PH_NOISY_CC | PH_READONLY);
+				zephir_read_property_cached(&_24$$14, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 265, PH_NOISY_CC | PH_READONLY);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -780,7 +780,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addInherit)
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					zephir_read_property_cached(&_34$$16, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 264, PH_READONLY);
+					zephir_read_property_cached(&_34$$16, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 265, PH_READONLY);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -791,7 +791,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addInherit)
 						return;
 					}
 					if (_35$$16) {
-						zephir_read_property_cached(&_36$$19, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 264, PH_NOISY_CC | PH_READONLY);
+						zephir_read_property_cached(&_36$$19, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 265, PH_NOISY_CC | PH_READONLY);
 						if (UNEXPECTED(EG(exception))) {
 							ZEPHIR_MM_RESTORE();
 							return;
@@ -830,7 +830,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addInherit)
 					}
 				}
 			}
-			zephir_update_property_array_multi_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 264, &roleInheritName, SL("za"), 2, &roleName_zv);
+			zephir_update_property_array_multi_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 265, &roleInheritName, SL("za"), 2, &roleName_zv);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -928,7 +928,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addRole)
 		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_acl_exceptions_forbiddendelimiter_ce, "role", "phalcon/Acl/Adapter/Memory.zep", 445);
 		return;
 	}
-	zephir_read_property_cached(&_3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 263, PH_READONLY);
+	zephir_read_property_cached(&_3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 264, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -941,7 +941,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, addRole)
 	if (_4) {
 		RETURN_MM_BOOL(0);
 	}
-	zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 263, &roleName, &roleObject);
+	zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 264, &roleName, &roleObject);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1029,7 +1029,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, allow)
 	ZEPHIR_INIT_VAR(&_0);
 	ZVAL_STRING(&_0, "*");
 	if (ZEPHIR_IS_IDENTICAL(&_0, &roleName_zv)) {
-		zephir_read_property_cached(&_1$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 263, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_1$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 264, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1138,7 +1138,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, deny)
 	ZEPHIR_INIT_VAR(&_0);
 	ZVAL_STRING(&_0, "*");
 	if (ZEPHIR_IS_IDENTICAL(&_0, &roleName_zv)) {
-		zephir_read_property_cached(&_1$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 263, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_1$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 264, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1241,7 +1241,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, dropComponentAccess)
 		ZVAL_COPY_DEREF(&accessName, _3);
 			ZEPHIR_CALL_METHOD_CACHED(&accessKey, this_ptr, "buildAccessKey", &_zephir_call_cache[0], &componentName_zv, &accessName);
 			zephir_check_call_status();
-			zephir_read_property_cached(&_5$$5, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "accessList"), 262, PH_READONLY);
+			zephir_read_property_cached(&_5$$5, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "accessList"), 263, PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -1252,7 +1252,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, dropComponentAccess)
 				return;
 			}
 			if (_6$$5) {
-				zephir_unset_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "accessList"), 262, &accessKey);
+				zephir_unset_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "accessList"), 263, &accessKey);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -1352,7 +1352,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, getInheritedRoles)
 		RETURN_MM_MEMBER_TYPED(getThis(), "roleInherits", IS_ARRAY);
 	}
 	zephir_memory_observe(&result);
-	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roleInherits"), 264, PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roleInherits"), 265, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1491,53 +1491,53 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, isAllowed)
 		zephir_check_call_status();
 		ZEPHIR_CPY_WRT(componentName, &_1$$5);
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "activeRole"), 265, roleName);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "activeRole"), 266, roleName);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "activeComponent"), 266, componentName);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "activeComponent"), 267, componentName);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "activeAccess"), 267, &access_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "activeAccess"), 268, &access_zv);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "activeKey"), 268, &__$null);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "activeKey"), 269, &__$null);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "activeFunction"), 269, &__$null);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "activeFunction"), 270, &__$null);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZVAL_UNDEF(&_2);
 	ZVAL_LONG(&_2, 0);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[5], "accessGranted"), 270, &_2);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[5], "accessGranted"), 271, &_2);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&accessList);
-	zephir_read_property_cached(&accessList, this_ptr, ZEPHIR_INTERNED(_zephir_interned[6], "access"), 271, PH_NOISY_CC);
+	zephir_read_property_cached(&accessList, this_ptr, ZEPHIR_INTERNED(_zephir_interned[6], "access"), 272, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&funcList);
-	zephir_read_property_cached(&funcList, this_ptr, ZEPHIR_INTERNED(_zephir_interned[7], "functions"), 272, PH_NOISY_CC);
+	zephir_read_property_cached(&funcList, this_ptr, ZEPHIR_INTERNED(_zephir_interned[7], "functions"), 273, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZVAL_UNDEF(&_2);
 	ZVAL_LONG(&_2, 0);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[8], "activeFunctionCustomArgumentsCount"), 273, &_2);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[8], "activeFunctionCustomArgumentsCount"), 274, &_2);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1556,7 +1556,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, isAllowed)
 	if (ZEPHIR_IS_FALSE_IDENTICAL(&_3)) {
 		RETURN_MM_BOOL(0);
 	}
-	zephir_read_property_cached(&_2, this_ptr, ZEPHIR_INTERNED(_zephir_interned[11], "roles"), 263, PH_READONLY);
+	zephir_read_property_cached(&_2, this_ptr, ZEPHIR_INTERNED(_zephir_interned[11], "roles"), 264, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1567,7 +1567,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, isAllowed)
 		return;
 	}
 	if (!(_7)) {
-		zephir_read_property_cached(&_8$$8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[12], "defaultAccess"), 274, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_8$$8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[12], "defaultAccess"), 275, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1609,12 +1609,12 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, isAllowed)
 	} else {
 		ZEPHIR_CPY_WRT(&_13, &accessKey);
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "activeKey"), 268, &_13);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "activeKey"), 269, &_13);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "activeFunction"), 269, &funcAccess);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "activeFunction"), 270, &funcAccess);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1622,12 +1622,12 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, isAllowed)
 	if (Z_TYPE_P(&haveAccess) == IS_NULL) {
 		ZEPHIR_CALL_METHOD_CACHED(&_14$$10, this_ptr, "buildKey", &_zephir_call_cache[5], roleName, componentName, &access_zv);
 		zephir_check_call_status();
-		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "activeKey"), 268, &_14$$10);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "activeKey"), 269, &_14$$10);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_15$$10, this_ptr, ZEPHIR_INTERNED(_zephir_interned[12], "defaultAccess"), 274, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_15$$10, this_ptr, ZEPHIR_INTERNED(_zephir_interned[12], "defaultAccess"), 275, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1669,7 +1669,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, isComponent)
 		Z_PARAM_STR(componentName)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&componentName_zv, componentName);
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "componentsNames"), 260, PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "componentsNames"), 261, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -1697,7 +1697,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, isRole)
 		Z_PARAM_STR(roleName)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&roleName_zv, roleName);
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 263, PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 264, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -1727,7 +1727,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, setNoArgumentsDefaultAction)
 	zephir_fetch_params_without_memory_grow(1, 0, &defaultAccess_param);
 	ZVAL_UNDEF(&_0);
 	ZVAL_LONG(&_0, defaultAccess);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "noArgumentsDefaultAction"), 275, &_0);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "noArgumentsDefaultAction"), 276, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -1799,7 +1799,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, allowOrDeny)
 		func = &func_sub;
 		func = &__$null;
 	}
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 263, PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 264, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1810,7 +1810,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, allowOrDeny)
 		return;
 	}
 	if (UNEXPECTED(!(_1))) {
-		zephir_read_property_cached(&_2$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 263, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_2$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "roles"), 264, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1820,7 +1820,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, allowOrDeny)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "checkExists", &_zephir_call_cache[0], &_2$$3, &roleName_zv, &_3$$3);
 		zephir_check_call_status();
 	}
-	zephir_read_property_cached(&_4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "componentsNames"), 260, PH_READONLY);
+	zephir_read_property_cached(&_4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "componentsNames"), 261, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1831,7 +1831,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, allowOrDeny)
 		return;
 	}
 	if (UNEXPECTED(!(_5))) {
-		zephir_read_property_cached(&_6$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "componentsNames"), 260, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_6$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "componentsNames"), 261, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1841,7 +1841,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, allowOrDeny)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "checkExists", &_zephir_call_cache[1], &_6$$4, &componentName_zv, &_7$$4);
 		zephir_check_call_status();
 	}
-	zephir_read_property_cached(&_8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "accessList"), 262, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "accessList"), 263, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1902,13 +1902,13 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, allowOrDeny)
 			ZVAL_COPY_DEREF(&accessName, _17$$5);
 				ZEPHIR_CALL_METHOD_CACHED(&accessKey, this_ptr, "buildKey", &_zephir_call_cache[4], &roleName_zv, &componentName_zv, &accessName);
 				zephir_check_call_status();
-				zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "access"), 271, &accessKey, action);
+				zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "access"), 272, &accessKey, action);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
 				if (Z_TYPE_P(func) != IS_NULL) {
-					zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "functions"), 272, &accessKey, func);
+					zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "functions"), 273, &accessKey, func);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
@@ -1948,13 +1948,13 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, allowOrDeny)
 		}
 		ZEPHIR_CALL_METHOD_CACHED(&accessKey, this_ptr, "buildKey", &_zephir_call_cache[7], &roleName_zv, &componentName_zv, access);
 		zephir_check_call_status();
-		zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "access"), 271, &accessKey, action);
+		zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "access"), 272, &accessKey, action);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 		if (Z_TYPE_P(func) != IS_NULL) {
-			zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "functions"), 272, &accessKey, func);
+			zephir_update_property_array_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "functions"), 273, &accessKey, func);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -2074,7 +2074,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, canAccess)
 	zephir_memory_observe(&access_zv);
 	ZVAL_STR_COPY(&access_zv, access);
 	zephir_memory_observe(&accessList);
-	zephir_read_property_cached(&accessList, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "access"), 271, PH_NOISY_CC);
+	zephir_read_property_cached(&accessList, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "access"), 272, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -2127,7 +2127,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, canAccess)
 	if (_2) {
 		RETURN_CTOR(&accessKey);
 	}
-	zephir_read_property_cached(&_3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 264, PH_READONLY);
+	zephir_read_property_cached(&_3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 265, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -2140,7 +2140,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, canAccess)
 	if (_4) {
 		ZEPHIR_INIT_VAR(&checkRoleToInherits);
 		array_init(&checkRoleToInherits);
-		zephir_read_property_cached(&_5$$6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 264, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_5$$6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 265, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -2261,7 +2261,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, canAccess)
 			if (_16$$8) {
 				RETURN_CTOR(&accessKey);
 			}
-			zephir_read_property_cached(&_17$$8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 264, PH_READONLY);
+			zephir_read_property_cached(&_17$$8, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 265, PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -2272,7 +2272,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, canAccess)
 				return;
 			}
 			if (_18$$8) {
-				zephir_read_property_cached(&_19$$13, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 264, PH_NOISY_CC | PH_READONLY);
+				zephir_read_property_cached(&_19$$13, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "roleInherits"), 265, PH_NOISY_CC | PH_READONLY);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -2702,7 +2702,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, invokeRule)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "activeFunctionCustomArgumentsCount"), 273, &userParametersSizeShouldBe);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "activeFunctionCustomArgumentsCount"), 274, &userParametersSizeShouldBe);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -2730,7 +2730,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, invokeRule)
 			zephir_check_call_status();
 			_39$$12 = haveAccess == 1;
 			if (_39$$12) {
-				zephir_read_property_cached(&_40$$12, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "noArgumentsDefaultAction"), 275, PH_NOISY_CC | PH_READONLY);
+				zephir_read_property_cached(&_40$$12, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "noArgumentsDefaultAction"), 276, PH_NOISY_CC | PH_READONLY);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
@@ -2826,12 +2826,12 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, reportAccess)
 		ZEPHIR_INIT_NVAR(&_0);
 		ZVAL_LONG(&_0, 0);
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "accessGranted"), 270, &_0);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "accessGranted"), 271, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "eventsManager"), 276, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "eventsManager"), 277, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -2843,7 +2843,7 @@ PHP_METHOD(Phalcon_Acl_Adapter_Memory, reportAccess)
 		zephir_array_update_key(&_2$$3, ZEPHIR_INTERNED(_zephir_interned[3], "component"), componentName, PH_COPY | PH_SEPARATE);
 		zephir_array_update_key(&_2$$3, ZEPHIR_INTERNED(_zephir_interned[4], "access"), &access_zv, PH_COPY | PH_SEPARATE);
 		zephir_memory_observe(&_3$$3);
-		zephir_read_property_cached(&_3$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "accessGranted"), 270, PH_NOISY_CC);
+		zephir_read_property_cached(&_3$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "accessGranted"), 271, PH_NOISY_CC);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;

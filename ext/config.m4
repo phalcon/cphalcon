@@ -119,6 +119,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/contracts/queue/connectionfactory.zep.c
 	phalcon/contracts/queue/destination.zep.c
 	phalcon/datamapper/pdo/connection/pdointerface.zep.c
+	phalcon/datamapper/pdo/exception/exception.zep.c
 	phalcon/db/adapter/abstractadapter.zep.c
 	phalcon/db/dialectinterface.zep.c
 	phalcon/dispatcher/exception.zep.c
@@ -156,7 +157,6 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/contracts/logger/logger.zep.c
 	phalcon/contracts/support/debug/templateaware.zep.c
 	phalcon/datamapper/pdo/connection/connectioninterface.zep.c
-	phalcon/datamapper/pdo/exception/exception.zep.c
 	phalcon/datamapper/query/abstractconditions.zep.c
 	phalcon/db/adapter/pdo/abstractpdo.zep.c
 	phalcon/db/dialect.zep.c
@@ -639,6 +639,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/datamapper/pdo/exception/cannotdisconnect.zep.c
 	phalcon/datamapper/pdo/exception/connectionnotfound.zep.c
 	phalcon/datamapper/pdo/exception/drivernotsupported.zep.c
+	phalcon/datamapper/pdo/exception/innerselecthasvalues.zep.c
 	phalcon/datamapper/pdo/exception/operationcancelled.zep.c
 	phalcon/datamapper/pdo/exception/unknowndrivermethod.zep.c
 	phalcon/datamapper/pdo/exception/unknownquerymethod.zep.c
