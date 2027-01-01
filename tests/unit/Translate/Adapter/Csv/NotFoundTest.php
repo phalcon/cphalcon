@@ -24,6 +24,24 @@ final class NotFoundTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-12-31
      *
+     * @link   https://github.com/phalcon/cphalcon/issues/17918
+     */
+    public function testTranslateAdapterCsvNotFound(): void
+    {
+        $translator = new Csv(
+            new InterpolatorFactory(),
+            ['content' => Talon::settings()->supportPath('assets/translation/csv/en.csv')]
+        );
+
+        $expected = 'unknown';
+        $actual   = $translator->notFound('unknown');
+        $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
      * @link   https://github.com/phalcon/cphalcon/issues/17915
      */
     public function testTranslateAdapterCsvNotFoundPlaceholders(): void

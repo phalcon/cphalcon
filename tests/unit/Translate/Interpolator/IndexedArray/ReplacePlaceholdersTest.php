@@ -20,6 +20,28 @@ use PHPUnit\Framework\Attributes\DataProvider;
 final class ReplacePlaceholdersTest extends AbstractUnitTestCase
 {
     /**
+     * @return array<string, array{mixed, string}>
+     */
+    public static function getValues(): array
+    {
+        $stringable = new class {
+            public function __toString(): string
+            {
+                return 'Ann';
+            }
+        };
+
+        return [
+            'string'     => ['Ann', '[Ann]'],
+            'int'        => [8, '[8]'],
+            'float'      => [1.5, '[1.5]'],
+            'bool'       => [true, '[1]'],
+            'null'       => [null, '[]'],
+            'stringable' => [$stringable, '[Ann]'],
+        ];
+    }
+
+    /**
      * @return array<string, array{string}>
      */
     public static function largeWidths(): array
@@ -139,6 +161,21 @@ final class ReplacePlaceholdersTest extends AbstractUnitTestCase
         $interpolator = new IndexedArray();
 
         $actual = $interpolator->replacePlaceholders($translation, [12, 34, 5]);
+        $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @link   https://github.com/phalcon/cphalcon/issues/17918
+     */
+    #[DataProvider('getValues')]
+    public function testTranslateInterpolatorIndexedarrayReplacePlaceholdersValues(
+        mixed $value,
+        string $expected
+    ): void {
+        $actual = (new IndexedArray())->replacePlaceholders('[%s]', [$value]);
         $this->assertSame($expected, $actual);
     }
 }

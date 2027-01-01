@@ -14,10 +14,11 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Unit\Translate\Adapter\Gettext;
 
 use ArrayAccess;
+use Phalcon\Contracts\Translate\Translator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Unit\Translate\Fake\FakeGettextFunctionExists;
+use Phalcon\Tests\Unit\Translate\Fake\FakeGettextOptions;
 use Phalcon\Tests\Unit\Translate\Fake\TranslateGettextTrait;
-use Phalcon\Translate\Adapter\AdapterInterface;
 use Phalcon\Translate\Adapter\Gettext;
 use Phalcon\Translate\Exceptions\LocaleNotInstalled;
 use Phalcon\Translate\Exceptions\MissingGettextExtension;
@@ -53,7 +54,7 @@ final class ConstructTest extends AbstractUnitTestCase
         $translator = new Gettext(new InterpolatorFactory(), $params);
 
         $this->assertInstanceOf(ArrayAccess::class, $translator);
-        $this->assertInstanceOf(AdapterInterface::class, $translator);
+        $this->assertInstanceOf(Translator::class, $translator);
     }
 
     /**
@@ -73,6 +74,22 @@ final class ConstructTest extends AbstractUnitTestCase
         $expected = 'Heya';
         $actual   = $translator->query('hi');
         $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @link   https://github.com/phalcon/cphalcon/issues/17918
+     */
+    public function testTranslateAdapterGettextConstructChildOptions(): void
+    {
+        $directory  = $this->getGettextConfig()['directory'];
+        $translator = new FakeGettextOptions(new InterpolatorFactory(), ['directory' => $directory]);
+
+        $this->assertSame('en_US.utf8', $translator->getLocale());
+        $this->assertSame('other', $translator->getDefaultDomain());
+        $this->assertSame('Heya', $translator->query('hi'));
     }
 
     /**

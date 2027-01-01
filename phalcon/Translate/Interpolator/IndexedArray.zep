@@ -10,12 +10,18 @@
 
 namespace Phalcon\Translate\Interpolator;
 
-class IndexedArray implements InterpolatorInterface
+use Phalcon\Contracts\Translate\Interpolator;
+use Phalcon\Contracts\Translate\TranslateTypes;
+
+/**
+ * @phpstan-import-type translate_placeholders from TranslateTypes
+ */
+class IndexedArray implements Interpolator
 {
     /**
      * Replaces placeholders by the values passed
      *
-     * @phpstan-param array<string, string> $placeholders
+     * @phpstan-param translate_placeholders $placeholders
      */
     public function replacePlaceholders(
          string translation,

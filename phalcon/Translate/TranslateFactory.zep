@@ -12,9 +12,9 @@ namespace Phalcon\Translate;
 
 use Phalcon\Config\ConfigInterface;
 use Phalcon\Contracts\Translate\TranslateTypes;
+use Phalcon\Contracts\Translate\Translator;
 use Phalcon\Factory\AbstractFactory;
 use Phalcon\Factory\Traits\ConfigTrait;
-use Phalcon\Translate\Adapter\AdapterInterface;
 use Phalcon\Translate\Adapter\Csv;
 use Phalcon\Translate\Adapter\Gettext;
 use Phalcon\Translate\Adapter\NativeArray;
@@ -46,10 +46,10 @@ class TranslateFactory extends AbstractFactory
      *
      * @phpstan-param ConfigInterface|translate_factory_config $config
      *
-     * @return AdapterInterface
+     * @return Translator
      * @throws Exception
      */
-    public function load(var config) -> <AdapterInterface>
+    public function load(var config) -> <Translator>
     {
         var nameAndOptions;
 
@@ -63,9 +63,9 @@ class TranslateFactory extends AbstractFactory
      *
      * @phpstan-param array<string, mixed> $options
      *
-     * @return AdapterInterface
+     * @return Translator
      */
-    public function newInstance(string name,  array options = []) -> <AdapterInterface>
+    public function newInstance(string name,  array options = []) -> <Translator>
     {
         var definition;
 

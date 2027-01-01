@@ -10,11 +10,11 @@
 
 namespace Phalcon\Translate;
 
+use Phalcon\Contracts\Translate\Interpolator;
 use Phalcon\Factory\AbstractFactory;
 use Phalcon\Translate\Exceptions\InterpolatorNotRegistered;
 use Phalcon\Translate\Interpolator\AssociativeArray;
 use Phalcon\Translate\Interpolator\IndexedArray;
-use Phalcon\Translate\Interpolator\InterpolatorInterface;
 
 class InterpolatorFactory extends AbstractFactory
 {
@@ -29,7 +29,7 @@ class InterpolatorFactory extends AbstractFactory
     /**
      * Create a new instance of the adapter
      */
-    public function newInstance(string name) -> <InterpolatorInterface>
+    public function newInstance(string name) -> <Interpolator>
     {
         var definition;
 
