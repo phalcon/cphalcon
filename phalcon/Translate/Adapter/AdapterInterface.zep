@@ -25,16 +25,9 @@ interface AdapterInterface
     /**
      * Returns the translation related to the given key
      *
-     * Missing-key semantics differ per adapter:
-     *
-     * | Adapter     | Missing key returns       | Strict mode (triggerError) |
-     * | ----------- | ------------------------- | -------------------------- |
-     * | NativeArray | the key, not interpolated | yes                        |
-     * | Csv         | the key, interpolated     | yes                        |
-     * | Gettext     | the msgid (gettext)       | yes                        |
-     *
-     * With strict mode enabled (the `triggerError` option) a missing key
-     * throws `KeyNotFound` instead of falling back.
+     * A missing key gives the key, with the placeholders replaced. With strict
+     * mode enabled (the `triggerError` option) a missing key throws
+     * `KeyNotFound`.
      *
      * @phpstan-param array<string, string> $placeholders
      */

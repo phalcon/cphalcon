@@ -77,7 +77,7 @@ class NativeArray extends AbstractAdapter
         var translation;
 
         if !fetch translation, this->translate[translateKey] {
-            return this->notFound(translateKey);
+            let translation = this->notFound(translateKey);
         }
 
         return this->replacePlaceholders(translation, placeholders);
