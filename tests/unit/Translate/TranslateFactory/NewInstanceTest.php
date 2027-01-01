@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Translate\TranslateFactory;
 
+use Phalcon\Contracts\Translate\Translator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Unit\Translate\Fake\TranslateCsvTrait;
-use Phalcon\Translate\Adapter\AdapterInterface;
 use Phalcon\Translate\Adapter\Csv;
 use Phalcon\Translate\Exceptions\TranslatorNotRegistered;
 use Phalcon\Translate\InterpolatorFactory;
@@ -40,7 +40,7 @@ final class NewInstanceTest extends AbstractUnitTestCase
         $adapter      = $factory->newInstance('csv', $language);
 
         $this->assertInstanceOf(Csv::class, $adapter);
-        $this->assertInstanceOf(AdapterInterface::class, $adapter);
+        $this->assertInstanceOf(Translator::class, $adapter);
     }
 
     /**

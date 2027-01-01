@@ -11,11 +11,12 @@
 namespace Phalcon\Translate\Adapter;
 
 use ArrayAccess;
+use Phalcon\Contracts\Translate\Interpolator;
 use Phalcon\Contracts\Translate\TranslateTypes;
+use Phalcon\Contracts\Translate\Translator;
 use Phalcon\Translate\Exception;
 use Phalcon\Translate\Exceptions\ImmutableObject;
 use Phalcon\Translate\Exceptions\KeyNotFound;
-use Phalcon\Translate\Interpolator\InterpolatorInterface;
 use Phalcon\Translate\InterpolatorFactory;
 
 /**
@@ -24,10 +25,10 @@ use Phalcon\Translate\InterpolatorFactory;
  *
  * @implements ArrayAccess<string, string>
  */
-abstract class AbstractAdapter implements AdapterInterface, ArrayAccess
+abstract class AbstractAdapter implements ArrayAccess, Translator
 {
     protected string defaultInterpolator = "";
-    protected ?<InterpolatorInterface> interpolator = null;
+    protected ?<Interpolator> interpolator = null;
     protected <InterpolatorFactory> interpolatorFactory;
     protected bool triggerError = false;
 

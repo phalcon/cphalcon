@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Translate\InterpolatorFactory;
 
+use Phalcon\Contracts\Translate\Interpolator;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Translate\Exceptions\InterpolatorNotRegistered;
 use Phalcon\Translate\Interpolator\AssociativeArray;
@@ -45,6 +46,7 @@ final class NewInstanceTest extends AbstractUnitTestCase
         $service = $adapter->newInstance($name);
 
         $this->assertInstanceOf($class, $service);
+        $this->assertInstanceOf(Interpolator::class, $service);
     }
 
     /**

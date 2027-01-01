@@ -27,18 +27,21 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+/**
+ * @phpstan-import-type translate_placeholders from TranslateTypes
+ */
 ZEPHIR_INIT_CLASS(Phalcon_Translate_Interpolator_IndexedArray)
 {
 	ZEPHIR_REGISTER_CLASS(Phalcon\\Translate\\Interpolator, IndexedArray, phalcon, translate_interpolator_indexedarray, phalcon_translate_interpolator_indexedarray_method_entry, 0);
 
-	zend_class_implements(phalcon_translate_interpolator_indexedarray_ce, 1, phalcon_translate_interpolator_interpolatorinterface_ce);
+	zend_class_implements(phalcon_translate_interpolator_indexedarray_ce, 1, phalcon_contracts_translate_interpolator_ce);
 	return SUCCESS;
 }
 
 /**
  * Replaces placeholders by the values passed
  *
- * @phpstan-param array<string, string> $placeholders
+ * @phpstan-param translate_placeholders $placeholders
  */
 PHP_METHOD(Phalcon_Translate_Interpolator_IndexedArray, replacePlaceholders)
 {

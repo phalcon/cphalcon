@@ -48,6 +48,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/image/exception.zep.c
 	phalcon/annotations/router/route.zep.c
 	phalcon/contracts/dispatcher/dispatcher.zep.c
+	phalcon/contracts/translate/translatethrowable.zep.c
 	phalcon/mvc/micro/exception.zep.c
 	phalcon/support/collection.zep.c
 	phalcon/application/exception.zep.c
@@ -117,6 +118,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/contracts/logger/formatter/formatter.zep.c
 	phalcon/contracts/queue/connectionfactory.zep.c
 	phalcon/contracts/queue/destination.zep.c
+	phalcon/contracts/translate/translator.zep.c
 	phalcon/datamapper/pdo/connection/pdointerface.zep.c
 	phalcon/db/adapter/abstractadapter.zep.c
 	phalcon/db/dialectinterface.zep.c
@@ -134,7 +136,6 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/queue/adapter/abstractmessage.zep.c
 	phalcon/queue/adapter/abstractproducer.zep.c
 	phalcon/queue/adapter/abstractsubscriptionconsumer.zep.c
-	phalcon/translate/adapter/adapterinterface.zep.c
 	phalcon/adr/responder/chainresponder.zep.c
 	phalcon/acl/adapter/adapterinterface.zep.c
 	phalcon/annotations/adapter/abstractadapter.zep.c
@@ -217,6 +218,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/contracts/mvc/dispatcher.zep.c
 	phalcon/contracts/paginator/repository.zep.c
 	phalcon/contracts/time/clock.zep.c
+	phalcon/contracts/translate/interpolator.zep.c
 	phalcon/datamapper/pdo/connection/abstractconnection.zep.c
 	phalcon/di/di.zep.c
 	phalcon/dispatcher/abstractdispatcher.zep.c
@@ -248,7 +250,6 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/session/adapter/abstractadapter.zep.c
 	phalcon/support/helper/exception.zep.c
 	phalcon/support/helper/str/pascalcase.zep.c
-	phalcon/translate/interpolator/interpolatorinterface.zep.c
 	phalcon/adr/front/abstracthttpfront.zep.c
 	phalcon/acl/adapter/memory.zep.c
 	phalcon/acl/componentinterface.zep.c

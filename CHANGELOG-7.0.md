@@ -28,6 +28,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - `Phalcon\Translate\Adapter\Gettext::setLocale()` now requires the locale. [#17916](https://github.com/phalcon/cphalcon/issues/17916)
 - `Phalcon\Translate\Adapter\NativeArray` now replaces the placeholders in a missing key. [#17915](https://github.com/phalcon/cphalcon/issues/17915)
 - `Phalcon\Translate\Adapter\NativeArray` now throws `Phalcon\Translate\Exceptions\MissingRequiredParameter` for a missing `content`. [#17914](https://github.com/phalcon/cphalcon/issues/17914)
+- `Phalcon\Translate\TranslateFactory` and `Phalcon\Translate\InterpolatorFactory` now return the contracts. [#17918](https://github.com/phalcon/cphalcon/issues/17918)
 - The `load()` method of the factories now throws the exception of the factory when `options` is not an array. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - Changed the message of `Phalcon\Mvc\Router\Exceptions\InvalidRouterFactoryConfig`. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - Moved `Phalcon\Traits\Factory\ConfigTrait` to `Phalcon\Factory\Traits\ConfigTrait`. [#17895](https://github.com/phalcon/cphalcon/issues/17895)
@@ -39,6 +40,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 - Added `Phalcon\Contracts\Html\TagLocator`. [#17893](https://github.com/phalcon/cphalcon/issues/17893)
 - Added `Phalcon\Contracts\Time\Clock`, the contract for clocks. `Phalcon\Time\Clock\FrozenClock` and `Phalcon\Time\Clock\SystemClock` implement it. [#17879](https://github.com/phalcon/cphalcon/issues/17879) [#17919](https://github.com/phalcon/cphalcon/issues/17919)
+- Added `Phalcon\Contracts\Translate\Interpolator`, `Phalcon\Contracts\Translate\TranslateThrowable` and `Phalcon\Contracts\Translate\Translator`. [#17918](https://github.com/phalcon/cphalcon/issues/17918)
 - Added `Phalcon\Translate\Exceptions\LocaleNotInstalled`. [#17916](https://github.com/phalcon/cphalcon/issues/17916)
 - `Phalcon\Auth\Guard\Session::fromOptions()` now finds a clock: the service that `services.clock` names in the options, then `Phalcon\Contracts\Time\Clock` from the container, then the system clock in UTC. [#17882](https://github.com/phalcon/cphalcon/issues/17882)
 - `Phalcon\Container\Provider\Cli`, `Phalcon\Container\Provider\Web` and `Phalcon\ADR\Container\AdrProvider` now register `Phalcon\Contracts\Time\Clock`, a system clock in UTC. [#17906](https://github.com/phalcon/cphalcon/issues/17906)
@@ -61,6 +63,8 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - `Phalcon\Time\Clock\ClockInterface`. Use `Phalcon\Contracts\Time\Clock`. [#17879](https://github.com/phalcon/cphalcon/issues/17879)
 - `exists()` from the adapters of `Phalcon\Translate\Adapter`. Use `has()`. [#17914](https://github.com/phalcon/cphalcon/issues/17914)
 - `Phalcon\Translate\Exceptions\MissingContent`. Use `Phalcon\Translate\Exceptions\MissingRequiredParameter`. [#17914](https://github.com/phalcon/cphalcon/issues/17914)
+- `Phalcon\Translate\Adapter\AdapterInterface`. Use `Phalcon\Contracts\Translate\Translator`. [#17918](https://github.com/phalcon/cphalcon/issues/17918)
+- `Phalcon\Translate\Interpolator\InterpolatorInterface`. Use `Phalcon\Contracts\Translate\Interpolator`. [#17918](https://github.com/phalcon/cphalcon/issues/17918)
 - Support for PHP 8.1 and PHP 8.2. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 
 ### Upgrade Notes
@@ -94,5 +98,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - If your code calls `setLocale()` of `Phalcon\Translate\Adapter\Gettext` without the locale, or checks the result for `false`, give the locale and catch the exception. [#17916](https://github.com/phalcon/cphalcon/issues/17916)
 - If your application uses `Phalcon\Translate\Adapter\Gettext` to set the locale for numbers or dates, add the option `'category' => LC_ALL`, or call `setlocale()`. The adapter now changes only the locale of its `category`, and the default is `LC_MESSAGES`. It no longer sets the environment variables `LC_ALL` and `LANG`. [#17917](https://github.com/phalcon/cphalcon/issues/17917)
 - If the option `category` of `Phalcon\Translate\Adapter\Gettext` is not `LC_MESSAGES` or `LC_ALL`, change it. With a different category, the language of the translations does not change. [#17917](https://github.com/phalcon/cphalcon/issues/17917)
+- If your code uses `Phalcon\Translate\Adapter\AdapterInterface`, change it to `Phalcon\Contracts\Translate\Translator`. If it uses `Phalcon\Translate\Interpolator\InterpolatorInterface`, change it to `Phalcon\Contracts\Translate\Interpolator`. `phalcon/rector` makes these changes. [#17918](https://github.com/phalcon/cphalcon/issues/17918)
+- If your adapter implements the interface and does not extend `Phalcon\Translate\Adapter\AbstractAdapter`, add the method `_()`. It gives the same result as `t()`. This change is manual. [#17918](https://github.com/phalcon/cphalcon/issues/17918)
 
 

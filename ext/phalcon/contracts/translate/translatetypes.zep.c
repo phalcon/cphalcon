@@ -23,11 +23,12 @@
 /**
  * Central registry of the array shapes used across the Translate namespace.
  *
- * @phpstan-type translate_placeholders array<string, string>
+ * @phpstan-type translate_placeholders array<array-key, scalar|\Stringable|null>
  * @phpstan-type translate_data array<string, string>
  * @phpstan-type translate_adapter_options array{
  *     defaultInterpolator?: string,
  *     triggerError?: bool,
+ *     ...
  * }
  * @phpstan-type translate_array_options array{
  *     defaultInterpolator?: string,
