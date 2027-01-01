@@ -138,12 +138,12 @@ PHP_METHOD(Phalcon_Html_Helper_Style, setStyle)
 	ZEND_PARSE_PARAMETERS_END();
 	zephir_fetch_params_without_memory_grow(1, 0, &flag_param);
 	if (flag) {
-		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "isStyle"), 284, &__$true);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "isStyle"), 285, &__$true);
 		if (UNEXPECTED(EG(exception))) {
 			return;
 		}
 	} else {
-		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "isStyle"), 284, &__$false);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "isStyle"), 285, &__$false);
 		if (UNEXPECTED(EG(exception))) {
 			return;
 		}
@@ -189,7 +189,7 @@ PHP_METHOD(Phalcon_Html_Helper_Style, getAttributes)
 	zephir_array_update_key(&required, ZEPHIR_INTERNED(_zephir_interned[1], "href"), &url_zv, PH_COPY | PH_SEPARATE);
 	zephir_array_add_key_stringl(&required, ZEPHIR_INTERNED(_zephir_interned[2], "type"), SL("text/css"));
 	zephir_array_add_key_stringl(&required, ZEPHIR_INTERNED(_zephir_interned[3], "media"), SL("screen"));
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "isStyle"), 284, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "isStyle"), 285, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -225,7 +225,7 @@ PHP_METHOD(Phalcon_Html_Helper_Style, getTag)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 
 	ZEPHIR_INIT_VAR(&_0);
-	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "isStyle"), 284, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "isStyle"), 285, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

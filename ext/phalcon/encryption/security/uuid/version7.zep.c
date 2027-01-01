@@ -95,11 +95,11 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version7, __construct)
 	ZEPHIR_INIT_VAR(&timeLow16);
 	ZVAL_LONG(&timeLow16, (msInt & 0xffff));
 	ZVAL_LONG(&_2, 10);
-	ZEPHIR_CALL_FUNCTION(&randBytes, "random_bytes", NULL, 69, &_2);
+	ZEPHIR_CALL_FUNCTION(&randBytes, "random_bytes", NULL, 70, &_2);
 	zephir_check_call_status();
 	ZEPHIR_INIT_NVAR(&_0);
 	zephir_substr(&_0, &randBytes, 0 , 2 , 0);
-	ZEPHIR_CALL_FUNCTION(&_3, "bin2hex", &_4, 70, &_0);
+	ZEPHIR_CALL_FUNCTION(&_3, "bin2hex", &_4, 71, &_0);
 	zephir_check_call_status();
 	ZEPHIR_CALL_FUNCTION(&_5, "hexdec", &_6, 146, &_3);
 	zephir_check_call_status();
@@ -121,7 +121,7 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version7, __construct)
 	}
 	ZEPHIR_INIT_VAR(&_9);
 	zephir_substr(&_9, &randBytes, 2 , 2 , 0);
-	ZEPHIR_CALL_FUNCTION(&_5, "bin2hex", &_4, 70, &_9);
+	ZEPHIR_CALL_FUNCTION(&_5, "bin2hex", &_4, 71, &_9);
 	zephir_check_call_status();
 	ZEPHIR_CALL_FUNCTION(&_10, "hexdec", &_6, 146, &_5);
 	zephir_check_call_status();
@@ -143,13 +143,13 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version7, __construct)
 	}
 	ZEPHIR_INIT_VAR(&_11);
 	zephir_substr(&_11, &randBytes, 4 , 6 , 0);
-	ZEPHIR_CALL_FUNCTION(&_10, "bin2hex", &_4, 70, &_11);
+	ZEPHIR_CALL_FUNCTION(&_10, "bin2hex", &_4, 71, &_11);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_12);
 	ZVAL_STRING(&_12, "%08x-%04x-%04x-%04x-%s");
-	ZEPHIR_CALL_FUNCTION(&_13, "sprintf", NULL, 37, &_12, &timeHigh32, &timeLow16, &verRandA, &varRandB, &_10);
+	ZEPHIR_CALL_FUNCTION(&_13, "sprintf", NULL, 38, &_12, &timeHigh32, &timeLow16, &verRandA, &varRandB, &_10);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "uid"), 754, &_13);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "uid"), 755, &_13);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

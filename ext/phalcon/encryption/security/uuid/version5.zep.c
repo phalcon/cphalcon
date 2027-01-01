@@ -155,11 +155,11 @@ PHP_METHOD(Phalcon_Encryption_Security_Uuid_Version5, __construct)
 	ZEPHIR_CALL_FUNCTION(&_16, "substr_replace", &_13, 148, &hash, &_12, &_10, &_11);
 	zephir_check_call_status();
 	ZEPHIR_CPY_WRT(&hash, &_16);
-	ZEPHIR_CALL_FUNCTION(&_17, "bin2hex", NULL, 70, &hash);
+	ZEPHIR_CALL_FUNCTION(&_17, "bin2hex", NULL, 71, &hash);
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(&_16, this_ptr, "format", &_zephir_call_cache[1], &_17);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "uid"), 752, &_16);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "uid"), 753, &_16);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

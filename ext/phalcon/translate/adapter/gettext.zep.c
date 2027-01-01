@@ -405,7 +405,7 @@ PHP_METHOD(Phalcon_Translate_Adapter_Gettext, setDefaultDomain)
 		Z_PARAM_STR(domain)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&domain_zv, domain);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "defaultDomain"), 1405, &domain_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "defaultDomain"), 1406, &domain_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -467,7 +467,7 @@ PHP_METHOD(Phalcon_Translate_Adapter_Gettext, setDirectory)
 		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_translate_exceptions_missingrequiredparameter_ce, "directory", "phalcon/Translate/Adapter/Gettext.zep", 219);
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "directory"), 1406, directory);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "directory"), 1407, directory);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -628,21 +628,21 @@ PHP_METHOD(Phalcon_Translate_Adapter_Gettext, setLocale)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "locale"), 1407, &locale);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "locale"), 1408, &locale);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZVAL_UNDEF(&_1);
 	ZVAL_LONG(&_1, category);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "category"), 1408, &_1);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "category"), 1409, &_1);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_INIT_VAR(&_3);
 	ZVAL_STRING(&_3, "LC_ALL");
-	ZEPHIR_CALL_FUNCTION(&_4, "constant", NULL, 39, &_3);
+	ZEPHIR_CALL_FUNCTION(&_4, "constant", NULL, 40, &_3);
 	zephir_check_call_status();
 	_5 = ZEPHIR_IS_LONG_IDENTICAL(&_4, category);
 	if (!(_5)) {
@@ -815,17 +815,17 @@ PHP_METHOD(Phalcon_Translate_Adapter_Gettext, getMessagesCategory)
 	ZEPHIR_INIT_VAR(&_0);
 	ZEPHIR_INIT_VAR(&_1);
 	ZVAL_STRING(&_1, "LC_MESSAGES");
-	ZEPHIR_CALL_FUNCTION(&_2, "defined", NULL, 38, &_1);
+	ZEPHIR_CALL_FUNCTION(&_2, "defined", NULL, 39, &_1);
 	zephir_check_call_status();
 	if (zephir_is_true(&_2)) {
 		ZEPHIR_INIT_NVAR(&_1);
 		ZVAL_STRING(&_1, "LC_MESSAGES");
-		ZEPHIR_CALL_FUNCTION(&_0, "constant", &_3, 39, &_1);
+		ZEPHIR_CALL_FUNCTION(&_0, "constant", &_3, 40, &_1);
 		zephir_check_call_status();
 	} else {
 		ZEPHIR_INIT_NVAR(&_1);
 		ZVAL_STRING(&_1, "LC_ALL");
-		ZEPHIR_CALL_FUNCTION(&_0, "constant", &_3, 39, &_1);
+		ZEPHIR_CALL_FUNCTION(&_0, "constant", &_3, 40, &_1);
 		zephir_check_call_status();
 	}
 	RETURN_CCTOR(&_0);
@@ -899,7 +899,7 @@ PHP_METHOD(Phalcon_Translate_Adapter_Gettext, phpExtensionLoaded)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&name_zv);
 	ZVAL_STR_COPY(&name_zv, name);
-	ZEPHIR_RETURN_CALL_FUNCTION("extension_loaded", NULL, 60, &name_zv);
+	ZEPHIR_RETURN_CALL_FUNCTION("extension_loaded", NULL, 61, &name_zv);
 	zephir_check_call_status();
 	RETURN_MM();
 }

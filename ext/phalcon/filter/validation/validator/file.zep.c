@@ -283,7 +283,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 		ZVAL_COPY_VALUE(&key, &_12);
 			ZEPHIR_INIT_NVAR(&_14$$7);
 			ZVAL_STRING(&_14$$7, "minSize");
-			ZEPHIR_CALL_FUNCTION(&_15$$7, "strcasecmp", &_16, 34, &key, &_14$$7);
+			ZEPHIR_CALL_FUNCTION(&_15$$7, "strcasecmp", &_16, 35, &key, &_14$$7);
 			zephir_check_call_status();
 			if (ZEPHIR_IS_LONG_IDENTICAL(&_15$$7, 0)) {
 				ZEPHIR_INIT_NVAR(&_24$$8);
@@ -325,7 +325,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 			} else {
 				ZEPHIR_INIT_NVAR(&_14$$7);
 				ZVAL_STRING(&_14$$7, "maxSize");
-				ZEPHIR_CALL_FUNCTION(&_17$$7, "strcasecmp", &_16, 34, &key, &_14$$7);
+				ZEPHIR_CALL_FUNCTION(&_17$$7, "strcasecmp", &_16, 35, &key, &_14$$7);
 				zephir_check_call_status();
 				if (ZEPHIR_IS_LONG_IDENTICAL(&_17$$7, 0)) {
 					ZEPHIR_INIT_NVAR(&_26$$9);
@@ -367,7 +367,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 				} else {
 					ZEPHIR_INIT_NVAR(&_14$$7);
 					ZVAL_STRING(&_14$$7, "equalSize");
-					ZEPHIR_CALL_FUNCTION(&_18$$7, "strcasecmp", &_16, 34, &key, &_14$$7);
+					ZEPHIR_CALL_FUNCTION(&_18$$7, "strcasecmp", &_16, 35, &key, &_14$$7);
 					zephir_check_call_status();
 					if (ZEPHIR_IS_LONG_IDENTICAL(&_18$$7, 0)) {
 						ZEPHIR_INIT_NVAR(&_28$$10);
@@ -399,7 +399,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 					} else {
 						ZEPHIR_INIT_NVAR(&_14$$7);
 						ZVAL_STRING(&_14$$7, "allowedTypes");
-						ZEPHIR_CALL_FUNCTION(&_19$$7, "strcasecmp", &_16, 34, &key, &_14$$7);
+						ZEPHIR_CALL_FUNCTION(&_19$$7, "strcasecmp", &_16, 35, &key, &_14$$7);
 						zephir_check_call_status();
 						if (ZEPHIR_IS_LONG_IDENTICAL(&_19$$7, 0)) {
 							ZEPHIR_INIT_NVAR(&_30$$11);
@@ -434,7 +434,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 						} else {
 							ZEPHIR_INIT_NVAR(&_14$$7);
 							ZVAL_STRING(&_14$$7, "maxResolution");
-							ZEPHIR_CALL_FUNCTION(&_20$$7, "strcasecmp", &_16, 34, &key, &_14$$7);
+							ZEPHIR_CALL_FUNCTION(&_20$$7, "strcasecmp", &_16, 35, &key, &_14$$7);
 							zephir_check_call_status();
 							if (ZEPHIR_IS_LONG_IDENTICAL(&_20$$7, 0)) {
 								ZEPHIR_INIT_NVAR(&_33$$12);
@@ -476,7 +476,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 							} else {
 								ZEPHIR_INIT_NVAR(&_14$$7);
 								ZVAL_STRING(&_14$$7, "minResolution");
-								ZEPHIR_CALL_FUNCTION(&_21$$7, "strcasecmp", &_16, 34, &key, &_14$$7);
+								ZEPHIR_CALL_FUNCTION(&_21$$7, "strcasecmp", &_16, 35, &key, &_14$$7);
 								zephir_check_call_status();
 								if (ZEPHIR_IS_LONG_IDENTICAL(&_21$$7, 0)) {
 									ZEPHIR_INIT_NVAR(&_35$$13);
@@ -518,7 +518,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 								} else {
 									ZEPHIR_INIT_NVAR(&_14$$7);
 									ZVAL_STRING(&_14$$7, "equalResolution");
-									ZEPHIR_CALL_FUNCTION(&_22$$7, "strcasecmp", &_16, 34, &key, &_14$$7);
+									ZEPHIR_CALL_FUNCTION(&_22$$7, "strcasecmp", &_16, 35, &key, &_14$$7);
 									zephir_check_call_status();
 									if (ZEPHIR_IS_LONG_IDENTICAL(&_22$$7, 0)) {
 										ZEPHIR_INIT_NVAR(&_37$$14);
@@ -550,7 +550,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 									} else {
 										ZEPHIR_INIT_NVAR(&_14$$7);
 										ZVAL_STRING(&_14$$7, "aspectRatio");
-										ZEPHIR_CALL_FUNCTION(&_23$$7, "strcasecmp", &_16, 34, &key, &_14$$7);
+										ZEPHIR_CALL_FUNCTION(&_23$$7, "strcasecmp", &_16, 35, &key, &_14$$7);
 										zephir_check_call_status();
 										if (ZEPHIR_IS_LONG_IDENTICAL(&_23$$7, 0)) {
 											ZEPHIR_INIT_NVAR(&_39$$15);
@@ -639,7 +639,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 				ZEPHIR_CALL_METHOD_CACHED(NULL, &validator, "setOption", &_zephir_call_cache[28], &_46$$21, &_45$$21);
 				zephir_check_call_status();
 			}
-			zephir_update_property_array_append_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[32], "validators"), 789, &validator);
+			zephir_update_property_array_append_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[32], "validators"), 790, &validator);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;

@@ -215,7 +215,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_StringLength, __construct)
 		ZVAL_COPY_VALUE(&key, &_5);
 			ZEPHIR_INIT_NVAR(&_7$$5);
 			ZVAL_STRING(&_7$$5, "min");
-			ZEPHIR_CALL_FUNCTION(&_8$$5, "strcasecmp", &_9, 34, &key, &_7$$5);
+			ZEPHIR_CALL_FUNCTION(&_8$$5, "strcasecmp", &_9, 35, &key, &_7$$5);
 			zephir_check_call_status();
 			if (ZEPHIR_IS_LONG_IDENTICAL(&_8$$5, 0)) {
 				ZEPHIR_CPY_WRT(&messageMinimum, &message);
@@ -295,7 +295,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_StringLength, __construct)
 			} else {
 				ZEPHIR_INIT_NVAR(&_7$$5);
 				ZVAL_STRING(&_7$$5, "max");
-				ZEPHIR_CALL_FUNCTION(&_10$$5, "strcasecmp", &_9, 34, &key, &_7$$5);
+				ZEPHIR_CALL_FUNCTION(&_10$$5, "strcasecmp", &_9, 35, &key, &_7$$5);
 				zephir_check_call_status();
 				if (ZEPHIR_IS_LONG_IDENTICAL(&_10$$5, 0)) {
 					ZEPHIR_CPY_WRT(&messageMaximum, &message);
@@ -414,7 +414,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_StringLength, __construct)
 				ZEPHIR_CALL_METHOD_CACHED(NULL, &validator, "setOption", &_zephir_call_cache[3], &_28$$14, &_27$$14);
 				zephir_check_call_status();
 			}
-			zephir_update_property_array_append_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[10], "validators"), 791, &validator);
+			zephir_update_property_array_append_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[10], "validators"), 792, &validator);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;

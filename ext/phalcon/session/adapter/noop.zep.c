@@ -79,9 +79,9 @@ PHP_METHOD(Phalcon_Session_Adapter_Noop, create_sid)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 
 	ZVAL_LONG(&_0, 16);
-	ZEPHIR_CALL_FUNCTION(&_1, "random_bytes", NULL, 69, &_0);
+	ZEPHIR_CALL_FUNCTION(&_1, "random_bytes", NULL, 70, &_0);
 	zephir_check_call_status();
-	ZEPHIR_RETURN_CALL_FUNCTION("bin2hex", NULL, 70, &_1);
+	ZEPHIR_RETURN_CALL_FUNCTION("bin2hex", NULL, 71, &_1);
 	zephir_check_call_status();
 	RETURN_MM();
 }

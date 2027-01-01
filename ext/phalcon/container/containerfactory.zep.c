@@ -80,7 +80,7 @@ PHP_METHOD(Phalcon_Container_ContainerFactory, addProvider)
 		Z_PARAM_OBJECT_OF_CLASS(provider, phalcon_contracts_container_service_provider_ce)
 	ZEND_PARSE_PARAMETERS_END();
 	zephir_fetch_params_without_memory_grow(1, 0, &provider);
-	zephir_update_property_array_append_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "providers"), 553, provider);
+	zephir_update_property_array_append_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "providers"), 554, provider);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -118,7 +118,7 @@ PHP_METHOD(Phalcon_Container_ContainerFactory, newContainer)
 	zephir_constructor_finish(&_0);
 	ZEPHIR_CPY_WRT(&container, &_0);
 	ZEPHIR_INIT_NVAR(&_0);
-	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "providers"), 553, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "providers"), 554, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

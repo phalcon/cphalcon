@@ -324,7 +324,7 @@ PHP_METHOD(Phalcon_Messages_Traits_MessagesHelperTrait, offsetUnset)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		ZEPHIR_CALL_FUNCTION(&_3$$3, "array_merge", NULL, 62, &messages);
+		ZEPHIR_CALL_FUNCTION(&_3$$3, "array_merge", NULL, 63, &messages);
 		zephir_check_call_status();
 		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "messages"), 0, &_3$$3);
 		if (UNEXPECTED(EG(exception))) {

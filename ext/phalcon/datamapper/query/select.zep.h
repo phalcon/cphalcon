@@ -19,7 +19,6 @@ PHP_METHOD(Phalcon_DataMapper_Query_Select, having);
 PHP_METHOD(Phalcon_DataMapper_Query_Select, join);
 PHP_METHOD(Phalcon_DataMapper_Query_Select, orHaving);
 PHP_METHOD(Phalcon_DataMapper_Query_Select, reset);
-PHP_METHOD(Phalcon_DataMapper_Query_Select, subSelect);
 PHP_METHOD(Phalcon_DataMapper_Query_Select, union);
 PHP_METHOD(Phalcon_DataMapper_Query_Select, unionAll);
 PHP_METHOD(Phalcon_DataMapper_Query_Select, getCurrentStatement);
@@ -102,9 +101,6 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_datamapper_query_select_reset, 0, 0, IS_VOID, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_phalcon_datamapper_query_select_subselect, 0, 0, Phalcon\\DataMapper\\Query\\Select, 0)
-ZEND_END_ARG_INFO()
-
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_phalcon_datamapper_query_select_union, 0, 0, Phalcon\\DataMapper\\Query\\Select, 0)
 ZEND_END_ARG_INFO()
 
@@ -138,7 +134,6 @@ ZEPHIR_INIT_FUNCS(phalcon_datamapper_query_select_method_entry) {
 	PHP_ME(Phalcon_DataMapper_Query_Select, join, arginfo_phalcon_datamapper_query_select_join, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_DataMapper_Query_Select, orHaving, arginfo_phalcon_datamapper_query_select_orhaving, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_DataMapper_Query_Select, reset, arginfo_phalcon_datamapper_query_select_reset, ZEND_ACC_PUBLIC)
-	PHP_ME(Phalcon_DataMapper_Query_Select, subSelect, arginfo_phalcon_datamapper_query_select_subselect, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_DataMapper_Query_Select, union, arginfo_phalcon_datamapper_query_select_union, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_DataMapper_Query_Select, unionAll, arginfo_phalcon_datamapper_query_select_unionall, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_DataMapper_Query_Select, getCurrentStatement, arginfo_phalcon_datamapper_query_select_getcurrentstatement, ZEND_ACC_PROTECTED)
