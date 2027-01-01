@@ -47,15 +47,16 @@ class ImageFactory extends AbstractFactory
      * @phpstan-param ConfigInterface|image_factory_config $config
      *
      * @param array|ConfigInterface $config = [
-     *     'adapter' => 'gd',
-     *     'file'    => 'image.jpg',
-     *     'height'  => null,
-     *     'width'   => null
+     *     'adapter'   => 'gd',
+     *     'file'      => 'image.jpg',
+     *     'height'    => null,
+     *     'maxPixels' => 0,
+     *     'width'     => null
      * ]
      */
     public function load(var config) -> <AdapterInterface>
     {
-        var height, file, name, width;
+        var height, file, maxPixels, name, width;
 
         /** @phpstan-var image_factory_config $config */
         let config = this->checkConfig(config),
@@ -66,15 +67,17 @@ class ImageFactory extends AbstractFactory
 
         unset config["adapter"];
 
-        let file   = this->getArrVal(config, "file"),
-            height = this->getArrVal(config, "height", null),
-            width  = this->getArrVal(config, "width", null);
+        let file      = this->getArrVal(config, "file"),
+            height    = this->getArrVal(config, "height", null),
+            maxPixels = this->getArrVal(config, "maxPixels", 0),
+            width     = this->getArrVal(config, "width", null);
 
-        return this->newInstance(name, file, width, height);
+        return this->newInstance(name, file, width, height, maxPixels);
     }
 
     /**
-     * Creates a new instance
+     * Creates a new instance. Zero for `maxPixels` is the default limit of the
+     * adapter.
      *
      * @throws BaseException
      */
@@ -82,21 +85,24 @@ class ImageFactory extends AbstractFactory
          string name,
          string file,
         int width = null,
-        int height = null
+        int height = null,
+        int maxPixels = 0
     ) -> <AdapterInterface>
     {
         var definition;
+        array arguments;
 
-        let definition = this->getService(name);
+        let definition = this->getService(name),
+            arguments  = [file, width, height];
 
-        return create_instance_params(
-            definition,
-            [
-                file,
-                width,
-                height
-            ]
-        );
+        /**
+         * An adapter of an application can have a different fourth parameter
+         */
+        if maxPixels > 0 {
+            let arguments[] = maxPixels;
+        }
+
+        return create_instance_params(definition, arguments);
     }
 
     /**

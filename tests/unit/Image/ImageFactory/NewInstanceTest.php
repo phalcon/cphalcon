@@ -18,6 +18,7 @@ use Phalcon\Image\Exception;
 use Phalcon\Image\ImageFactory;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Talon\Talon;
+use Phalcon\Tests\Unit\Image\Fake\FactoryAdapter;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 
 use function uniqid;
@@ -59,5 +60,27 @@ final class NewInstanceTest extends AbstractUnitTestCase
 
         $factory = new ImageFactory();
         $factory->newInstance($name, uniqid('file-'));
+    }
+
+    /**
+     * An adapter of an application can have three parameters only, or a
+     * different fourth one
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testImageImageFactoryNewInstanceMaxPixels(): void
+    {
+        $factory = new ImageFactory(['fake' => FactoryAdapter::class]);
+
+        /** @var FactoryAdapter $image */
+        $image = $factory->newInstance('fake', 'image.jpg', 10, 20);
+        $this->assertSame(['image.jpg', 10, 20], $image->arguments);
+
+        $image = $factory->newInstance('fake', 'image.jpg', 10, 20, 0);
+        $this->assertSame(['image.jpg', 10, 20], $image->arguments);
+
+        $image = $factory->newInstance('fake', 'image.jpg', 10, 20, 1);
+        $this->assertSame(['image.jpg', 10, 20, 1], $image->arguments);
     }
 }
