@@ -17,6 +17,7 @@ namespace Phalcon\DataMapper\Query;
 
 use Phalcon\Contracts\DataMapper\DataMapperTypes;
 use Phalcon\DataMapper\Pdo\Connection;
+use Phalcon\DataMapper\Pdo\Exception\InnerSelectHasValues;
 
 /**
  * Class AbstractQuery
@@ -56,9 +57,17 @@ abstract class AbstractQuery
 
     /**
      * Binds a value inline
+     *
+     * @throws InnerSelectHasValues
      */
     public function bindInline(var value, int type = -1) -> string
     {
+        if typeof value === "object" && value instanceof Select {
+            if value->bind !== this->bind && !empty value->getBindValues() {
+                throw new InnerSelectHasValues();
+            }
+        }
+
         return this->bind->bindInline(value, type);
     }
 
@@ -232,6 +241,14 @@ abstract class AbstractQuery
 
             let this->store["FLAGS"] = flags;
         }
+    }
+
+    /**
+     * Start a sub-select
+     */
+    public function subSelect() -> <Select>
+    {
+        return new Select(this->connection, this->bind);
     }
 
     /**
