@@ -48,6 +48,7 @@ use Phalcon\Container\Exceptions\ParameterNotFound;
 use Phalcon\Container\Exceptions\ServiceNotFound;
 use Phalcon\Container\Exceptions\ServiceNotRegistered;
 use Phalcon\Container\Resolver\Lazy\Env;
+use Phalcon\Container\Resolver\Lazy\LazyFactory;
 use Phalcon\Contracts\Container\Service\Collection;
 use Phalcon\Contracts\Container\Service\Enumerable;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
@@ -257,6 +258,23 @@ final class ContainerTest extends AbstractUnitTestCase
 
         $this->assertInstanceOf(FakeServiceWithDependency::class, $instance);
         $this->assertInstanceOf(FakeService::class, $instance->service);
+    }
+
+    /**
+     * Each build gets its dependencies from the container again
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testContainerBuildsTransientDependencyEachTime(): void
+    {
+        $bucket = new Container();
+        $bucket->set(FakeService::class, FakeService::class)->setLifetime(ServiceLifetime::TRANSIENT);
+
+        $first  = $bucket->new(FakeServiceWithDependency::class);
+        $second = $bucket->new(FakeServiceWithDependency::class);
+
+        $this->assertNotSame($first->service, $second->service);
     }
 
     /**
@@ -859,6 +877,25 @@ final class ContainerTest extends AbstractUnitTestCase
 
     /**
      * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testContainerLazyNewInstanceArgumentEachTime(): void
+    {
+        $bucket = new Container();
+        $bucket
+            ->set(FakeServiceWithDependency::class, FakeServiceWithDependency::class)
+            ->setArgument('service', LazyFactory::newInstance(FakeService::class))
+        ;
+
+        $first  = $bucket->new(FakeServiceWithDependency::class);
+        $second = $bucket->new(FakeServiceWithDependency::class);
+
+        $this->assertInstanceOf(FakeService::class, $first->service);
+        $this->assertNotSame($first->service, $second->service);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
      * @since  2026-04-18
      */
     public function testContainerNewDefinitionReturnsServiceDefinition(): void
@@ -1191,6 +1228,28 @@ final class ContainerTest extends AbstractUnitTestCase
         $bucket->unsetInstance('fake');
 
         $this->assertFalse($bucket->hasInstance('fake'));
+    }
+
+    /**
+     * A process that serves more than one request removes the scoped services
+     * after each request. The next object must not have the old dependency.
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testContainerUnsetInstancesRemovesDependencies(): void
+    {
+        $bucket = new Container();
+        $first  = $bucket->get(FakeServiceWithDependency::class);
+
+        $this->assertSame($bucket->get(FakeService::class), $first->service);
+
+        $bucket->unsetInstances(ServiceLifetime::SCOPED);
+
+        $second = $bucket->get(FakeServiceWithDependency::class);
+
+        $this->assertNotSame($first->service, $second->service);
+        $this->assertSame($bucket->get(FakeService::class), $second->service);
     }
 
     /**
