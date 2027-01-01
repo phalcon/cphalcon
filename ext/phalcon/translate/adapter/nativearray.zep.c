@@ -198,9 +198,8 @@ PHP_METHOD(Phalcon_Translate_Adapter_NativeArray, query)
 		return;
 	}
 	if (!(_1)) {
-		ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "notFound", &_zephir_call_cache[0], &translateKey_zv);
+		ZEPHIR_CALL_METHOD_CACHED(&translation, this_ptr, "notFound", &_zephir_call_cache[0], &translateKey_zv);
 		zephir_check_call_status();
-		RETURN_MM();
 	}
 	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "replacePlaceholders", &_zephir_call_cache[1], &translation, &placeholders);
 	zephir_check_call_status();
