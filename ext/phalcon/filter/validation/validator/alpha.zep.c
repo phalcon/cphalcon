@@ -192,7 +192,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Alpha, validate)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	if (zephir_is_true(&_5)) {
+	if (!ZEPHIR_IS_LONG_IDENTICAL(&_5, 0)) {
 		ZEPHIR_RESOLVE_METHOD_CACHED(validation, "appendMessage", &_zephir_call_cache[6]);
 		zephir_check_call_status();
 		ZEPHIR_CALL_METHOD_CACHED(&_10$$6, this_ptr, "messageFactory", &_zephir_call_cache[7], validation, field);

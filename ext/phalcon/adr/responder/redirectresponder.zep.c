@@ -90,7 +90,7 @@ PHP_METHOD(Phalcon_ADR_Responder_RedirectResponder, __invoke)
 			ZEPHIR_INIT_VAR(&_3$$3);
 			ZEPHIR_INIT_VAR(&_4$$3);
 			ZEPHIR_INIT_VAR(&_5$$3);
-			ZVAL_INTERNED_STR(&_5$$3, ZEPHIR_INTERNED(_zephir_interned[0], "~^(?:[a-z][a-z0-9+.\\-]*:|//)~i"));
+			ZVAL_INTERNED_STR(&_5$$3, ZEPHIR_INTERNED(_zephir_interned[0], "~^(?:[a-z][a-z0-9+.\\-]*:|//| |[^?#]*[\\\\\\x00-\\x1F\\x7F])~i"));
 			zephir_preg_match(&_4$$3, &_5$$3, &url, &_3$$3, 0, NULL, NULL);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();

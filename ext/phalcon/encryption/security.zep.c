@@ -328,7 +328,7 @@ PHP_METHOD(Phalcon_Encryption_Security, checkToken)
 	zval *ZEPHIR_METHOD_SLOTS[6];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zend_bool destroyIfValid = 1, _1, _2;
+	zend_bool destroyIfValid = 1, _1, _2, _3;
 	zval *tokenKey_param = NULL, *tokenValue = NULL, tokenValue_sub, *destroyIfValid_param = NULL, __$null, equals, knownToken, userToken, _0;
 	zval tokenKey;
 	zval *this_ptr = getThis();
@@ -367,27 +367,31 @@ PHP_METHOD(Phalcon_Encryption_Security, checkToken)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	if (!(!(ZEPHIR_IS_EMPTY(&tokenKey)))) {
+	_1 = !zephir_is_true(&tokenKey);
+	if (!(_1)) {
+		_1 = Z_TYPE_P(tokenValue) == IS_ARRAY;
+	}
+	if (_1) {
 		RETURN_MM_BOOL(0);
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&userToken, this_ptr, "processUserToken", &_zephir_call_cache[1], &tokenKey, tokenValue);
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(&knownToken, this_ptr, "getRequestToken", &_zephir_call_cache[2]);
 	zephir_check_call_status();
-	_1 = Z_TYPE_P(&knownToken) == IS_NULL;
-	if (!(_1)) {
-		_1 = Z_TYPE_P(&userToken) == IS_NULL;
+	_2 = Z_TYPE_P(&knownToken) == IS_NULL;
+	if (!(_2)) {
+		_2 = Z_TYPE_P(&userToken) == IS_NULL;
 	}
-	if (_1) {
+	if (_2) {
 		RETURN_MM_BOOL(0);
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&equals, this_ptr, "phpHashEquals", &_zephir_call_cache[3], &knownToken, &userToken);
 	zephir_check_call_status();
-	_2 = zephir_is_true(&equals);
-	if (_2) {
-		_2 = destroyIfValid;
+	_3 = zephir_is_true(&equals);
+	if (_3) {
+		_3 = destroyIfValid;
 	}
-	if (_2) {
+	if (_3) {
 		ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "destroyToken", &_zephir_call_cache[4]);
 		zephir_check_call_status();
 	}
@@ -464,7 +468,7 @@ PHP_METHOD(Phalcon_Encryption_Security, computeHmac)
 			ZEPHIR_CALL_METHOD_CACHED(NULL, &_3$$4, "__construct", &_zephir_call_cache[1], &algorithm_zv);
 			zephir_check_call_status();
 			zephir_constructor_finish(&_3$$4);
-			zephir_throw_exception_debug(&_3$$4, "phalcon/Encryption/Security.zep", 223);
+			zephir_throw_exception_debug(&_3$$4, "phalcon/Encryption/Security.zep", 224);
 			ZEPHIR_MM_RESTORE();
 			return;
 		} else {
@@ -479,7 +483,7 @@ PHP_METHOD(Phalcon_Encryption_Security, computeHmac)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_4$$6, "__construct", &_zephir_call_cache[2], &algorithm_zv);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_4$$6);
-		zephir_throw_exception_debug(&_4$$6, "phalcon/Encryption/Security.zep", 227);
+		zephir_throw_exception_debug(&_4$$6, "phalcon/Encryption/Security.zep", 228);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
@@ -1744,6 +1748,9 @@ PHP_METHOD(Phalcon_Encryption_Security, processUserToken)
 			ZEPHIR_CALL_METHOD_CACHED(&userToken, &request, "getPost", &_zephir_call_cache[1], &tokenKey_zv, &_2$$4);
 			zephir_check_call_status();
 		}
+	}
+	if (Z_TYPE_P(&userToken) == IS_ARRAY) {
+		RETURN_MM_NULL();
 	}
 	RETURN_CCTOR(&userToken);
 }

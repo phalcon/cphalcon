@@ -71,7 +71,7 @@ PHP_METHOD(Phalcon_Queue_Adapter_Beanstalk_BeanstalkMessage, setJobId)
 		Z_PARAM_STR(jobId)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&jobId_zv, jobId);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "jobId"), 1288, &jobId_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "jobId"), 1289, &jobId_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
