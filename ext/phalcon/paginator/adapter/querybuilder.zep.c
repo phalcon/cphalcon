@@ -157,7 +157,7 @@ PHP_METHOD(Phalcon_Paginator_Adapter_QueryBuilder, __construct)
 		return;
 	}
 	if (_3) {
-		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "columns"), 1259, &columns);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "columns"), 1262, &columns);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -273,12 +273,12 @@ PHP_METHOD(Phalcon_Paginator_Adapter_QueryBuilder, paginate)
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 65, __func__);
 
 	zephir_memory_observe(&originalBuilder);
-	zephir_read_property_cached(&originalBuilder, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "builder"), 1260, PH_NOISY_CC);
+	zephir_read_property_cached(&originalBuilder, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "builder"), 1263, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "columns"), 1259, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "columns"), 1262, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -296,13 +296,13 @@ PHP_METHOD(Phalcon_Paginator_Adapter_QueryBuilder, paginate)
 		return;
 	}
 	zephir_memory_observe(&limit);
-	zephir_read_property_cached(&limit, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "limitRows"), 1261, PH_NOISY_CC);
+	zephir_read_property_cached(&limit, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "limitRows"), 1264, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&_1);
-	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "page"), 1262, PH_NOISY_CC);
+	zephir_read_property_cached(&_1, this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "page"), 1265, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -614,7 +614,7 @@ PHP_METHOD(Phalcon_Paginator_Adapter_QueryBuilder, paginate)
 	zephir_array_update_key(&_43, ZEPHIR_INTERNED(_zephir_interned[7], "items"), &items, PH_COPY | PH_SEPARATE);
 	zephir_array_update_key(&_43, ZEPHIR_INTERNED(_zephir_interned[8], "total_items"), &rowcount, PH_COPY | PH_SEPARATE);
 	zephir_memory_observe(&_44);
-	zephir_read_property_cached(&_44, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "limitRows"), 1261, PH_NOISY_CC);
+	zephir_read_property_cached(&_44, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "limitRows"), 1264, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -648,7 +648,7 @@ PHP_METHOD(Phalcon_Paginator_Adapter_QueryBuilder, setQueryBuilder)
 		Z_PARAM_OBJECT_OF_CLASS(builder, phalcon_mvc_model_query_builder_ce)
 	ZEND_PARSE_PARAMETERS_END();
 	zephir_fetch_params_without_memory_grow(1, 0, &builder);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "builder"), 1260, builder);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "builder"), 1263, builder);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}

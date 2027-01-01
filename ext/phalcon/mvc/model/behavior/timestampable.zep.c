@@ -160,7 +160,7 @@ PHP_METHOD(Phalcon_Mvc_Model_Behavior_Timestampable, getTimestamp)
 		return;
 	}
 	if (_0) {
-		ZEPHIR_RETURN_CALL_FUNCTION("date", NULL, 231, &format);
+		ZEPHIR_RETURN_CALL_FUNCTION("date", NULL, 232, &format);
 		zephir_check_call_status();
 		RETURN_MM();
 	}

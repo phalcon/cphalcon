@@ -1244,6 +1244,7 @@
 #include "phalcon/mvc/router/exceptions/unknownhttpmethod.zep.h"
 #include "phalcon/mvc/router/exceptions/wrongpathskey.zep.h"
 #include "phalcon/mvc/router/group.zep.h"
+#include "phalcon/mvc/router/groupbeforematch.zep.h"
 #include "phalcon/mvc/router/route.zep.h"
 #include "phalcon/mvc/router/routerfactory.zep.h"
 #include "phalcon/mvc/url.zep.h"

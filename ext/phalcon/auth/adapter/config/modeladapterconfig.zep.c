@@ -91,7 +91,7 @@ PHP_METHOD(Phalcon_Auth_Adapter_Config_ModelAdapterConfig, __construct)
 	ZVAL_STRING(&_1, "idColumn");
 	ZEPHIR_CALL_CE_STATIC_CACHED(NULL, phalcon_auth_exceptions_configrequiresnonemptyvalue_ce, "assert", &_zephir_call_cache[1], &idColumn_zv, &_0, &_1);
 	zephir_check_call_status();
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "idColumn"), 456, &idColumn_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "idColumn"), 457, &idColumn_zv);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

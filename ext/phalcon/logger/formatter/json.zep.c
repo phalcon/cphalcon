@@ -75,15 +75,15 @@ PHP_METHOD(Phalcon_Logger_Formatter_Json, __construct)
 	} else {
 		ZVAL_STR(&interpolatorRight_zv, interpolatorRight);
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "dateFormat"), 968, &dateFormat_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "dateFormat"), 969, &dateFormat_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "interpolatorLeft"), 969, &interpolatorLeft_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "interpolatorLeft"), 970, &interpolatorLeft_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "interpolatorRight"), 970, &interpolatorRight_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "interpolatorRight"), 971, &interpolatorRight_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}

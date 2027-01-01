@@ -1396,6 +1396,7 @@ zend_class_entry *phalcon_mvc_router_exceptions_requestserviceunavailable_ce;
 zend_class_entry *phalcon_mvc_router_exceptions_unknownhttpmethod_ce;
 zend_class_entry *phalcon_mvc_router_exceptions_wrongpathskey_ce;
 zend_class_entry *phalcon_mvc_router_group_ce;
+zend_class_entry *phalcon_mvc_router_groupbeforematch_ce;
 zend_class_entry *phalcon_mvc_router_route_ce;
 zend_class_entry *phalcon_mvc_router_routerfactory_ce;
 zend_class_entry *phalcon_mvc_url_ce;
@@ -2941,6 +2942,7 @@ static PHP_MINIT_FUNCTION(phalcon)
 	ZEPHIR_INIT(Phalcon_Mvc_Router_Exceptions_UnknownHttpMethod);
 	ZEPHIR_INIT(Phalcon_Mvc_Router_Exceptions_WrongPathsKey);
 	ZEPHIR_INIT(Phalcon_Mvc_Router_Group);
+	ZEPHIR_INIT(Phalcon_Mvc_Router_GroupBeforeMatch);
 	ZEPHIR_INIT(Phalcon_Mvc_Router_Route);
 	ZEPHIR_INIT(Phalcon_Mvc_Router_RouterFactory);
 	ZEPHIR_INIT(Phalcon_Mvc_Url);
