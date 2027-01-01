@@ -74,6 +74,9 @@ class Settings
             case "db.force_casting":
                 return (bool) globals_get("db.force_casting");
 
+            case "form.bind_only_elements":
+                return (bool) globals_get("form.bind_only_elements");
+
             case "form.strict_entity_property_check":
                 return (bool) globals_get("form.strict_entity_property_check");
 

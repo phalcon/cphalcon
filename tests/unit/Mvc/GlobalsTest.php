@@ -28,6 +28,7 @@ final class GlobalsTest extends AbstractUnitTestCase
         return [
             ['phalcon.db.escape_identifiers', '1'],
             ['phalcon.db.force_casting', '0'],
+            ['phalcon.form.bind_only_elements', '0'],
             ['phalcon.form.strict_entity_property_check', '0'],
             ['phalcon.orm.cast_last_insert_id_to_int', '0'],
             ['phalcon.orm.cast_on_hydrate', '0'],

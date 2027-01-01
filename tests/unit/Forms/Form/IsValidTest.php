@@ -15,6 +15,7 @@ namespace Phalcon\Tests\Unit\Forms\Form;
 
 use Phalcon\Filter\Filter;
 use Phalcon\Filter\Validation;
+use Phalcon\Filter\Validation\ValidationInterface;
 use Phalcon\Filter\Validation\Validator\Alnum;
 use Phalcon\Filter\Validation\Validator\Numericality;
 use Phalcon\Filter\Validation\Validator\PresenceOf;
@@ -24,11 +25,13 @@ use Phalcon\Forms\Exceptions\InvalidEntity;
 use Phalcon\Forms\Form;
 use Phalcon\Messages\Message;
 use Phalcon\Messages\Messages;
+use Phalcon\Support\Settings;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Support\Forms\ValidationForm;
 use Phalcon\Tests\Support\Traits\DiTrait;
 use Phalcon\Tests\Unit\Forms\Fake\FakeFormAfterValidation;
 use Phalcon\Tests\Unit\Forms\Fake\FakeFormBeforeValidation;
+use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
 
 final class IsValidTest extends AbstractUnitTestCase
@@ -38,6 +41,21 @@ final class IsValidTest extends AbstractUnitTestCase
     public function setUp(): void
     {
         $this->setNewFactoryDefault();
+    }
+
+    public function tearDown(): void
+    {
+        Settings::reset();
+
+        parent::tearDown();
+    }
+
+    public static function bindOnlyElementsProvider(): array
+    {
+        return [
+            'off' => [false, 'admin'],
+            'on'  => [true, 'user'],
+        ];
     }
 
     /**
@@ -161,6 +179,139 @@ final class IsValidTest extends AbstractUnitTestCase
 
         $actual = $form->isValid(['name' => 'test']);
         $this->assertFalse($actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('bindOnlyElementsProvider')]
+    public function testFormsFormIsValidBindOnlyElements(bool $setting, string $expected): void
+    {
+        Settings::set('form.bind_only_elements', $setting);
+
+        $entity = $this->getEntity();
+        $form   = new Form();
+        $form->add((new Text('name'))->addValidator(new PresenceOf()));
+
+        $this->assertTrue($form->isValid(['name' => 'one', 'role' => 'admin'], $entity));
+        $this->assertSame('one', $entity->name);
+        $this->assertSame($expected, $entity->role);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidBindOnlyElementsBeforeBind(): void
+    {
+        Settings::set('form.bind_only_elements', true);
+
+        $entity = $this->getEntity();
+        $form   = new class () extends Form {
+            public function beforeBind(): bool
+            {
+                return false;
+            }
+        };
+        $form->add(new Text('name'));
+
+        $this->assertTrue($form->isValid(['name' => 'one', 'role' => 'admin'], $entity));
+        $this->assertNull($entity->name);
+        $this->assertSame('user', $entity->role);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidBindOnlyElementsFormAsEntity(): void
+    {
+        Settings::set('form.bind_only_elements', true);
+
+        $form = new Form();
+        $form->setEntity($form);
+        $form->setAction('/save');
+        $form->add(new Text('name'));
+
+        $data = [
+            'action'      => 'https://phalcon.io',
+            'userOptions' => ['mode' => 'admin'],
+        ];
+
+        $this->assertTrue($form->isValid($data));
+        $this->assertSame('/save', $form->getAction());
+        $this->assertSame([], $form->getUserOptions());
+    }
+
+    /**
+     * A validation component of the application decides how it uses the entity.
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidBindOnlyElementsOwnValidation(): void
+    {
+        Settings::set('form.bind_only_elements', true);
+
+        $data       = ['name' => 'one'];
+        $entity     = $this->getEntity();
+        $validation = $this->createMock(ValidationInterface::class);
+        $validation->expects($this->once())
+                   ->method('validate')
+                   ->with($data, $entity)
+        ;
+        $validation->method('getMessages')
+                   ->willReturn(new Messages())
+        ;
+
+        $form = new Form();
+        $form->setValidation($validation);
+        $form->add(new Text('name'));
+
+        $this->assertTrue($form->isValid($data, $entity));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidBindOnlyElementsPrivateProperty(): void
+    {
+        Settings::set('form.bind_only_elements', true);
+
+        $entity = $this->getEntity();
+        $form   = new Form();
+        $form->add(new Text('name'));
+
+        $this->assertTrue($form->isValid(['name' => 'one', 'secret' => 'x'], $entity));
+        $this->assertSame('secret', $entity->readSecret());
+    }
+
+    /**
+     * The validators read the entity, so they see the filtered value.
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidBindOnlyElementsValidators(): void
+    {
+        Settings::set('form.bind_only_elements', true);
+
+        $entity = $this->getEntity();
+        $form   = new Form();
+        $form->add(
+            (new Text('name'))
+                ->setFilters([Filter::FILTER_TRIM])
+                ->addValidator(new PresenceOf())
+        );
+
+        $this->assertFalse($form->isValid(['name' => '  '], $entity));
+        $this->assertSame('', $entity->name);
+        $this->assertCount(1, $form->getMessagesFor('name'));
+
+        $this->assertTrue($form->isValid(['name' => ' one '], $entity));
+        $this->assertSame('one', $entity->name);
     }
 
     /**
@@ -469,5 +620,19 @@ final class IsValidTest extends AbstractUnitTestCase
             $expected,
             $form->get('address')->getMessages()
         );
+    }
+
+    private function getEntity(): object
+    {
+        return new class () {
+            public string | null $name = null;
+            public string $role = 'user';
+            private string $secret = 'secret';
+
+            public function readSecret(): string
+            {
+                return $this->secret;
+            }
+        };
     }
 }
