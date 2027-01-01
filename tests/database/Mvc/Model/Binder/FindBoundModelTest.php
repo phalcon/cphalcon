@@ -136,7 +136,7 @@ final class FindBoundModelTest extends AbstractDatabaseTestCase
         $bound  = $binder->bindToHandler($handler, [null], 'null', 'action');
 
         $this->assertSame([null], $bound);
-        $this->assertSame([], $binder->getBoundModels());
+        $this->assertSame([null], $binder->getBoundModels());
     }
 
     /**
@@ -176,8 +176,8 @@ final class FindBoundModelTest extends AbstractDatabaseTestCase
         $binder = new Binder();
         $bound  = $binder->bindToHandler($handler, [$value], 'text', 'action');
 
-        $this->assertSame([$value], $bound);
-        $this->assertSame([], $binder->getBoundModels());
+        $this->assertSame([null], $bound);
+        $this->assertSame([null], $binder->getBoundModels());
     }
 
     /**
@@ -224,7 +224,7 @@ final class FindBoundModelTest extends AbstractDatabaseTestCase
         $binder = new Binder();
         $bound  = $binder->bindToHandler($handler, [$value], 'key-text', 'action');
 
-        $this->assertSame([$value], $bound);
-        $this->assertSame([], $binder->getBoundModels());
+        $this->assertSame([null], $bound);
+        $this->assertSame([null], $binder->getBoundModels());
     }
 }

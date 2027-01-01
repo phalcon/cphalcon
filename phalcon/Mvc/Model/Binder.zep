@@ -86,6 +86,10 @@ class Binder implements BinderInterface
 
         if typeof paramsCache == "array" {
             for paramKey, className in paramsCache {
+                if !array_key_exists(paramKey, params) {
+                    continue;
+                }
+
                 let paramValue = params[paramKey];
                 let boundModel = this->findBoundModel(paramValue, className);
                 let this->originalValues[paramKey] = paramValue;
@@ -241,9 +245,10 @@ class Binder implements BinderInterface
     protected function getParamsFromReflection(object handler, array params, string cacheKey,  string methodName) -> array
     {
         var methodParams, reflection, paramKey, methodParam, className,
-            realClasses = null, boundModel, cache, handlerClass,
+            realClasses = null, boundModel = null, cache, handlerClass,
             reflectionClass, paramsKeys, paramValue;
         array paramsCache;
+        bool isBaseModel, isComplete = true;
 
         let paramsCache = [];
 
@@ -267,14 +272,29 @@ class Binder implements BinderInterface
 
             let className = reflectionClass->getName();
 
+            let isBaseModel = className == Model::class;
+
+            if !isBaseModel && !is_subclass_of(className, Model::class) {
+                continue;
+            }
+
             if !isset params[paramKey] {
+                /**
+                 * The request does not have this parameter, so its key is not
+                 * known. The cache must not get a list without it.
+                 */
+                if !isset paramsKeys[paramKey] {
+                    let isComplete = false;
+
+                    continue;
+                }
+
                 let paramKey = paramsKeys[paramKey];
             }
 
-            let boundModel = null;
             let paramValue = params[paramKey];
 
-            if className == Model::class {
+            if isBaseModel {
                 if realClasses === null {
                     if handler instanceof BindModelInterface {
                         let handlerClass = get_class(handler);
@@ -298,23 +318,27 @@ class Binder implements BinderInterface
                 } else {
                     throw new InvalidGetModelNameReturn();
                 }
-            } elseif is_subclass_of(className, Model::class) {
+            } else {
                 let boundModel = this->findBoundModel(paramValue, className);
             }
 
-            if boundModel !== null {
-                let this->originalValues[paramKey] = paramValue;
-                let params[paramKey] = boundModel;
-                let this->boundModels[paramKey] = boundModel;
-                let paramsCache[paramKey] = className;
+            /**
+             * The cache gets the class also if there is no record for the
+             * value of this request
+             */
+            let this->originalValues[paramKey] = paramValue;
+            let params[paramKey] = boundModel;
+            let this->boundModels[paramKey] = boundModel;
+            let paramsCache[paramKey] = className;
+        }
+
+        if isComplete {
+            if cache !== null {
+                cache->set(cacheKey, paramsCache);
             }
-        }
 
-        if cache !== null {
-            cache->set(cacheKey, paramsCache);
+            let this->internalCache[cacheKey] = paramsCache;
         }
-
-        let this->internalCache[cacheKey] = paramsCache;
 
         return params;
     }
