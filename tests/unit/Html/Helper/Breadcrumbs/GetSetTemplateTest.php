@@ -54,4 +54,25 @@ final class GetSetTemplateTest extends AbstractUnitTestCase
         $actual   = $breadcrumbs->getTemplate();
         $this->assertSame($expected, $actual);
     }
+
+    /**
+     * Tests that the main template can use the indent and the delimiter.
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     * @issue  https://github.com/phalcon/cphalcon/issues/17939
+     */
+    public function testHtmlHelperBreadcrumbsTemplateIndentDelimiter(): void
+    {
+        $breadcrumbs = new Breadcrumbs(new Escaper());
+
+        $breadcrumbs('--', '|')
+            ->setTemplate('<ol>%delimiter%%items%%indent%</ol>', '', '<li>%text%</li>')
+            ->add('Home')
+        ;
+
+        $expected = '<ol>|--<li>Home</li>|--</ol>';
+        $actual   = $breadcrumbs->render();
+        $this->assertSame($expected, $actual);
+    }
 }

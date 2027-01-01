@@ -16,9 +16,24 @@ namespace Phalcon\Tests\Unit\Html\Helper\Breadcrumbs;
 use Phalcon\Html\Escaper;
 use Phalcon\Html\Helper\Breadcrumbs;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class AddClearRemoveToArrayTest extends AbstractUnitTestCase
 {
+    /**
+     * @return array<string, array{0: int, 1: list<string>}>
+     */
+    public static function getRemoveExamples(): array
+    {
+        return [
+            'first'          => [0, ['Invoices', 'Customers']],
+            'middle'         => [1, ['Home', 'Customers']],
+            'last'           => [2, ['Home', 'Invoices']],
+            'does not exist' => [3, ['Home', 'Invoices', 'Customers']],
+            'negative'       => [-1, ['Home', 'Invoices', 'Customers']],
+        ];
+    }
+
     /**
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-12-25
@@ -33,23 +48,23 @@ final class AddClearRemoveToArrayTest extends AbstractUnitTestCase
             ->add('Invoices', '/invoices')
             ->add('Customers', '/customers')
         ;
-        $breadcrumbs->remove(1);
+        $breadcrumbs->remove(0);
         $breadcrumbs->add('Edit');
 
         $expected = ['Invoices', 'Customers', 'Edit'];
         $actual   = array_column($breadcrumbs->toArray(), 'text');
         $this->assertSame($expected, $actual);
-        $this->assertSame([2, 3, 4], array_keys($breadcrumbs->toArray()));
+        $this->assertSame([0, 1, 2], array_keys($breadcrumbs->toArray()));
 
         /**
-         * Starts again from 1 when everything is removed
+         * Starts again from 0 when everything is removed
          */
-        $breadcrumbs->remove(2);
-        $breadcrumbs->remove(3);
-        $breadcrumbs->remove(4);
+        $breadcrumbs->remove(0);
+        $breadcrumbs->remove(0);
+        $breadcrumbs->remove(0);
         $breadcrumbs->add('Home', '/');
 
-        $this->assertSame([1], array_keys($breadcrumbs->toArray()));
+        $this->assertSame([0], array_keys($breadcrumbs->toArray()));
     }
 
     /**
@@ -67,7 +82,7 @@ final class AddClearRemoveToArrayTest extends AbstractUnitTestCase
         $breadcrumbs->add('Home', '/');
 
         $expected = [
-            1 => [
+            [
                 'attributes' => [],
                 'icon'       => '',
                 'link'       => '/',
@@ -84,13 +99,13 @@ final class AddClearRemoveToArrayTest extends AbstractUnitTestCase
         );
 
         $expected = [
-            1 => [
+            [
                 'attributes' => [],
                 'icon'       => '',
                 'link'       => '/',
                 'text'       => 'Home',
             ],
-            2 => [
+            [
                 'attributes' => [],
                 'icon'       => '<i class="fa-solid fa-file-invoice"></i>',
                 'link'       => '/invoices',
@@ -111,19 +126,19 @@ final class AddClearRemoveToArrayTest extends AbstractUnitTestCase
         );
 
         $expected = [
-            1 => [
+            [
                 'attributes' => [],
                 'icon'       => '',
                 'link'       => '/',
                 'text'       => 'Home',
             ],
-            2 => [
+            [
                 'attributes' => [],
                 'icon'       => '<i class="fa-solid fa-file-invoice"></i>',
                 'link'       => '/invoices',
                 'text'       => 'Invoices',
             ],
-            3 => [
+            [
                 'attributes' => [
                     'class'      => 'breadcrumb-item',
                     'aria-label' => 'breadcrumb',
@@ -139,15 +154,15 @@ final class AddClearRemoveToArrayTest extends AbstractUnitTestCase
         /**
          * remove()
          */
-        $breadcrumbs->remove(2);
+        $breadcrumbs->remove(1);
         $expected = [
-            1 => [
+            [
                 'attributes' => [],
                 'icon'       => '',
                 'link'       => '/',
                 'text'       => 'Home',
             ],
-            3 => [
+            [
                 'attributes' => [
                     'class'      => 'breadcrumb-item',
                     'aria-label' => 'breadcrumb',
@@ -168,5 +183,28 @@ final class AddClearRemoveToArrayTest extends AbstractUnitTestCase
         $expected = [];
         $actual   = $breadcrumbs->toArray();
         $this->assertSame($expected, $actual);
+    }
+    /**
+     * @param list<string> $expected
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     * @issue  https://github.com/phalcon/cphalcon/issues/17939
+     */
+    #[DataProvider('getRemoveExamples')]
+    public function testHtmlHelperBreadcrumbsRemoveKeepsList(int $index, array $expected): void
+    {
+        $breadcrumbs = new Breadcrumbs(new Escaper());
+
+        $breadcrumbs
+            ->add('Home', '/')
+            ->add('Invoices', '/invoices')
+            ->add('Customers', '/customers')
+        ;
+        $breadcrumbs->remove($index);
+
+        $actual = array_column($breadcrumbs->toArray(), 'text');
+        $this->assertSame($expected, $actual);
+        $this->assertSame(array_keys($expected), array_keys($breadcrumbs->toArray()));
     }
 }
