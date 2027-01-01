@@ -289,7 +289,7 @@ class Validation extends Injectable implements ValidationInterface
              */
             let method = "set" . camelize(field);
 
-            if method_exists(this->entity, method) {
+            if method_exists(this->entity, method) && !this->isInternalField(this->entity, field) {
                 entity->{method}(value);
             } elseif method_exists(this->entity, "writeAttribute") {
                 entity->writeAttribute(field, value);
@@ -454,7 +454,7 @@ class Validation extends Injectable implements ValidationInterface
                 if typeof entity == "object" && isRawFetched === false {
                     let method = "set" . camelize(field);
 
-                    if method_exists(entity, method) {
+                    if method_exists(entity, method) && !this->isInternalField(entity, field) {
                         entity->{method}(value);
                     } elseif method_exists(entity, "writeAttribute") {
                         entity->writeAttribute(field, value);
@@ -513,7 +513,7 @@ class Validation extends Injectable implements ValidationInterface
 
         let method = "get" . camelize(field);
 
-        if method_exists(entity, method) {
+        if method_exists(entity, method) && !this->isInternalField(entity, field) {
             return entity->{method}();
         }
 
@@ -814,5 +814,16 @@ class Validation extends Injectable implements ValidationInterface
         }
 
         return false;
+    }
+
+    /**
+     * Checks if the name of the field belongs to the entity itself. A model
+     * has getters and setters for its own state, such as `setSource()`. They
+     * are not for the data of the record.
+     */
+    private function isInternalField(object entity, string field) -> bool
+    {
+        return method_exists(entity, "isInternalSetter") &&
+            entity->isInternalSetter("set" . camelize(field));
     }
 }

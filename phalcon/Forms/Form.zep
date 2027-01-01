@@ -292,7 +292,7 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
                  * Use the setter if any available
                  */
                 let method = "set" . camelize(key);
-                if method_exists(entity, method) {
+                if method_exists(entity, method) && !this->isInternalField(entity, (string) key) {
                     entity->{method}(filteredValue);
 
                     continue;
@@ -590,7 +590,7 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
              * Check if the entity has a getter
              */
             let method = "get" . camelize(name);
-            if method_exists(entity, method) {
+            if method_exists(entity, method) && !this->isInternalField(entity, name) {
                 return entity->{method}();
             }
 
@@ -1029,5 +1029,16 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
     public function valid() -> bool
     {
         return isset this->elementsIndexed[this->position];
+    }
+
+    /**
+     * Checks if the name of the field belongs to the entity itself. A model
+     * has getters and setters for its own state, such as `setSource()`. They
+     * are not for the data of the record.
+     */
+    private function isInternalField(object entity, string field) -> bool
+    {
+        return method_exists(entity, "isInternalSetter") &&
+            entity->isInternalSetter("set" . camelize(field));
     }
 }
