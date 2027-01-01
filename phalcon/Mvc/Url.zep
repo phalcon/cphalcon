@@ -208,6 +208,14 @@ class Url extends AbstractInjectionAware implements UrlInterface
         if local {
             let strUri = (string) uri;
             let uri = (new ReduceSlashes())->__invoke(baseUri . strUri);
+
+            /**
+             * A base URI such as "//cdn.example.com/" has no scheme, and its
+             * two leading slashes are not a duplicate
+             */
+            if preg_match("#^//[^/]#", baseUri) {
+                let uri = "/" . uri;
+            }
         }
 
         if arguments {
