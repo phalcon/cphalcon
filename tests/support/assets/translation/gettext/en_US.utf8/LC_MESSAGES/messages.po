@@ -29,3 +29,11 @@ msgid "file"
 msgid_plural "files"
 msgstr[0] "one file"
 msgstr[1] "two files"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "item"
+msgid_plural "items"
+msgstr[0] "item"
+msgstr[1] "items"

@@ -35,4 +35,38 @@ final class HasTest extends AbstractUnitTestCase
         $actual = $translator->has('hi');
         $this->assertTrue($actual);
     }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @link   https://github.com/phalcon/cphalcon/issues/17913
+     */
+    public function testTranslateAdapterGettextHasMissingKey(): void
+    {
+        $translator = new Gettext(new InterpolatorFactory(), $this->getGettextConfig());
+
+        $actual = $translator->has('unknown');
+        $this->assertFalse($actual);
+
+        $actual = $translator->has('');
+        $this->assertFalse($actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @link   https://github.com/phalcon/cphalcon/issues/17913
+     */
+    public function testTranslateAdapterGettextHasTranslationSameAsKey(): void
+    {
+        $translator = new Gettext(new InterpolatorFactory(), $this->getGettextConfig());
+
+        $actual = $translator->has('OK');
+        $this->assertTrue($actual);
+
+        $actual = $translator->has('item');
+        $this->assertTrue($actual);
+    }
 }
