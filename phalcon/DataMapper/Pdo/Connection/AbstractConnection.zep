@@ -643,9 +643,9 @@ abstract class AbstractConnection implements ConnectionInterface, EventsAware
 
     /**
      * Performs a query with bound values and returns the resulting
-     * PDOStatement; array values will be passed through `quote()` and their
-     * respective placeholders will be replaced in the query string. If the
-     * profiler is enabled, the operation will be recorded.
+     * PDOStatement. An array as a value is `[value, PDO type]`, for example
+     * `[1, PDO::PARAM_INT]`. If the profiler is enabled, the operation will be
+     * recorded.
      *
      * @phpstan-param datamapper_values $values
      */
@@ -797,9 +797,11 @@ abstract class AbstractConnection implements ConnectionInterface, EventsAware
     }
 
     /**
-     * Quotes a value for use in an SQL statement. This differs from
-     * `PDO::quote()` in that it will convert an array into a string of
-     * comma-separated quoted values. The default type is `PDO::PARAM_STR`
+     * Quotes the name of a table or a column for use in an SQL statement. An
+     * array of names gives a string of comma-separated quoted names. The type
+     * is not used.
+     *
+     * This is not `PDO::quote()`: do not use it for a value. Bind the value.
      *
      * @param mixed $value
      *
