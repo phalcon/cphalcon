@@ -101,10 +101,7 @@ class Imagick extends AbstractAdapter
              * (CWE-409).
              */
             if (true === image->pingImage(this->realpath)) {
-                this->assertPixelLimit(
-                    (int) image->getImageWidth(),
-                    (int) image->getImageHeight()
-                );
+                this->assertFramesLimit(image);
 
                 image->clear();
             }
@@ -959,6 +956,39 @@ class Imagick extends AbstractAdapter
 
         image->clear();
         image->destroy();
+    }
+
+    /**
+     * Rejects an image if the pixels of all its frames exceed the limit. The
+     * frames of a GIF become as large as its screen.
+     */
+    private function assertFramesLimit(var image) -> void
+    {
+        var page;
+        bool hasNext, isGif;
+        int height, pixels = 0, width;
+
+        let hasNext = true,
+            isGif   = "GIF" === strtoupper(image->getImageFormat());
+
+        image->setIteratorIndex(0);
+
+        while hasNext {
+            let width  = (int) image->getImageWidth(),
+                height = (int) image->getImageHeight();
+
+            if isGif {
+                let page   = image->getImagePage(),
+                    width  = (int) max(width, page["width"]),
+                    height = (int) max(height, page["height"]);
+            }
+
+            let pixels += width * height;
+
+            this->assertPixelLimit(pixels, 1);
+
+            let hasNext = (bool) image->nextImage();
+        }
     }
 
     /**
