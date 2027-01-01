@@ -285,6 +285,14 @@ class File extends AbstractValidatorComposite
                 validator->setMessageValid(messageValid);
             }
 
+            if isset options["code"] {
+                validator->setOption("code", options["code"]);
+            }
+
+            if isset options["label"] {
+                validator->setOption("label", options["label"]);
+            }
+
             let this->validators[] = validator;
         }
 

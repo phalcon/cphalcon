@@ -95,6 +95,7 @@ class Files extends AbstractValidator
 
         for single in files {
             let inner = new Validation();
+            inner->setLabels([field: validation->getLabel(field)]);
             inner->add(field, validator);
 
             let data        = [];
