@@ -81,16 +81,6 @@ class Gettext extends AbstractAdapter
         this->prepareOptions(options);
     }
 
-    /**
-     * Check whether is defined a translation key in the internal array
-     *
-     * @deprecated
-     */
-    public function exists(string index) -> bool
-    {
-        return this->has(index);
-    }
-
     public function getCategory() -> int
     {
         return this->category;

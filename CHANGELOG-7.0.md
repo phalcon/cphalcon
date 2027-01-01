@@ -20,6 +20,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - `Phalcon\Factory\AbstractFactory::getExceptionClass()` is now abstract. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - `Phalcon\Support\AbstractLocator`, `Phalcon\Auth\Adapter\AdapterLocator` and `Phalcon\Auth\Guard\GuardLocator` no longer accept a container. [#17895](https://github.com/phalcon/cphalcon/issues/17895)
 - `Phalcon\Translate\Adapter\Gettext::setLocale()` now also accepts the locale as a string. [#17912](https://github.com/phalcon/cphalcon/issues/17912)
+- `Phalcon\Translate\Adapter\NativeArray` now throws `Phalcon\Translate\Exceptions\MissingRequiredParameter` for a missing `content`. [#17914](https://github.com/phalcon/cphalcon/issues/17914)
 - The `load()` method of the factories now throws the exception of the factory when `options` is not an array. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - Changed the message of `Phalcon\Mvc\Router\Exceptions\InvalidRouterFactoryConfig`. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - Moved `Phalcon\Traits\Factory\ConfigTrait` to `Phalcon\Factory\Traits\ConfigTrait`. [#17895](https://github.com/phalcon/cphalcon/issues/17895)
@@ -50,6 +51,8 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - `Phalcon\Traits\Factory\FactoryTrait`. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - `pjcs7` from the services of `Phalcon\Encryption\Crypt\PadFactory`. Use `pkcs7`. [#17896](https://github.com/phalcon/cphalcon/issues/17896)
 - `Phalcon\Time\Clock\ClockInterface`. Use `Phalcon\Contracts\Time\Clock`. [#17879](https://github.com/phalcon/cphalcon/issues/17879)
+- `exists()` from the adapters of `Phalcon\Translate\Adapter`. Use `has()`. [#17914](https://github.com/phalcon/cphalcon/issues/17914)
+- `Phalcon\Translate\Exceptions\MissingContent`. Use `Phalcon\Translate\Exceptions\MissingRequiredParameter`. [#17914](https://github.com/phalcon/cphalcon/issues/17914)
 - Support for PHP 8.1 and PHP 8.2. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 
 ### Upgrade Notes
@@ -74,5 +77,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - Phalcon now requires PHP 8.3 or later. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 - A `callable` parameter now throws `TypeError` immediately for a value that cannot be called. Before, the error came only when Phalcon called the value. For example, `Phalcon\Support\Collection::each('nope')` now also throws when the collection is empty. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 - If your class extends `Phalcon\Translate\Adapter\Gettext` and replaces `setLocale()`, change the type of `$localeArray` to `array | string`. Without it, PHP stops with a fatal error. [#17912](https://github.com/phalcon/cphalcon/issues/17912)
+- If your code calls `exists()` on a translation adapter, call `has()`. The result is the same. [#17914](https://github.com/phalcon/cphalcon/issues/17914)
+- If your code catches `Phalcon\Translate\Exceptions\MissingContent`, change the name to `Phalcon\Translate\Exceptions\MissingRequiredParameter`. The message is now `Parameter 'content' is required`. The parent class `Phalcon\Translate\Exception` does not change. [#17914](https://github.com/phalcon/cphalcon/issues/17914)
 
 
