@@ -23,7 +23,7 @@ final class LabelCodeTest extends AbstractUnitTestCase
     public static function getExamples(): array
     {
         return [
-            'aspectRatio'     => [['aspectRatio' => '16:9']],
+            'aspectRatio'     => [['aspectRatio' => '16x9']],
             'allowedTypes'    => [['allowedTypes' => ['image/png']]],
             'equalResolution' => [['equalResolution' => '800x600']],
             'equalSize'       => [['equalSize' => '1M']],
