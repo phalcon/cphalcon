@@ -107,6 +107,13 @@ interface ValidationInterface
     public function rules(string field,  array validators) -> <ValidationInterface>;
 
     /**
+     * Sets the bound entity
+     *
+     * @param object $entity
+     */
+    public function setEntity(entity) -> void;
+
+    /**
      * Adds filters to the field
      *
      * @param array|string $filters

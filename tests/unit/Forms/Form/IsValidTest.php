@@ -15,6 +15,7 @@ namespace Phalcon\Tests\Unit\Forms\Form;
 
 use Phalcon\Filter\Filter;
 use Phalcon\Filter\Validation;
+use Phalcon\Filter\Validation\ValidationInterface;
 use Phalcon\Filter\Validation\Validator\Alnum;
 use Phalcon\Filter\Validation\Validator\Numericality;
 use Phalcon\Filter\Validation\Validator\PresenceOf;
@@ -161,6 +162,128 @@ final class IsValidTest extends AbstractUnitTestCase
 
         $actual = $form->isValid(['name' => 'test']);
         $this->assertFalse($actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidBindOnlyElements(): void
+    {
+        $entity = $this->getEntity();
+        $form   = new Form();
+        $form->add((new Text('name'))->addValidator(new PresenceOf()));
+
+        $this->assertTrue($form->isValid(['name' => 'one', 'role' => 'admin'], $entity));
+        $this->assertSame('one', $entity->name);
+        $this->assertSame('user', $entity->role);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidBindOnlyElementsBeforeBind(): void
+    {
+        $entity = $this->getEntity();
+        $form   = new class () extends Form {
+            public function beforeBind(): bool
+            {
+                return false;
+            }
+        };
+        $form->add(new Text('name'));
+
+        $this->assertTrue($form->isValid(['name' => 'one', 'role' => 'admin'], $entity));
+        $this->assertNull($entity->name);
+        $this->assertSame('user', $entity->role);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidBindOnlyElementsFormAsEntity(): void
+    {
+        $form = new Form();
+        $form->setEntity($form);
+        $form->setAction('/save');
+        $form->add(new Text('name'));
+
+        $data = [
+            'action'      => 'https://phalcon.io',
+            'userOptions' => ['mode' => 'admin'],
+        ];
+
+        $this->assertTrue($form->isValid($data));
+        $this->assertSame('/save', $form->getAction());
+        $this->assertSame([], $form->getUserOptions());
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidBindOnlyElementsOwnValidation(): void
+    {
+        $data       = ['name' => 'one'];
+        $entity     = $this->getEntity();
+        $validation = $this->createMock(ValidationInterface::class);
+        $validation->expects($this->once())
+                   ->method('setEntity')
+                   ->with($entity)
+        ;
+        $validation->expects($this->once())
+                   ->method('validate')
+                   ->with($data)
+        ;
+        $validation->method('getMessages')
+                   ->willReturn(new Messages())
+        ;
+
+        $form = new Form();
+        $form->setValidation($validation);
+        $form->add(new Text('name'));
+
+        $this->assertTrue($form->isValid($data, $entity));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidBindOnlyElementsPrivateProperty(): void
+    {
+        $entity = $this->getEntity();
+        $form   = new Form();
+        $form->add(new Text('name'));
+
+        $this->assertTrue($form->isValid(['name' => 'one', 'secret' => 'x'], $entity));
+        $this->assertSame('secret', $entity->readSecret());
+    }
+
+    /**
+     * The validators read the entity, so they see the filtered value.
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidBindOnlyElementsValidators(): void
+    {
+        $entity = $this->getEntity();
+        $form   = new Form();
+        $form->add(
+            (new Text('name'))
+                ->setFilters([Filter::FILTER_TRIM])
+                ->addValidator(new PresenceOf())
+        );
+
+        $this->assertFalse($form->isValid(['name' => '  '], $entity));
+        $this->assertSame('', $entity->name);
+        $this->assertCount(1, $form->getMessagesFor('name'));
+
+        $this->assertTrue($form->isValid(['name' => ' one '], $entity));
+        $this->assertSame('one', $entity->name);
     }
 
     /**
@@ -469,5 +592,19 @@ final class IsValidTest extends AbstractUnitTestCase
             $expected,
             $form->get('address')->getMessages()
         );
+    }
+
+    private function getEntity(): object
+    {
+        return new class () {
+            public string | null $name = null;
+            public string $role = 'user';
+            private string $secret = 'secret';
+
+            public function readSecret(): string
+            {
+                return $this->secret;
+            }
+        };
     }
 }
