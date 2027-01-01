@@ -218,524 +218,7 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
      */
     public function dispatch() -> var | bool
     {
-        bool hasService, hasEventsManager;
-        int numberDispatches;
-        var value, handler, container, namespaceName, handlerName, actionName,
-            eventsManager, handlerClass, status, actionMethod,
-            modelBinder, bindCacheKey, initializedHandlers, hookCache, e;
-
-        let container = <DiInterface> this->container;
-
-        if container === null {
-            this->throwDispatchException(
-                "A dependency injection container is required to access related dispatching services",
-                PhalconException::EXCEPTION_NO_DI
-            );
-
-            return false;
-        }
-
-        if this->initializedHandlers === null {
-            let this->initializedHandlers = new WeakMap();
-        }
-
-        let initializedHandlers = this->initializedHandlers;
-        let eventsManager = <ManagerInterface> this->eventsManager;
-        let hasEventsManager = typeof eventsManager == "object";
-        let this->finished = true;
-
-        if hasEventsManager {
-            try {
-                // Calling beforeDispatchLoop event
-                // Note: Allow user to forward in the beforeDispatchLoop.
-                if (
-                    eventsManager->fire("dispatch:beforeDispatchLoop", this) === false &&
-                    this->finished !== false
-                ) {
-                    return false;
-                }
-            } catch Exception, e {
-                // Exception occurred in beforeDispatchLoop.
-
-                /**
-                 * The user can optionally forward now in the
-                 * `dispatch:beforeException` event or return <tt>false</tt> to
-                 * handle the exception and prevent it from bubbling. In the
-                 * event the user does forward but does or does not return
-                 * false, we assume the forward takes precedence. The returning
-                 * false intuitively makes more sense when inside the dispatch
-                 * loop and technically we are not here. Therefore, returning
-                 * false only impacts whether non-forwarded exceptions are
-                 * silently handled or bubbled up the stack. Note that this
-                 * behavior is slightly different than other subsequent events
-                 * handled inside the dispatch loop.
-                 */
-
-                let status = this->handleException(e);
-
-                if this->finished !== false {
-                    // No forwarding
-                    if status === false {
-                        return false;
-                    }
-
-                    // Otherwise, bubble Exception
-                    throw e;
-                }
-
-                // Otherwise, user forwarded, continue
-            }
-        }
-
-        let value = null,
-            handler = null,
-            numberDispatches = 0,
-            this->finished = false;
-
-        while !this->finished {
-            let numberDispatches++;
-
-            // Throw an exception after 256 consecutive forwards
-            if unlikely numberDispatches == 256 {
-                this->throwDispatchException(
-                    "Dispatcher has detected a cyclic routing causing stability problems",
-                    PhalconException::EXCEPTION_CYCLIC_ROUTING
-                );
-
-                break;
-            }
-
-            let this->finished = true;
-
-            this->resolveEmptyProperties();
-
-            if hasEventsManager {
-                try {
-                    // Calling "dispatch:beforeDispatch" event
-                    if (
-                        this->fireManagerEvent("dispatch:beforeDispatch", null, true, true) === false ||
-                        this->finished === false
-                    ) {
-                        continue;
-                    }
-                } catch Exception, e {
-                    if (
-                        this->handleException(e) === false ||
-                        this->finished === false
-                    ) {
-                        continue;
-                    }
-
-                    throw e;
-                }
-            }
-
-            let handlerClass = this->getHandlerClass();
-
-            /**
-             * Handlers are retrieved as shared instances from the Service
-             * Container
-             */
-            let hasService = (bool) container->has(handlerClass);
-            if !hasService {
-                /**
-                 * DI does not have a service with that name, try to load it
-                 * using an autoloader
-                 */
-                let hasService = class_exists(handlerClass);
-            }
-
-            // If the service can be loaded we throw an exception
-            if !hasService {
-                let status = this->throwDispatchException(
-                    handlerClass . " handler class cannot be loaded",
-                    PhalconException::EXCEPTION_HANDLER_NOT_FOUND
-                );
-
-                if status === false && this->finished === false {
-                    continue;
-                }
-
-                break;
-            }
-
-            let handler = container->getShared(handlerClass);
-
-            // Handlers must be only objects
-            if unlikely typeof handler !== "object" {
-                let status = this->throwDispatchException(
-                    "Invalid handler returned from the services container",
-                    PhalconException::EXCEPTION_INVALID_HANDLER
-                );
-
-                if status === false && this->finished === false {
-                    continue;
-                }
-
-                break;
-            }
-
-            let this->activeHandler = handler;
-
-            if !isset this->handlerHookCache[handlerClass] {
-                let this->handlerHookCache[handlerClass] = [
-                    method_exists(handler, "beforeExecuteRoute"),
-                    method_exists(handler, "initialize"),
-                    method_exists(handler, "afterBinding"),
-                    method_exists(handler, "afterExecuteRoute")
-                ];
-            }
-
-            let hookCache = this->handlerHookCache[handlerClass];
-
-            let namespaceName = this->namespaceName;
-            let handlerName = this->handlerName;
-            let actionName = this->actionName;
-
-            /**
-             * Check if the params is an array
-             */
-            if unlikely typeof this->params !== "array" {
-                /**
-                 * An invalid parameter variable was passed throw an exception
-                 */
-                let status = this->throwDispatchException(
-                    "Action parameters must be an Array",
-                    PhalconException::EXCEPTION_INVALID_PARAMS
-                );
-
-                if status === false && this->finished === false {
-                    continue;
-                }
-
-                break;
-            }
-
-            // Check if the method exists in the handler
-            let actionMethod = this->getActiveMethod();
-
-            if unlikely !is_callable([handler, actionMethod]) {
-                if hasEventsManager {
-                    if eventsManager->fire("dispatch:beforeNotFoundAction", this) === false {
-                        continue;
-                    }
-
-                    if this->finished === false {
-                        continue;
-                    }
-                }
-
-                /**
-                 * Try to throw an exception when an action isn't defined on the
-                 * object
-                 */
-                let status = this->throwDispatchException(
-                    "Action '" . actionName . "' was not found on handler '" . handlerName . "'",
-                    PhalconException::EXCEPTION_ACTION_NOT_FOUND
-                );
-
-                if status === false && this->finished === false {
-                    continue;
-                }
-
-                break;
-            }
-
-            if hasEventsManager {
-                try {
-                    // Calling "dispatch:beforeExecuteRoute" event
-                    if (
-                        this->fireManagerEvent("dispatch:beforeExecuteRoute", null, true, true) === false ||
-                        this->finished === false
-                    ) {
-                        continue;
-                    }
-                } catch Exception, e {
-                    if (
-                        this->handleException(e) === false ||
-                        this->finished === false
-                    ) {
-                        continue;
-                    }
-
-                    throw e;
-                }
-            }
-
-            if hookCache[0] {
-                try {
-                    // Calling "beforeExecuteRoute" as direct method
-                    if (
-                        handler->beforeExecuteRoute(this) === false ||
-                        this->finished === false
-                    ) {
-                        continue;
-                    }
-                } catch Exception, e {
-                    if (
-                        this->handleException(e) === false ||
-                        this->finished === false
-                    ) {
-                        continue;
-                    }
-
-                    throw e;
-                }
-            }
-
-            /**
-             * Call the "initialize" method just once per request
-             *
-             * Note: The `dispatch:afterInitialize` event is called regardless
-             *       of the presence of an `initialize()` method. The naming is
-             *       poor; however, the intent is for a more global "constructor
-             *       is ready to go" or similarly "__onConstruct()" methodology.
-             *
-             * Note (historical): the `initialize()` call and the
-             * `dispatch:afterInitialize` event ideally would run *before* the
-             * `beforeExecuteRoute` event/method blocks. This was a bug in the
-             * original design that could not be changed due to widespread
-             * implementation. The reordering was once slated for 4.0 but never
-             * shipped; it remains deferred to a future major version, where the
-             * BC break is acceptable.
-             *
-             * @see https://github.com/phalcon/cphalcon/pull/13112
-             */
-            if !initializedHandlers->offsetExists(handler) {
-                initializedHandlers->offsetSet(handler, true);
-
-                if hookCache[1] {
-                    try {
-                        let this->isControllerInitialize = true;
-
-                        handler->initialize();
-                    } catch Exception, e {
-                        let this->isControllerInitialize = false;
-
-                        /**
-                         * If this is a dispatch exception (e.g. From
-                         * forwarding) ensure we don't handle this twice. In
-                         * order to ensure this does not happen all other
-                         * exceptions thrown outside this method in this class
-                         * should not call "throwDispatchException" but instead
-                         * throw a normal Exception.
-                         */
-                        if this->handleException(e) === false ||
-                           this->finished === false
-                        {
-                            continue;
-                        }
-
-                        throw e;
-                    }
-                }
-
-                let this->isControllerInitialize = false;
-
-                /**
-                 * Refresh in case initialize() attached an events manager to
-                 * the dispatcher when none existed at dispatch() entry.
-                 */
-                if (
-                    !hasEventsManager &&
-                    this->eventsManager !== null &&
-                    this->eventsManager instanceof ManagerInterface
-                 ) {
-                    let eventsManager    = <ManagerInterface> this->eventsManager;
-                    let hasEventsManager = true;
-                }
-
-                /**
-                 * Calling "dispatch:afterInitialize" event
-                 */
-                if eventsManager {
-                    try {
-                        if (
-                            eventsManager->fire("dispatch:afterInitialize", this) === false ||
-                            this->finished === false
-                        ) {
-                            continue;
-                        }
-                    } catch Exception, e {
-                        if (
-                            this->handleException(e) === false ||
-                            this->finished === false
-                        ) {
-                            continue;
-                        }
-
-                        throw e;
-                    }
-                }
-            }
-
-            if this->modelBinding {
-                let modelBinder = this->modelBinder;
-                let bindCacheKey = "_PHMB_" . handlerClass . "_" . actionMethod;
-
-                let this->params = modelBinder->bindToHandler(
-                    handler,
-                    this->params,
-                    bindCacheKey,
-                    actionMethod
-                );
-            }
-
-            /**
-             * Calling afterBinding
-             *
-             * Note: Unlike every other lifecycle hook, the `afterBinding` event
-             * and method blocks deliberately have no try/catch. Exceptions
-             * raised here are intended to bypass `handleException()` (and the
-             * `dispatch:beforeException` channel) and bubble straight up: at
-             * this point binding has already mutated the parameters and the
-             * action is about to run, so swallowing/forwarding from a binding
-             * listener is intentionally not supported. The only honored signals
-             * are returning `false` (cancel) and `forward()` (`finished` flips
-             * to `false`). This asymmetry is by design, not an oversight.
-             */
-            if hasEventsManager {
-                if eventsManager->fire("dispatch:afterBinding", this) === false {
-                    continue;
-                }
-
-                /**
-                 * Check if the user made a forward in the listener
-                 */
-                if this->finished === false {
-                    continue;
-                }
-            }
-
-            /**
-             * Calling afterBinding as callback and event
-             */
-            if hookCache[2] {
-                if handler->afterBinding(this) === false {
-                    continue;
-                }
-
-                /**
-                 * Check if the user made a forward in the listener
-                 */
-                if this->finished === false {
-                    continue;
-                }
-            }
-
-            /**
-             * Save the current handler
-             */
-            let this->lastHandler = handler;
-
-            try {
-                /**
-                 * We update the latest value produced by the latest handler
-                 */
-                let this->returnedValue = this->callActionMethod(
-                    handler,
-                    actionMethod,
-                    this->params
-                );
-
-                if this->finished === false {
-                    continue;
-                }
-            } catch Exception, e {
-                if (
-                    this->handleException(e) === false ||
-                    this->finished === false
-                ) {
-                    continue;
-                }
-
-                throw e;
-            }
-
-            /**
-             * Calling "dispatch:afterExecuteRoute" event
-             */
-            if hasEventsManager {
-                try {
-                    if (
-                        eventsManager->fire("dispatch:afterExecuteRoute", this, value) === false ||
-                        this->finished === false
-                    ) {
-                        continue;
-                    }
-                } catch Exception, e {
-                    if (
-                        this->handleException(e) === false ||
-                        this->finished === false
-                    ) {
-                        continue;
-                    }
-
-                    throw e;
-                }
-            }
-
-            /**
-             * Calling "afterExecuteRoute" as direct method
-             */
-            if hookCache[3] {
-                try {
-                    if (
-                        handler->afterExecuteRoute(this, value) === false ||
-                        this->finished === false
-                    ) {
-                        continue;
-                    }
-                } catch Exception, e {
-                    if (
-                        this->handleException(e) === false ||
-                        this->finished === false
-                    ) {
-                        continue;
-                    }
-
-                    throw e;
-                }
-            }
-
-            // Calling "dispatch:afterDispatch" event
-            if hasEventsManager {
-                try {
-                    eventsManager->fire("dispatch:afterDispatch", this, value);
-                } catch Exception, e {
-                    /**
-                     * Still check for finished here as we want to prioritize
-                     * `forwarding()` calls
-                     */
-                    if (
-                        this->handleException(e) === false ||
-                        this->finished === false
-                    ) {
-                        continue;
-                    }
-
-                    throw e;
-                }
-            }
-        }
-
-        if hasEventsManager {
-            try {
-                // Calling "dispatch:afterDispatchLoop" event
-                // Note: We don't worry about forwarding in after dispatch loop.
-                eventsManager->fire("dispatch:afterDispatchLoop", this);
-            } catch Exception, e {
-                // Exception occurred in afterDispatchLoop.
-                if this->handleException(e) === false {
-                    return false;
-                }
-
-                // Otherwise, bubble Exception
-                throw e;
-            }
-        }
-
-        return handler;
+        return this->runDispatchLoop();
     }
 
     /**
@@ -1307,5 +790,530 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
         }
 
         return camelCaseInput;
+    }
+
+    /**
+     * Runs the handlers until one of them does not forward
+     */
+    private function runDispatchLoop() -> var | bool
+    {
+        bool hasService, hasEventsManager;
+        int numberDispatches;
+        var value, handler, container, namespaceName, handlerName, actionName,
+            eventsManager, handlerClass, status, actionMethod,
+            modelBinder, bindCacheKey, initializedHandlers, hookCache, e;
+
+        let container = <DiInterface> this->container;
+
+        if container === null {
+            this->throwDispatchException(
+                "A dependency injection container is required to access related dispatching services",
+                PhalconException::EXCEPTION_NO_DI
+            );
+
+            return false;
+        }
+
+        if this->initializedHandlers === null {
+            let this->initializedHandlers = new WeakMap();
+        }
+
+        let initializedHandlers = this->initializedHandlers;
+        let eventsManager = <ManagerInterface> this->eventsManager;
+        let hasEventsManager = typeof eventsManager == "object";
+        let this->finished = true;
+
+        if hasEventsManager {
+            try {
+                // Calling beforeDispatchLoop event
+                // Note: Allow user to forward in the beforeDispatchLoop.
+                if (
+                    eventsManager->fire("dispatch:beforeDispatchLoop", this) === false &&
+                    this->finished !== false
+                ) {
+                    return false;
+                }
+            } catch Exception, e {
+                // Exception occurred in beforeDispatchLoop.
+
+                /**
+                 * The user can optionally forward now in the
+                 * `dispatch:beforeException` event or return <tt>false</tt> to
+                 * handle the exception and prevent it from bubbling. In the
+                 * event the user does forward but does or does not return
+                 * false, we assume the forward takes precedence. The returning
+                 * false intuitively makes more sense when inside the dispatch
+                 * loop and technically we are not here. Therefore, returning
+                 * false only impacts whether non-forwarded exceptions are
+                 * silently handled or bubbled up the stack. Note that this
+                 * behavior is slightly different than other subsequent events
+                 * handled inside the dispatch loop.
+                 */
+
+                let status = this->handleException(e);
+
+                if this->finished !== false {
+                    // No forwarding
+                    if status === false {
+                        return false;
+                    }
+
+                    // Otherwise, bubble Exception
+                    throw e;
+                }
+
+                // Otherwise, user forwarded, continue
+            }
+        }
+
+        let value = null,
+            handler = null,
+            numberDispatches = 0,
+            this->finished = false;
+
+        while !this->finished {
+            let numberDispatches++;
+
+            // Throw an exception after 256 consecutive forwards
+            if unlikely numberDispatches == 256 {
+                this->throwDispatchException(
+                    "Dispatcher has detected a cyclic routing causing stability problems",
+                    PhalconException::EXCEPTION_CYCLIC_ROUTING
+                );
+
+                break;
+            }
+
+            let this->finished = true;
+
+            this->resolveEmptyProperties();
+
+            if hasEventsManager {
+                try {
+                    // Calling "dispatch:beforeDispatch" event
+                    if (
+                        this->fireManagerEvent("dispatch:beforeDispatch", null, true, true) === false ||
+                        this->finished === false
+                    ) {
+                        continue;
+                    }
+                } catch Exception, e {
+                    if (
+                        this->handleException(e) === false ||
+                        this->finished === false
+                    ) {
+                        continue;
+                    }
+
+                    throw e;
+                }
+            }
+
+            let handlerClass = this->getHandlerClass();
+
+            /**
+             * Handlers are retrieved as shared instances from the Service
+             * Container
+             */
+            let hasService = (bool) container->has(handlerClass);
+            if !hasService {
+                /**
+                 * DI does not have a service with that name, try to load it
+                 * using an autoloader
+                 */
+                let hasService = class_exists(handlerClass);
+            }
+
+            // If the service can be loaded we throw an exception
+            if !hasService {
+                let status = this->throwDispatchException(
+                    handlerClass . " handler class cannot be loaded",
+                    PhalconException::EXCEPTION_HANDLER_NOT_FOUND
+                );
+
+                if status === false && this->finished === false {
+                    continue;
+                }
+
+                break;
+            }
+
+            let handler = container->getShared(handlerClass);
+
+            // Handlers must be only objects
+            if unlikely typeof handler !== "object" {
+                let status = this->throwDispatchException(
+                    "Invalid handler returned from the services container",
+                    PhalconException::EXCEPTION_INVALID_HANDLER
+                );
+
+                if status === false && this->finished === false {
+                    continue;
+                }
+
+                break;
+            }
+
+            let this->activeHandler = handler;
+
+            if !isset this->handlerHookCache[handlerClass] {
+                let this->handlerHookCache[handlerClass] = [
+                    method_exists(handler, "beforeExecuteRoute"),
+                    method_exists(handler, "initialize"),
+                    method_exists(handler, "afterBinding"),
+                    method_exists(handler, "afterExecuteRoute")
+                ];
+            }
+
+            let hookCache = this->handlerHookCache[handlerClass];
+
+            let namespaceName = this->namespaceName;
+            let handlerName = this->handlerName;
+            let actionName = this->actionName;
+
+            /**
+             * Check if the params is an array
+             */
+            if unlikely typeof this->params !== "array" {
+                /**
+                 * An invalid parameter variable was passed throw an exception
+                 */
+                let status = this->throwDispatchException(
+                    "Action parameters must be an Array",
+                    PhalconException::EXCEPTION_INVALID_PARAMS
+                );
+
+                if status === false && this->finished === false {
+                    continue;
+                }
+
+                break;
+            }
+
+            // Check if the method exists in the handler
+            let actionMethod = this->getActiveMethod();
+
+            if unlikely !is_callable([handler, actionMethod]) {
+                if hasEventsManager {
+                    if eventsManager->fire("dispatch:beforeNotFoundAction", this) === false {
+                        continue;
+                    }
+
+                    if this->finished === false {
+                        continue;
+                    }
+                }
+
+                /**
+                 * Try to throw an exception when an action isn't defined on the
+                 * object
+                 */
+                let status = this->throwDispatchException(
+                    "Action '" . actionName . "' was not found on handler '" . handlerName . "'",
+                    PhalconException::EXCEPTION_ACTION_NOT_FOUND
+                );
+
+                if status === false && this->finished === false {
+                    continue;
+                }
+
+                break;
+            }
+
+            if hasEventsManager {
+                try {
+                    // Calling "dispatch:beforeExecuteRoute" event
+                    if (
+                        this->fireManagerEvent("dispatch:beforeExecuteRoute", null, true, true) === false ||
+                        this->finished === false
+                    ) {
+                        continue;
+                    }
+                } catch Exception, e {
+                    if (
+                        this->handleException(e) === false ||
+                        this->finished === false
+                    ) {
+                        continue;
+                    }
+
+                    throw e;
+                }
+            }
+
+            if hookCache[0] {
+                try {
+                    // Calling "beforeExecuteRoute" as direct method
+                    if (
+                        handler->beforeExecuteRoute(this) === false ||
+                        this->finished === false
+                    ) {
+                        continue;
+                    }
+                } catch Exception, e {
+                    if (
+                        this->handleException(e) === false ||
+                        this->finished === false
+                    ) {
+                        continue;
+                    }
+
+                    throw e;
+                }
+            }
+
+            /**
+             * Call the "initialize" method just once per request
+             *
+             * Note: The `dispatch:afterInitialize` event is called regardless
+             *       of the presence of an `initialize()` method. The naming is
+             *       poor; however, the intent is for a more global "constructor
+             *       is ready to go" or similarly "__onConstruct()" methodology.
+             *
+             * Note (historical): the `initialize()` call and the
+             * `dispatch:afterInitialize` event ideally would run *before* the
+             * `beforeExecuteRoute` event/method blocks. This was a bug in the
+             * original design that could not be changed due to widespread
+             * implementation. The reordering was once slated for 4.0 but never
+             * shipped; it remains deferred to a future major version, where the
+             * BC break is acceptable.
+             *
+             * @see https://github.com/phalcon/cphalcon/pull/13112
+             */
+            if !initializedHandlers->offsetExists(handler) {
+                initializedHandlers->offsetSet(handler, true);
+
+                if hookCache[1] {
+                    try {
+                        let this->isControllerInitialize = true;
+
+                        handler->initialize();
+                    } catch Exception, e {
+                        let this->isControllerInitialize = false;
+
+                        /**
+                         * If this is a dispatch exception (e.g. From
+                         * forwarding) ensure we don't handle this twice. In
+                         * order to ensure this does not happen all other
+                         * exceptions thrown outside this method in this class
+                         * should not call "throwDispatchException" but instead
+                         * throw a normal Exception.
+                         */
+                        if this->handleException(e) === false ||
+                           this->finished === false
+                        {
+                            continue;
+                        }
+
+                        throw e;
+                    }
+                }
+
+                let this->isControllerInitialize = false;
+
+                /**
+                 * Refresh in case initialize() attached an events manager to
+                 * the dispatcher when none existed at dispatch() entry.
+                 */
+                if (
+                    !hasEventsManager &&
+                    this->eventsManager !== null &&
+                    this->eventsManager instanceof ManagerInterface
+                 ) {
+                    let eventsManager    = <ManagerInterface> this->eventsManager;
+                    let hasEventsManager = true;
+                }
+
+                /**
+                 * Calling "dispatch:afterInitialize" event
+                 */
+                if eventsManager {
+                    try {
+                        if (
+                            eventsManager->fire("dispatch:afterInitialize", this) === false ||
+                            this->finished === false
+                        ) {
+                            continue;
+                        }
+                    } catch Exception, e {
+                        if (
+                            this->handleException(e) === false ||
+                            this->finished === false
+                        ) {
+                            continue;
+                        }
+
+                        throw e;
+                    }
+                }
+            }
+
+            if this->modelBinding {
+                let modelBinder = this->modelBinder;
+                let bindCacheKey = "_PHMB_" . handlerClass . "_" . actionMethod;
+
+                let this->params = modelBinder->bindToHandler(
+                    handler,
+                    this->params,
+                    bindCacheKey,
+                    actionMethod
+                );
+            }
+
+            /**
+             * Calling afterBinding
+             *
+             * Note: Unlike every other lifecycle hook, the `afterBinding` event
+             * and method blocks deliberately have no try/catch. Exceptions
+             * raised here are intended to bypass `handleException()` (and the
+             * `dispatch:beforeException` channel) and bubble straight up: at
+             * this point binding has already mutated the parameters and the
+             * action is about to run, so swallowing/forwarding from a binding
+             * listener is intentionally not supported. The only honored signals
+             * are returning `false` (cancel) and `forward()` (`finished` flips
+             * to `false`). This asymmetry is by design, not an oversight.
+             */
+            if hasEventsManager {
+                if eventsManager->fire("dispatch:afterBinding", this) === false {
+                    continue;
+                }
+
+                /**
+                 * Check if the user made a forward in the listener
+                 */
+                if this->finished === false {
+                    continue;
+                }
+            }
+
+            /**
+             * Calling afterBinding as callback and event
+             */
+            if hookCache[2] {
+                if handler->afterBinding(this) === false {
+                    continue;
+                }
+
+                /**
+                 * Check if the user made a forward in the listener
+                 */
+                if this->finished === false {
+                    continue;
+                }
+            }
+
+            /**
+             * Save the current handler
+             */
+            let this->lastHandler = handler;
+
+            try {
+                /**
+                 * We update the latest value produced by the latest handler
+                 */
+                let this->returnedValue = this->callActionMethod(
+                    handler,
+                    actionMethod,
+                    this->params
+                );
+
+                if this->finished === false {
+                    continue;
+                }
+            } catch Exception, e {
+                if (
+                    this->handleException(e) === false ||
+                    this->finished === false
+                ) {
+                    continue;
+                }
+
+                throw e;
+            }
+
+            /**
+             * Calling "dispatch:afterExecuteRoute" event
+             */
+            if hasEventsManager {
+                try {
+                    if (
+                        eventsManager->fire("dispatch:afterExecuteRoute", this, value) === false ||
+                        this->finished === false
+                    ) {
+                        continue;
+                    }
+                } catch Exception, e {
+                    if (
+                        this->handleException(e) === false ||
+                        this->finished === false
+                    ) {
+                        continue;
+                    }
+
+                    throw e;
+                }
+            }
+
+            /**
+             * Calling "afterExecuteRoute" as direct method
+             */
+            if hookCache[3] {
+                try {
+                    if (
+                        handler->afterExecuteRoute(this, value) === false ||
+                        this->finished === false
+                    ) {
+                        continue;
+                    }
+                } catch Exception, e {
+                    if (
+                        this->handleException(e) === false ||
+                        this->finished === false
+                    ) {
+                        continue;
+                    }
+
+                    throw e;
+                }
+            }
+
+            // Calling "dispatch:afterDispatch" event
+            if hasEventsManager {
+                try {
+                    eventsManager->fire("dispatch:afterDispatch", this, value);
+                } catch Exception, e {
+                    /**
+                     * Still check for finished here as we want to prioritize
+                     * `forwarding()` calls
+                     */
+                    if (
+                        this->handleException(e) === false ||
+                        this->finished === false
+                    ) {
+                        continue;
+                    }
+
+                    throw e;
+                }
+            }
+        }
+
+        if hasEventsManager {
+            try {
+                // Calling "dispatch:afterDispatchLoop" event
+                // Note: We don't worry about forwarding in after dispatch loop.
+                eventsManager->fire("dispatch:afterDispatchLoop", this);
+            } catch Exception, e {
+                // Exception occurred in afterDispatchLoop.
+                if this->handleException(e) === false {
+                    return false;
+                }
+
+                // Otherwise, bubble Exception
+                throw e;
+            }
+        }
+
+        return handler;
     }
 }
