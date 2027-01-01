@@ -108,9 +108,13 @@ class Connection extends AbstractConnection
      */
     public function __debugInfo() -> array
     {
+        var dsn;
+
+        let dsn = preg_replace("~(password\\s*=\\s*)(?:[^;]|;;)*+~i", "$1****", this->arguments[0]);
+
         return [
             "arguments" : [
-                this->arguments[0],
+                dsn,
                 "****",
                 "****",
                 this->arguments[3],
