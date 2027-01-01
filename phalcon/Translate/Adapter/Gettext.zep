@@ -224,12 +224,14 @@ class Gettext extends AbstractAdapter
         if typeof directory === "array" {
             for key, value in directory {
                 bindtextdomain(key, value);
+                bind_textdomain_codeset(key, "UTF-8");
             }
         } else {
             bindtextdomain(
                 this->getDefaultDomain(),
                 directory
             );
+            bind_textdomain_codeset(this->getDefaultDomain(), "UTF-8");
         }
     }
 
@@ -242,21 +244,23 @@ class Gettext extends AbstractAdapter
     }
 
     /**
-     * Sets locale information
+     * Sets the locale for one category
      *
-     * Note: this method has process-global side effects. Besides calling
-     * `setlocale()`, it exports the `LC_ALL`, `LANG` and `LANGUAGE`
-     * environment variables via `putenv()`. `LC_ALL` affects every
-     * locale-sensitive operation in the process - `(string)` casts of floats,
-     * `strtoupper()`/`strtolower()` tables, date formatting and more - not
-     * just translations.
+     * The locale belongs to the process and not to the object: if an
+     * application has two adapters, the last one wins. The method changes only
+     * the given category. The translations need `LC_MESSAGES` or `LC_ALL`. For
+     * these two, the method also sets the environment variable `LANGUAGE`,
+     * because gettext uses it before the locale.
+     *
+     * `LC_ALL` also changes numbers and dates. With a German locale,
+     * `sprintf("%.2f", 1.5)` gives `1,50`.
      *
      * ```php
-     * // Set locale to Dutch
-     * $gettext->setLocale(LC_ALL, "nl_NL");
+     * // Set the language of the messages to Dutch
+     * $gettext->setLocale(LC_MESSAGES, "nl_NL");
      *
      * // Try different possible locale names for German
-     * $gettext->setLocale(LC_ALL, ["de_DE@euro", "de_DE", "de", "ge"]);
+     * $gettext->setLocale(LC_MESSAGES, ["de_DE@euro", "de_DE", "de", "ge"]);
      * ```
      *
      * @phpstan-param array<array-key, string>|string $localeArray
@@ -287,10 +291,9 @@ class Gettext extends AbstractAdapter
         let this->locale   = locale,
             this->category = category;
 
-        putenv("LC_ALL=" . locale);
-        putenv("LANG=" . locale);
-        putenv("LANGUAGE=" . locale);
-        setlocale(LC_ALL, locale);
+        if category === constant("LC_ALL") || category === this->getMessagesCategory() {
+            putenv("LANGUAGE=" . locale);
+        }
 
         return locale;
     }
@@ -303,7 +306,7 @@ class Gettext extends AbstractAdapter
     protected function getOptionsDefault() -> array
     {
         return [
-            "category":      LC_ALL,
+            "category":      this->getMessagesCategory(),
             "defaultDomain": "messages"
         ];
     }
@@ -332,6 +335,15 @@ class Gettext extends AbstractAdapter
         this->setDefaultDomain(options["defaultDomain"]);
         this->setDirectory(options["directory"]);
         this->setDomain(options["defaultDomain"]);
+    }
+
+    /**
+     * PHP for Windows does not have LC_MESSAGES. The value of LC_ALL is not the
+     * same on each system, so the compiler must not write it into the C code.
+     */
+    private function getMessagesCategory() -> int
+    {
+        return defined("LC_MESSAGES") ? constant("LC_MESSAGES") : constant("LC_ALL");
     }
 
     /**

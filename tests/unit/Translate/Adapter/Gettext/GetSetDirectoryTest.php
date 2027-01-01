@@ -20,6 +20,7 @@ use Phalcon\Translate\Adapter\Gettext;
 use Phalcon\Translate\Exceptions\MissingRequiredParameter;
 use Phalcon\Translate\InterpolatorFactory;
 
+use function bind_textdomain_codeset;
 use function bindtextdomain;
 
 final class GetSetDirectoryTest extends AbstractUnitTestCase
@@ -88,6 +89,7 @@ final class GetSetDirectoryTest extends AbstractUnitTestCase
         $translator              = new Gettext(new InterpolatorFactory(), $params);
 
         $this->assertSame($directory, bindtextdomain('bind-default', null));
+        $this->assertSame('UTF-8', bind_textdomain_codeset('bind-default', null));
 
         $translator->setDirectory(
             [
@@ -97,7 +99,9 @@ final class GetSetDirectoryTest extends AbstractUnitTestCase
         );
 
         $this->assertSame($directory, bindtextdomain('bind-one', null));
+        $this->assertSame('UTF-8', bind_textdomain_codeset('bind-one', null));
         $this->assertSame($directory, bindtextdomain('bind-two', null));
+        $this->assertSame('UTF-8', bind_textdomain_codeset('bind-two', null));
     }
 
     /**

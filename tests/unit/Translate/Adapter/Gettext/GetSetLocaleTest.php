@@ -22,6 +22,13 @@ use Phalcon\Translate\Exceptions\MissingRequiredParameter;
 use Phalcon\Translate\InterpolatorFactory;
 
 use function getenv;
+use function putenv;
+use function setlocale;
+use function sprintf;
+
+use const LC_ALL;
+use const LC_MESSAGES;
+use const LC_NUMERIC;
 
 final class GetSetLocaleTest extends AbstractUnitTestCase
 {
@@ -41,22 +48,14 @@ final class GetSetLocaleTest extends AbstractUnitTestCase
         $actual   = $translator->getLocale();
         $this->assertSame($expected, $actual);
 
-        /**
-         * The constructor's locale is propagated to the environment.
-         */
-        $this->assertSame('en_US.utf8', getenv('LC_ALL'));
+        $this->assertSame('en_US.utf8', getenv('LANGUAGE'));
 
-        $translator->setLocale(1, ['ru_RU.utf8']);
+        $translator->setLocale(LC_MESSAGES, ['ru_RU.utf8']);
 
         $expected = 'ru_RU.utf8';
         $actual   = $translator->getLocale();
         $this->assertSame($expected, $actual);
 
-        /**
-         * A valid locale is propagated to LC_ALL/LANG/LANGUAGE.
-         */
-        $this->assertSame('ru_RU.utf8', getenv('LC_ALL'));
-        $this->assertSame('ru_RU.utf8', getenv('LANG'));
         $this->assertSame('ru_RU.utf8', getenv('LANGUAGE'));
     }
 
@@ -76,6 +75,70 @@ final class GetSetLocaleTest extends AbstractUnitTestCase
 
         $actual = $translator->getLocale();
         $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @link   https://github.com/phalcon/cphalcon/issues/17917
+     */
+    public function testTranslateAdapterGettextSetLocaleCategoryAll(): void
+    {
+        $params             = $this->getGettextConfig();
+        $params['locale']   = 'es_ES.utf8';
+        $params['category'] = LC_ALL;
+        $translator         = new Gettext(new InterpolatorFactory(), $params);
+
+        $this->assertSame('Hola', $translator->query('hi'));
+        $this->assertSame('1,50', sprintf('%.2f', 1.5));
+        $this->assertSame('es_ES.utf8', getenv('LANGUAGE'));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @link   https://github.com/phalcon/cphalcon/issues/17917
+     */
+    public function testTranslateAdapterGettextSetLocaleCategoryMessages(): void
+    {
+        putenv('LANG=C');
+        putenv('LC_ALL=C');
+
+        $params           = $this->getGettextConfig();
+        $params['locale'] = 'es_ES.utf8';
+        $translator       = new Gettext(new InterpolatorFactory(), $params);
+
+        $this->assertSame('Hola', $translator->query('hi'));
+        $this->assertSame('es_ES.utf8', setlocale(LC_MESSAGES, '0'));
+        $this->assertSame('es_ES.utf8', getenv('LANGUAGE'));
+
+        /**
+         * All that is not about messages stays the same.
+         */
+        $this->assertSame('1.50', sprintf('%.2f', 1.5));
+        $this->assertSame('en_US.utf8', setlocale(LC_NUMERIC, '0'));
+        $this->assertSame('C', getenv('LANG'));
+        $this->assertSame('C', getenv('LC_ALL'));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-31
+     *
+     * @link   https://github.com/phalcon/cphalcon/issues/17917
+     */
+    public function testTranslateAdapterGettextSetLocaleCategoryNumeric(): void
+    {
+        $translator = new Gettext(new InterpolatorFactory(), $this->getGettextConfig());
+
+        $translator->setLocale(LC_NUMERIC, 'es_ES.utf8');
+
+        $this->assertSame('1,50', sprintf('%.2f', 1.5));
+        $this->assertSame('en_US.utf8', getenv('LANGUAGE'));
+        $this->assertSame('en_US.utf8', setlocale(LC_MESSAGES, '0'));
+        $this->assertSame('Hello', $translator->query('hi'));
     }
 
     /**
@@ -117,7 +180,7 @@ final class GetSetLocaleTest extends AbstractUnitTestCase
          */
         $this->assertSame('en_US.utf8', $translator->getLocale());
         $this->assertSame(LC_MESSAGES, $translator->getCategory());
-        $this->assertSame('en_US.utf8', getenv('LC_ALL'));
+        $this->assertSame('en_US.utf8', getenv('LANGUAGE'));
         $this->assertSame('Hello', $translator->query('hi'));
     }
 
