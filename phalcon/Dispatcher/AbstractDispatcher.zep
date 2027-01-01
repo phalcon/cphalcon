@@ -122,6 +122,10 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
      */
     protected returnedValue = null;
     /**
+     * The action of the last handler did not run
+     */
+    private bool canceled = false;
+    /**
      * The handlers whose `initialize()` was called
      *
      * @phpstan-var WeakMap<object, bool>|null
@@ -726,6 +730,16 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
     }
 
     /**
+     * Checks if the action of the last handler did not run, because a listener,
+     * a method of the handler or a handled exception canceled it. It is `false`
+     * if the action threw an exception or does not exist.
+     */
+    public function wasCanceled() -> bool
+    {
+        return this->canceled;
+    }
+
+    /**
      * Check if the current executed action was forwarded by another one
      */
     public function wasForwarded() -> bool
@@ -816,6 +830,7 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
         let this->activeHandler          = null,
             this->activeMethodMap        = [],
             this->camelCaseMap           = [],
+            this->canceled               = true,
             this->isControllerInitialize = false,
             this->lastHandler            = null,
             this->returnedValue          = null;
@@ -911,6 +926,7 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
             this->finished = false;
 
         while !this->finished {
+            let this->canceled = true;
             let numberDispatches++;
 
             // Throw an exception after 256 consecutive forwards
@@ -1033,6 +1049,9 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
             let actionMethod = this->getActiveMethod();
 
             if unlikely !is_callable([handler, actionMethod]) {
+                // There is no action, so nobody canceled it
+                let this->canceled = false;
+
                 if hasEventsManager {
                     if eventsManager->fire("dispatch:beforeNotFoundAction", this) === false {
                         continue;
@@ -1245,6 +1264,7 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
              * Save the current handler
              */
             let this->lastHandler = handler;
+            let this->canceled    = false;
 
             try {
                 /**

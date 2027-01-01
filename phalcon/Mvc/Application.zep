@@ -13,6 +13,7 @@ namespace Phalcon\Mvc;
 use Closure;
 use Phalcon\Application\AbstractApplication;
 use Phalcon\Di\DiInterface;
+use Phalcon\Dispatcher\AbstractDispatcher;
 use Phalcon\Events\ManagerInterface;
 use Phalcon\Http\ResponseInterface;
 use Phalcon\Mvc\Application\Exception;
@@ -83,7 +84,7 @@ class Application extends AbstractApplication
     public function handle(string uri) -> bool | <ResponseInterface>
     {
         var className, container, controller, dispatcher, eventsManager,
-            implicitView, match, matchedRoute, module, moduleName, moduleObject,
+            implicitView, isCanceled, match, matchedRoute, module, moduleName, moduleObject,
             path, possibleResponse, renderStatus, response, returnedResponse,
             router,
             view = null;
@@ -337,19 +338,22 @@ class Application extends AbstractApplication
                 if returnedResponse === false && implicitView === true {
                     if typeof controller === "object" {
                         let renderStatus = true;
+                        let isCanceled   = this->isViewCanceled(dispatcher, view);
 
                         /**
                          * This allows to make a custom view render
                          */
-                        if typeof eventsManager == "object" {
+                        if typeof eventsManager == "object" && !isCanceled {
                             let renderStatus = eventsManager->fire("application:viewRender", this, view);
                         }
 
                         /**
-                         * Check if the view process has been treated by the
-                         * developer
+                         * The view belongs to an action that did not run. Keep
+                         * only the text that a listener printed.
                          */
-                        if renderStatus !== false {
+                        if isCanceled {
+                            view->setContent(ob_get_contents());
+                        } elseif renderStatus !== false {
 
                             /**
                              * Automatic render based on the latest controller
@@ -452,5 +456,17 @@ class Application extends AbstractApplication
         let this->implicitView = implicitView;
 
         return this;
+    }
+
+    /**
+     * Checks if the action did not run, and nobody selected a different view
+     */
+    private function isViewCanceled(var dispatcher, var view) -> bool
+    {
+        if !(dispatcher instanceof AbstractDispatcher) || !dispatcher->wasCanceled() {
+            return false;
+        }
+
+        return !(view instanceof View) || !view->isPicked();
     }
 }

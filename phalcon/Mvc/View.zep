@@ -557,6 +557,14 @@ class View extends Injectable implements ViewInterface, EventsAwareInterface
     }
 
     /**
+     * Checks if `pick()` selected a view
+     */
+    public function isPicked() -> bool
+    {
+        return this->pickView !== null;
+    }
+
+    /**
      * Renders a partial view
      *
      * ```php
