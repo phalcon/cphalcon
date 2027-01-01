@@ -339,4 +339,27 @@ final class MemoryTest extends AbstractUnitTestCase
 
         $this->assertFalse($result);
     }
+
+    /**
+     * A JSON body can have a number as the password
+     */
+    public function testValidateCredentialsAcceptsNumber(): void
+    {
+        $security = new Security();
+        $adapter  = new Memory(
+            $security,
+            new MemoryAdapterConfig([
+                [
+                    'id'       => 1,
+                    'email'    => 'alice@example.com',
+                    'password' => $security->hash('12345'),
+                ],
+            ])
+        );
+
+        $user = $adapter->retrieveById(1);
+
+        $this->assertTrue($adapter->validateCredentials($user, ['password' => 12345]));
+        $this->assertFalse($adapter->validateCredentials($user, ['password' => 54321]));
+    }
 }
