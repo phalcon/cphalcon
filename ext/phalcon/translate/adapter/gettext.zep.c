@@ -36,8 +36,10 @@
  *
  * ```php
  * use Phalcon\Translate\Adapter\Gettext;
+ * use Phalcon\Translate\InterpolatorFactory;
  *
  * $adapter = new Gettext(
+ *     new InterpolatorFactory(),
  *     [
  *         "locale"        => "de_DE.UTF-8",
  *         "defaultDomain" => "translations",
@@ -125,7 +127,7 @@ PHP_METHOD(Phalcon_Translate_Adapter_Gettext, __construct)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_2$$3, "__construct", &_zephir_call_cache[1]);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_2$$3);
-		zephir_throw_exception_debug(&_2$$3, "phalcon/Translate/Adapter/Gettext.zep", 74);
+		zephir_throw_exception_debug(&_2$$3, "phalcon/Translate/Adapter/Gettext.zep", 76);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
@@ -518,13 +520,13 @@ PHP_METHOD(Phalcon_Translate_Adapter_Gettext, setDomain)
  *
  * ```php
  * // Set locale to Dutch
- * $gettext->setLocale(LC_ALL, ["nl_NL"]);
+ * $gettext->setLocale(LC_ALL, "nl_NL");
  *
  * // Try different possible locale names for German
  * $gettext->setLocale(LC_ALL, ["de_DE@euro", "de_DE", "de", "ge"]);
  * ```
  *
- * @phpstan-param array<array-key, string> $localeArray
+ * @phpstan-param array<array-key, string>|string $localeArray
  */
 PHP_METHOD(Phalcon_Translate_Adapter_Gettext, setLocale)
 {
@@ -532,11 +534,11 @@ PHP_METHOD(Phalcon_Translate_Adapter_Gettext, setLocale)
 	zval *ZEPHIR_METHOD_SLOTS[11];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_2 = NULL, *_5 = NULL;
-	zval localeArray;
-	zval *category_param = NULL, *localeArray_param = NULL, _0, _1, _3$$3, _4$$3, _6$$3, _7$$3, _8$$3, _9$$3, _10$$3, _11$$3;
+	zval *category_param = NULL, *localeArray = NULL, localeArray_sub, _0, _1, _3$$3, _4$$3, _6$$3, _7$$3, _8$$3, _9$$3, _10$$3, _11$$3;
 	zend_long category, ZEPHIR_LAST_CALL_STATUS;
 	zval *this_ptr = getThis();
 
+	ZVAL_UNDEF(&localeArray_sub);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_3$$3);
@@ -547,24 +549,25 @@ PHP_METHOD(Phalcon_Translate_Adapter_Gettext, setLocale)
 	ZVAL_UNDEF(&_9$$3);
 	ZVAL_UNDEF(&_10$$3);
 	ZVAL_UNDEF(&_11$$3);
-	ZVAL_UNDEF(&localeArray);
 	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_PARSE_PARAMETERS_START(1, 2)
 		Z_PARAM_LONG(category)
 		Z_PARAM_OPTIONAL
-		ZEPHIR_Z_PARAM_ARRAY(localeArray, localeArray_param)
+		Z_PARAM_ZVAL(localeArray)
 	ZEND_PARSE_PARAMETERS_END();
+	if (localeArray && UNEXPECTED(!zephir_verify_union_arg(localeArray, 2))) {
+		RETURN_THROWS();
+	}
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 11, __func__);
-	zephir_fetch_params(1, 1, 1, &category_param, &localeArray_param);
-	if (!localeArray_param) {
-		ZEPHIR_INIT_VAR(&localeArray);
-		array_init(&localeArray);
-	} else {
-		zephir_get_arrval(&localeArray, localeArray_param);
+	zephir_fetch_params(1, 1, 1, &category_param, &localeArray);
+	if (!localeArray) {
+		localeArray = &localeArray_sub;
+		ZEPHIR_INIT_VAR(localeArray);
+		array_init(localeArray);
 	}
 	ZVAL_LONG(&_0, category);
-	ZEPHIR_CALL_FUNCTION(&_1, "setlocale", &_2, 288, &_0, &localeArray);
+	ZEPHIR_CALL_FUNCTION(&_1, "setlocale", &_2, 288, &_0, localeArray);
 	zephir_check_call_status();
 	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "locale"), 1404, &_1);
 	if (UNEXPECTED(EG(exception))) {
@@ -689,7 +692,7 @@ PHP_METHOD(Phalcon_Translate_Adapter_Gettext, prepareOptions)
 		return;
 	}
 	if (UNEXPECTED(!(_0))) {
-		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_translate_exceptions_missingrequiredparameter_ce, "locale", "phalcon/Translate/Adapter/Gettext.zep", 292);
+		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_translate_exceptions_missingrequiredparameter_ce, "locale", "phalcon/Translate/Adapter/Gettext.zep", 294);
 		return;
 	}
 	_1 = zephir_array_isset_value_key(&options, ZEPHIR_INTERNED(_zephir_interned[1], "directory"));
@@ -698,7 +701,7 @@ PHP_METHOD(Phalcon_Translate_Adapter_Gettext, prepareOptions)
 		return;
 	}
 	if (UNEXPECTED(!(_1))) {
-		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_translate_exceptions_missingrequiredparameter_ce, "directory", "phalcon/Translate/Adapter/Gettext.zep", 296);
+		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_translate_exceptions_missingrequiredparameter_ce, "directory", "phalcon/Translate/Adapter/Gettext.zep", 298);
 		return;
 	}
 	ZEPHIR_INIT_VAR(&_2);
@@ -712,13 +715,13 @@ PHP_METHOD(Phalcon_Translate_Adapter_Gettext, prepareOptions)
 	}
 	ZEPHIR_CPY_WRT(&options, &_2);
 	zephir_memory_observe(&_4);
-	zephir_array_fetch_key(&_4, &options, ZEPHIR_INTERNED(_zephir_interned[2], "category"), PH_NOISY, "phalcon/Translate/Adapter/Gettext.zep", 304);
+	zephir_array_fetch_key(&_4, &options, ZEPHIR_INTERNED(_zephir_interned[2], "category"), PH_NOISY, "phalcon/Translate/Adapter/Gettext.zep", 306);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&_5);
-	zephir_array_fetch_key(&_5, &options, ZEPHIR_INTERNED(_zephir_interned[0], "locale"), PH_NOISY, "phalcon/Translate/Adapter/Gettext.zep", 304);
+	zephir_array_fetch_key(&_5, &options, ZEPHIR_INTERNED(_zephir_interned[0], "locale"), PH_NOISY, "phalcon/Translate/Adapter/Gettext.zep", 306);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -726,7 +729,7 @@ PHP_METHOD(Phalcon_Translate_Adapter_Gettext, prepareOptions)
 	ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "setLocale", &_zephir_call_cache[1], &_4, &_5);
 	zephir_check_call_status();
 	zephir_memory_observe(&_6);
-	zephir_array_fetch_key(&_6, &options, ZEPHIR_INTERNED(_zephir_interned[3], "defaultDomain"), PH_NOISY, "phalcon/Translate/Adapter/Gettext.zep", 305);
+	zephir_array_fetch_key(&_6, &options, ZEPHIR_INTERNED(_zephir_interned[3], "defaultDomain"), PH_NOISY, "phalcon/Translate/Adapter/Gettext.zep", 307);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -734,7 +737,7 @@ PHP_METHOD(Phalcon_Translate_Adapter_Gettext, prepareOptions)
 	ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "setDefaultDomain", &_zephir_call_cache[2], &_6);
 	zephir_check_call_status();
 	zephir_memory_observe(&_7);
-	zephir_array_fetch_key(&_7, &options, ZEPHIR_INTERNED(_zephir_interned[1], "directory"), PH_NOISY, "phalcon/Translate/Adapter/Gettext.zep", 306);
+	zephir_array_fetch_key(&_7, &options, ZEPHIR_INTERNED(_zephir_interned[1], "directory"), PH_NOISY, "phalcon/Translate/Adapter/Gettext.zep", 308);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -742,7 +745,7 @@ PHP_METHOD(Phalcon_Translate_Adapter_Gettext, prepareOptions)
 	ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "setDirectory", &_zephir_call_cache[3], &_7);
 	zephir_check_call_status();
 	zephir_memory_observe(&_8);
-	zephir_array_fetch_key(&_8, &options, ZEPHIR_INTERNED(_zephir_interned[3], "defaultDomain"), PH_NOISY, "phalcon/Translate/Adapter/Gettext.zep", 307);
+	zephir_array_fetch_key(&_8, &options, ZEPHIR_INTERNED(_zephir_interned[3], "defaultDomain"), PH_NOISY, "phalcon/Translate/Adapter/Gettext.zep", 309);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
