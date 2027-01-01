@@ -231,6 +231,7 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
             }
         }
 
+        let data = this->removeElementNames(data);
         let filter = null;
         let assignData = [];
         let filteredData = [];
@@ -457,20 +458,47 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
      */
     public function getFilteredValue(string name) -> var | null
     {
-        var filteredData, value;
+        var container, dataKey, element, filter, filters, rawValue, value;
 
-        let filteredData = this->filteredData;
+        let dataKey = this->getDataKey(name);
 
-        if typeof filteredData == "array" {
-            /**
-             * Check if the data is in the data array
-             */
-            if fetch value, filteredData[name] {
+        if fetch value, this->filteredData[dataKey] {
+            return value;
+        }
+
+        if fetch value, this->filteredData[name] {
+            return value;
+        }
+
+        let value = this->getValue(name);
+
+        if value === null || !fetch element, this->elements[name] {
+            return value;
+        }
+
+        let filters = element->getFilters();
+
+        if empty filters {
+            return value;
+        }
+
+        if !fetch rawValue, this->data[name] {
+            if !fetch rawValue, _POST[name] {
                 return value;
             }
         }
 
-        return this->getValue(name);
+        /**
+         * The value comes from the request and has no filters yet
+         */
+        if value === rawValue {
+            let container = this->getDI(),
+                filter    = <FilterInterface> container->getShared("filter");
+
+            return filter->sanitize(value, filters);
+        }
+
+        return value;
     }
 
     /**
@@ -698,7 +726,8 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
     public function isValid(var data = null, var entity = null, array whitelist = []) -> bool
     {
         var messages, element, validators, name, filters, validator, validation,
-            elementMessage;
+            dataKey, elementMessage;
+        array dataKeys;
         bool validationStatus;
 
         if empty this->elements {
@@ -715,6 +744,9 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
         if typeof data != "array" {
             let data = this->data;
         }
+
+        let data     = this->removeElementNames(data),
+            dataKeys = [];
 
         /**
          * If the user does not pass an entity we use the one in this_ptr->entity
@@ -761,6 +793,15 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
             let name = element->getName();
 
             /**
+             * The validators get the value of the "name" attribute
+             */
+            let dataKey = this->getDataKey(name);
+
+            if dataKey !== name && array_key_exists(dataKey, data) {
+                let dataKeys[name] = dataKey;
+            }
+
+            /**
              * Append (not overriding) element validators to validation class
              */
             for validator in validators {
@@ -773,6 +814,10 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
             if typeof filters == "array" {
                 validation->setFilters(name, filters);
             }
+        }
+
+        if validation instanceof Validation {
+            validation->setDataKeys(dataKeys);
         }
 
         /**
@@ -1041,6 +1086,27 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
     }
 
     /**
+     * Returns the key of an element in the request: its "name" attribute, or
+     * the name of the element. An attribute such as "roles[]" is not a key.
+     */
+    private function getDataKey(string name) -> string
+    {
+        var element, key;
+
+        if !fetch element, this->elements[name] {
+            return name;
+        }
+
+        let key = element->getAttribute("name");
+
+        if typeof key != "string" || key === "" || str_contains(key, "[") {
+            return name;
+        }
+
+        return key;
+    }
+
+    /**
      * Checks if the name of the field belongs to the entity itself. A model
      * has getters and setters for its own state, such as `setSource()`. They
      * are not for the data of the record.
@@ -1049,5 +1115,39 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
     {
         return method_exists(entity, "isInternalSetter") &&
             entity->isInternalSetter("set" . camelize(field));
+    }
+
+    /**
+     * Removes the names of the elements from the data of a request that also
+     * has their "name" attributes. Only one of the two values gets a
+     * validation.
+     *
+     * @phpstan-param forms_data $data
+     *
+     * @phpstan-return forms_data
+     */
+    private function removeElementNames(array data) -> array
+    {
+        var dataKey, element, name;
+        array dataKeys;
+
+        let dataKeys = [];
+
+        for element in this->elements {
+            let name           = element->getName(),
+                dataKeys[name] = this->getDataKey(name);
+        }
+
+        for name, dataKey in dataKeys {
+            let name = (string) name;
+
+            if dataKey !== name &&
+                array_key_exists(dataKey, data) &&
+                !in_array(name, dataKeys, true) {
+                unset data[name];
+            }
+        }
+
+        return data;
     }
 }

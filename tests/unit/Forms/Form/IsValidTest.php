@@ -17,6 +17,7 @@ use Phalcon\Filter\Filter;
 use Phalcon\Filter\Validation;
 use Phalcon\Filter\Validation\ValidationInterface;
 use Phalcon\Filter\Validation\Validator\Alnum;
+use Phalcon\Filter\Validation\Validator\Email;
 use Phalcon\Filter\Validation\Validator\Numericality;
 use Phalcon\Filter\Validation\Validator\PresenceOf;
 use Phalcon\Filter\Validation\Validator\Regex;
@@ -56,6 +57,23 @@ final class IsValidTest extends AbstractUnitTestCase
             'off' => [false, 'admin'],
             'on'  => [true, 'user'],
         ];
+    }
+
+    public static function differentNameProvider(): array
+    {
+        $examples = [];
+        foreach ([false, true] as $setting) {
+            $name = $setting ? 'on' : 'off';
+
+            $examples[$name . ', no entity']       = [$setting, null];
+            $examples[$name . ', entity']          = [$setting, new stdClass()];
+            $examples[$name . ', same properties'] = [
+                $setting,
+                (object) ['email' => null, 'user_email' => 'old@phalcon.io'],
+            ];
+        }
+
+        return $examples;
     }
 
     /**
@@ -312,6 +330,123 @@ final class IsValidTest extends AbstractUnitTestCase
 
         $this->assertTrue($form->isValid(['name' => ' one '], $entity));
         $this->assertSame('one', $entity->name);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('differentNameProvider')]
+    public function testFormsFormIsValidDifferentName(bool $setting, object | null $entity): void
+    {
+        Settings::set('form.bind_only_elements', $setting);
+
+        $entity = null === $entity ? null : clone $entity;
+        $form   = $this->getFormWithDifferentName();
+
+        $this->assertTrue($form->isValid(['email' => 'team@phalcon.io'], $entity));
+        $this->assertFalse($form->isValid(['email' => ''], $entity));
+
+        $form = $this->getFormWithDifferentName();
+
+        $this->assertFalse($form->isValid(['email' => 'not an email'], $entity));
+        $this->assertCount(1, $form->getMessagesFor('user_email'));
+        $this->assertSame('user_email', $form->getMessages()[0]->getField());
+    }
+
+    /**
+     * The name of the element is the key if the request does not have the
+     * other one.
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('bindOnlyElementsProvider')]
+    public function testFormsFormIsValidDifferentNameElementName(bool $setting): void
+    {
+        Settings::set('form.bind_only_elements', $setting);
+
+        $entity     = new stdClass();
+        $validation = new Validation();
+        $form       = $this->getFormWithDifferentName();
+        $form->setValidation($validation);
+
+        $this->assertTrue($form->isValid(['email' => 'team@phalcon.io'], $entity));
+        $this->assertTrue($form->isValid(['user_email' => 'team@phalcon.io'], $entity));
+        $this->assertSame('team@phalcon.io', $entity->user_email);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('bindOnlyElementsProvider')]
+    public function testFormsFormIsValidDifferentNameOneProperty(bool $setting): void
+    {
+        Settings::set('form.bind_only_elements', $setting);
+
+        $entity = new stdClass();
+        $form   = $this->getFormWithDifferentName();
+
+        $this->assertTrue($form->isValid(['email' => 'team@phalcon.io'], $entity));
+        $this->assertSame(['email' => 'team@phalcon.io'], (array) $entity);
+    }
+
+    /**
+     * Two elements that use the name of each other.
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidDifferentNameSwapped(): void
+    {
+        $entity = new stdClass();
+        $form   = new Form();
+        $form->add((new Text('one', ['name' => 'two']))->addValidator(new PresenceOf()));
+        $form->add((new Text('two', ['name' => 'one']))->addValidator(new PresenceOf()));
+
+        $this->assertFalse($form->isValid(['one' => 'x', 'two' => ''], $entity));
+        $this->assertCount(1, $form->getMessages());
+        $this->assertCount(1, $form->getMessagesFor('one'));
+        $this->assertSame(['one' => 'x', 'two' => ''], (array) $entity);
+    }
+
+    /**
+     * A request with the two names: only the name attribute is used.
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('differentNameProvider')]
+    public function testFormsFormIsValidDifferentNameTwoKeys(bool $setting, object | null $entity): void
+    {
+        Settings::set('form.bind_only_elements', $setting);
+
+        $entity   = null === $entity ? new stdClass() : clone $entity;
+        $expected = $entity->user_email ?? null;
+        $form     = $this->getFormWithDifferentName();
+
+        $data = ['email' => 'not an email', 'user_email' => 'team@phalcon.io'];
+        $this->assertFalse($form->isValid($data, $entity));
+        $this->assertSame($expected, $entity->user_email ?? null);
+
+        $data = ['user_email' => 'not an email', 'email' => 'team@phalcon.io'];
+        $this->assertTrue($form->isValid($data, $entity));
+        $this->assertSame('team@phalcon.io', $entity->email);
+        $this->assertSame($expected, $entity->user_email ?? null);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidDifferentNameWithBrackets(): void
+    {
+        $form = new Form();
+        $form->add((new Text('roles', ['name' => 'roles[]']))->addValidator(new PresenceOf()));
+
+        $this->assertTrue($form->isValid(['roles' => ['admin']]));
+        $this->assertFalse($form->isValid([]));
     }
 
     /**
@@ -634,5 +769,17 @@ final class IsValidTest extends AbstractUnitTestCase
                 return $this->secret;
             }
         };
+    }
+
+    private function getFormWithDifferentName(): Form
+    {
+        $form = new Form();
+        $form->add(
+            (new Text('user_email', ['name' => 'email']))
+                ->addValidator(new PresenceOf(['cancelOnFail' => true]))
+                ->addValidator(new Email(['allowEmpty' => true]))
+        );
+
+        return $form;
     }
 }

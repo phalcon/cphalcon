@@ -31,6 +31,104 @@ final class GetFilteredValueTest extends AbstractUnitTestCase
         $this->setNewFactoryDefault();
     }
 
+    public function tearDown(): void
+    {
+        $_POST = [];
+
+        parent::tearDown();
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testGetFilteredValueDefault(): void
+    {
+        $form = new Form();
+        $form->add((new Text('name'))->setFilters(['upper'])->setDefault('test'));
+
+        $this->assertSame('test', $form->getFilteredValue('name'));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testGetFilteredValueDifferentName(): void
+    {
+        $form = new Form();
+        $form->add((new Text('firstName', ['name' => 'first']))->setFilters(['upper']));
+
+        $form->bind(['first' => 'one']);
+        $this->assertSame('ONE', $form->getFilteredValue('firstName'));
+
+        $form->bind(['firstName' => 'two']);
+        $this->assertSame('TWO', $form->getFilteredValue('firstName'));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testGetFilteredValueFilterGivesNull(): void
+    {
+        $this->container->getShared('filter')->set('nothing', fn () => null);
+
+        $form = new Form();
+        $form->add((new Text('name'))->setFilters(['nothing']));
+
+        $form->bind(['name' => 'test']);
+        $_POST = ['name' => 'other'];
+
+        $this->assertNull($form->getFilteredValue('name'));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testGetFilteredValueNoValue(): void
+    {
+        $form = new Form();
+        $form->add((new Text('name'))->setFilters(['upper']));
+
+        $this->assertNull($form->getFilteredValue('name'));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testGetFilteredValueFromPost(): void
+    {
+        $_POST = ['name' => 'test', 'other' => 'test', 'unknown' => 'test'];
+
+        $form = new Form();
+        $form->add((new Text('name'))->setFilters(['upper']));
+        $form->add(new Text('other'));
+
+        $this->assertSame('TEST', $form->getFilteredValue('name'));
+        $this->assertSame('test', $form->getFilteredValue('other'));
+        $this->assertSame('test', $form->getFilteredValue('unknown'));
+        $this->assertSame('test', $form->getValue('name'));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testGetFilteredValueFromPostNotInWhitelist(): void
+    {
+        $_POST = ['name' => 'test', 'other' => 'test'];
+
+        $form = new Form();
+        $form->add((new Text('name'))->setFilters(['upper']));
+        $form->add(new Text('other'));
+        $form->bind($_POST, null, ['other']);
+
+        $this->assertSame('TEST', $form->getFilteredValue('name'));
+    }
+
     public function testGetFilteredValueWithEntity(): void
     {
         $entity = new stdClass();
