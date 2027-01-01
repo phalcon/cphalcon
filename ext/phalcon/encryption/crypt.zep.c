@@ -1524,12 +1524,13 @@ PHP_METHOD(Phalcon_Encryption_Crypt, cryptUnpadText)
 PHP_METHOD(Phalcon_Encryption_Crypt, decryptGcmCcmAuth)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[20];
+	zval *ZEPHIR_METHOD_SLOTS[21];
+	zend_bool _5$$3;
 	zval _2;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zephir_fcall_cache_entry *_7 = NULL;
+	zephir_fcall_cache_entry *_9 = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval mode_zv, cipherText_zv, decryptKey_zv, iv_zv, authData, authTag, authTagLength, cipher, cipherLength, encrypted, decrypted, _0, _1, _3, _4$$3, _5$$3, _6$$3, _8$$4, _9$$5;
+	zval mode_zv, cipherText_zv, decryptKey_zv, iv_zv, authData, authTag, authTagLength, cipher, cipherLength, encrypted, decrypted, _0, _1, _3, _4$$3, _7$$3, _8$$3, _6$$4, _10$$5, _11$$6;
 	zend_string *mode = NULL, *cipherText = NULL, *decryptKey = NULL, *iv = NULL;
 	zval *this_ptr = getThis();
 
@@ -1548,13 +1549,14 @@ PHP_METHOD(Phalcon_Encryption_Crypt, decryptGcmCcmAuth)
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&_4$$3);
-	ZVAL_UNDEF(&_5$$3);
-	ZVAL_UNDEF(&_6$$3);
-	ZVAL_UNDEF(&_8$$4);
-	ZVAL_UNDEF(&_9$$5);
+	ZVAL_UNDEF(&_7$$3);
+	ZVAL_UNDEF(&_8$$3);
+	ZVAL_UNDEF(&_6$$4);
+	ZVAL_UNDEF(&_10$$5);
+	ZVAL_UNDEF(&_11$$6);
 	ZVAL_UNDEF(&_2);
 	ZEND_TLS zend_string *_zephir_interned[3];
-	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
 	ZEND_PARSE_PARAMETERS_START(4, 4)
 		Z_PARAM_STR(mode)
 		Z_PARAM_STR(cipherText)
@@ -1562,7 +1564,7 @@ PHP_METHOD(Phalcon_Encryption_Crypt, decryptGcmCcmAuth)
 		Z_PARAM_STR(iv)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 20, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 21, __func__);
 	zephir_memory_observe(&mode_zv);
 	ZVAL_STR_COPY(&mode_zv, mode);
 	zephir_memory_observe(&cipherText_zv);
@@ -1602,38 +1604,54 @@ PHP_METHOD(Phalcon_Encryption_Crypt, decryptGcmCcmAuth)
 		ZEPHIR_CPY_WRT(&authTagLength, &_4$$3);
 		ZEPHIR_INIT_VAR(&cipherLength);
 		ZVAL_LONG(&cipherLength, zephir_fast_strlen_ev(&cipherText_zv));
-		ZEPHIR_INIT_VAR(&_5$$3);
-		zephir_sub_function(&_5$$3, &cipherLength, &authTagLength);
+		_5$$3 = ZEPHIR_LT(&cipherLength, &authTagLength);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
+		}
+		if (_5$$3) {
+			ZEPHIR_INIT_VAR(&_6$$4);
+			object_init_ex(&_6$$4, phalcon_encryption_crypt_exception_decryptionfailed_ce);
+			zephir_constructor_start(&_6$$4);
+			ZEPHIR_CALL_METHOD_CACHED(NULL, &_6$$4, "__construct", &_zephir_call_cache[1]);
+			zephir_check_call_status();
+			zephir_constructor_finish(&_6$$4);
+			zephir_throw_exception_debug(&_6$$4, "phalcon/Encryption/Crypt.zep", 705);
+			ZEPHIR_MM_RESTORE();
+			return;
+		}
+		ZEPHIR_INIT_VAR(&_7$$3);
+		zephir_sub_function(&_7$$3, &cipherLength, &authTagLength);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 		ZEPHIR_INIT_VAR(&authTag);
-		zephir_substr(&authTag, &cipherText_zv, zephir_get_intval(&_5$$3), 0, ZEPHIR_SUBSTR_NO_LENGTH);
-		ZEPHIR_INIT_VAR(&_6$$3);
-		zephir_sub_function(&_6$$3, &cipherLength, &authTagLength);
+		zephir_substr(&authTag, &cipherText_zv, zephir_get_intval(&_7$$3), 0, ZEPHIR_SUBSTR_NO_LENGTH);
+		ZEPHIR_INIT_VAR(&_8$$3);
+		zephir_sub_function(&_8$$3, &cipherLength, &authTagLength);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 		ZEPHIR_INIT_VAR(&encrypted);
-		zephir_substr(&encrypted, &cipherText_zv, 0 , zephir_get_intval(&_6$$3), 0);
+		zephir_substr(&encrypted, &cipherText_zv, 0 , zephir_get_intval(&_8$$3), 0);
 		ZVAL_LONG(&_4$$3, 1);
-		ZEPHIR_CALL_FUNCTION(&decrypted, "openssl_decrypt", &_7, 129, &encrypted, &cipher, &decryptKey_zv, &_4$$3, &iv_zv, &authTag, &authData);
+		ZEPHIR_CALL_FUNCTION(&decrypted, "openssl_decrypt", &_9, 129, &encrypted, &cipher, &decryptKey_zv, &_4$$3, &iv_zv, &authTag, &authData);
 		zephir_check_call_status();
 	} else {
-		ZVAL_LONG(&_8$$4, 1);
-		ZEPHIR_CALL_FUNCTION(&decrypted, "openssl_decrypt", &_7, 129, &cipherText_zv, &cipher, &decryptKey_zv, &_8$$4, &iv_zv);
+		ZVAL_LONG(&_10$$5, 1);
+		ZEPHIR_CALL_FUNCTION(&decrypted, "openssl_decrypt", &_9, 129, &cipherText_zv, &cipher, &decryptKey_zv, &_10$$5, &iv_zv);
 		zephir_check_call_status();
 	}
 	if (ZEPHIR_IS_FALSE_IDENTICAL(&decrypted)) {
-		ZEPHIR_INIT_VAR(&_9$$5);
-		object_init_ex(&_9$$5, phalcon_encryption_crypt_exception_decryptionfailed_ce);
-		zephir_constructor_start(&_9$$5);
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &_9$$5, "__construct", &_zephir_call_cache[1]);
+		ZEPHIR_INIT_VAR(&_11$$6);
+		object_init_ex(&_11$$6, phalcon_encryption_crypt_exception_decryptionfailed_ce);
+		zephir_constructor_start(&_11$$6);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &_11$$6, "__construct", &_zephir_call_cache[2]);
 		zephir_check_call_status();
-		zephir_constructor_finish(&_9$$5);
-		zephir_throw_exception_debug(&_9$$5, "phalcon/Encryption/Crypt.zep", 723);
+		zephir_constructor_finish(&_11$$6);
+		zephir_throw_exception_debug(&_11$$6, "phalcon/Encryption/Crypt.zep", 731);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
@@ -1777,7 +1795,7 @@ PHP_METHOD(Phalcon_Encryption_Crypt, encryptGcmCcm)
 			ZEPHIR_CALL_METHOD_CACHED(NULL, &_5$$4, "__construct", &_zephir_call_cache[1]);
 			zephir_check_call_status();
 			zephir_constructor_finish(&_5$$4);
-			zephir_throw_exception_debug(&_5$$4, "phalcon/Encryption/Crypt.zep", 772);
+			zephir_throw_exception_debug(&_5$$4, "phalcon/Encryption/Crypt.zep", 780);
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
@@ -1816,7 +1834,7 @@ PHP_METHOD(Phalcon_Encryption_Crypt, encryptGcmCcm)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_8$$6, "__construct", &_zephir_call_cache[2]);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_8$$6);
-		zephir_throw_exception_debug(&_8$$6, "phalcon/Encryption/Crypt.zep", 801);
+		zephir_throw_exception_debug(&_8$$6, "phalcon/Encryption/Crypt.zep", 809);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
@@ -1936,7 +1954,7 @@ PHP_METHOD(Phalcon_Encryption_Crypt, initializeAvailableCiphers)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_2$$3, "__construct", &_zephir_call_cache[1]);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_2$$3);
-		zephir_throw_exception_debug(&_2$$3, "phalcon/Encryption/Crypt.zep", 840);
+		zephir_throw_exception_debug(&_2$$3, "phalcon/Encryption/Crypt.zep", 848);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
@@ -2119,7 +2137,7 @@ PHP_METHOD(Phalcon_Encryption_Crypt, getIvLength)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_0$$3, "__construct", &_zephir_call_cache[0]);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_0$$3);
-		zephir_throw_exception_debug(&_0$$3, "phalcon/Encryption/Crypt.zep", 899);
+		zephir_throw_exception_debug(&_0$$3, "phalcon/Encryption/Crypt.zep", 907);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}

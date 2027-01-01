@@ -29,6 +29,8 @@ typedef struct _zephir_struct_db {
 } zephir_struct_db;
 
 typedef struct _zephir_struct_form { 
+	zend_bool bind_only_elements;
+	zend_ini_entry * zephir_ini_bind_only_elements;
 	zend_bool strict_entity_property_check;
 	zend_ini_entry * zephir_ini_strict_entity_property_check;
 } zephir_struct_form;

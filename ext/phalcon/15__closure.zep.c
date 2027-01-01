@@ -50,7 +50,7 @@ PHP_METHOD(phalcon_15__closure, __invoke)
 
 	ZEPHIR_RESOLVE_METHOD_CACHED(this_ptr, "resolveArgument", &_zephir_call_cache[0]);
 	zephir_check_call_status();
-	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "id"), 1412, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "id"), 1414, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

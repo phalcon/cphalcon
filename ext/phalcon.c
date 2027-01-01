@@ -570,7 +570,6 @@ zend_class_entry *phalcon_95__closure_ce;
 zend_class_entry *phalcon_96__closure_ce;
 zend_class_entry *phalcon_97__closure_ce;
 zend_class_entry *phalcon_98__closure_ce;
-zend_class_entry *phalcon_99__closure_ce;
 zend_class_entry *phalcon_9__closure_ce;
 zend_class_entry *phalcon_acl_adapter_storage_ce;
 zend_class_entry *phalcon_acl_component_ce;
@@ -1639,6 +1638,7 @@ ZEND_DECLARE_MODULE_GLOBALS(phalcon)
 PHP_INI_BEGIN()
 	STD_PHP_INI_BOOLEAN("phalcon.db.escape_identifiers", "1", PHP_INI_ALL, OnUpdateBool, db.escape_identifiers, zend_phalcon_globals, phalcon_globals)
 	STD_PHP_INI_BOOLEAN("phalcon.db.force_casting", "0", PHP_INI_ALL, OnUpdateBool, db.force_casting, zend_phalcon_globals, phalcon_globals)
+	STD_PHP_INI_BOOLEAN("phalcon.form.bind_only_elements", "0", PHP_INI_ALL, OnUpdateBool, form.bind_only_elements, zend_phalcon_globals, phalcon_globals)
 	STD_PHP_INI_BOOLEAN("phalcon.form.strict_entity_property_check", "0", PHP_INI_ALL, OnUpdateBool, form.strict_entity_property_check, zend_phalcon_globals, phalcon_globals)
 	STD_PHP_INI_ENTRY("phalcon.orm.cache_level", "3", PHP_INI_ALL, OnUpdateLong, orm.cache_level, zend_phalcon_globals, phalcon_globals)
 	STD_PHP_INI_BOOLEAN("phalcon.orm.call_setters_on_hydration", "0", PHP_INI_ALL, OnUpdateBool, orm.call_setters_on_hydration, zend_phalcon_globals, phalcon_globals)
@@ -3275,7 +3275,6 @@ static PHP_MINIT_FUNCTION(phalcon)
 	ZEPHIR_INIT(phalcon_96__closure);
 	ZEPHIR_INIT(phalcon_97__closure);
 	ZEPHIR_INIT(phalcon_98__closure);
-	ZEPHIR_INIT(phalcon_99__closure);
 	ZEPHIR_INIT(phalcon_9__closure);
 	
 	return SUCCESS;
@@ -3337,6 +3336,7 @@ static void php_zephir_init_module_globals(zend_phalcon_globals *phalcon_globals
 	phalcon_globals->request_number = 0;
 	phalcon_globals->db.zephir_ini_escape_identifiers = NULL;
 	phalcon_globals->db.zephir_ini_force_casting = NULL;
+	phalcon_globals->form.zephir_ini_bind_only_elements = NULL;
 	phalcon_globals->form.zephir_ini_strict_entity_property_check = NULL;
 	phalcon_globals->orm.zephir_ini_cache_level = NULL;
 	phalcon_globals->orm.zephir_ini_call_setters_on_hydration = NULL;

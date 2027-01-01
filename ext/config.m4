@@ -1616,8 +1616,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/95__closure.zep.c
 	phalcon/96__closure.zep.c
 	phalcon/97__closure.zep.c
-	phalcon/98__closure.zep.c
-	phalcon/99__closure.zep.c phalcon/annotations/scanner.c
+	phalcon/98__closure.zep.c phalcon/annotations/scanner.c
 	phalcon/annotations/parser.c
 	phalcon/mvc/model/orm.c
 	phalcon/mvc/model/query/scanner.c
