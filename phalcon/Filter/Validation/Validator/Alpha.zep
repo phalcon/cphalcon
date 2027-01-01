@@ -96,7 +96,8 @@ class Alpha extends AbstractValidator
             return false;
         }
 
-        if preg_match("/[^[:alpha:]]/imu", (string) value) {
+        // The result is `false` if the value is not correct UTF-8
+        if preg_match("/[^[:alpha:]]/imu", (string) value) !== 0 {
             validation->appendMessage(
                 this->messageFactory(validation, field)
             );
