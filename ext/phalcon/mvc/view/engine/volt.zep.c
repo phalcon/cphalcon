@@ -625,7 +625,7 @@ PHP_METHOD(Phalcon_Mvc_View_Engine_Volt, render)
 	zephir_memory_observe(&path_zv);
 	ZVAL_STR_COPY(&path_zv, path);
 	if (mustClean) {
-		ZEPHIR_CALL_FUNCTION(NULL, "ob_clean", NULL, 238);
+		ZEPHIR_CALL_FUNCTION(NULL, "ob_clean", NULL, 239);
 		zephir_check_call_status();
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&compiler, this_ptr, "getCompiler", &_zephir_call_cache[0]);
@@ -700,7 +700,7 @@ PHP_METHOD(Phalcon_Mvc_View_Engine_Volt, render)
 		}
 		ZEPHIR_RESOLVE_METHOD_CACHED(&_11$$10, "setContent", &_zephir_call_cache[5]);
 		zephir_check_call_status();
-		ZEPHIR_CALL_FUNCTION(&_12$$10, "ob_get_contents", NULL, 237);
+		ZEPHIR_CALL_FUNCTION(&_12$$10, "ob_get_contents", NULL, 238);
 		zephir_check_call_status();
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_11$$10, "setContent", &_zephir_call_cache[5], &_12$$10);
 		ZEPHIR_INIT_NVAR(&_11$$10);
