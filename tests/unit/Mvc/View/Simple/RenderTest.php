@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Mvc\View\Simple;
 
+use Phalcon\Events\Manager as EventsManager;
 use Phalcon\Mvc\View\Engine\Volt;
 use Phalcon\Mvc\View\Exception;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
@@ -208,5 +209,43 @@ class RenderTest extends AbstractUnitTestCase
         );
 
         $view->setVars($expectedParams);
+    }
+
+    /**
+     * The next template can print the content of the last one
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testMvcViewSimpleRenderKeepsContentForLayout(): void
+    {
+        $view = $this->container->get('viewSimple');
+
+        $view->render('simple/index');
+
+        $this->assertStringContainsString(
+            'We are here',
+            $view->render('layouts/currentrender')
+        );
+    }
+
+    /**
+     * A listener that refuses the render does not give the last page
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testMvcViewSimpleRenderRefused(): void
+    {
+        $view = $this->container->get('viewSimple');
+
+        $this->assertSame('We are here', $view->render('simple/index'));
+
+        $eventsManager = new EventsManager();
+        $eventsManager->attach('view:beforeRender', fn (): bool => false);
+        $view->setEventsManager($eventsManager);
+
+        $this->assertSame('', $view->render('simple/index'));
+        $this->assertSame('', $view->getContent());
     }
 }

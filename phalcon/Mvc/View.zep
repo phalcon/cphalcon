@@ -974,9 +974,11 @@ class View extends Injectable implements ViewInterface, EventsAwareInterface
     public function reset() -> <static>
     {
         let this->disabled        = false,
+            this->disabledLevels  = [],
             this->engines         = false,
             this->renderLevel     = self::LEVEL_MAIN_LAYOUT,
             this->content         = "",
+            this->pickView        = null,
             this->templatesBefore = [],
             this->templatesAfter  = [];
 
