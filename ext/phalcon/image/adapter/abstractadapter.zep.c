@@ -1020,18 +1020,11 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, rotate)
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 1, 0, &degrees_param);
+	degrees = zephir_safe_mod_long_long(degrees, 360);
 	if (degrees > 180) {
-		degrees = zephir_safe_mod_long_long(degrees, 360);
-		if (degrees > 180) {
-			degrees -= 360;
-		}
-	} else {
-		while (1) {
-			if (!(degrees < -180)) {
-				break;
-			}
-			degrees += 360;
-		}
+		degrees -= 360;
+	} else if (degrees < -180) {
+		degrees += 360;
 	}
 	ZVAL_LONG(&_0, degrees);
 	ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "processRotate", &_zephir_call_cache[0], &_0);
@@ -1216,19 +1209,19 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, text)
 	ZEPHIR_CALL_METHOD_CACHED(&colors, this_ptr, "parseColor", &_zephir_call_cache[1], &color_zv);
 	zephir_check_call_status();
 	zephir_memory_observe(&_2);
-	zephir_array_fetch_long(&_2, &colors, 0, PH_NOISY, "phalcon/Image/Adapter/AbstractAdapter.zep", 397);
+	zephir_array_fetch_long(&_2, &colors, 0, PH_NOISY, "phalcon/Image/Adapter/AbstractAdapter.zep", 393);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&_3);
-	zephir_array_fetch_long(&_3, &colors, 1, PH_NOISY, "phalcon/Image/Adapter/AbstractAdapter.zep", 398);
+	zephir_array_fetch_long(&_3, &colors, 1, PH_NOISY, "phalcon/Image/Adapter/AbstractAdapter.zep", 394);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&_4);
-	zephir_array_fetch_long(&_4, &colors, 2, PH_NOISY, "phalcon/Image/Adapter/AbstractAdapter.zep", 399);
+	zephir_array_fetch_long(&_4, &colors, 2, PH_NOISY, "phalcon/Image/Adapter/AbstractAdapter.zep", 395);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1384,7 +1377,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, assertPixelLimit)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_3$$4, "__construct", &_zephir_call_cache[0], &pixels, &_4$$4);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_3$$4);
-		zephir_throw_exception_debug(&_3$$4, "phalcon/Image/Adapter/AbstractAdapter.zep", 457);
+		zephir_throw_exception_debug(&_3$$4, "phalcon/Image/Adapter/AbstractAdapter.zep", 453);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
@@ -1598,7 +1591,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, checkResizeInput)
 			ZEPHIR_CALL_METHOD_CACHED(NULL, &_1$$4, "__construct", &_zephir_call_cache[0]);
 			zephir_check_call_status();
 			zephir_constructor_finish(&_1$$4);
-			zephir_throw_exception_debug(&_1$$4, "phalcon/Image/Adapter/AbstractAdapter.zep", 609);
+			zephir_throw_exception_debug(&_1$$4, "phalcon/Image/Adapter/AbstractAdapter.zep", 605);
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
@@ -1611,7 +1604,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, checkResizeInput)
 			ZEPHIR_CALL_METHOD_CACHED(NULL, &_2$$6, "__construct", &_zephir_call_cache[1]);
 			zephir_check_call_status();
 			zephir_constructor_finish(&_2$$6);
-			zephir_throw_exception_debug(&_2$$6, "phalcon/Image/Adapter/AbstractAdapter.zep", 614);
+			zephir_throw_exception_debug(&_2$$6, "phalcon/Image/Adapter/AbstractAdapter.zep", 610);
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
@@ -1624,7 +1617,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, checkResizeInput)
 			ZEPHIR_CALL_METHOD_CACHED(NULL, &_3$$8, "__construct", &_zephir_call_cache[2]);
 			zephir_check_call_status();
 			zephir_constructor_finish(&_3$$8);
-			zephir_throw_exception_debug(&_3$$8, "phalcon/Image/Adapter/AbstractAdapter.zep", 619);
+			zephir_throw_exception_debug(&_3$$8, "phalcon/Image/Adapter/AbstractAdapter.zep", 615);
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
@@ -1830,7 +1823,7 @@ PHP_METHOD(Phalcon_Image_Adapter_AbstractAdapter, parseColor)
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_10$$5, "__construct", &_zephir_call_cache[0], &color);
 		zephir_check_call_status();
 		zephir_constructor_finish(&_10$$5);
-		zephir_throw_exception_debug(&_10$$5, "phalcon/Image/Adapter/AbstractAdapter.zep", 670);
+		zephir_throw_exception_debug(&_10$$5, "phalcon/Image/Adapter/AbstractAdapter.zep", 666);
 		ZEPHIR_MM_RESTORE();
 		return;
 	}

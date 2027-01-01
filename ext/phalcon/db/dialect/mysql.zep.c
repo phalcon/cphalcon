@@ -3250,11 +3250,13 @@ PHP_METHOD(Phalcon_Db_Dialect_Mysql, escapeStringLiteral)
 PHP_METHOD(Phalcon_Db_Dialect_Mysql, getTableOptions)
 {
 	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[17];
+	zval *ZEPHIR_METHOD_SLOTS[15];
 	zend_bool _0, _1, _3, _5, _9;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zval *definition_param = NULL, options, engine, autoIncrement, tableCollation, collationParts, tableComment, _2$$5, _4$$7, _6$$9, _7$$9, _8$$9, _10$$11, _11$$11, _12$$11, _13$$11;
+	zend_long ZEPHIR_LAST_CALL_STATUS;
+	zval *definition_param = NULL, options, engine, autoIncrement, tableCollation, collationParts, tableComment, _2$$5, _4$$7, _6$$9, _7$$9, _8$$9, _10$$11, _11$$11;
 	zval definition, tableOptions;
+	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&definition);
 	ZVAL_UNDEF(&tableOptions);
@@ -3271,14 +3273,13 @@ PHP_METHOD(Phalcon_Db_Dialect_Mysql, getTableOptions)
 	ZVAL_UNDEF(&_8$$9);
 	ZVAL_UNDEF(&_10$$11);
 	ZVAL_UNDEF(&_11$$11);
-	ZVAL_UNDEF(&_12$$11);
-	ZVAL_UNDEF(&_13$$11);
 	ZEND_TLS zend_string *_zephir_interned[5];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		ZEPHIR_Z_PARAM_ARRAY(definition, definition_param)
 	ZEND_PARSE_PARAMETERS_END();
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 17, __func__);
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 15, __func__);
 	zephir_fetch_params(1, 1, 0, &definition_param);
 	zephir_get_arrval(&definition, definition_param);
 	zephir_memory_observe(&options);
@@ -3386,19 +3387,15 @@ PHP_METHOD(Phalcon_Db_Dialect_Mysql, getTableOptions)
 	}
 	if (_9) {
 		if (zephir_is_true(&tableComment)) {
-			ZEPHIR_INIT_VAR(&_10$$11);
+			ZEPHIR_CALL_METHOD_CACHED(&_10$$11, this_ptr, "escapeStringLiteral", &_zephir_call_cache[0], &tableComment);
+			zephir_check_call_status();
 			ZEPHIR_INIT_VAR(&_11$$11);
-			ZVAL_STRING(&_11$$11, "'");
-			ZEPHIR_INIT_VAR(&_12$$11);
-			ZVAL_STRING(&_12$$11, "''");
-			zephir_fast_str_replace(&_10$$11, &_11$$11, &_12$$11, &tableComment);
-			ZEPHIR_INIT_VAR(&_13$$11);
-			ZEPHIR_CONCAT_SVS(&_13$$11, "COMMENT='", &_10$$11, "'");
+			ZEPHIR_CONCAT_SVS(&_11$$11, "COMMENT='", &_10$$11, "'");
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			zephir_array_append(&tableOptions, &_13$$11, PH_SEPARATE, "phalcon/Db/Dialect/Mysql.zep", 1112);
+			zephir_array_append(&tableOptions, &_11$$11, PH_SEPARATE, "phalcon/Db/Dialect/Mysql.zep", 1112);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
