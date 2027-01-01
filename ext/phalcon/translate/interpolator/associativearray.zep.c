@@ -32,19 +32,21 @@
  */
 /**
  * Class AssociativeArray
+ *
+ * @phpstan-import-type translate_placeholders from TranslateTypes
  */
 ZEPHIR_INIT_CLASS(Phalcon_Translate_Interpolator_AssociativeArray)
 {
 	ZEPHIR_REGISTER_CLASS(Phalcon\\Translate\\Interpolator, AssociativeArray, phalcon, translate_interpolator_associativearray, phalcon_translate_interpolator_associativearray_method_entry, 0);
 
-	zend_class_implements(phalcon_translate_interpolator_associativearray_ce, 1, phalcon_translate_interpolator_interpolatorinterface_ce);
+	zend_class_implements(phalcon_translate_interpolator_associativearray_ce, 1, phalcon_contracts_translate_interpolator_ce);
 	return SUCCESS;
 }
 
 /**
  * Replaces placeholders by the values passed
  *
- * @phpstan-param array<string, string> $placeholders
+ * @phpstan-param translate_placeholders $placeholders
  */
 PHP_METHOD(Phalcon_Translate_Interpolator_AssociativeArray, replacePlaceholders)
 {

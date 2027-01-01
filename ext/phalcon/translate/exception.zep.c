@@ -29,6 +29,7 @@ ZEPHIR_INIT_CLASS(Phalcon_Translate_Exception)
 {
 	ZEPHIR_REGISTER_CLASS_EX(Phalcon\\Translate, Exception, phalcon, translate_exception, zend_ce_exception, NULL, 0);
 
+	zend_class_implements(phalcon_translate_exception_ce, 1, phalcon_contracts_translate_translatethrowable_ce);
 	return SUCCESS;
 }
 

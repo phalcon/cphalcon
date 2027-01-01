@@ -91,7 +91,7 @@ PHP_METHOD(Phalcon_Translate_TranslateFactory, __construct)
  *
  * @phpstan-param ConfigInterface|translate_factory_config $config
  *
- * @return AdapterInterface
+ * @return Translator
  * @throws Exception
  */
 PHP_METHOD(Phalcon_Translate_TranslateFactory, load)
@@ -138,7 +138,7 @@ PHP_METHOD(Phalcon_Translate_TranslateFactory, load)
  *
  * @phpstan-param array<string, mixed> $options
  *
- * @return AdapterInterface
+ * @return Translator
  */
 PHP_METHOD(Phalcon_Translate_TranslateFactory, newInstance)
 {
