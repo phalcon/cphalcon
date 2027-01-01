@@ -943,7 +943,6 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/forms/loader/yamlloader.zep.c
 	phalcon/forms/manager.zep.c
 	phalcon/html/attributes.zep.c
-	phalcon/html/breadcrumbs.zep.c
 	phalcon/html/escaper.zep.c
 	phalcon/html/escaper/attributeescaper.zep.c
 	phalcon/html/escaper/cssescaper.zep.c

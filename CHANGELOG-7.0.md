@@ -65,6 +65,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - `Phalcon\Translate\Exceptions\MissingContent`. Use `Phalcon\Translate\Exceptions\MissingRequiredParameter`. [#17914](https://github.com/phalcon/cphalcon/issues/17914)
 - `Phalcon\Translate\Adapter\AdapterInterface`. Use `Phalcon\Contracts\Translate\Translator`. [#17918](https://github.com/phalcon/cphalcon/issues/17918)
 - `Phalcon\Translate\Interpolator\InterpolatorInterface`. Use `Phalcon\Contracts\Translate\Interpolator`. [#17918](https://github.com/phalcon/cphalcon/issues/17918)
+- `Phalcon\Html\Breadcrumbs`. Use `Phalcon\Html\Helper\Breadcrumbs`. [#17938](https://github.com/phalcon/cphalcon/issues/17938)
 - Support for PHP 8.1 and PHP 8.2. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 
 ### Upgrade Notes
@@ -100,5 +101,6 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - If the option `category` of `Phalcon\Translate\Adapter\Gettext` is not `LC_MESSAGES` or `LC_ALL`, change it. With a different category, the language of the translations does not change. [#17917](https://github.com/phalcon/cphalcon/issues/17917)
 - If your code uses `Phalcon\Translate\Adapter\AdapterInterface`, change it to `Phalcon\Contracts\Translate\Translator`. If it uses `Phalcon\Translate\Interpolator\InterpolatorInterface`, change it to `Phalcon\Contracts\Translate\Interpolator`. `phalcon/rector` makes these changes. [#17918](https://github.com/phalcon/cphalcon/issues/17918)
 - If your adapter implements the interface and does not extend `Phalcon\Translate\Adapter\AbstractAdapter`, add the method `_()`. It gives the same result as `t()`. This change is manual. [#17918](https://github.com/phalcon/cphalcon/issues/17918)
+- If your code uses `Phalcon\Html\Breadcrumbs`, use the helper: `$tagLocator->breadcrumbs()`. The helper has different markup. To keep the old markup, call `$tagLocator->breadcrumbs('', '')->setTemplate('<dl>%items%</dl>', '<dt><a href="%link%">%text%</a></dt>', '<dt>%text%</dt>')->setSeparator('<dt> / </dt>')`. `remove()` of the helper uses the index of the crumb, not its link. The helper keeps crumbs that have the same link, and it shows one single crumb without a link. This change is manual. [#17938](https://github.com/phalcon/cphalcon/issues/17938)
 
 

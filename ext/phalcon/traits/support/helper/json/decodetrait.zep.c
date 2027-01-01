@@ -100,9 +100,9 @@ PHP_METHOD(Phalcon_Traits_Support_Helper_Json_DecodeTrait, toDecode)
 	ZVAL_LONG(&_3, options);
 	ZEPHIR_CALL_FUNCTION(&decoded, "json_decode", NULL, 277, &data_zv, &_1, &_2, &_3);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&error, "json_last_error", NULL, 226);
+	ZEPHIR_CALL_FUNCTION(&error, "json_last_error", NULL, 225);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&message, "json_last_error_msg", NULL, 227);
+	ZEPHIR_CALL_FUNCTION(&message, "json_last_error_msg", NULL, 226);
 	zephir_check_call_status();
 	if (!ZEPHIR_IS_LONG_IDENTICAL(&error, 0)) {
 		ZEPHIR_CALL_FUNCTION(NULL, "json_encode", &_0, 103, &__$null);

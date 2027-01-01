@@ -1096,7 +1096,6 @@ zend_class_entry *phalcon_forms_loader_jsonloader_ce;
 zend_class_entry *phalcon_forms_loader_yamlloader_ce;
 zend_class_entry *phalcon_forms_manager_ce;
 zend_class_entry *phalcon_html_attributes_ce;
-zend_class_entry *phalcon_html_breadcrumbs_ce;
 zend_class_entry *phalcon_html_escaper_attributeescaper_ce;
 zend_class_entry *phalcon_html_escaper_ce;
 zend_class_entry *phalcon_html_escaper_cssescaper_ce;
@@ -2640,7 +2639,6 @@ static PHP_MINIT_FUNCTION(phalcon)
 	ZEPHIR_INIT(Phalcon_Forms_Loader_YamlLoader);
 	ZEPHIR_INIT(Phalcon_Forms_Manager);
 	ZEPHIR_INIT(Phalcon_Html_Attributes);
-	ZEPHIR_INIT(Phalcon_Html_Breadcrumbs);
 	ZEPHIR_INIT(Phalcon_Html_Escaper);
 	ZEPHIR_INIT(Phalcon_Html_EscaperFactory);
 	ZEPHIR_INIT(Phalcon_Html_Escaper_AttributeEscaper);

@@ -46,7 +46,6 @@
  *     text: string,
  * }
  * @phpstan-type html_breadcrumb_data array<int, html_breadcrumb_element>
- * @phpstan-type html_breadcrumb_elements array<string, string>
  * @phpstan-type html_breadcrumb_template array{
  *     main: string,
  *     line: string,
