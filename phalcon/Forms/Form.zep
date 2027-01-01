@@ -192,8 +192,8 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
         var entity = null,
         array whitelist = []
     ) -> <static> {
-        var filter, key, value, element, candidate, filters, container, filteredValue;
-        var elementName, dataKey;
+        var filter, key, value, element, filters, container, filteredValue;
+        var dataKey, elementName, elements;
         array assignData, filteredData;
         string method;
 
@@ -221,16 +221,14 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
          */
         for elementName, element in this->elements {
             if element instanceof Check && element->hasUncheckedValue() {
-                let dataKey = element->getAttribute("name");
-                if dataKey === null {
-                    let dataKey = elementName;
-                }
+                let dataKey = this->getDataKey((string) elementName);
                 if !array_key_exists(dataKey, data) {
                     let data[dataKey] = element->getUncheckedValue();
                 }
             }
         }
 
+        let elements = this->getElementsByDataKey();
         let filter = null;
         let assignData = [];
         let filteredData = [];
@@ -239,19 +237,8 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
             /**
              * Get the element
              */
-            if !fetch element, this->elements[key] {
-                let element = null;
-
-                for candidate in this->elements {
-                    if candidate->getAttribute("name") === key {
-                        let element = candidate;
-                        break;
-                    }
-                }
-
-                if element === null {
-                    continue;
-                }
+            if !fetch element, elements[key] {
+                continue;
             }
 
             /**
@@ -457,20 +444,43 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
      */
     public function getFilteredValue(string name) -> var | null
     {
-        var filteredData, value;
+        var container, dataKey, element, filter, filters, rawValue, value;
 
-        let filteredData = this->filteredData;
+        let dataKey = this->getDataKey(name);
 
-        if typeof filteredData == "array" {
-            /**
-             * Check if the data is in the data array
-             */
-            if fetch value, filteredData[name] {
+        if fetch value, this->filteredData[dataKey] {
+            return value;
+        }
+
+        let value = this->getValue(name);
+
+        if value === null || !fetch element, this->elements[name] {
+            return value;
+        }
+
+        let filters = element->getFilters();
+
+        if empty filters {
+            return value;
+        }
+
+        if !fetch rawValue, this->data[name] {
+            if !fetch rawValue, _POST[name] {
                 return value;
             }
         }
 
-        return this->getValue(name);
+        /**
+         * The value comes from the request and has no filters yet
+         */
+        if value === rawValue {
+            let container = this->getDI(),
+                filter    = <FilterInterface> container->getShared("filter");
+
+            return filter->sanitize(value, filters);
+        }
+
+        return value;
     }
 
     /**
@@ -698,7 +708,8 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
     public function isValid(var data = null, var entity = null, array whitelist = []) -> bool
     {
         var messages, element, validators, name, filters, validator, validation,
-            elementMessage;
+            dataKey, elementMessage;
+        array dataKeys;
         bool validationStatus;
 
         if empty this->elements {
@@ -743,6 +754,8 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
             let validation = new Validation();
         }
 
+        let dataKeys = [];
+
         for element in this->elements {
             let validators = element->getValidators();
 
@@ -761,6 +774,15 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
             let name = element->getName();
 
             /**
+             * The validators get the value of the "name" attribute
+             */
+            let dataKey = this->getDataKey(name);
+
+            if dataKey !== name {
+                let dataKeys[name] = dataKey;
+            }
+
+            /**
              * Append (not overriding) element validators to validation class
              */
             for validator in validators {
@@ -774,6 +796,8 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
                 validation->setFilters(name, filters);
             }
         }
+
+        validation->setDataKeys(dataKeys);
 
         /**
          * Perform the validation. The validators read the entity, but only
@@ -1035,6 +1059,61 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
     public function valid() -> bool
     {
         return isset this->elementsIndexed[this->position];
+    }
+
+    /**
+     * Returns the key of an element in the request: its "name" attribute, or
+     * the name of the element. PHP removes the "[]" at the end. A name such as
+     * "user[email]" is not a key.
+     */
+    private function getDataKey(string name) -> string
+    {
+        var element, key;
+
+        let key = null;
+
+        if fetch element, this->elements[name] {
+            let key = element->getAttribute("name");
+        }
+
+        if typeof key != "string" || key === "" {
+            let key = name;
+        }
+
+        if str_ends_with(key, "[]") {
+            let key = substr(key, 0, -2);
+        }
+
+        if str_contains(key, "[") {
+            return name;
+        }
+
+        return key;
+    }
+
+    /**
+     * Returns the elements with their keys in the request. More than one
+     * element can have the same key, such as the radio buttons of a group.
+     *
+     * @return array<array-key, ElementInterface>
+     */
+    private function getElementsByDataKey() -> array
+    {
+        var dataKey, element, name;
+        array elements;
+
+        let elements = [];
+
+        for element in this->elements {
+            let name    = element->getName(),
+                dataKey = this->getDataKey(name);
+
+            if !isset elements[dataKey] || dataKey === name {
+                let elements[dataKey] = element;
+            }
+        }
+
+        return elements;
     }
 
     /**

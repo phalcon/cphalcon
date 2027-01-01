@@ -107,6 +107,13 @@ interface ValidationInterface
     public function rules(string field,  array validators) -> <ValidationInterface>;
 
     /**
+     * Sets the keys of the data for the fields that have a different name
+     *
+     * @param array<array-key, string> $dataKeys
+     */
+    public function setDataKeys(array dataKeys) -> <ValidationInterface>;
+
+    /**
      * Sets the bound entity
      *
      * @param object $entity
