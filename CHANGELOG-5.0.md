@@ -34,6 +34,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - `Phalcon\Support\Helper\Json\Encode` stopping PHP with a segmentation fault for a resource. [#17866](https://github.com/phalcon/cphalcon/issues/17866) [[doc]](https://docs.phalcon.io/5.26/support-helper/)
 - `Phalcon\Support\Registry::filter()`, `map()`, `sort()` and `where()` throwing an `ArgumentCountError`. [#17867](https://github.com/phalcon/cphalcon/issues/17867) [[doc]](https://docs.phalcon.io/5.26/support-registry/)
 - `Phalcon\Translate\Adapter\Gettext` throwing a `TypeError` for a `locale` option that is a string. [#17912](https://github.com/phalcon/cphalcon/issues/17912) [[doc]](https://docs.phalcon.io/5.26/translate/)
+- `Phalcon\Translate\Adapter\Gettext::has()` and `query()` giving an incorrect result for a translation that is the same as its key, and for an empty key. [#17913](https://github.com/phalcon/cphalcon/issues/17913) [[doc]](https://docs.phalcon.io/5.26/translate/)
 
 ### Removed
 
