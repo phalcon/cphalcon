@@ -16,6 +16,7 @@ namespace Phalcon\Tests\Unit\Messages\Messages;
 use ArrayIterator;
 use ArrayObject;
 use IteratorAggregate;
+use IteratorIterator;
 use Phalcon\Messages\Exception;
 use Phalcon\Messages\Message;
 use Phalcon\Messages\Messages;
@@ -23,6 +24,8 @@ use Phalcon\Support\Collection;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Traversable;
+
+use function array_column;
 
 final class AppendMessagesTest extends AbstractUnitTestCase
 {
@@ -36,6 +39,12 @@ final class AppendMessagesTest extends AbstractUnitTestCase
         return [
             'iterator'           => [new ArrayIterator($data)],
             'generator'          => [(static fn () => yield from $data)()],
+            'same keys'          => [
+                (static function () use ($data) {
+                    yield 0 => $data[0];
+                    yield 0 => $data[1];
+                })(),
+            ],
             'array object'       => [new ArrayObject($data)],
             'phalcon collection' => [new Collection($data)],
             'nested aggregate'   => [
@@ -160,5 +169,30 @@ final class AppendMessagesTest extends AbstractUnitTestCase
         }
 
         $this->assertSame(['zero', 'one', 'two'], $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     * @issue  https://github.com/phalcon/cphalcon/issues/17940
+     */
+    public function testMessagesMessagesAppendMessagesItself(): void
+    {
+        $messages = new Messages([new Message('one'), new Message('two')]);
+
+        $messages->appendMessages($messages);
+
+        $actual = array_column($messages->jsonSerialize(), 'message');
+        $this->assertSame(['one', 'two', 'one', 'two'], $actual);
+
+        /**
+         * An iterator that reads the same collection
+         */
+        $messages = new Messages([new Message('one'), new Message('two')]);
+
+        $messages->appendMessages(new IteratorIterator($messages));
+
+        $actual = array_column($messages->jsonSerialize(), 'message');
+        $this->assertSame(['one', 'two', 'one', 'two'], $actual);
     }
 }
