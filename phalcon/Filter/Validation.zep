@@ -539,11 +539,26 @@ class Validation extends Injectable implements ValidationInterface
      */
     public function getValueByEntity(var entity, string field) -> var | null
     {
+        var properties, value;
         string method;
+
+        /**
+         * The getter of the entity itself is not for the data.
+         * `readAttribute()` of a model also calls this getter.
+         */
+        if this->isInternalField(entity, field) {
+            let properties = get_object_vars(entity);
+
+            if fetch value, properties[field] {
+                return value;
+            }
+
+            return null;
+        }
 
         let method = "get" . camelize(field);
 
-        if method_exists(entity, method) && !this->isInternalField(entity, field) {
+        if method_exists(entity, method) {
             return entity->{method}();
         }
 

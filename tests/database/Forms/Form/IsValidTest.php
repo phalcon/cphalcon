@@ -13,13 +13,16 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Database\Forms\Form;
 
+use Phalcon\Filter\Validation\Validator\PresenceOf;
 use Phalcon\Forms\Element\Text;
 use Phalcon\Forms\Form;
+use Phalcon\Support\Settings;
 use Phalcon\Tests\AbstractDatabaseTestCase;
 use Phalcon\Tests\Support\Migrations\InvoicesMigration;
 use Phalcon\Tests\Support\Migrations\SourcesMigration;
 use Phalcon\Tests\Support\Models\Invoices;
 use Phalcon\Tests\Support\Models\Sources;
+use Phalcon\Tests\Support\Models\SourcesUndeclared;
 use Phalcon\Tests\Support\Traits\DiTrait;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -79,5 +82,47 @@ final class IsValidTest extends AbstractDatabaseTestCase
         $this->assertTrue($actual);
         $this->assertTrue($invoice->save());
         $this->assertCount(1, Invoices::find("inv_title = 'changed'"));
+    }
+
+    /**
+     * The name of the setter of the key is `setUp`
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidModelSetup(): void
+    {
+        $form = new Form();
+        $form->add(new Text('inv_title'));
+
+        $form->isValid(['inv_title' => 'one', 'up' => ['events' => '0']], new Invoices());
+
+        $actual = Settings::get('orm.events');
+        Settings::reset();
+
+        $this->assertTrue($actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidModelUndeclaredColumnWithInternalName(): void
+    {
+        new SourcesMigration(self::getPdoConnection());
+
+        $model = new SourcesUndeclared();
+        $form  = new Form($model);
+        $form->add((new Text('source'))->addValidator(new PresenceOf()));
+
+        $this->assertNull($form->getValue('source'));
+        $this->assertFalse($form->isValid(['username' => 'one']));
+        $this->assertCount(1, $form->getMessagesFor('source'));
+
+        $this->assertTrue($form->isValid(['username' => 'one', 'source' => 'web']));
+        $this->assertSame('web', $form->getValue('source'));
+        $this->assertTrue($model->save());
+        $this->assertSame('web', $form->getValue('source'));
+        $this->assertCount(1, SourcesUndeclared::find("source = 'web'"));
     }
 }

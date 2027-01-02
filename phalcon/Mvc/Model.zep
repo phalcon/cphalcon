@@ -3413,6 +3413,7 @@ abstract class Model extends AbstractInjectionAware implements EntityInterface, 
             "setsource"                 : true,
             "setsync"                   : true,
             "settransaction"            : true,
+            "setup"                     : true,
             "setwriteconnectionservice" : true
         ];
 

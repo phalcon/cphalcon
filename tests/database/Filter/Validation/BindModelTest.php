@@ -20,6 +20,7 @@ use Phalcon\Tests\Support\Migrations\InvoicesMigration;
 use Phalcon\Tests\Support\Migrations\SourcesMigration;
 use Phalcon\Tests\Support\Models\Invoices;
 use Phalcon\Tests\Support\Models\Sources;
+use Phalcon\Tests\Support\Models\SourcesUndeclared;
 use Phalcon\Tests\Support\Traits\DiTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -147,6 +148,26 @@ final class BindModelTest extends AbstractDatabaseTestCase
 
         $this->assertSame('WEB', $validation->getValue('source'));
         $this->assertSame('WEB', $model->source);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFilterValidationGetValueModelUndeclaredColumnWithInternalName(): void
+    {
+        new SourcesMigration(self::getPdoConnection());
+
+        $model      = new SourcesUndeclared();
+        $validation = new Validation();
+        $validation->bind($model, ['username' => 'one']);
+
+        $this->assertNull($validation->getValue('source'));
+        $this->assertSame('one', $validation->getValue('username'));
+
+        $validation->bind($model, ['source' => 'web']);
+
+        $this->assertSame('web', $validation->getValue('source'));
     }
 
     /**

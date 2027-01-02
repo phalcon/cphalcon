@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Database\Mvc\Model;
 
+use Phalcon\Mvc\Model;
 use Phalcon\Tests\AbstractDatabaseTestCase;
 use Phalcon\Tests\Support\Models\Invoices;
 use Phalcon\Tests\Support\Traits\DiTrait;
@@ -50,6 +51,7 @@ final class IsInternalSetterTest extends AbstractDatabaseTestCase
             'setSource'                 => ['setSource', true],
             'setSync'                   => ['setSync', true],
             'setTransaction'            => ['setTransaction', true],
+            'setup'                     => ['setup', true],
             'setWriteConnectionService' => ['setWriteConnectionService', true],
             'different case'            => ['setconnectionSERVICE', true],
             'setter of the record'      => ['setSecretValue', false],
@@ -67,5 +69,22 @@ final class IsInternalSetterTest extends AbstractDatabaseTestCase
         $actual = (new Invoices())->isInternalSetter($setter);
 
         $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * A new method of the model that starts with "set" must be in the list
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testMvcModelIsInternalSetterEachMethod(): void
+    {
+        $invoice = new Invoices();
+
+        foreach (get_class_methods(Model::class) as $name) {
+            $expected = str_starts_with(strtolower($name), 'set');
+
+            $this->assertSame($expected, $invoice->isInternalSetter($name), $name);
+        }
     }
 }
