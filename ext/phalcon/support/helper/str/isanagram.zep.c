@@ -39,6 +39,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Helper_Str_IsAnagram)
 
 PHP_METHOD(Phalcon_Support_Helper_Str_IsAnagram, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zephir_fcall_cache_entry *_2 = NULL;
@@ -54,17 +56,17 @@ PHP_METHOD(Phalcon_Support_Helper_Str_IsAnagram, __invoke)
 		Z_PARAM_STR(first)
 		Z_PARAM_STR(second)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	zephir_memory_observe(&first_zv);
 	ZVAL_STR_COPY(&first_zv, first);
 	zephir_memory_observe(&second_zv);
 	ZVAL_STR_COPY(&second_zv, second);
 	ZVAL_LONG(&_0, 1);
-	ZEPHIR_CALL_FUNCTION(&_1, "count_chars", &_2, 278, &first_zv, &_0);
+	ZEPHIR_CALL_FUNCTION(&_1, "count_chars", &_2, 284, &first_zv, &_0);
 	zephir_check_call_status();
 	ZVAL_LONG(&_0, 1);
-	ZEPHIR_CALL_FUNCTION(&_3, "count_chars", &_2, 278, &second_zv, &_0);
+	ZEPHIR_CALL_FUNCTION(&_3, "count_chars", &_2, 284, &second_zv, &_0);
 	zephir_check_call_status();
 	RETURN_MM_BOOL(ZEPHIR_IS_IDENTICAL(&_1, &_3));
 }

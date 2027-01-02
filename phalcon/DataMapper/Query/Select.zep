@@ -131,7 +131,7 @@ class Select extends AbstractConditions
         var end, key;
 
         if !empty value {
-            let condition .= this->bind->bindInline(value, type);
+            let condition .= this->bindInline(value, type);
         }
 
         let end = array_key_last(this->store["FROM"]),
@@ -275,7 +275,7 @@ class Select extends AbstractConditions
         }
 
         if !empty value {
-            let condition .= this->bind->bindInline(value, type);
+            let condition .= this->bindInline(value, type);
         }
 
         let key = array_key_last(this->store["FROM"]);
@@ -307,14 +307,6 @@ class Select extends AbstractConditions
 
         let this->asAlias   = "",
             this->forUpdate = false;
-    }
-
-    /**
-     * Start a sub-select
-     */
-    public function subSelect() -> <Select>
-    {
-        return new Select(this->connection, this->bind);
     }
 
     /**

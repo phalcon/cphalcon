@@ -40,6 +40,7 @@ use Phalcon\Contracts\Container\Resolver\Resolvable;
 use Phalcon\Contracts\Container\Service\Collection;
 use ReflectionClass;
 use ReflectionException;
+use Throwable;
 
 /**
  * @phpstan-import-type container_arguments from ContainerTypes
@@ -57,6 +58,14 @@ class ServiceDefinition
      * @phpstan-var container_arguments
      */
     protected array constructorArgs = [];
+    /**
+     * The parameters of the constructor, if the container resolves them
+     *
+     * @var array | null
+     *
+     * @phpstan-var list<\ReflectionParameter>|null
+     */
+    protected constructorParams = null;
     /**
      * @var object | null
      */
@@ -143,7 +152,7 @@ class ServiceDefinition
      */
     public function buildService(object container) -> object
     {
-        var args, className, extender, factory, instance, reflection;
+        var args, className, exception, extender, factory, instance, reflection;
 
         if (this->hasFactory()) {
             /** @var callable $factory */
@@ -153,7 +162,29 @@ class ServiceDefinition
         } else {
             /** @var class-string $className */
             let className  = this->className !== null ? this->className : this->serviceName;
-            let args       = this->resolveArgs(container, this->constructorArgs);
+            let args       = this->constructorArgs;
+
+            /**
+             * Each build gets its values from the container. An object of an
+             * earlier build can have the data of a different request.
+             */
+            if (this->constructorParams !== null) {
+                try {
+                    /** @var Collection $container */
+                    let args = container->getResolver()->resolveParameters(
+                        container,
+                        this->constructorParams,
+                        args
+                    );
+                } catch Throwable, exception {
+                    // The application can correct the definition
+                    let this->frozen = false;
+
+                    throw exception;
+                }
+            }
+
+            let args       = this->resolveArgs(container, args);
             let reflection = new ReflectionClass(className);
             let instance   = reflection->newInstanceArgs(args);
         }
@@ -167,7 +198,8 @@ class ServiceDefinition
     }
 
     /**
-     * Freezes the container
+     * Freezes the definition. The values of the constructor are not resolved
+     * here, but in each build.
      *
      * @throws ReflectionException
      */
@@ -191,12 +223,8 @@ class ServiceDefinition
             let params      = constructor !== null ? constructor->getParameters() : [];
 
             if (method_exists(container, "getResolver")) {
-                /** @var Collection $container */
-                let this->constructorArgs = container->getResolver()->resolveParameters(
-                    container,
-                    params,
-                    this->arguments
-                );
+                let this->constructorArgs   = this->arguments;
+                let this->constructorParams = params;
             }
         } elseif (this->type === DefinitionType::STRING_TYPE && !empty(this->arguments)) {
             let this->constructorArgs = this->arguments;

@@ -55,6 +55,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Queue_Adapter_QueueDestinationGuard)
  */
 PHP_METHOD(Phalcon_Queue_Adapter_QueueDestinationGuard, assertQueue)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zend_string *action = NULL;
@@ -68,8 +70,8 @@ PHP_METHOD(Phalcon_Queue_Adapter_QueueDestinationGuard, assertQueue)
 		Z_PARAM_OBJECT_OF_CLASS(destination, phalcon_contracts_queue_destination_ce)
 		Z_PARAM_STR(action)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	destination = ZEND_CALL_ARG(execute_data, 1);
 	zephir_memory_observe(&action_zv);
 	ZVAL_STR_COPY(&action_zv, action);

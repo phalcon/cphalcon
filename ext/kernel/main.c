@@ -35,17 +35,6 @@ zend_string* i_parent = NULL;
 zend_string* i_static = NULL;
 zend_string* i_self   = NULL;
 
-int zephir_is_iterable_ex(zval *arr, int duplicate)
-{
-	if (UNEXPECTED(Z_TYPE_P(arr) == IS_OBJECT && zephir_instance_of_ev(arr, (const zend_class_entry *)zend_ce_iterator))) {
-		return 1;
-	} else if (UNEXPECTED(Z_TYPE_P(arr) != IS_ARRAY)) {
-		return 0;
-	}
-    //TODO: duplicate
-    return 1;
-}
-
 /**
  * Parses method parameters with minimum overhead
  */
@@ -151,10 +140,24 @@ static zval *zephir_global_slot(zend_string *name)
 int zephir_get_global(zval *arr, const char *global, unsigned int global_length)
 {
 	zend_string *name = zend_string_init(global, global_length, 0);
-	zval *slot        = zephir_global_slot(name);
-	int status        = SUCCESS;
+	int status        = zephir_get_global_fast(arr, name);
 
 	zend_string_release(name);
+
+	return status;
+}
+
+/**
+ * The same with a superglobal name the generated code made once for the
+ * process (see ZEPHIR_INTERNED in kernel/main.h).
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2794
+ */
+int zephir_get_global_fast(zval *arr, zend_string *name)
+{
+	zval *slot = zephir_global_slot(name);
+	int status = SUCCESS;
+
 	ZVAL_DEREF(slot);
 
 	if (Z_TYPE_P(slot) == IS_NULL) {
@@ -180,9 +183,19 @@ int zephir_get_global(zval *arr, const char *global, unsigned int global_length)
 int zephir_set_global(const char *global, unsigned int global_length, zval *value)
 {
 	zend_string *name = zend_string_init(global, global_length, 0);
+	int status        = zephir_set_global_fast(name, value);
 
-	zephir_array_assign_value(zephir_global_slot(name), value);
 	zend_string_release(name);
+
+	return status;
+}
+
+/**
+ * The same with a superglobal name made once for the process (#2794).
+ */
+int zephir_set_global_fast(zend_string *name, zval *value)
+{
+	zephir_array_assign_value(zephir_global_slot(name), value);
 
 	return EG(exception) ? FAILURE : SUCCESS;
 }
@@ -341,14 +354,17 @@ int zephir_function_exists_ex(const char *function_name, unsigned int function_l
 }
 
 /**
- * Checks if a zval is callable
+ * Checks if a zval is callable from the running method, as is_callable()
+ * judges it from the code that calls it: zend_is_callable_ex() judges it
+ * from the nearest userland frame instead, the caller of the method, which
+ * cannot see the method's private and protected methods (#2785).
  */
 int zephir_is_callable(zval *var)
 {
 	char *error = NULL;
 	zend_bool retval;
 
-	retval = zend_is_callable_ex(var, NULL, 0, NULL, NULL, &error);
+	retval = zend_is_callable_at_frame(var, NULL, EG(current_execute_data), 0, NULL, &error);
 	if (error) {
 		efree(error);
 	}
@@ -479,7 +495,8 @@ int zephir_declare_class_constant(zend_class_entry *ce, const char *name, size_t
 
 /**
  * A string owned by the module for the life of the process: persistent, and
- * marked interned so that nothing may addref or release it.
+ * marked interned so that nothing may addref or release it. The method names
+ * of call sites are made with it too (#2793).
  *
  * The interned mark is what lets zephir_persist_constant_zval() below keep
  * HASH_FLAG_STATIC_KEYS truthful. zend_string_addref(), zend_string_delref()
@@ -500,7 +517,7 @@ int zephir_declare_class_constant(zend_class_entry *ce, const char *name, size_t
  * in opcache's zend_set_str_gc_flags(), whose file-cache branch marks a string
  * it allocated IS_STR_INTERNED without interning it.
  */
-static zend_string *zephir_persist_string(const char *val, size_t len)
+zend_string *zephir_persist_string(const char *val, size_t len)
 {
 	/* zend_string_init(..., 1) already sets IS_STR_PERSISTENT. */
 	zend_string *str = zend_string_init(val, len, 1);
@@ -508,6 +525,43 @@ static zend_string *zephir_persist_string(const char *val, size_t len)
 	GC_ADD_FLAGS(str, IS_STR_INTERNED | IS_STR_PERMANENT);
 	/* An interned string is expected to carry its hash. */
 	zend_string_hash_val(str);
+
+	return str;
+}
+
+/**
+ * The literal array keys, property names and superglobal names of the
+ * generated code, keyed by their text, so each distinct text is made once for
+ * the whole process however many functions and threads use it. Every site
+ * holding "shared" then holds the same pointer, which the engine compares
+ * before it compares bytes. Made with zephir_persist_string() and never
+ * freed: a function's slot may outlive a reload of the module, as a call
+ * site's method names do (#2793).
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2794
+ */
+static HashTable zephir_interned_strings;
+#ifdef ZTS
+static MUTEX_T zephir_interned_strings_mutex = NULL;
+#endif
+
+zend_string *zephir_intern_string(const char *val, size_t len)
+{
+	zend_string *str;
+
+#ifdef ZTS
+	tsrm_mutex_lock(zephir_interned_strings_mutex);
+#endif
+
+	str = zend_hash_str_find_ptr(&zephir_interned_strings, val, len);
+	if (!str) {
+		str = zephir_persist_string(val, len);
+		zend_hash_add_new_ptr(&zephir_interned_strings, str, str);
+	}
+
+#ifdef ZTS
+	tsrm_mutex_unlock(zephir_interned_strings_mutex);
+#endif
 
 	return str;
 }
@@ -1429,8 +1483,15 @@ void zephir_module_init()
 	i_static = zend_new_interned_string(zend_string_init(ZEND_STRL("static"), 1));
 	i_self   = zend_new_interned_string(zend_string_init(ZEND_STRL("self"), 1));
 
+	/* Before any class is registered: everything after may make a string (#2794). */
+	zend_hash_init(&zephir_interned_strings, 64, NULL, NULL, 1);
+#ifdef ZTS
+	zephir_interned_strings_mutex = tsrm_mutex_alloc();
+#endif
+
 	zephir_buffer_module_init();
 	zephir_generator_module_init();
+	zephir_fcall_module_init();
 	zephir_closure_module_init();
 }
 
@@ -1444,6 +1505,15 @@ void zephir_module_init()
 void zephir_module_shutdown(void)
 {
 	zephir_closure_module_shutdown();
+	zephir_fcall_module_shutdown();
+
+	/* The strings stay, see zephir_intern_string(); only the lock goes (#2794). */
+#ifdef ZTS
+	if (zephir_interned_strings_mutex) {
+		tsrm_mutex_free(zephir_interned_strings_mutex);
+		zephir_interned_strings_mutex = NULL;
+	}
+#endif
 }
 
 ZEND_INI_MH(zephir_OnUpdateChar)
@@ -1455,24 +1525,36 @@ ZEND_INI_MH(zephir_OnUpdateChar)
 	return SUCCESS;
 }
 
-void zephir_ini_activate_globals(const char *const *names)
+void zephir_ini_mark_modified(zend_ini_entry **entry, const char *name, size_t length)
 {
-	for (; *names; names++) {
-		zend_ini_entry *entry = zend_hash_str_find_ptr(EG(ini_directives), *names, strlen(*names));
+	zend_ini_entry *ini_entry = *entry;
 
-		/* An entry the engine refused to register (a duplicate name) leaves
-		 * its global at whatever MINIT left behind, which is the same
-		 * outcome as before this call existed. */
-		if (entry && entry->on_modify) {
-			entry->on_modify(
-				entry,
-				entry->value,
-				entry->mh_arg1,
-				entry->mh_arg2,
-				entry->mh_arg3,
-				ZEND_INI_STAGE_ACTIVATE
-			);
+	if (UNEXPECTED(!ini_entry)) {
+		ini_entry = zend_hash_str_find_ptr(EG(ini_directives), name, length);
+
+		/* The engine refused to register the directive, so there is no
+		 * value to put back. */
+		if (!ini_entry) {
+			return;
 		}
+
+		*entry = ini_entry;
+	}
+
+	if (ini_entry->modified) {
+		return;
+	}
+
+	/* The same steps as error_reporting() in Zend/zend_builtin_functions.c. */
+	if (!EG(modified_ini_directives)) {
+		ALLOC_HASHTABLE(EG(modified_ini_directives));
+		zend_hash_init(EG(modified_ini_directives), 8, NULL, NULL, 0);
+	}
+
+	if (EXPECTED(zend_hash_add_ptr(EG(modified_ini_directives), ini_entry->name, ini_entry) != NULL)) {
+		ini_entry->orig_value      = ini_entry->value;
+		ini_entry->orig_modifiable = ini_entry->modifiable;
+		ini_entry->modified        = 1;
 	}
 }
 

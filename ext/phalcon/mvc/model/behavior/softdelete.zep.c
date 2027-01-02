@@ -18,7 +18,7 @@
 #include "kernel/memory.h"
 #include "kernel/exception.h"
 #include "kernel/object.h"
-#include "kernel/string.h"
+#include "kernel/iterator.h"
 
 
 /**
@@ -47,10 +47,14 @@ ZEPHIR_INIT_CLASS(Phalcon_Mvc_Model_Behavior_SoftDelete)
  */
 PHP_METHOD(Phalcon_Mvc_Model_Behavior_SoftDelete, notify)
 {
-	zend_bool _0, _1, _12, _10$$7;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[19];
+	zephir_foreach_cursor _9$$7;
+	HashPosition _7$$7;
+	zend_bool _0, _1, _11;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval type_zv, *model, model_sub, options, value, field, updateModel, message, modelsManager, metaData, _2, _3, _4, _11, _13, _14, _5$$7, *_6$$7, _7$$7, *_8$$7, _9$$7, _15$$10, _16$$10;
+	zval type_zv, *model, model_sub, options, value, field, updateModel, message, modelsManager, metaData, _2, _3, _4, _10, _12, _13, _5$$7, _6$$7, *_8$$7, _14$$9, _15$$9;
 	zend_string *type = NULL;
 	zval *this_ptr = getThis();
 
@@ -66,21 +70,21 @@ PHP_METHOD(Phalcon_Mvc_Model_Behavior_SoftDelete, notify)
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&_4);
-	ZVAL_UNDEF(&_11);
+	ZVAL_UNDEF(&_10);
+	ZVAL_UNDEF(&_12);
 	ZVAL_UNDEF(&_13);
-	ZVAL_UNDEF(&_14);
 	ZVAL_UNDEF(&_5$$7);
-	ZVAL_UNDEF(&_7$$7);
-	ZVAL_UNDEF(&_9$$7);
-	ZVAL_UNDEF(&_15$$10);
-	ZVAL_UNDEF(&_16$$10);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[21];
+	ZVAL_UNDEF(&_6$$7);
+	ZVAL_UNDEF(&_14$$9);
+	ZVAL_UNDEF(&_15$$9);
+	ZEND_TLS zend_string *_zephir_interned[2];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[16];
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_STR(type)
 		Z_PARAM_OBJECT_OF_CLASS(model, phalcon_mvc_modelinterface_ce)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 19, __func__);
 	model = ZEND_CALL_ARG(execute_data, 2);
 	zephir_memory_observe(&type_zv);
 	ZVAL_STR_COPY(&type_zv, type);
@@ -90,7 +94,7 @@ PHP_METHOD(Phalcon_Mvc_Model_Behavior_SoftDelete, notify)
 	ZEPHIR_CALL_METHOD_CACHED(&options, this_ptr, "getOptions", &_zephir_call_cache[0]);
 	zephir_check_call_status();
 	zephir_memory_observe(&value);
-	_0 = zephir_array_isset_string_fetch(&value, &options, SL("value"), 0);
+	_0 = zephir_array_isset_key_fetch(&value, &options, ZEPHIR_INTERNED(_zephir_interned[0], "value"), 0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -100,7 +104,7 @@ PHP_METHOD(Phalcon_Mvc_Model_Behavior_SoftDelete, notify)
 		return;
 	}
 	zephir_memory_observe(&field);
-	_1 = zephir_array_isset_string_fetch(&field, &options, SL("field"), 0);
+	_1 = zephir_array_isset_key_fetch(&field, &options, ZEPHIR_INTERNED(_zephir_interned[1], "field"), 0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -131,68 +135,56 @@ PHP_METHOD(Phalcon_Mvc_Model_Behavior_SoftDelete, notify)
 	if (!(zephir_is_true(&_4))) {
 		ZEPHIR_CALL_METHOD_CACHED(&_5$$7, &updateModel, "getMessages", &_zephir_call_cache[6]);
 		zephir_check_call_status();
-		if (Z_TYPE_P(&_5$$7) == IS_STRING) {
-			ZEPHIR_INIT_VAR(&_7$$7);
-			zephir_string_to_char_array(&_7$$7, &_5$$7);
-			_6$$7 = &_7$$7;
-		} else {
-			_6$$7 = &_5$$7;
+		ZEPHIR_INIT_NVAR(&_6$$7);
+		_7$$7 = zephir_foreach_init(&_6$$7, &_5$$7, 0);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
 		}
-		zephir_is_iterable(_6$$7, 0, "phalcon/Mvc/Model/Behavior/SoftDelete.zep", 86);
-		if (Z_TYPE_P(_6$$7) == IS_ARRAY) {
-			ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_6$$7), _8$$7)
-			{
-				ZEPHIR_INIT_NVAR(&message);
-				ZVAL_COPY(&message, _8$$7);
+		_9$$7 = zephir_foreach_cursor_at(&_6$$7, _7$$7, 0);
+		while (1) {
+			_8$$7 = zephir_foreach_next(&_6$$7, &_9$$7, 0, NULL);
+			if (!_8$$7) {
+				break;
+			}
+			ZEPHIR_INIT_NVAR(&message);
+			ZVAL_COPY_DEREF(&message, _8$$7);
 				ZEPHIR_CALL_METHOD_CACHED(NULL, model, "appendMessage", &_zephir_call_cache[7], &message);
 				zephir_check_call_status();
-			} ZEND_HASH_FOREACH_END();
-		} else {
-			ZEPHIR_CALL_METHOD_CACHED(NULL, _6$$7, "rewind", &_zephir_call_cache[8]);
-			zephir_check_call_status();
-			_10$$7 = 1;
-			while (1) {
-				if (_10$$7) {
-					_10$$7 = 0;
-				} else {
-					ZEPHIR_CALL_METHOD_CACHED(NULL, _6$$7, "next", &_zephir_call_cache[9]);
-					zephir_check_call_status();
-				}
-				ZEPHIR_CALL_METHOD_CACHED(&_9$$7, _6$$7, "valid", &_zephir_call_cache[10]);
-				zephir_check_call_status();
-				if (!zend_is_true(&_9$$7)) {
-					break;
-				}
-				ZEPHIR_CALL_METHOD_CACHED(&message, _6$$7, "current", &_zephir_call_cache[11]);
-				zephir_check_call_status();
-					ZEPHIR_CALL_METHOD_CACHED(NULL, model, "appendMessage", &_zephir_call_cache[12], &message);
-					zephir_check_call_status();
-			}
+		}
+		ZEPHIR_INIT_NVAR(&_6$$7);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
 		}
 		RETURN_MM_BOOL(0);
 	}
-	ZEPHIR_CALL_METHOD_CACHED(NULL, model, "writeAttribute", &_zephir_call_cache[13], &field, &value);
+	ZEPHIR_CALL_METHOD_CACHED(NULL, model, "writeAttribute", &_zephir_call_cache[8], &field, &value);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(&_11, &modelsManager, "isKeepingSnapshots", &_zephir_call_cache[14], model);
+	ZEPHIR_CALL_METHOD_CACHED(&_10, &modelsManager, "isKeepingSnapshots", &_zephir_call_cache[9], model);
 	zephir_check_call_status();
-	_12 = zephir_is_true(&_11);
-	if (_12) {
-		ZEPHIR_INIT_VAR(&_14);
-		ZVAL_STRING(&_14, "orm.update_snapshot_on_save");
-		ZEPHIR_CALL_CE_STATIC_CACHED(&_13, phalcon_support_settings_ce, "get", &_zephir_call_cache[15], &_14);
+	_11 = zephir_is_true(&_10);
+	if (_11) {
+		ZEPHIR_INIT_VAR(&_13);
+		ZVAL_STRING(&_13, "orm.update_snapshot_on_save");
+		ZEPHIR_CALL_CE_STATIC_CACHED(&_12, phalcon_support_settings_ce, "get", &_zephir_call_cache[10], &_13);
 		zephir_check_call_status();
-		_12 = zephir_is_true(&_13);
+		_11 = zephir_is_true(&_12);
 	}
-	if (_12) {
-		ZEPHIR_CALL_METHOD_CACHED(&metaData, model, "getModelsMetaData", &_zephir_call_cache[16]);
+	if (_11) {
+		ZEPHIR_CALL_METHOD_CACHED(&metaData, model, "getModelsMetaData", &_zephir_call_cache[11]);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(&_15$$10, &updateModel, "getSnapshotData", &_zephir_call_cache[17]);
+		ZEPHIR_RESOLVE_METHOD_CACHED(model, "setSnapshotData", &_zephir_call_cache[12]);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(NULL, model, "setSnapshotData", &_zephir_call_cache[18], &_15$$10);
+		ZEPHIR_CALL_METHOD_CACHED(&_14$$9, &updateModel, "getSnapshotData", &_zephir_call_cache[13]);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(&_16$$10, &updateModel, "getOldSnapshotData", &_zephir_call_cache[19]);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, model, "setSnapshotData", &_zephir_call_cache[12], &_14$$9);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(NULL, model, "setOldSnapshotData", &_zephir_call_cache[20], &_16$$10);
+		ZEPHIR_RESOLVE_METHOD_CACHED(model, "setOldSnapshotData", &_zephir_call_cache[14]);
+		zephir_check_call_status();
+		ZEPHIR_CALL_METHOD_CACHED(&_15$$9, &updateModel, "getOldSnapshotData", &_zephir_call_cache[15]);
+		zephir_check_call_status();
+		ZEPHIR_CALL_METHOD_CACHED(NULL, model, "setOldSnapshotData", &_zephir_call_cache[14], &_15$$9);
 		zephir_check_call_status();
 	}
 	ZEPHIR_MM_RESTORE();

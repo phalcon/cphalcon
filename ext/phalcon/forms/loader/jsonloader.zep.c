@@ -16,7 +16,6 @@
 #include "kernel/memory.h"
 #include "kernel/fcall.h"
 #include "kernel/operators.h"
-#include "ext/spl/spl_exceptions.h"
 #include "kernel/exception.h"
 #include "kernel/file.h"
 
@@ -59,16 +58,12 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, __construct)
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&source_zv);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("source", 6, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(source)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&source_zv, source);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 819, &source_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "source"), 831, &source_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -80,6 +75,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, __construct)
  */
 PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, load)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[18];
 	zval _4$$3;
 	zend_bool _1, _12;
 	zval ex, definitions, json, loader, _0, _2, _9, _13, _15, _3$$3, _5$$4, _6$$4, _7$$4, _8$$4, _10$$5, _11$$5, _14$$7;
@@ -105,25 +102,22 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, load)
 	ZVAL_UNDEF(&_11$$5);
 	ZVAL_UNDEF(&_14$$7);
 	ZVAL_UNDEF(&_4$$3);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[8];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("source", 6, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 18, __func__);
 
 	zephir_memory_observe(&json);
-	zephir_read_property_cached(&json, this_ptr, _zephir_prop_0, 819, PH_NOISY_CC);
+	zephir_read_property_cached(&json, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "source"), 831, PH_NOISY_CC);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_CALL_FUNCTION(&_0, "is_file", NULL, 116, &json);
+	ZEPHIR_CALL_FUNCTION(&_0, "is_file", NULL, 117, &json);
 	zephir_check_call_status();
 	_1 = zephir_is_true(&_0);
 	if (_1) {
-		ZEPHIR_CALL_FUNCTION(&_2, "is_readable", NULL, 162, &json);
+		ZEPHIR_CALL_FUNCTION(&_2, "is_readable", NULL, 165, &json);
 		zephir_check_call_status();
 		_1 = zephir_is_true(&_2);
 	}
@@ -149,6 +143,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, load)
 			zephir_constructor_finish(&_5$$4);
 		}
 
+		ZEPHIR_RESOLVE_METHOD_CACHED(&_5$$4, "__invoke", &_zephir_call_cache[2]);
+		zephir_check_call_status_or_jump(try_end_1);
 		ZVAL_BOOL(&_6$$4, 1);
 		ZVAL_LONG(&_7$$4, 512);
 		ZVAL_LONG(&_8$$4, 4194304);
@@ -182,7 +178,7 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, load)
 	}
 	_12 = Z_TYPE_P(&definitions) != IS_ARRAY;
 	if (!(_12)) {
-		ZEPHIR_CALL_FUNCTION(&_13, "array_is_list", NULL, 163, &definitions);
+		ZEPHIR_CALL_FUNCTION(&_13, "array_is_list", NULL, 166, &definitions);
 		zephir_check_call_status();
 		_12 = !zephir_is_true(&_13);
 	}
@@ -246,6 +242,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFclose)
  */
 PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFgetCsv)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_string *separator = NULL;
 	zend_long length = 0, ZEPHIR_LAST_CALL_STATUS;
@@ -257,6 +255,7 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFgetCsv)
 	ZVAL_UNDEF(&escape_sub);
 	ZVAL_NULL(&__$null);
 	ZVAL_UNDEF(&_0);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(1, 5)
 		Z_PARAM_ZVAL(stream)
@@ -266,8 +265,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFgetCsv)
 		Z_PARAM_ZVAL_OR_NULL(enclosure)
 		Z_PARAM_ZVAL_OR_NULL(escape)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	stream = ZEND_CALL_ARG(execute_data, 1);
 	if (ZEND_NUM_ARGS() > 1) {
 		length_param = ZEND_CALL_ARG(execute_data, 2);
@@ -279,8 +278,7 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFgetCsv)
 		escape = ZEND_CALL_ARG(execute_data, 5);
 	}
 	if (!separator) {
-		separator = zend_string_init(ZEND_STRL(","), 0);
-		zephir_memory_observe(&separator_zv);
+		separator = ZEPHIR_INTERNED(_zephir_interned[0], ",");
 		ZVAL_STR(&separator_zv, separator);
 	} else {
 		zephir_memory_observe(&separator_zv);
@@ -345,6 +343,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFileExists)
  */
 PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFileGetContents)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_2 = NULL;
 	zend_long offset = 0, length = 0, ZEPHIR_LAST_CALL_STATUS;
@@ -369,8 +369,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFileGetContents)
 		Z_PARAM_LONG(offset)
 		Z_PARAM_LONG_OR_NULL(length, is_null_true)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		useIncludePath_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -416,6 +416,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFileGetContents)
  */
 PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFilePutContents)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long flags = 0, ZEPHIR_LAST_CALL_STATUS;
 	zval filename_zv, *data, data_sub, *flags_param = NULL, *context = NULL, context_sub, __$null, _0;
@@ -434,8 +436,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFilePutContents)
 		Z_PARAM_LONG(flags)
 		Z_PARAM_ZVAL_OR_NULL(context)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	data = ZEND_CALL_ARG(execute_data, 2);
 	if (ZEND_NUM_ARGS() > 2) {
 		flags_param = ZEND_CALL_ARG(execute_data, 3);
@@ -467,6 +469,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFilePutContents)
  */
 PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFopen)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zend_bool useIncludePath = 0;
@@ -486,8 +490,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFopen)
 		Z_PARAM_BOOL(useIncludePath)
 		Z_PARAM_ZVAL_OR_NULL(context)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	if (ZEND_NUM_ARGS() > 2) {
 		useIncludePath_param = ZEND_CALL_ARG(execute_data, 3);
 	}
@@ -521,6 +525,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFopen)
  */
 PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFwrite)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_1 = NULL;
 	zend_long length = 0, ZEPHIR_LAST_CALL_STATUS;
@@ -537,8 +543,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFwrite)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG_OR_NULL(length, is_null_true)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	handle = ZEND_CALL_ARG(execute_data, 1);
 	if (ZEND_NUM_ARGS() > 2) {
 		length_param = ZEND_CALL_ARG(execute_data, 3);
@@ -566,6 +572,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpFwrite)
  */
 PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpIsDir)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval filename_zv;
@@ -575,8 +583,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpIsDir)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(filename)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&filename_zv);
 	ZVAL_STR_COPY(&filename_zv, filename);
 	ZEPHIR_RETURN_CALL_FUNCTION("is_dir", NULL, 49, &filename_zv);
@@ -595,6 +603,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpIsDir)
  */
 PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpIsWritable)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval filename_zv;
@@ -604,8 +614,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpIsWritable)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(filename)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_memory_observe(&filename_zv);
 	ZVAL_STR_COPY(&filename_zv, filename);
 	ZEPHIR_RETURN_CALL_FUNCTION("is_writable", NULL, 50, &filename_zv);
@@ -627,6 +637,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpIsWritable)
  */
 PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpMkdir)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_bool recursive = 0;
 	zend_long permissions = 0777, ZEPHIR_LAST_CALL_STATUS;
@@ -646,8 +658,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpMkdir)
 		Z_PARAM_BOOL(recursive)
 		Z_PARAM_ZVAL_OR_NULL(context)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		permissions_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -680,6 +692,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpMkdir)
  */
 PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpUnlink)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval filename_zv, *context = NULL, context_sub, __$null;
@@ -694,8 +708,8 @@ PHP_METHOD(Phalcon_Forms_Loader_JsonLoader, phpUnlink)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(context)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		context = ZEND_CALL_ARG(execute_data, 2);
 	}

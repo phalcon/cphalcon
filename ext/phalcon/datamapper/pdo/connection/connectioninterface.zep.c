@@ -235,9 +235,9 @@ ZEPHIR_DOC_METHOD(Phalcon_DataMapper_Pdo_Connection_ConnectionInterface, getProf
 ZEPHIR_DOC_METHOD(Phalcon_DataMapper_Pdo_Connection_ConnectionInterface, isConnected);
 /**
  * Performs a query with bound values and returns the resulting
- * PDOStatement; array values will be passed through `quote()` and their
- * respective placeholders will be replaced in the query string. If the
- * profiler is enabled, the operation will be recorded.
+ * PDOStatement. An array as a value is `[value, PDO type]`, for example
+ * `[1, PDO::PARAM_INT]`. If the profiler is enabled, the operation will be
+ * recorded.
  *
  * @param string $statement
  * @param array  $values

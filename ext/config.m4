@@ -9,7 +9,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	fi
 
 	AC_DEFINE(HAVE_PHALCON, 1, [Whether you have Phalcon])
-	phalcon_sources="phalcon.c kernel/main.c kernel/memory.c kernel/exception.c kernel/debug.c kernel/backtrace.c kernel/object.c kernel/array.c kernel/string.c kernel/fcall.c kernel/require.c kernel/file.c kernel/operators.c kernel/math.c kernel/concat.c kernel/variables.c kernel/filter.c kernel/iterator.c kernel/time.c kernel/exit.c kernel/generator.c kernel/buffer.c phalcon/mvc/model/exception.zep.c
+	phalcon_sources="phalcon.c kernel/main.c kernel/memory.c kernel/exception.c kernel/debug.c kernel/backtrace.c kernel/object.c kernel/array.c kernel/string.c kernel/fcall.c kernel/require.c kernel/file.c kernel/operators.c kernel/math.c kernel/concat.c kernel/variables.c kernel/filter.c kernel/iterator.c kernel/time.c kernel/exit.c kernel/generator.c kernel/buffer.c kernel/static.c phalcon/mvc/model/exception.zep.c
 	phalcon/db/exception.zep.c
 	phalcon/contracts/events/eventsaware.zep.c
 	phalcon/di/injectionawareinterface.zep.c
@@ -119,6 +119,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/contracts/queue/connectionfactory.zep.c
 	phalcon/contracts/queue/destination.zep.c
 	phalcon/datamapper/pdo/connection/pdointerface.zep.c
+	phalcon/datamapper/pdo/exception/exception.zep.c
 	phalcon/db/adapter/abstractadapter.zep.c
 	phalcon/db/dialectinterface.zep.c
 	phalcon/dispatcher/exception.zep.c
@@ -156,7 +157,6 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/contracts/logger/logger.zep.c
 	phalcon/contracts/support/debug/templateaware.zep.c
 	phalcon/datamapper/pdo/connection/connectioninterface.zep.c
-	phalcon/datamapper/pdo/exception/exception.zep.c
 	phalcon/datamapper/query/abstractconditions.zep.c
 	phalcon/db/adapter/pdo/abstractpdo.zep.c
 	phalcon/db/dialect.zep.c
@@ -639,6 +639,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/datamapper/pdo/exception/cannotdisconnect.zep.c
 	phalcon/datamapper/pdo/exception/connectionnotfound.zep.c
 	phalcon/datamapper/pdo/exception/drivernotsupported.zep.c
+	phalcon/datamapper/pdo/exception/innerselecthasvalues.zep.c
 	phalcon/datamapper/pdo/exception/operationcancelled.zep.c
 	phalcon/datamapper/pdo/exception/unknowndrivermethod.zep.c
 	phalcon/datamapper/pdo/exception/unknownquerymethod.zep.c
@@ -1249,6 +1250,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/mvc/router/exceptions/unknownhttpmethod.zep.c
 	phalcon/mvc/router/exceptions/wrongpathskey.zep.c
 	phalcon/mvc/router/group.zep.c
+	phalcon/mvc/router/groupbeforematch.zep.c
 	phalcon/mvc/router/route.zep.c
 	phalcon/mvc/router/routerfactory.zep.c
 	phalcon/mvc/url.zep.c
@@ -1616,11 +1618,7 @@ if test "$PHP_PHALCON" = "yes"; then
 	phalcon/95__closure.zep.c
 	phalcon/96__closure.zep.c
 	phalcon/97__closure.zep.c
-	phalcon/98__closure.zep.c
-	phalcon/99__closure.zep.c
-	phalcon/100__closure.zep.c
-	phalcon/101__closure.zep.c
-	phalcon/102__closure.zep.c phalcon/annotations/scanner.c
+	phalcon/98__closure.zep.c phalcon/annotations/scanner.c
 	phalcon/annotations/parser.c
 	phalcon/mvc/model/orm.c
 	phalcon/mvc/model/query/scanner.c
@@ -1655,16 +1653,12 @@ if test "$PHP_PHALCON" = "yes"; then
 		[[#include "php_config.h"]]
 	)
 
-	dnl php-src stopped declaring HAVE_JSON in php_config.h in 8.4, so probing
-	dnl for it left ZEPHIR_USE_PHP_JSON undefined on 8.4 and 8.5 even though
-	dnl ext/json has been built in unconditionally since 8.0 -- which quietly
-	dnl demoted zephir_json_encode() to calling the userland json_encode()
-	dnl function. Probe for the header, which is what the code actually needs.
+	dnl kernel/buffer.c uses ext/json, built in unconditionally since PHP 8.0.
+	dnl Probe for its header: php-src stopped declaring HAVE_JSON in 8.4.
 	AC_CHECK_HEADERS(
 		[ext/json/php_json.h],
 		[
 			PHP_ADD_EXTENSION_DEP([phalcon], [json])
-			AC_DEFINE([ZEPHIR_USE_PHP_JSON], [1], [Whether PHP json extension is present at compile time])
 		],
 		,
 		[[#include "main/php.h"]]

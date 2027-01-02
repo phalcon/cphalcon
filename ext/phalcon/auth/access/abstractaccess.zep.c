@@ -82,6 +82,8 @@ PHP_METHOD(Phalcon_Auth_Access_AbstractAccess, getOnlyActions)
  */
 PHP_METHOD(Phalcon_Auth_Access_AbstractAccess, isAllowed)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[8];
 	zend_bool _0, _5, _1$$3, _6$$4;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zephir_fcall_cache_entry *_4 = NULL;
@@ -100,24 +102,16 @@ PHP_METHOD(Phalcon_Auth_Access_AbstractAccess, isAllowed)
 	ZVAL_UNDEF(&_7$$4);
 	ZVAL_UNDEF(&_8$$4);
 	ZVAL_UNDEF(&context);
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("exceptActions", 13, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("onlyActions", 11, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(2, 3)
 		Z_PARAM_OBJECT_OF_CLASS(guard, phalcon_contracts_auth_guard_guard_ce)
 		Z_PARAM_STR(actionName)
 		Z_PARAM_OPTIONAL
 		ZEPHIR_Z_PARAM_ARRAY(context, context_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 8, __func__);
 	guard = ZEND_CALL_ARG(execute_data, 1);
 	if (ZEND_NUM_ARGS() > 2) {
 		context_param = ZEND_CALL_ARG(execute_data, 3);
@@ -132,7 +126,7 @@ PHP_METHOD(Phalcon_Auth_Access_AbstractAccess, isAllowed)
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&allowed, this_ptr, "allowedIf", &_zephir_call_cache[0], guard);
 	zephir_check_call_status();
-	_0 = zephir_isempty_property_fast(this_ptr, _zephir_prop_0);
+	_0 = zephir_isempty_property_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "exceptActions"), 106);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -140,7 +134,7 @@ PHP_METHOD(Phalcon_Auth_Access_AbstractAccess, isAllowed)
 	if (!(_0)) {
 		_1$$3 = zephir_is_true(&allowed);
 		if (!(_1$$3)) {
-			zephir_read_property_cached(&_2$$3, this_ptr, _zephir_prop_0, 103, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_2$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "exceptActions"), 106, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -151,7 +145,7 @@ PHP_METHOD(Phalcon_Auth_Access_AbstractAccess, isAllowed)
 		}
 		RETURN_MM_BOOL(_1$$3);
 	}
-	_5 = zephir_isempty_property_fast(this_ptr, _zephir_prop_1);
+	_5 = zephir_isempty_property_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "onlyActions"), 107);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -159,7 +153,7 @@ PHP_METHOD(Phalcon_Auth_Access_AbstractAccess, isAllowed)
 	if (!(_5)) {
 		_6$$4 = zephir_is_true(&allowed);
 		if (_6$$4) {
-			zephir_read_property_cached(&_7$$4, this_ptr, _zephir_prop_1, 104, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_7$$4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "onlyActions"), 107, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -187,23 +181,21 @@ PHP_METHOD(Phalcon_Auth_Access_AbstractAccess, redirectTo)
  */
 PHP_METHOD(Phalcon_Auth_Access_AbstractAccess, setExceptActions)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *exceptActions_param = NULL;
 	zval exceptActions;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&exceptActions);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("exceptActions", 13, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(0, 1)
 		Z_PARAM_OPTIONAL
 		ZEPHIR_Z_PARAM_ARRAY(exceptActions, exceptActions_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 0, 1, &exceptActions_param);
 	if (!exceptActions_param) {
 		ZEPHIR_INIT_VAR(&exceptActions);
@@ -211,7 +203,7 @@ PHP_METHOD(Phalcon_Auth_Access_AbstractAccess, setExceptActions)
 	} else {
 		zephir_get_arrval(&exceptActions, exceptActions_param);
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 103, &exceptActions);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "exceptActions"), 106, &exceptActions);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -224,23 +216,21 @@ PHP_METHOD(Phalcon_Auth_Access_AbstractAccess, setExceptActions)
  */
 PHP_METHOD(Phalcon_Auth_Access_AbstractAccess, setOnlyActions)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *onlyActions_param = NULL;
 	zval onlyActions;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&onlyActions);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("onlyActions", 11, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(0, 1)
 		Z_PARAM_OPTIONAL
 		ZEPHIR_Z_PARAM_ARRAY(onlyActions, onlyActions_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 0, 1, &onlyActions_param);
 	if (!onlyActions_param) {
 		ZEPHIR_INIT_VAR(&onlyActions);
@@ -248,7 +238,7 @@ PHP_METHOD(Phalcon_Auth_Access_AbstractAccess, setOnlyActions)
 	} else {
 		zephir_get_arrval(&onlyActions, onlyActions_param);
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 104, &onlyActions);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "onlyActions"), 107, &onlyActions);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

@@ -47,9 +47,7 @@ class Insert extends AbstractQuery
     {
         let this->store["COLUMNS"][column] = ":" . column;
 
-        if null !== value {
-            this->bind->setValue(column, value, type);
-        }
+        this->bindColumn(column, value, type);
 
         return this;
     }
@@ -68,6 +66,10 @@ class Insert extends AbstractQuery
                 this->column(value);
             } else {
                 this->column(column, value);
+
+                if null === value {
+                    this->bind->setValue(column, null);
+                }
             }
         }
 

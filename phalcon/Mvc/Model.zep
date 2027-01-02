@@ -3392,6 +3392,35 @@ abstract class Model extends AbstractInjectionAware implements EntityInterface, 
     }
 
     /**
+     * Checks if a setter belongs to the model itself. Such a setter changes
+     * the state of the model, not the data of the record. PHP ignores the case
+     * of a method name, so this method also ignores it.
+     */
+    public function isInternalSetter(string setter) -> bool
+    {
+        array internalSetters;
+
+        let internalSetters = [
+            "setconnectionservice"      : true,
+            "setdi"                     : true,
+            "setdirtystate"             : true,
+            "seteventsmanager"          : true,
+            "setoldsnapshotdata"        : true,
+            "setreadconnectionservice"  : true,
+            "setrelated"                : true,
+            "setschema"                 : true,
+            "setsnapshotdata"           : true,
+            "setsource"                 : true,
+            "setsync"                   : true,
+            "settransaction"            : true,
+            "setup"                     : true,
+            "setwriteconnectionservice" : true
+        ];
+
+        return isset internalSetters[strtolower(setter)];
+    }
+
+    /**
      * Checks if saved related records have already been loaded.
      *
      * Only returns true if the records were previously fetched
@@ -4182,6 +4211,14 @@ abstract class Model extends AbstractInjectionAware implements EntityInterface, 
      */
     public function writeAttribute(string attribute, var value) -> void
     {
+        /**
+         * The properties of this class keep the state of the model. They are
+         * not data of the record.
+         */
+        if property_exists("Phalcon\\Mvc\\Model", attribute) {
+            return;
+        }
+
         let this->{attribute} = value;
     }
 
@@ -5757,21 +5794,6 @@ abstract class Model extends AbstractInjectionAware implements EntityInterface, 
     final protected function possibleSetter(string property, var value) -> bool
     {
         var possibleSetter;
-        array localMethods;
-
-        let localMethods = [
-            "setConnectionService"      : 1,
-            "setDirtyState"             : 1,
-            "setEventsManager"          : 1,
-            "setReadConnectionService"  : 1,
-            "setOldSnapshotData"        : 1,
-            "setSchema"                 : 1,
-            "setSnapshotData"           : 1,
-            "setSource"                 : 1,
-            "setTransaction"            : 1,
-            "setWriteConnectionService" : 1
-        ];
-
 
         let possibleSetter = "set" . camelize(property);
 
@@ -5779,7 +5801,7 @@ abstract class Model extends AbstractInjectionAware implements EntityInterface, 
             return false;
         }
 
-        if isset localMethods[possibleSetter] {
+        if this->isInternalSetter(possibleSetter) {
             return false;
         }
 

@@ -72,4 +72,34 @@ class GetRenderTest extends AbstractUnitTestCase
 
         $view->getRender('partials', 'partial', [], new stdClass());
     }
+
+    /**
+     * getRender() gives the view of the call, also if the view has a different
+     * one for its own render. The callback can select a view.
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testMvcViewGetRenderPick(): void
+    {
+        $view = new View();
+        $view->setDI(new Di());
+        $view->setViewsDir(
+            $this->getDirSeparator(Talon::settings()->supportPath('assets/views'))
+        );
+        $view->pick('simple/index');
+
+        $actual = $view->getRender('partials', 'partial', ['cool_var' => 'abcde']);
+        $this->assertSame('Hey, this is a partial, also abcde', $actual);
+
+        $actual = $view->getRender(
+            'partials',
+            'partial',
+            [],
+            function (View $view): void {
+                $view->pick('simple/index');
+            }
+        );
+        $this->assertSame('We are here', $actual);
+    }
 }

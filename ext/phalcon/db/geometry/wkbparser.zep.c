@@ -58,10 +58,12 @@ ZEPHIR_INIT_CLASS(Phalcon_Db_Geometry_WkbParser)
 
 PHP_METHOD(Phalcon_Db_Geometry_WkbParser, parse)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[8];
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS, srid;
-	zval raw_zv, body, arr, _1, _8, _2$$5, _3$$5, _4$$5, _5$$5, _6$$5, _7$$5;
+	zval raw_zv, body, arr, _1, _5, _2$$5, _3$$5, _4$$5;
 	zend_string *raw = NULL;
 	zval *this_ptr = getThis();
 
@@ -69,32 +71,17 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, parse)
 	ZVAL_UNDEF(&body);
 	ZVAL_UNDEF(&arr);
 	ZVAL_UNDEF(&_1);
-	ZVAL_UNDEF(&_8);
+	ZVAL_UNDEF(&_5);
 	ZVAL_UNDEF(&_2$$5);
 	ZVAL_UNDEF(&_3$$5);
 	ZVAL_UNDEF(&_4$$5);
-	ZVAL_UNDEF(&_5$$5);
-	ZVAL_UNDEF(&_6$$5);
-	ZVAL_UNDEF(&_7$$5);
+	ZEND_TLS zend_string *_zephir_interned[3];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("buffer", 6, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("length", 6, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("position", 8, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(raw)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 8, __func__);
 	zephir_memory_observe(&raw_zv);
 	ZVAL_STR_COPY(&raw_zv, raw);
 	srid = 0;
@@ -104,7 +91,7 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, parse)
 	}
 	_0 = zephir_safe_mod_long_long(zephir_fast_strlen_ev(&raw_zv), 2) == 0;
 	if (_0) {
-		ZEPHIR_CALL_FUNCTION(&_1, "ctype_xdigit", NULL, 121, &raw_zv);
+		ZEPHIR_CALL_FUNCTION(&_1, "ctype_xdigit", NULL, 122, &raw_zv);
 		zephir_check_call_status();
 		_0 = zephir_is_true(&_1);
 	}
@@ -116,55 +103,54 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, parse)
 			ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_db_exceptions_invalidwkb_ce, "buffer too short for MySQL prefix", "phalcon/Db/Geometry/WkbParser.zep", 55);
 			return;
 		}
-		ZVAL_LONG(&_2$$5, 0);
-		ZVAL_LONG(&_3$$5, 4);
-		ZEPHIR_INIT_VAR(&_4$$5);
-		zephir_substr(&_4$$5, &raw_zv, 0 , 4 , 0);
-		ZEPHIR_INIT_VAR(&_5$$5);
-		ZVAL_STRING(&_5$$5, "V");
-		ZEPHIR_CALL_FUNCTION(&arr, "unpack", NULL, 122, &_5$$5, &_4$$5);
+		ZEPHIR_INIT_VAR(&_2$$5);
+		zephir_substr(&_2$$5, &raw_zv, 0 , 4 , 0);
+		ZEPHIR_INIT_VAR(&_3$$5);
+		ZVAL_STRING(&_3$$5, "V");
+		ZEPHIR_CALL_FUNCTION(&arr, "unpack", NULL, 123, &_3$$5, &_2$$5);
 		zephir_check_call_status();
-		zephir_memory_observe(&_6$$5);
-		zephir_array_fetch_long(&_6$$5, &arr, 1, PH_NOISY, "phalcon/Db/Geometry/WkbParser.zep", 59);
+		zephir_memory_observe(&_4$$5);
+		zephir_array_fetch_long(&_4$$5, &arr, 1, PH_NOISY, "phalcon/Db/Geometry/WkbParser.zep", 59);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		srid = zephir_get_intval(&_6$$5);
-		ZVAL_LONG(&_7$$5, 4);
+		srid = zephir_get_intval(&_4$$5);
 		ZEPHIR_INIT_NVAR(&body);
 		zephir_substr(&body, &raw_zv, 4 , 0, ZEPHIR_SUBSTR_NO_LENGTH);
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 655, &body);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "buffer"), 665, &body);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZVAL_UNDEF(&_8);
-	ZVAL_LONG(&_8, zephir_fast_strlen_ev(&body));
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 656, &_8);
+	ZVAL_UNDEF(&_5);
+	ZVAL_LONG(&_5, zephir_fast_strlen_ev(&body));
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "length"), 666, &_5);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZVAL_UNDEF(&_8);
-	ZVAL_LONG(&_8, 0);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 657, &_8);
+	ZVAL_UNDEF(&_5);
+	ZVAL_LONG(&_5, 0);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "position"), 667, &_5);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZVAL_LONG(&_8, srid);
-	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "readGeometry", &_zephir_call_cache[0], &_8);
+	ZVAL_LONG(&_5, srid);
+	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "readGeometry", &_zephir_call_cache[0], &_5);
 	zephir_check_call_status();
 	RETURN_MM();
 }
 
 PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readGeometry)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[29];
 	zend_bool little = 0, hasZ = 0, hasM = 0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zval *outerSrid_param = NULL, *depth_param = NULL, byteOrder, typeWord, geomCode, baseType, srid, count, items, _0, _1, _2, _3, _4, _5$$4, _6$$5, _7$$6, _8$$7, _9$$9, _10$$9, _11$$9, _12$$10, _13$$10, _14$$10, _15$$10, _16$$11, _17$$11, _18$$11, _19$$11, _20$$12, _21$$13, _22$$13, _23$$17, _24$$17;
+	zval *outerSrid_param = NULL, *depth_param = NULL, byteOrder, typeWord, geomCode, baseType, srid, count, items, _0, _1, _2, _3, _4, _5$$4, _6$$9, _7$$9, _8$$9, _9$$10, _10$$10, _11$$10, _12$$10, _13$$11, _14$$11, _15$$11, _16$$11, _17$$12, _18$$13, _19$$13, _20$$17, _21$$17;
 	zend_long outerSrid, depth = 0, ZEPHIR_LAST_CALL_STATUS, i = 0;
 	zval *this_ptr = getThis();
 
@@ -181,33 +167,30 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readGeometry)
 	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&_4);
 	ZVAL_UNDEF(&_5$$4);
-	ZVAL_UNDEF(&_6$$5);
-	ZVAL_UNDEF(&_7$$6);
-	ZVAL_UNDEF(&_8$$7);
-	ZVAL_UNDEF(&_9$$9);
-	ZVAL_UNDEF(&_10$$9);
-	ZVAL_UNDEF(&_11$$9);
+	ZVAL_UNDEF(&_6$$9);
+	ZVAL_UNDEF(&_7$$9);
+	ZVAL_UNDEF(&_8$$9);
+	ZVAL_UNDEF(&_9$$10);
+	ZVAL_UNDEF(&_10$$10);
+	ZVAL_UNDEF(&_11$$10);
 	ZVAL_UNDEF(&_12$$10);
-	ZVAL_UNDEF(&_13$$10);
-	ZVAL_UNDEF(&_14$$10);
-	ZVAL_UNDEF(&_15$$10);
+	ZVAL_UNDEF(&_13$$11);
+	ZVAL_UNDEF(&_14$$11);
+	ZVAL_UNDEF(&_15$$11);
 	ZVAL_UNDEF(&_16$$11);
-	ZVAL_UNDEF(&_17$$11);
-	ZVAL_UNDEF(&_18$$11);
-	ZVAL_UNDEF(&_19$$11);
-	ZVAL_UNDEF(&_20$$12);
-	ZVAL_UNDEF(&_21$$13);
-	ZVAL_UNDEF(&_22$$13);
-	ZVAL_UNDEF(&_23$$17);
-	ZVAL_UNDEF(&_24$$17);
+	ZVAL_UNDEF(&_17$$12);
+	ZVAL_UNDEF(&_18$$13);
+	ZVAL_UNDEF(&_19$$13);
+	ZVAL_UNDEF(&_20$$17);
+	ZVAL_UNDEF(&_21$$17);
 	ZEND_TLS zephir_method_cache _zephir_call_cache[15];
 	ZEND_PARSE_PARAMETERS_START(1, 2)
 		Z_PARAM_LONG(outerSrid)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG(depth)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 29, __func__);
 	zephir_fetch_params(1, 1, 1, &outerSrid_param, &depth_param);
 	if (depth > 32) {
 		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_db_exceptions_invalidwkb_ce, "geometry nesting exceeds the maximum supported depth", "phalcon/Db/Geometry/WkbParser.zep", 83);
@@ -271,30 +254,24 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readGeometry)
 	if (ZEPHIR_GE_LONG(&geomCode, 3000)) {
 		hasZ = 1;
 		hasM = 1;
-		ZEPHIR_INIT_VAR(&_6$$5);
-		ZVAL_LONG(&_6$$5, 3000);
 		ZEPHIR_INIT_VAR(&baseType);
-		zephir_sub_function(&baseType, &geomCode, &_6$$5);
+		zephir_sub_zval_long(&baseType, &geomCode, 3000);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	} else if (ZEPHIR_GE_LONG(&geomCode, 2000)) {
 		hasM = 1;
-		ZEPHIR_INIT_VAR(&_7$$6);
-		ZVAL_LONG(&_7$$6, 2000);
 		ZEPHIR_INIT_NVAR(&baseType);
-		zephir_sub_function(&baseType, &geomCode, &_7$$6);
+		zephir_sub_zval_long(&baseType, &geomCode, 2000);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	} else if (ZEPHIR_GE_LONG(&geomCode, 1000)) {
 		hasZ = 1;
-		ZEPHIR_INIT_VAR(&_8$$7);
-		ZVAL_LONG(&_8$$7, 1000);
 		ZEPHIR_INIT_NVAR(&baseType);
-		zephir_sub_function(&baseType, &geomCode, &_8$$7);
+		zephir_sub_zval_long(&baseType, &geomCode, 1000);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -312,44 +289,44 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readGeometry)
 	goto zephir_switch_0_clause_7;
 	zephir_switch_0_clause_0: ;
 		if (little) {
-			ZVAL_BOOL(&_9$$9, 1);
+			ZVAL_BOOL(&_6$$9, 1);
 		} else {
-			ZVAL_BOOL(&_9$$9, 0);
+			ZVAL_BOOL(&_6$$9, 0);
 		}
 		if (hasZ) {
-			ZVAL_BOOL(&_10$$9, 1);
+			ZVAL_BOOL(&_7$$9, 1);
 		} else {
-			ZVAL_BOOL(&_10$$9, 0);
+			ZVAL_BOOL(&_7$$9, 0);
 		}
 		if (hasM) {
-			ZVAL_BOOL(&_11$$9, 1);
+			ZVAL_BOOL(&_8$$9, 1);
 		} else {
-			ZVAL_BOOL(&_11$$9, 0);
+			ZVAL_BOOL(&_8$$9, 0);
 		}
-		ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "readPoint", &_zephir_call_cache[3], &_9$$9, &_10$$9, &_11$$9, &srid);
+		ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "readPoint", &_zephir_call_cache[3], &_6$$9, &_7$$9, &_8$$9, &srid);
 		zephir_check_call_status();
 		RETURN_MM();
 	zephir_switch_0_clause_1: ;
 		object_init_ex(return_value, phalcon_db_geometry_linestring_ce);
 		zephir_constructor_start(return_value);
 		if (little) {
-			ZVAL_BOOL(&_13$$10, 1);
+			ZVAL_BOOL(&_10$$10, 1);
 		} else {
-			ZVAL_BOOL(&_13$$10, 0);
+			ZVAL_BOOL(&_10$$10, 0);
 		}
 		if (hasZ) {
-			ZVAL_BOOL(&_14$$10, 1);
+			ZVAL_BOOL(&_11$$10, 1);
 		} else {
-			ZVAL_BOOL(&_14$$10, 0);
+			ZVAL_BOOL(&_11$$10, 0);
 		}
 		if (hasM) {
-			ZVAL_BOOL(&_15$$10, 1);
+			ZVAL_BOOL(&_12$$10, 1);
 		} else {
-			ZVAL_BOOL(&_15$$10, 0);
+			ZVAL_BOOL(&_12$$10, 0);
 		}
-		ZEPHIR_CALL_METHOD_CACHED(&_12$$10, this_ptr, "readPointList", &_zephir_call_cache[4], &_13$$10, &_14$$10, &_15$$10);
+		ZEPHIR_CALL_METHOD_CACHED(&_9$$10, this_ptr, "readPointList", &_zephir_call_cache[4], &_10$$10, &_11$$10, &_12$$10);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(NULL, return_value, "__construct", &_zephir_call_cache[5], &_12$$10, &srid);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, return_value, "__construct", &_zephir_call_cache[5], &_9$$10, &srid);
 		zephir_check_call_status();
 		zephir_constructor_finish(return_value);
 		RETURN_MM();
@@ -357,23 +334,23 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readGeometry)
 		object_init_ex(return_value, phalcon_db_geometry_polygon_ce);
 		zephir_constructor_start(return_value);
 		if (little) {
-			ZVAL_BOOL(&_17$$11, 1);
+			ZVAL_BOOL(&_14$$11, 1);
 		} else {
-			ZVAL_BOOL(&_17$$11, 0);
+			ZVAL_BOOL(&_14$$11, 0);
 		}
 		if (hasZ) {
-			ZVAL_BOOL(&_18$$11, 1);
+			ZVAL_BOOL(&_15$$11, 1);
 		} else {
-			ZVAL_BOOL(&_18$$11, 0);
+			ZVAL_BOOL(&_15$$11, 0);
 		}
 		if (hasM) {
-			ZVAL_BOOL(&_19$$11, 1);
+			ZVAL_BOOL(&_16$$11, 1);
 		} else {
-			ZVAL_BOOL(&_19$$11, 0);
+			ZVAL_BOOL(&_16$$11, 0);
 		}
-		ZEPHIR_CALL_METHOD_CACHED(&_16$$11, this_ptr, "readRingList", &_zephir_call_cache[6], &_17$$11, &_18$$11, &_19$$11);
+		ZEPHIR_CALL_METHOD_CACHED(&_13$$11, this_ptr, "readRingList", &_zephir_call_cache[6], &_14$$11, &_15$$11, &_16$$11);
 		zephir_check_call_status();
-		ZEPHIR_CALL_METHOD_CACHED(NULL, return_value, "__construct", &_zephir_call_cache[7], &_16$$11, &srid);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, return_value, "__construct", &_zephir_call_cache[7], &_13$$11, &srid);
 		zephir_check_call_status();
 		zephir_constructor_finish(return_value);
 		RETURN_MM();
@@ -382,11 +359,11 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readGeometry)
 	zephir_switch_0_clause_5: ;
 	zephir_switch_0_clause_6: ;
 		if (little) {
-			ZVAL_BOOL(&_20$$12, 1);
+			ZVAL_BOOL(&_17$$12, 1);
 		} else {
-			ZVAL_BOOL(&_20$$12, 0);
+			ZVAL_BOOL(&_17$$12, 0);
 		}
-		ZEPHIR_CALL_METHOD_CACHED(&count, this_ptr, "readUint32", &_zephir_call_cache[8], &_20$$12);
+		ZEPHIR_CALL_METHOD_CACHED(&count, this_ptr, "readUint32", &_zephir_call_cache[8], &_17$$12);
 		zephir_check_call_status();
 		ZEPHIR_INIT_VAR(&items);
 		array_init(&items);
@@ -395,10 +372,10 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readGeometry)
 			if (!(ZEPHIR_GT_LONG(&count, i))) {
 				break;
 			}
-			ZVAL_LONG(&_22$$13, (depth + 1));
-			ZEPHIR_CALL_METHOD_CACHED(&_21$$13, this_ptr, "readGeometry", &_zephir_call_cache[9], &srid, &_22$$13);
+			ZVAL_LONG(&_19$$13, (depth + 1));
+			ZEPHIR_CALL_METHOD_CACHED(&_18$$13, this_ptr, "readGeometry", &_zephir_call_cache[9], &srid, &_19$$13);
 			zephir_check_call_status();
-			zephir_array_append(&items, &_21$$13, PH_SEPARATE, "phalcon/Db/Geometry/WkbParser.zep", 129);
+			zephir_array_append(&items, &_18$$13, PH_SEPARATE, "phalcon/Db/Geometry/WkbParser.zep", 129);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -436,19 +413,19 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readGeometry)
 		zephir_constructor_finish(return_value);
 		RETURN_MM();
 	zephir_switch_0_clause_7: ;
-		ZEPHIR_INIT_VAR(&_23$$17);
-		object_init_ex(&_23$$17, phalcon_db_exceptions_invalidwkb_ce);
-		zephir_constructor_start(&_23$$17);
-		ZEPHIR_INIT_VAR(&_24$$17);
-		ZEPHIR_CONCAT_SV(&_24$$17, "unknown geometry type ", &baseType);
+		ZEPHIR_INIT_VAR(&_20$$17);
+		object_init_ex(&_20$$17, phalcon_db_exceptions_invalidwkb_ce);
+		zephir_constructor_start(&_20$$17);
+		ZEPHIR_INIT_VAR(&_21$$17);
+		ZEPHIR_CONCAT_SV(&_21$$17, "unknown geometry type ", &baseType);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &_23$$17, "__construct", &_zephir_call_cache[14], &_24$$17);
+		ZEPHIR_CALL_METHOD_CACHED(NULL, &_20$$17, "__construct", &_zephir_call_cache[14], &_21$$17);
 		zephir_check_call_status();
-		zephir_constructor_finish(&_23$$17);
-		zephir_throw_exception_debug(&_23$$17, "phalcon/Db/Geometry/WkbParser.zep", 148);
+		zephir_constructor_finish(&_20$$17);
+		zephir_throw_exception_debug(&_20$$17, "phalcon/Db/Geometry/WkbParser.zep", 148);
 		ZEPHIR_MM_RESTORE();
 		return;
 
@@ -456,6 +433,8 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readGeometry)
 
 PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readPoint)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[8];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long srid, ZEPHIR_LAST_CALL_STATUS;
 	zval *little_param = NULL, *hasZ_param = NULL, *hasM_param = NULL, *srid_param = NULL, x, y, _0, _1, _2, _3, _4, _5;
@@ -477,8 +456,8 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readPoint)
 		Z_PARAM_BOOL(hasM)
 		Z_PARAM_LONG(srid)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 8, __func__);
 	zephir_fetch_params(1, 4, 0, &little_param, &hasZ_param, &hasM_param, &srid_param);
 	if (little) {
 		ZVAL_BOOL(&_0, 1);
@@ -525,6 +504,8 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readPoint)
  */
 PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readPointList)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[11];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS, i = 0;
 	zval *little_param = NULL, *hasZ_param = NULL, *hasM_param = NULL, count, x, y, points, _0, _1$$3, _2$$3, _3$$3, _4$$3, _5$$3, _6$$3;
@@ -548,8 +529,8 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readPointList)
 		Z_PARAM_BOOL(hasZ)
 		Z_PARAM_BOOL(hasM)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 11, __func__);
 	zephir_fetch_params(1, 3, 0, &little_param, &hasZ_param, &hasM_param);
 	ZEPHIR_INIT_VAR(&points);
 	array_init(&points);
@@ -617,6 +598,8 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readPointList)
  */
 PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readRingList)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS, i = 0;
 	zval *little_param = NULL, *hasZ_param = NULL, *hasM_param = NULL, count, rings, _0, _1$$3, _2$$3, _3$$3, _4$$3;
@@ -636,8 +619,8 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readRingList)
 		Z_PARAM_BOOL(hasZ)
 		Z_PARAM_BOOL(hasM)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	zephir_fetch_params(1, 3, 0, &little_param, &hasZ_param, &hasM_param);
 	ZEPHIR_INIT_VAR(&rings);
 	array_init(&rings);
@@ -682,6 +665,8 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readRingList)
 
 PHP_METHOD(Phalcon_Db_Geometry_WkbParser, skipExtraOrdinates)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[2];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *little_param = NULL, *hasZ_param = NULL, *hasM_param = NULL, _0$$3, _1$$4;
@@ -696,8 +681,8 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, skipExtraOrdinates)
 		Z_PARAM_BOOL(hasZ)
 		Z_PARAM_BOOL(hasM)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 2, __func__);
 	zephir_fetch_params(1, 3, 0, &little_param, &hasZ_param, &hasM_param);
 	if (hasZ) {
 		if (little) {
@@ -722,8 +707,10 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, skipExtraOrdinates)
 
 PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readByte)
 {
-	zend_bool _3;
-	zval arr, _0, _1, _2, _4, _5, _6, _7, _8, _9, _10, _11;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[10];
+	zend_bool _2;
+	zval arr, _0, _1, _3, _4, _5, _6, _7, _8, _9;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *this_ptr = getThis();
@@ -731,164 +718,132 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readByte)
 	ZVAL_UNDEF(&arr);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
-	ZVAL_UNDEF(&_2);
+	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&_4);
 	ZVAL_UNDEF(&_5);
 	ZVAL_UNDEF(&_6);
 	ZVAL_UNDEF(&_7);
 	ZVAL_UNDEF(&_8);
 	ZVAL_UNDEF(&_9);
-	ZVAL_UNDEF(&_10);
-	ZVAL_UNDEF(&_11);
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("position", 8, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("length", 6, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("buffer", 6, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEND_TLS zend_string *_zephir_interned[3];
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 10, __func__);
 
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 657, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "position"), 667, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_INIT_VAR(&_1);
-	ZVAL_LONG(&_1, 1);
-	ZEPHIR_INIT_VAR(&_2);
-	zephir_add_function(&_2, &_0, &_1);
+	zephir_add_zval_long(&_1, &_0, 1);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_1, 656, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "length"), 666, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	_3 = ZEPHIR_GT(&_2, &_0);
+	_2 = ZEPHIR_GT(&_1, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	if (_3) {
+	if (_2) {
 		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_db_exceptions_invalidwkb_ce, "truncated buffer", "phalcon/Db/Geometry/WkbParser.zep", 221);
 		return;
 	}
-	zephir_read_property_cached(&_4, this_ptr, _zephir_prop_2, 655, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "buffer"), 665, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_read_property_cached(&_5, this_ptr, _zephir_prop_0, 657, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "position"), 667, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZVAL_LONG(&_6, 1);
-	ZEPHIR_INIT_VAR(&_7);
-	zephir_substr(&_7, &_4, zephir_get_intval(&_5), 1 , 0);
-	ZEPHIR_INIT_VAR(&_8);
-	ZVAL_STRING(&_8, "C");
-	ZEPHIR_CALL_FUNCTION(&arr, "unpack", NULL, 122, &_8, &_7);
+	ZEPHIR_INIT_VAR(&_5);
+	zephir_substr(&_5, &_3, zephir_get_intval(&_4), 1 , 0);
+	ZEPHIR_INIT_VAR(&_6);
+	ZVAL_STRING(&_6, "C");
+	ZEPHIR_CALL_FUNCTION(&arr, "unpack", NULL, 123, &_6, &_5);
 	zephir_check_call_status();
-	zephir_read_property_cached(&_9, this_ptr, _zephir_prop_0, 657, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_7, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "position"), 667, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_INIT_NVAR(&_1);
-	ZVAL_LONG(&_1, 1);
-	ZEPHIR_INIT_VAR(&_10);
-	zephir_add_function(&_10, &_9, &_1);
+	ZEPHIR_INIT_VAR(&_8);
+	zephir_add_zval_long(&_8, &_7, 1);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 657, &_10);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "position"), 667, &_8);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_memory_observe(&_11);
-	zephir_array_fetch_long(&_11, &arr, 1, PH_NOISY, "phalcon/Db/Geometry/WkbParser.zep", 227);
+	zephir_memory_observe(&_9);
+	zephir_array_fetch_long(&_9, &arr, 1, PH_NOISY, "phalcon/Db/Geometry/WkbParser.zep", 227);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	RETURN_MM_LONG(zephir_get_intval(&_11));
+	RETURN_MM_LONG(zephir_get_intval(&_9));
 }
 
 PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readUint32)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[10];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *little_param = NULL, fmt, arr, _0, _1, _2, _4, _5, _6, _7, _8, _9, _10;
-	zend_bool little, _3;
+	zval *little_param = NULL, fmt, arr, _0, _1, _3, _4, _5, _6, _7, _8;
+	zend_bool little, _2;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&fmt);
 	ZVAL_UNDEF(&arr);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
-	ZVAL_UNDEF(&_2);
+	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&_4);
 	ZVAL_UNDEF(&_5);
 	ZVAL_UNDEF(&_6);
 	ZVAL_UNDEF(&_7);
 	ZVAL_UNDEF(&_8);
-	ZVAL_UNDEF(&_9);
-	ZVAL_UNDEF(&_10);
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("position", 8, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("length", 6, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("buffer", 6, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[3];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_BOOL(little)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 10, __func__);
 	zephir_fetch_params(1, 1, 0, &little_param);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 657, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "position"), 667, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_INIT_VAR(&_1);
-	ZVAL_LONG(&_1, 4);
-	ZEPHIR_INIT_VAR(&_2);
-	zephir_add_function(&_2, &_0, &_1);
+	zephir_add_zval_long(&_1, &_0, 4);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_1, 656, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "length"), 666, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	_3 = ZEPHIR_GT(&_2, &_0);
+	_2 = ZEPHIR_GT(&_1, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	if (_3) {
+	if (_2) {
 		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_db_exceptions_invalidwkb_ce, "truncated buffer", "phalcon/Db/Geometry/WkbParser.zep", 235);
 		return;
 	}
@@ -899,111 +854,94 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readUint32)
 		ZEPHIR_INIT_NVAR(&fmt);
 		ZVAL_STRING(&fmt, "N");
 	}
-	zephir_read_property_cached(&_4, this_ptr, _zephir_prop_2, 655, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "buffer"), 665, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_read_property_cached(&_5, this_ptr, _zephir_prop_0, 657, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "position"), 667, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZVAL_LONG(&_6, 4);
-	ZEPHIR_INIT_VAR(&_7);
-	zephir_substr(&_7, &_4, zephir_get_intval(&_5), 4 , 0);
-	ZEPHIR_CALL_FUNCTION(&arr, "unpack", NULL, 122, &fmt, &_7);
+	ZEPHIR_INIT_VAR(&_5);
+	zephir_substr(&_5, &_3, zephir_get_intval(&_4), 4 , 0);
+	ZEPHIR_CALL_FUNCTION(&arr, "unpack", NULL, 123, &fmt, &_5);
 	zephir_check_call_status();
-	zephir_read_property_cached(&_8, this_ptr, _zephir_prop_0, 657, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "position"), 667, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_INIT_NVAR(&_1);
-	ZVAL_LONG(&_1, 4);
-	ZEPHIR_INIT_VAR(&_9);
-	zephir_add_function(&_9, &_8, &_1);
+	ZEPHIR_INIT_VAR(&_7);
+	zephir_add_zval_long(&_7, &_6, 4);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 657, &_9);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "position"), 667, &_7);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_memory_observe(&_10);
-	zephir_array_fetch_long(&_10, &arr, 1, PH_NOISY, "phalcon/Db/Geometry/WkbParser.zep", 242);
+	zephir_memory_observe(&_8);
+	zephir_array_fetch_long(&_8, &arr, 1, PH_NOISY, "phalcon/Db/Geometry/WkbParser.zep", 242);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	RETURN_MM_LONG(zephir_get_intval(&_10));
+	RETURN_MM_LONG(zephir_get_intval(&_8));
 }
 
 PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readDouble)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[10];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *little_param = NULL, fmt, arr, _0, _1, _2, _4, _5, _6, _7, _8, _9, _10;
-	zend_bool little, _3;
+	zval *little_param = NULL, fmt, arr, _0, _1, _3, _4, _5, _6, _7, _8;
+	zend_bool little, _2;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&fmt);
 	ZVAL_UNDEF(&arr);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
-	ZVAL_UNDEF(&_2);
+	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&_4);
 	ZVAL_UNDEF(&_5);
 	ZVAL_UNDEF(&_6);
 	ZVAL_UNDEF(&_7);
 	ZVAL_UNDEF(&_8);
-	ZVAL_UNDEF(&_9);
-	ZVAL_UNDEF(&_10);
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("position", 8, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("length", 6, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("buffer", 6, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[3];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_BOOL(little)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 10, __func__);
 	zephir_fetch_params(1, 1, 0, &little_param);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 657, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "position"), 667, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_INIT_VAR(&_1);
-	ZVAL_LONG(&_1, 8);
-	ZEPHIR_INIT_VAR(&_2);
-	zephir_add_function(&_2, &_0, &_1);
+	zephir_add_zval_long(&_1, &_0, 8);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_1, 656, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "length"), 666, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	_3 = ZEPHIR_GT(&_2, &_0);
+	_2 = ZEPHIR_GT(&_1, &_0);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	if (_3) {
+	if (_2) {
 		ZEPHIR_THROW_EXCEPTION_DEBUG_STR(phalcon_db_exceptions_invalidwkb_ce, "truncated buffer", "phalcon/Db/Geometry/WkbParser.zep", 250);
 		return;
 	}
@@ -1014,45 +952,42 @@ PHP_METHOD(Phalcon_Db_Geometry_WkbParser, readDouble)
 		ZEPHIR_INIT_NVAR(&fmt);
 		ZVAL_STRING(&fmt, "E");
 	}
-	zephir_read_property_cached(&_4, this_ptr, _zephir_prop_2, 655, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "buffer"), 665, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_read_property_cached(&_5, this_ptr, _zephir_prop_0, 657, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "position"), 667, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZVAL_LONG(&_6, 8);
-	ZEPHIR_INIT_VAR(&_7);
-	zephir_substr(&_7, &_4, zephir_get_intval(&_5), 8 , 0);
-	ZEPHIR_CALL_FUNCTION(&arr, "unpack", NULL, 122, &fmt, &_7);
+	ZEPHIR_INIT_VAR(&_5);
+	zephir_substr(&_5, &_3, zephir_get_intval(&_4), 8 , 0);
+	ZEPHIR_CALL_FUNCTION(&arr, "unpack", NULL, 123, &fmt, &_5);
 	zephir_check_call_status();
-	zephir_read_property_cached(&_8, this_ptr, _zephir_prop_0, 657, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "position"), 667, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_INIT_NVAR(&_1);
-	ZVAL_LONG(&_1, 8);
-	ZEPHIR_INIT_VAR(&_9);
-	zephir_add_function(&_9, &_8, &_1);
+	ZEPHIR_INIT_VAR(&_7);
+	zephir_add_zval_long(&_7, &_6, 8);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 657, &_9);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "position"), 667, &_7);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_memory_observe(&_10);
-	zephir_array_fetch_long(&_10, &arr, 1, PH_NOISY, "phalcon/Db/Geometry/WkbParser.zep", 257);
+	zephir_memory_observe(&_8);
+	zephir_array_fetch_long(&_8, &arr, 1, PH_NOISY, "phalcon/Db/Geometry/WkbParser.zep", 257);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	RETURN_MM_DOUBLE(zephir_get_doubleval(&_10));
+	RETURN_MM_DOUBLE(zephir_get_doubleval(&_8));
 }
 

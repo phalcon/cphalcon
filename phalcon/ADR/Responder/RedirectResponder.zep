@@ -44,7 +44,7 @@ class RedirectResponder implements Responder
              * explicit external redirect opts out of the gate.
              */
             if !result->external() &&
-                preg_match("~^(?:[a-z][a-z0-9+.\\-]*:|//)~i", url) {
+                preg_match("~^(?:[a-z][a-z0-9+.\\-]*:|//| |[^?#]*[\\\\\\x00-\\x1F\\x7F])~i", url) {
                 let url = "/";
             }
 

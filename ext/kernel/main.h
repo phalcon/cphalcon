@@ -254,19 +254,23 @@ static zend_always_inline bool zephir_parse_arg_bool_weak(zval *arg, bool *dest,
 		return;                 \
 	} while (0)
 
-/** Return zval checking if it's needed to ctor */
-#define RETURN_CCTOR(v)            \
-	do {                           \
-		ZVAL_DUP(return_value, v); \
-		ZEPHIR_MM_RESTORE();       \
-		return;                    \
+/**
+ * Return a local's value. Shared, as PHP's ZEND_RETURN shares it: an array
+ * is separated by the first write through any of its holders, so copying it
+ * here only doubled it (#2890).
+ */
+#define RETURN_CCTOR(v)                   \
+	do {                                  \
+		ZVAL_COPY_DEREF(return_value, v); \
+		ZEPHIR_MM_RESTORE();              \
+		return;                           \
 	} while (0)
 
-/** Return zval checking if it's needed to ctor, without restoring the memory stack  */
-#define RETURN_CCTORW(v)           \
-	do {                           \
-		ZVAL_DUP(return_value, v); \
-		return;                    \
+/** Return a local's value, shared, without restoring the memory stack */
+#define RETURN_CCTORW(v)                  \
+	do {                                  \
+		ZVAL_COPY_DEREF(return_value, v); \
+		return;                           \
 	} while (0)
 
 /** Return zval with always ctor, without restoring the memory stack */
@@ -450,7 +454,9 @@ static inline void zephir_throw_variable_type_error(zval *value, const char *nam
 
 /* Globals functions */
 int zephir_get_global(zval *arr, const char *global, unsigned int global_length);
+int zephir_get_global_fast(zval *arr, zend_string *name);
 int zephir_set_global(const char *global, unsigned int global_length, zval *value);
+int zephir_set_global_fast(zend_string *name, zval *value);
 
 /* Count */
 void zephir_fast_count(zval *result, zval *array);
@@ -486,16 +492,6 @@ static inline int zephir_maybe_separate_zval(zval* z)
 	Z_TRY_ADDREF_P(value); \
 	zend_hash_str_update(symbol_table, name, sizeof(name) - 1, value); \
 }
-
-int zephir_is_iterable_ex(zval *arr, int duplicate);
-
-/** Check if an array is iterable or not */
-#define zephir_is_iterable(var, duplicate, file, line) \
-	if (!zephir_is_iterable_ex(var, duplicate)) { \
-		ZEPHIR_THROW_EXCEPTION_DEBUG_STRW(zend_ce_exception, "The argument is not initialized or iterable()", file, line); \
-		ZEPHIR_MM_RESTORE(); \
-		return; \
-	}
 
 /* Fetch Parameters */
 int zephir_fetch_parameters(int num_args, int required_args, int optional_args, ...);
@@ -597,7 +593,31 @@ int zephir_fetch_parameters_variadic(int num_args, int required_args, int option
 	} \
 } while(0)
 
-#define ZEPHIR_GET_IMKEY(var, it) it->funcs->get_current_key(it, &var);
+/**
+ * A string owned by the module for the life of the process: persistent,
+ * hashed, and marked interned so that nothing addrefs or releases it, also
+ * when it is made during a request. See kernel/main.c.
+ */
+zend_string *zephir_persist_string(const char *val, size_t len);
+
+/**
+ * The one string of the process that holds `val`, made with
+ * zephir_persist_string() the first time any code asks for it. See
+ * kernel/main.c.
+ */
+zend_string *zephir_intern_string(const char *val, size_t len);
+
+/**
+ * A literal array key, property name or superglobal name, made once for the
+ * process instead of on each use. `site` is a slot of the C function that
+ * uses it, declared `ZEND_TLS zend_string *`; the generated code passes the
+ * literal itself, so the C compiler measures it, escapes and NUL bytes
+ * included.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2794
+ */
+#define ZEPHIR_INTERNED(site, literal) \
+	(EXPECTED((site) != NULL) ? (site) : ((site) = zephir_intern_string((literal), sizeof(literal) - 1)))
 
 /* Declare class constants */
 int zephir_declare_class_constant(zend_class_entry *ce, const char *name, size_t name_length, zval *value);
@@ -730,23 +750,30 @@ void zephir_module_shutdown(void);
 ZEND_INI_MH(zephir_OnUpdateChar);
 
 /**
- * Re-applies the current value of each named ini directive to the global it
- * backs, at the start of a request.
+ * Has the engine put the value of a directive back into the global it backs
+ * when the request ends, after globals_set() wrote that global.
  *
- * REGISTER_INI_ENTRIES() already seeds every INI-backed global at MINIT, and
- * the engine restores anything ini_set() touched at request shutdown. What it
- * cannot see is globals_set(), which writes the struct member directly; that
- * value would otherwise survive into the next request. Re-running each
- * entry's own on_modify handler resets exactly those, for every type, without
- * the generated code having to know which type each global is.
+ * REGISTER_INI_ENTRIES() seeds every INI-backed global at MINIT, and the
+ * engine restores whatever ini_set() changed at request shutdown. It cannot
+ * see globals_set(), which writes the struct member directly, so that value
+ * would survive into the next request (#2449). This hands the entry to the
+ * engine the way PHP's own error_reporting() does for EG(error_reporting):
+ * listed in EG(modified_ini_directives), with its current value as the one
+ * to restore. zend_ini_deactivate() then runs its on_modify handler with that
+ * value after every RSHUTDOWN, and ini_restore() does it at once. The
+ * directive's value is left alone, so ini_get() keeps reporting it (#2725).
  *
- * Mirrors zend_ini_refresh_caches(), which the engine runs for the same
- * reason when a new thread starts.
+ * An entry already listed, by an earlier call or by ini_set(), needs nothing
+ * more. The entry is looked up by name on the first call of the thread only
+ * and kept in *entry, so a request that never calls globals_set() pays
+ * nothing, and one that does pays a lookup per directive per thread.
  *
- * @param names NULL-terminated list of directive names
- * @see https://github.com/zephir-lang/zephir/issues/2449
+ * @param entry  the entry, kept per thread; NULL until the first call
+ * @param name   directive name
+ * @param length its length
+ * @see https://github.com/zephir-lang/zephir/issues/2801
  */
-void zephir_ini_activate_globals(const char *const *names);
+void zephir_ini_mark_modified(zend_ini_entry **entry, const char *name, size_t length);
 
 /**
  * globals_set() for an extension global declared as `string`.

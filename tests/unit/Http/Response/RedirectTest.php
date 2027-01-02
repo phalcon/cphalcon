@@ -13,11 +13,72 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Http\Response;
 
+use Phalcon\Mvc\Router;
+use Phalcon\Mvc\Url;
 use Phalcon\Tests\Support\Page\Http;
 use Phalcon\Tests\Unit\Http\Helper\AbstractHttpBase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class RedirectTest extends AbstractHttpBase
 {
+    /**
+     * @return array<string, array{string, string|null, string}>
+     */
+    public static function providerNamedRoute(): array
+    {
+        return [
+            'path'                       => ['en', null, '/en/index'],
+            'slash'                      => ['/example.com', null, '/example.com/index'],
+            'backslash'                  => ['\\example.com', null, '/'],
+            'tab'                        => ["\t/example.com", null, '/'],
+            'route with a hostname'      => ['en', 'www.phalcon.io', '//www.phalcon.io/en/index'],
+            'hostname and a backslash'   => ['\\example.com', 'www.phalcon.io', '/'],
+        ];
+    }
+
+    /**
+     * Browsers read a backslash as a slash, and remove a tab, a line end and
+     * white space at the start
+     *
+     * @return array<string, array{string}>
+     */
+    public static function providerOtherHost(): array
+    {
+        return [
+            'absolute'                 => ['https://example.com'],
+            'absolute, upper case'     => ['HTTPS://example.com'],
+            'no scheme'                => ['//example.com'],
+            'script'                   => ['javascript:alert(1)'],
+            'slash and backslash'      => ['/\\example.com/'],
+            'one backslash'            => ['\\example.com'],
+            'two backslashes'          => ['\\\\example.com'],
+            'backslash in the path'    => ['/page\\..'],
+            'tab between the slashes'  => ["/\t/example.com"],
+            'line between the slashes' => ["/\r\n/example.com"],
+            'tab at the start'         => ["\t/example.com"],
+            'space at the start'       => [' https://example.com'],
+            'tab in the scheme'        => ["ht\ttps://example.com"],
+            'control at the start'     => ["\x01//example.com"],
+            'delete character'         => ["/\x7F"],
+        ];
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function providerSameHost(): array
+    {
+        return [
+            'path'                      => ['/page/one'],
+            'space in the path'         => ['/a page'],
+            'backslash in the query'    => ['/page?next=\\x'],
+            'backslash in the fragment' => ['/page#\\x'],
+            'address in the query'      => ['/page?next=https://example.com'],
+            'colon in the path'         => ['/page:1'],
+            'UTF-8'                     => ['/página'],
+        ];
+    }
+
     /**
      * @author Phalcon Team <team@phalcon.io>
      * @since  2014-10-08
@@ -67,6 +128,42 @@ final class RedirectTest extends AbstractHttpBase
 
         $actual = $headers->get(Http::HTTP_302_FOUND);
         $this->assertNull($actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('providerNamedRoute')]
+    public function testHttpResponseRedirectNamedRoute(string $language, ?string $hostname, string $expected): void
+    {
+        $router = new Router(false);
+        $route  = $router->add('/{lang}/index', 'index::index')->setName('index-lang');
+        if (null !== $hostname) {
+            $route->setHostname($hostname);
+        }
+
+        $url = new Url($router);
+        $url->setBaseUri('/');
+        $this->container->setShared('url', $url);
+
+        $response = $this->getResponseObject();
+        $response->redirect(['for' => 'index-lang', 'lang' => $language]);
+
+        $this->assertSame($expected, $response->getHeaders()->get(Http::LOCATION));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('providerOtherHost')]
+    public function testHttpResponseRedirectOtherHost(string $location): void
+    {
+        $response = $this->getResponseObject();
+        $response->redirect($location);
+
+        $this->assertSame('/', $response->getHeaders()->get(Http::LOCATION));
     }
 
     /**
@@ -159,5 +256,18 @@ final class RedirectTest extends AbstractHttpBase
 
         $actual = $headers->get(Http::HTTP_302_FOUND);
         $this->assertNull($actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('providerSameHost')]
+    public function testHttpResponseRedirectSameHost(string $location): void
+    {
+        $response = $this->getResponseObject();
+        $response->redirect($location);
+
+        $this->assertSame($location, $response->getHeaders()->get(Http::LOCATION));
     }
 }

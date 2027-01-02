@@ -40,11 +40,14 @@ PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, setParameter);
 PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, setParameters);
 PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, setParams);
 PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, setReturnedValue);
+PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, wasCanceled);
 PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, wasForwarded);
 PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, handleException);
 PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, resolveEmptyProperties);
 PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, throwDispatchException);
 PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, toCamelCase);
+PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, clearLastDispatch);
+PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, runDispatchLoop);
 PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, getEventsManager);
 PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, setEventsManager);
 PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, fireManagerEvent);
@@ -201,6 +204,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_dispatcher_abstractdispa
 	ZEND_ARG_INFO(0, value)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_dispatcher_abstractdispatcher_wascanceled, 0, 0, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_dispatcher_abstractdispatcher_wasforwarded, 0, 0, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
@@ -218,6 +224,12 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_dispatcher_abstractdispatcher_tocamelcase, 0, 1, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO(0, input, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_dispatcher_abstractdispatcher_clearlastdispatch, 0, 0, IS_VOID, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_dispatcher_abstractdispatcher_rundispatchloop, 0, 0, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_phalcon_dispatcher_abstractdispatcher_geteventsmanager, 0, 0, Phalcon\\Events\\ManagerInterface, 1)
@@ -273,11 +285,14 @@ PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, getReturnedValue, arginfo_phalcon_
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, setParameters, arginfo_phalcon_dispatcher_abstractdispatcher_setparameters, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, setParams, arginfo_phalcon_dispatcher_abstractdispatcher_setparams, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, setReturnedValue, arginfo_phalcon_dispatcher_abstractdispatcher_setreturnedvalue, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, wasCanceled, arginfo_phalcon_dispatcher_abstractdispatcher_wascanceled, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, wasForwarded, arginfo_phalcon_dispatcher_abstractdispatcher_wasforwarded, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, handleException, arginfo_phalcon_dispatcher_abstractdispatcher_handleexception, ZEND_ACC_ABSTRACT|ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, resolveEmptyProperties, arginfo_phalcon_dispatcher_abstractdispatcher_resolveemptyproperties, ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, throwDispatchException, arginfo_phalcon_dispatcher_abstractdispatcher_throwdispatchexception, ZEND_ACC_ABSTRACT|ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, toCamelCase, arginfo_phalcon_dispatcher_abstractdispatcher_tocamelcase, ZEND_ACC_PROTECTED)
+	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, clearLastDispatch, arginfo_phalcon_dispatcher_abstractdispatcher_clearlastdispatch, ZEND_ACC_PRIVATE)
+PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, runDispatchLoop, arginfo_phalcon_dispatcher_abstractdispatcher_rundispatchloop, ZEND_ACC_PRIVATE)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, getEventsManager, arginfo_phalcon_dispatcher_abstractdispatcher_geteventsmanager, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, setEventsManager, arginfo_phalcon_dispatcher_abstractdispatcher_seteventsmanager, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, fireManagerEvent, arginfo_phalcon_dispatcher_abstractdispatcher_firemanagerevent, ZEND_ACC_PROTECTED)

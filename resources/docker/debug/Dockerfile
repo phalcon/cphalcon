@@ -167,7 +167,7 @@ pie install --no-cache php-memcached/php-memcached:dev-master
 # INI_BOOL, INI_INT and INI_STR macros. For an older PHP version, or a pcov
 # release that has the fix, remove the sed commands. The source stays for gdb.
 mkdir -p /usr/src/pcov
-curl -fsSL https://pecl.php.net/get/pcov-1.0.12.tgz | tar -xz --strip-components=1 -C /usr/src/pcov
+curl -fsSL --retry 3 https://pecl.php.net/get/pcov-1.0.12.tgz | tar -xz --strip-components=1 -C /usr/src/pcov
 cd /usr/src/pcov
 sed -i 's/INI_BOOL(/zend_ini_bool_literal(/g' pcov.c
 sed -i 's/INI_INT(/zend_ini_long_literal(/g' pcov.c

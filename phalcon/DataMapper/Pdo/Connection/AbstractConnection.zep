@@ -29,6 +29,7 @@ use Phalcon\Events\ManagerInterface;
 use Phalcon\Events\Traits\EventsAwareTrait;
 use stdClass;
 use Throwable;
+use TypeError;
 
 /**
  * Provides array quoting, profiling, a new `perform()` method, new `fetch*()`
@@ -643,9 +644,9 @@ abstract class AbstractConnection implements ConnectionInterface, EventsAware
 
     /**
      * Performs a query with bound values and returns the resulting
-     * PDOStatement; array values will be passed through `quote()` and their
-     * respective placeholders will be replaced in the query string. If the
-     * profiler is enabled, the operation will be recorded.
+     * PDOStatement. An array as a value is `[value, PDO type]`, for example
+     * `[1, PDO::PARAM_INT]`. If the profiler is enabled, the operation will be
+     * recorded.
      *
      * @phpstan-param datamapper_values $values
      */
@@ -797,9 +798,11 @@ abstract class AbstractConnection implements ConnectionInterface, EventsAware
     }
 
     /**
-     * Quotes a value for use in an SQL statement. This differs from
-     * `PDO::quote()` in that it will convert an array into a string of
-     * comma-separated quoted values. The default type is `PDO::PARAM_STR`
+     * Quotes the name of a table or a column for use in an SQL statement. An
+     * array of names gives a string of comma-separated quoted names. The type
+     * is not used.
+     *
+     * This is not `PDO::quote()`: do not use it for a value. Bind the value.
      *
      * @param mixed $value
      *
@@ -1003,13 +1006,17 @@ abstract class AbstractConnection implements ConnectionInterface, EventsAware
         }
 
         if typeof arguments === "array" {
-            if isset arguments[1] {
-                let type = arguments[1];
-            } else {
-                let type = \PDO::PARAM_STR;
+            if !fetch type, arguments[1] {
+                if !fetch type, arguments["type"] {
+                    let type = \PDO::PARAM_STR;
+                }
             }
 
-            if type === \PDO::PARAM_BOOL && typeof arguments[0] === "boolean" {
+            if unlikely typeof type !== "integer" {
+                throw new TypeError("The type of a bound value must be an integer");
+            }
+
+            if type === \PDO::PARAM_BOOL && isset arguments[0] && typeof arguments[0] === "boolean" {
                 let arguments[0] = arguments[0] ? "1" : "0";
             }
 

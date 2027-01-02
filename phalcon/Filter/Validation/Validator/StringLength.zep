@@ -178,6 +178,14 @@ class StringLength extends AbstractValidatorComposite
                 continue;
             }
 
+            if isset options["code"] {
+                validator->setOption("code", options["code"]);
+            }
+
+            if isset options["label"] {
+                validator->setOption("label", options["label"]);
+            }
+
             let this->validators[] = validator;
         }
 

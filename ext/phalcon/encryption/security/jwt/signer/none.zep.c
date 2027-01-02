@@ -78,6 +78,8 @@ PHP_METHOD(Phalcon_Encryption_Security_JWT_Signer_None, sign)
  */
 PHP_METHOD(Phalcon_Encryption_Security_JWT_Signer_None, verify)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval source_zv, payload_zv, passphrase_zv, _0;
 	zend_string *source = NULL, *payload = NULL, *passphrase = NULL;
@@ -91,8 +93,8 @@ PHP_METHOD(Phalcon_Encryption_Security_JWT_Signer_None, verify)
 		Z_PARAM_STR(payload)
 		Z_PARAM_STR(passphrase)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_memory_observe(&source_zv);
 	ZVAL_STR_COPY(&source_zv, source);
 	zephir_memory_observe(&payload_zv);

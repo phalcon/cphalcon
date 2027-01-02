@@ -107,6 +107,13 @@ class Validation extends Injectable implements ValidationInterface
     protected array whitelist = [];
 
     /**
+     * Keys of the data for the fields that have a different name
+     *
+     * @var array<array-key, string>
+     */
+    private array dataKeys = [];
+
+    /**
      * Phalcon\Filter\Validation constructor
      *
      * @phpstan-param filter_validation_validators $validators
@@ -235,7 +242,7 @@ class Validation extends Injectable implements ValidationInterface
      */
     public function bind(var entity, var data, array whitelist = []) -> <static>
     {
-        var container, field, value, fieldFilters, filterService, filters, method;
+        var container, field, value, fieldFilters, filterService, filters, method, name;
 
         let this->data = data;
         this->setEntity(entity);
@@ -281,7 +288,16 @@ class Validation extends Injectable implements ValidationInterface
                 continue;
             }
 
-            if fetch fieldFilters, filters[field] {
+            /**
+             * The filters use the name of the field, not its key
+             */
+            let name = array_search(field, this->dataKeys, true);
+
+            if name === false {
+                let name = field;
+            }
+
+            if fetch fieldFilters, filters[name] {
                 let value = filterService->sanitize(value, fieldFilters);
             }
             /**
@@ -289,7 +305,7 @@ class Validation extends Injectable implements ValidationInterface
              */
             let method = "set" . camelize(field);
 
-            if method_exists(this->entity, method) {
+            if method_exists(this->entity, method) && !this->isInternalField(this->entity, field) {
                 entity->{method}(value);
             } elseif method_exists(this->entity, "writeAttribute") {
                 entity->writeAttribute(field, value);
@@ -316,6 +332,16 @@ class Validation extends Injectable implements ValidationInterface
     public function getData() -> var
     {
         return this->data;
+    }
+
+    /**
+     * Returns the keys of the data for the fields that have a different name
+     *
+     * @return array<array-key, string>
+     */
+    public function getDataKeys() -> array
+    {
+        return this->dataKeys;
     }
 
     /**
@@ -400,7 +426,7 @@ class Validation extends Injectable implements ValidationInterface
      */
     public function getValue(string field) -> var | null
     {
-        var entity, method, value, data, filters, fieldFilters,
+        var entity, key, method, value, data, filters, fieldFilters,
             container, filterService;
         bool isRawFetched;
 
@@ -408,18 +434,22 @@ class Validation extends Injectable implements ValidationInterface
         let entity = this->entity;
         let data = this->data;
 
+        if !fetch key, this->dataKeys[field] {
+            let key = field;
+        }
+
         //  If the entity is an object use it to retrieve the values
         if typeof entity == "object" {
-            let value = this->getValueByEntity(entity, field);
+            let value = this->getValueByEntity(entity, key);
             if value === null {
                 let isRawFetched = true;
-                let value = this->getValueByData(data, field);
+                let value = this->getValueByData(data, key);
             }
         } else {
             if unlikely (typeof data != "array" && typeof data != "object") {
                 throw new NoDataToValidate();
             }
-            let value = this->getValueByData(data, field);
+            let value = this->getValueByData(data, key);
         }
 
         if value === null {
@@ -452,14 +482,14 @@ class Validation extends Injectable implements ValidationInterface
                  * Set filtered value in entity
                  */
                 if typeof entity == "object" && isRawFetched === false {
-                    let method = "set" . camelize(field);
+                    let method = "set" . camelize(key);
 
-                    if method_exists(entity, method) {
+                    if method_exists(entity, method) && !this->isInternalField(entity, key) {
                         entity->{method}(value);
                     } elseif method_exists(entity, "writeAttribute") {
-                        entity->writeAttribute(field, value);
-                    } elseif property_exists(entity, field) {
-                        let entity->{field} = value;
+                        entity->writeAttribute(key, value);
+                    } elseif property_exists(entity, key) {
+                        let entity->{key} = value;
                     }
                 }
 
@@ -469,7 +499,7 @@ class Validation extends Injectable implements ValidationInterface
 
         // Cache the calculated value only if it's not entity
         if typeof entity != "object" {
-            let this->values[field] = value;
+            let this->values[key] = value;
         }
 
         return value;
@@ -509,7 +539,22 @@ class Validation extends Injectable implements ValidationInterface
      */
     public function getValueByEntity(var entity, string field) -> var | null
     {
+        var properties, value;
         string method;
+
+        /**
+         * The getter of the entity itself is not for the data.
+         * `readAttribute()` of a model also calls this getter.
+         */
+        if this->isInternalField(entity, field) {
+            let properties = get_object_vars(entity);
+
+            if fetch value, properties[field] {
+                return value;
+            }
+
+            return null;
+        }
 
         let method = "get" . camelize(field);
 
@@ -556,6 +601,24 @@ class Validation extends Injectable implements ValidationInterface
                 this->add(field, validator);
             }
         }
+
+        return this;
+    }
+
+    /**
+     * Sets the keys of the data for the fields that have a different name.
+     * The messages, the labels and the filters use the name of the field.
+     *
+     * ```php
+     * // The validators of "user_email" get the value of "email"
+     * $validation->setDataKeys(['user_email' => 'email']);
+     * ```
+     *
+     * @param array<array-key, string> $dataKeys
+     */
+    public function setDataKeys(array dataKeys) -> <static>
+    {
+        let this->dataKeys = dataKeys;
 
         return this;
     }
@@ -814,5 +877,16 @@ class Validation extends Injectable implements ValidationInterface
         }
 
         return false;
+    }
+
+    /**
+     * Checks if the name of the field belongs to the entity itself. A model
+     * has getters and setters for its own state, such as `setSource()`. They
+     * are not for the data of the record.
+     */
+    private function isInternalField(object entity, string field) -> bool
+    {
+        return method_exists(entity, "isInternalSetter") &&
+            entity->isInternalSetter("set" . camelize(field));
     }
 }

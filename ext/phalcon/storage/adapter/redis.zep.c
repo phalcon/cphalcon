@@ -17,6 +17,7 @@
 #include "kernel/operators.h"
 #include "kernel/object.h"
 #include "kernel/string.h"
+#include "kernel/iterator.h"
 #include "kernel/array.h"
 #include "kernel/concat.h"
 #include "kernel/exception.h"
@@ -85,6 +86,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Storage_Adapter_Redis)
  */
 PHP_METHOD(Phalcon_Storage_Adapter_Redis, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval options;
@@ -100,8 +103,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, __construct)
 		Z_PARAM_OPTIONAL
 		ZEPHIR_Z_PARAM_ARRAY(options, options_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_fetch_params(1, 1, 1, &factory, &options_param);
 	if (!options_param) {
 		ZEPHIR_INIT_VAR(&options);
@@ -126,9 +129,12 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, __construct)
  */
 PHP_METHOD(Phalcon_Storage_Adapter_Redis, clear)
 {
-	zend_bool _7;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[9];
+	zephir_foreach_cursor _4;
+	HashPosition _2;
 	zval strippedKeys;
-	zval adapter, keys, key, _0, *_1, _2, *_3, _6, _10, _4$$4, _5$$4, _8$$5, _9$$5;
+	zval adapter, keys, key, _0, _1, *_3, _7, _5$$4, _6$$4;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS, prefixLength = 0;
 	zval *this_ptr = getThis();
@@ -137,21 +143,15 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, clear)
 	ZVAL_UNDEF(&keys);
 	ZVAL_UNDEF(&key);
 	ZVAL_UNDEF(&_0);
-	ZVAL_UNDEF(&_2);
-	ZVAL_UNDEF(&_6);
-	ZVAL_UNDEF(&_10);
-	ZVAL_UNDEF(&_4$$4);
+	ZVAL_UNDEF(&_1);
+	ZVAL_UNDEF(&_7);
 	ZVAL_UNDEF(&_5$$4);
-	ZVAL_UNDEF(&_8$$5);
-	ZVAL_UNDEF(&_9$$5);
+	ZVAL_UNDEF(&_6$$4);
 	ZVAL_UNDEF(&strippedKeys);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[7];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("prefix", 6, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEND_TLS zend_string *_zephir_interned[1];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 9, __func__);
 
 	ZEPHIR_INIT_VAR(&strippedKeys);
 	array_init(&strippedKeys);
@@ -160,67 +160,45 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, clear)
 	if (ZEPHIR_IS_EMPTY(&keys)) {
 		RETURN_MM_BOOL(1);
 	}
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 132, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "prefix"), 135, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	prefixLength = zephir_fast_strlen_ev(&_0);
-	if (Z_TYPE_P(&keys) == IS_STRING) {
-		ZEPHIR_INIT_VAR(&_2);
-		zephir_string_to_char_array(&_2, &keys);
-		_1 = &_2;
-	} else {
-		_1 = &keys;
+	ZEPHIR_INIT_NVAR(&_1);
+	_2 = zephir_foreach_init(&_1, &keys, 0);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
 	}
-	zephir_is_iterable(_1, 0, "phalcon/Storage/Adapter/Redis.zep", 105);
-	if (Z_TYPE_P(_1) == IS_ARRAY) {
-		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_1), _3)
-		{
-			ZEPHIR_INIT_NVAR(&key);
-			ZVAL_COPY(&key, _3);
-			ZVAL_LONG(&_4$$4, prefixLength);
-			ZEPHIR_INIT_NVAR(&_5$$4);
-			zephir_substr(&_5$$4, &key, zephir_get_intval(&_4$$4), 0, ZEPHIR_SUBSTR_NO_LENGTH);
-			zephir_array_append(&strippedKeys, &_5$$4, PH_SEPARATE, "phalcon/Storage/Adapter/Redis.zep", 101);
+	_4 = zephir_foreach_cursor_at(&_1, _2, 0);
+	while (1) {
+		_3 = zephir_foreach_next(&_1, &_4, 0, NULL);
+		if (!_3) {
+			break;
+		}
+		ZEPHIR_INIT_NVAR(&key);
+		ZVAL_COPY_DEREF(&key, _3);
+			ZVAL_LONG(&_5$$4, prefixLength);
+			ZEPHIR_INIT_NVAR(&_6$$4);
+			zephir_substr(&_6$$4, &key, zephir_get_intval(&_5$$4), 0, ZEPHIR_SUBSTR_NO_LENGTH);
+			zephir_array_append(&strippedKeys, &_6$$4, PH_SEPARATE, "phalcon/Storage/Adapter/Redis.zep", 101);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-		} ZEND_HASH_FOREACH_END();
-	} else {
-		ZEPHIR_CALL_METHOD_CACHED(NULL, _1, "rewind", &_zephir_call_cache[1]);
-		zephir_check_call_status();
-		_7 = 1;
-		while (1) {
-			if (_7) {
-				_7 = 0;
-			} else {
-				ZEPHIR_CALL_METHOD_CACHED(NULL, _1, "next", &_zephir_call_cache[2]);
-				zephir_check_call_status();
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&_6, _1, "valid", &_zephir_call_cache[3]);
-			zephir_check_call_status();
-			if (!zend_is_true(&_6)) {
-				break;
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&key, _1, "current", &_zephir_call_cache[4]);
-			zephir_check_call_status();
-				ZVAL_LONG(&_8$$5, prefixLength);
-				ZEPHIR_INIT_NVAR(&_9$$5);
-				zephir_substr(&_9$$5, &key, zephir_get_intval(&_8$$5), 0, ZEPHIR_SUBSTR_NO_LENGTH);
-				zephir_array_append(&strippedKeys, &_9$$5, PH_SEPARATE, "phalcon/Storage/Adapter/Redis.zep", 101);
-				if (UNEXPECTED(EG(exception))) {
-					ZEPHIR_MM_RESTORE();
-					return;
-				}
-		}
 	}
-	ZEPHIR_CALL_METHOD_CACHED(&adapter, this_ptr, "getAdapter", &_zephir_call_cache[5]);
+	ZEPHIR_INIT_NVAR(&_1);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	ZEPHIR_CALL_METHOD_CACHED(&adapter, this_ptr, "getAdapter", &_zephir_call_cache[1]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(&_10, &adapter, "del", &_zephir_call_cache[6], &strippedKeys);
+	ZEPHIR_CALL_METHOD_CACHED(&_7, &adapter, "del", &_zephir_call_cache[2], &strippedKeys);
 	zephir_check_call_status();
-	RETURN_MM_BOOL(!ZEPHIR_IS_FALSE_IDENTICAL(&_10));
+	RETURN_MM_BOOL(!ZEPHIR_IS_FALSE_IDENTICAL(&_7));
 }
 
 /**
@@ -236,6 +214,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, clear)
  */
 PHP_METHOD(Phalcon_Storage_Adapter_Redis, getAdapter)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[6];
 	zval connection, _0, _1$$3, _2$$3, _3$$3, _4$$3;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -247,19 +227,12 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getAdapter)
 	ZVAL_UNDEF(&_2$$3);
 	ZVAL_UNDEF(&_3$$3);
 	ZVAL_UNDEF(&_4$$3);
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[6];
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("adapter", 7, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("prefix", 6, 1);
-	}
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 133, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "adapter"), 136, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -279,13 +252,15 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getAdapter)
 		zephir_check_call_status();
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_3$$3, "checkIndex", &_zephir_call_cache[3], &connection);
 		zephir_check_call_status();
+		ZEPHIR_RESOLVE_METHOD_CACHED(&connection, "setOption", &_zephir_call_cache[4]);
+		zephir_check_call_status();
 		ZEPHIR_INIT_NVAR(&_1$$3);
 		zephir_get_class_constant(&_1$$3, zephir_fetch_class_str_ex(SL("Redis"), ZEND_FETCH_CLASS_DEFAULT | ZEND_FETCH_CLASS_EXCEPTION), SL("OPT_PREFIX"));
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		zephir_read_property_cached(&_4$$3, this_ptr, _zephir_prop_1, 132, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_4$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "prefix"), 135, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -294,7 +269,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getAdapter)
 		zephir_check_call_status();
 		ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "setSerializer", &_zephir_call_cache[5], &connection);
 		zephir_check_call_status();
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 133, &connection);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "adapter"), 136, &connection);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -314,6 +289,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getAdapter)
  */
 PHP_METHOD(Phalcon_Storage_Adapter_Redis, getKeys)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[13];
 	zend_bool _5$$3, _6$$3, _7$$3, _9$$3;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -334,21 +311,16 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getKeys)
 	ZVAL_UNDEF(&_3$$3);
 	ZVAL_UNDEF(&_4$$3);
 	ZVAL_UNDEF(&_8$$6);
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("prefix", 6, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(0, 1)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_STR(prefix)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 13, __func__);
 	if (!prefix) {
-		prefix = zend_string_init(ZEND_STRL(""), 0);
-		zephir_memory_observe(&prefix_zv);
+		prefix = ZEPHIR_INTERNED(_zephir_interned[1], "");
 		ZVAL_STR(&prefix_zv, prefix);
 	} else {
 		zephir_memory_observe(&prefix_zv);
@@ -360,7 +332,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getKeys)
 	array_init(&keys);
 	ZEPHIR_INIT_VAR(&cursor);
 	ZVAL_STRING(&cursor, "0");
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 132, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "prefix"), 135, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -430,6 +402,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getKeys)
  */
 PHP_METHOD(Phalcon_Storage_Adapter_Redis, setForever)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *key_param = NULL, *data, data_sub, adapter, result, _0, _1, _2;
@@ -448,8 +422,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, setForever)
 		Z_PARAM_ZVAL(key_param)
 		Z_PARAM_ZVAL(data)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	zephir_fetch_params(1, 2, 0, &key_param, &data);
 	zephir_get_strval(&key, key_param);
 	ZEPHIR_CALL_METHOD_CACHED(&_0, this_ptr, "getKeyWithoutPrefix", &_zephir_call_cache[0], &key);
@@ -461,9 +435,11 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, setForever)
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&adapter, this_ptr, "getAdapter", &_zephir_call_cache[1]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(&_1, this_ptr, "getSerializedData", &_zephir_call_cache[2], data);
+	ZEPHIR_RESOLVE_METHOD_CACHED(&adapter, "set", &_zephir_call_cache[2]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(&result, &adapter, "set", &_zephir_call_cache[3], &key, &_1);
+	ZEPHIR_CALL_METHOD_CACHED(&_1, this_ptr, "getSerializedData", &_zephir_call_cache[3], data);
+	zephir_check_call_status();
+	ZEPHIR_CALL_METHOD_CACHED(&result, &adapter, "set", &_zephir_call_cache[2], &key, &_1);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_2);
 	if (((Z_TYPE_P(&result) == IS_TRUE || Z_TYPE_P(&result) == IS_FALSE) == 1)) {
@@ -486,6 +462,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, setForever)
  */
 PHP_METHOD(Phalcon_Storage_Adapter_Redis, doDecrement)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long value = 1, ZEPHIR_LAST_CALL_STATUS;
 	zval key_zv, *value_param = NULL, adapter, _0;
@@ -501,8 +479,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, doDecrement)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG(value)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		value_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -524,6 +502,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, doDecrement)
  */
 PHP_METHOD(Phalcon_Storage_Adapter_Redis, doDelete)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval key_zv, adapter, _0;
@@ -537,8 +517,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, doDelete)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(key)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_memory_observe(&key_zv);
 	ZVAL_STR_COPY(&key_zv, key);
 	ZEPHIR_CALL_METHOD_CACHED(&adapter, this_ptr, "getAdapter", &_zephir_call_cache[0]);
@@ -558,6 +538,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, doDelete)
  */
 PHP_METHOD(Phalcon_Storage_Adapter_Redis, doDeleteMultiple)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -572,8 +554,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, doDeleteMultiple)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		ZEPHIR_Z_PARAM_ARRAY(keys, keys_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_fetch_params(1, 1, 0, &keys_param);
 	zephir_get_arrval(&keys, keys_param);
 	ZEPHIR_CALL_METHOD_CACHED(&adapter, this_ptr, "getAdapter", &_zephir_call_cache[0]);
@@ -595,6 +577,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, doDeleteMultiple)
  */
 PHP_METHOD(Phalcon_Storage_Adapter_Redis, doHas)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval key_zv, adapter, _0;
@@ -608,8 +592,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, doHas)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(key)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_memory_observe(&key_zv);
 	ZVAL_STR_COPY(&key_zv, key);
 	ZEPHIR_CALL_METHOD_CACHED(&adapter, this_ptr, "getAdapter", &_zephir_call_cache[0]);
@@ -627,6 +611,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, doHas)
  */
 PHP_METHOD(Phalcon_Storage_Adapter_Redis, doIncrement)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long value = 1, ZEPHIR_LAST_CALL_STATUS;
 	zval key_zv, *value_param = NULL, adapter, _0;
@@ -642,8 +628,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, doIncrement)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG(value)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		value_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -673,6 +659,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, doIncrement)
  */
 PHP_METHOD(Phalcon_Storage_Adapter_Redis, doSet)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -696,8 +684,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, doSet)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(ttl)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	value = ZEND_CALL_ARG(execute_data, 2);
 	if (ZEND_NUM_ARGS() > 2) {
 		ttl = ZEND_CALL_ARG(execute_data, 3);
@@ -719,11 +707,13 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, doSet)
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&adapter, this_ptr, "getAdapter", &_zephir_call_cache[1]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(&_1, this_ptr, "getSerializedData", &_zephir_call_cache[2], value);
+	ZEPHIR_RESOLVE_METHOD_CACHED(&adapter, "set", &_zephir_call_cache[2]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(&_2, this_ptr, "getTtl", &_zephir_call_cache[3], ttl);
+	ZEPHIR_CALL_METHOD_CACHED(&_1, this_ptr, "getSerializedData", &_zephir_call_cache[3], value);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(&result, &adapter, "set", &_zephir_call_cache[4], &key_zv, &_1, &_2);
+	ZEPHIR_CALL_METHOD_CACHED(&_2, this_ptr, "getTtl", &_zephir_call_cache[4], ttl);
+	zephir_check_call_status();
+	ZEPHIR_CALL_METHOD_CACHED(&result, &adapter, "set", &_zephir_call_cache[2], &key_zv, &_1, &_2);
 	zephir_check_call_status();
 	RETURN_CCTOR(&result);
 }
@@ -739,6 +729,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, doSet)
  */
 PHP_METHOD(Phalcon_Storage_Adapter_Redis, getDefaultOptions)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[17];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *options_param = NULL, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13, _14, _15;
@@ -762,12 +754,13 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getDefaultOptions)
 	ZVAL_UNDEF(&_13);
 	ZVAL_UNDEF(&_14);
 	ZVAL_UNDEF(&_15);
+	ZEND_TLS zend_string *_zephir_interned[12];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[12];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		ZEPHIR_Z_PARAM_ARRAY(options, options_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 17, __func__);
 	zephir_fetch_params(1, 1, 0, &options_param);
 	zephir_get_arrval(&options, options_param);
 	ZEPHIR_INIT_VAR(&_1);
@@ -776,7 +769,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getDefaultOptions)
 	ZVAL_STRING(&_2, "127.0.0.1");
 	ZEPHIR_CALL_METHOD_CACHED(&_0, this_ptr, "getArrVal", &_zephir_call_cache[0], &options, &_1, &_2);
 	zephir_check_call_status();
-	zephir_array_update_string(&options, SL("host"), &_0, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&options, ZEPHIR_INTERNED(_zephir_interned[0], "host"), &_0, PH_COPY | PH_SEPARATE);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -788,7 +781,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getDefaultOptions)
 	ZVAL_STRING(&_2, "int");
 	ZEPHIR_CALL_METHOD_CACHED(&_3, this_ptr, "getArrVal", &_zephir_call_cache[1], &options, &_1, &_4, &_2);
 	zephir_check_call_status();
-	zephir_array_update_string(&options, SL("port"), &_3, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&options, ZEPHIR_INTERNED(_zephir_interned[1], "port"), &_3, PH_COPY | PH_SEPARATE);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -798,7 +791,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getDefaultOptions)
 	ZVAL_LONG(&_4, 0);
 	ZEPHIR_CALL_METHOD_CACHED(&_5, this_ptr, "getArrVal", &_zephir_call_cache[2], &options, &_1, &_4);
 	zephir_check_call_status();
-	zephir_array_update_string(&options, SL("index"), &_5, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&options, ZEPHIR_INTERNED(_zephir_interned[2], "index"), &_5, PH_COPY | PH_SEPARATE);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -808,7 +801,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getDefaultOptions)
 	ZVAL_LONG(&_4, 0);
 	ZEPHIR_CALL_METHOD_CACHED(&_6, this_ptr, "getArrVal", &_zephir_call_cache[3], &options, &_1, &_4);
 	zephir_check_call_status();
-	zephir_array_update_string(&options, SL("timeout"), &_6, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&options, ZEPHIR_INTERNED(_zephir_interned[3], "timeout"), &_6, PH_COPY | PH_SEPARATE);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -820,7 +813,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getDefaultOptions)
 	ZVAL_STRING(&_2, "bool");
 	ZEPHIR_CALL_METHOD_CACHED(&_7, this_ptr, "getArrVal", &_zephir_call_cache[4], &options, &_1, &_4, &_2);
 	zephir_check_call_status();
-	zephir_array_update_string(&options, SL("persistent"), &_7, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&options, ZEPHIR_INTERNED(_zephir_interned[4], "persistent"), &_7, PH_COPY | PH_SEPARATE);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -833,7 +826,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getDefaultOptions)
 	ZVAL_STRING(&_9, "string");
 	ZEPHIR_CALL_METHOD_CACHED(&_8, this_ptr, "getArrVal", &_zephir_call_cache[5], &options, &_1, &_2, &_9);
 	zephir_check_call_status();
-	zephir_array_update_string(&options, SL("persistentId"), &_8, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&options, ZEPHIR_INTERNED(_zephir_interned[5], "persistentId"), &_8, PH_COPY | PH_SEPARATE);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -844,7 +837,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getDefaultOptions)
 	ZVAL_STRING(&_2, "auth");
 	ZEPHIR_CALL_METHOD_CACHED(&_10, this_ptr, "getArrVal", &_zephir_call_cache[6], &options, &_2, &_1);
 	zephir_check_call_status();
-	zephir_array_update_string(&options, SL("auth"), &_10, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&options, ZEPHIR_INTERNED(_zephir_interned[6], "auth"), &_10, PH_COPY | PH_SEPARATE);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -855,7 +848,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getDefaultOptions)
 	ZVAL_STRING(&_9, "");
 	ZEPHIR_CALL_METHOD_CACHED(&_11, this_ptr, "getArrVal", &_zephir_call_cache[7], &options, &_2, &_9);
 	zephir_check_call_status();
-	zephir_array_update_string(&options, SL("socket"), &_11, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&options, ZEPHIR_INTERNED(_zephir_interned[7], "socket"), &_11, PH_COPY | PH_SEPARATE);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -865,7 +858,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getDefaultOptions)
 	ZVAL_LONG(&_4, 0);
 	ZEPHIR_CALL_METHOD_CACHED(&_12, this_ptr, "getArrVal", &_zephir_call_cache[8], &options, &_2, &_4);
 	zephir_check_call_status();
-	zephir_array_update_string(&options, SL("connectTimeout"), &_12, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&options, ZEPHIR_INTERNED(_zephir_interned[8], "connectTimeout"), &_12, PH_COPY | PH_SEPARATE);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -875,7 +868,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getDefaultOptions)
 	ZVAL_LONG(&_4, 0);
 	ZEPHIR_CALL_METHOD_CACHED(&_13, this_ptr, "getArrVal", &_zephir_call_cache[9], &options, &_2, &_4);
 	zephir_check_call_status();
-	zephir_array_update_string(&options, SL("retryInterval"), &_13, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&options, ZEPHIR_INTERNED(_zephir_interned[9], "retryInterval"), &_13, PH_COPY | PH_SEPARATE);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -885,7 +878,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getDefaultOptions)
 	ZVAL_LONG(&_4, 0);
 	ZEPHIR_CALL_METHOD_CACHED(&_14, this_ptr, "getArrVal", &_zephir_call_cache[10], &options, &_2, &_4);
 	zephir_check_call_status();
-	zephir_array_update_string(&options, SL("readTimeout"), &_14, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&options, ZEPHIR_INTERNED(_zephir_interned[10], "readTimeout"), &_14, PH_COPY | PH_SEPARATE);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -896,7 +889,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getDefaultOptions)
 	ZVAL_STRING(&_9, "ssl");
 	ZEPHIR_CALL_METHOD_CACHED(&_15, this_ptr, "getArrVal", &_zephir_call_cache[11], &options, &_9, &_2);
 	zephir_check_call_status();
-	zephir_array_update_string(&options, SL("ssl"), &_15, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&options, ZEPHIR_INTERNED(_zephir_interned[11], "ssl"), &_15, PH_COPY | PH_SEPARATE);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -911,6 +904,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, getDefaultOptions)
  */
 PHP_METHOD(Phalcon_Storage_Adapter_Redis, checkAuth)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
 	zend_bool error = 0, _1$$3;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -924,25 +919,21 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, checkAuth)
 	ZVAL_UNDEF(&_4);
 	ZVAL_UNDEF(&_2$$3);
 	ZVAL_UNDEF(&_5$$6);
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("options", 7, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_OBJECT_OF_CLASS(connection, zephir_get_internal_ce(SL("redis")))
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	zephir_fetch_params(1, 1, 0, &connection);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 134, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "options"), 137, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&auth);
-	zephir_array_fetch_string(&auth, &_0, SL("auth"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 381);
+	zephir_array_fetch_key(&auth, &_0, ZEPHIR_INTERNED(_zephir_interned[1], "auth"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 381);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -993,6 +984,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, checkAuth)
  */
 PHP_METHOD(Phalcon_Storage_Adapter_Redis, checkConnect)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[25];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *connection, connection_sub, auth, connectionOptions, ex, host, method, options, parameter, persistentId, port, retryInterval, readTimeout, result, ssl, timeout, _0, _1, _4, _2$$6, _3$$6, _5$$8, _6$$8, _7$$10, _8$$10, _9$$10;
@@ -1023,62 +1016,58 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, checkConnect)
 	ZVAL_UNDEF(&_7$$10);
 	ZVAL_UNDEF(&_8$$10);
 	ZVAL_UNDEF(&_9$$10);
+	ZEND_TLS zend_string *_zephir_interned[12];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("options", 7, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_OBJECT_OF_CLASS(connection, zephir_get_internal_ce(SL("redis")))
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 25, __func__);
 	zephir_fetch_params(1, 1, 0, &connection);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 134, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "options"), 137, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	ZEPHIR_CPY_WRT(&options, &_0);
 	zephir_memory_observe(&host);
-	zephir_array_fetch_string(&host, &options, SL("host"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 405);
+	zephir_array_fetch_key(&host, &options, ZEPHIR_INTERNED(_zephir_interned[1], "host"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 405);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&port);
-	zephir_array_fetch_string(&port, &options, SL("port"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 406);
+	zephir_array_fetch_key(&port, &options, ZEPHIR_INTERNED(_zephir_interned[2], "port"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 406);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&timeout);
-	zephir_array_fetch_string(&timeout, &options, SL("timeout"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 407);
+	zephir_array_fetch_key(&timeout, &options, ZEPHIR_INTERNED(_zephir_interned[3], "timeout"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 407);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&retryInterval);
-	zephir_array_fetch_string(&retryInterval, &options, SL("retryInterval"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 408);
+	zephir_array_fetch_key(&retryInterval, &options, ZEPHIR_INTERNED(_zephir_interned[4], "retryInterval"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 408);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&readTimeout);
-	zephir_array_fetch_string(&readTimeout, &options, SL("readTimeout"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 409);
+	zephir_array_fetch_key(&readTimeout, &options, ZEPHIR_INTERNED(_zephir_interned[5], "readTimeout"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 409);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&auth);
-	zephir_array_fetch_string(&auth, &options, SL("auth"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 410);
+	zephir_array_fetch_key(&auth, &options, ZEPHIR_INTERNED(_zephir_interned[6], "auth"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 410);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&ssl);
-	zephir_array_fetch_string(&ssl, &options, SL("ssl"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 411);
+	zephir_array_fetch_key(&ssl, &options, ZEPHIR_INTERNED(_zephir_interned[7], "ssl"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 411);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1086,21 +1075,21 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, checkConnect)
 	ZEPHIR_INIT_VAR(&connectionOptions);
 	array_init(&connectionOptions);
 	if (1 != ZEPHIR_IS_EMPTY(&auth)) {
-		zephir_array_update_string(&connectionOptions, SL("auth"), &auth, PH_COPY | PH_SEPARATE);
+		zephir_array_update_key(&connectionOptions, ZEPHIR_INTERNED(_zephir_interned[6], "auth"), &auth, PH_COPY | PH_SEPARATE);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	}
 	if (1 != ZEPHIR_IS_EMPTY(&ssl)) {
-		zephir_array_update_string(&connectionOptions, SL("stream"), &ssl, PH_COPY | PH_SEPARATE);
+		zephir_array_update_key(&connectionOptions, ZEPHIR_INTERNED(_zephir_interned[8], "stream"), &ssl, PH_COPY | PH_SEPARATE);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	}
 	zephir_memory_observe(&_1);
-	zephir_array_fetch_string(&_1, &options, SL("persistent"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 421);
+	zephir_array_fetch_key(&_1, &options, ZEPHIR_INTERNED(_zephir_interned[9], "persistent"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 421);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1112,13 +1101,13 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, checkConnect)
 		ZVAL_NULL(&parameter);
 	} else {
 		ZVAL_STRING(&method, "pconnect");
-		zephir_read_property_cached(&_2$$6, this_ptr, _zephir_prop_0, 134, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_2$$6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "options"), 137, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 		zephir_memory_observe(&persistentId);
-		zephir_array_fetch_string(&persistentId, &_2$$6, SL("persistentId"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 426);
+		zephir_array_fetch_key(&persistentId, &_2$$6, ZEPHIR_INTERNED(_zephir_interned[10], "persistentId"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 426);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1127,7 +1116,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, checkConnect)
 			ZEPHIR_CPY_WRT(&parameter, &persistentId);
 		} else {
 			zephir_memory_observe(&_3$$6);
-			zephir_array_fetch_string(&_3$$6, &options, SL("index"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 427);
+			zephir_array_fetch_key(&_3$$6, &options, ZEPHIR_INTERNED(_zephir_interned[11], "index"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 427);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -1193,6 +1182,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, checkConnect)
  */
 PHP_METHOD(Phalcon_Storage_Adapter_Redis, checkIndex)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zend_bool _1;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -1204,25 +1195,21 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, checkIndex)
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_3$$3);
+	ZEND_TLS zend_string *_zephir_interned[2];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("options", 7, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_OBJECT_OF_CLASS(connection, zephir_get_internal_ce(SL("redis")))
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	zephir_fetch_params(1, 1, 0, &connection);
-	zephir_read_property_cached(&_0, this_ptr, _zephir_prop_0, 134, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "options"), 137, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
 	zephir_memory_observe(&index);
-	zephir_array_fetch_string(&index, &_0, SL("index"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 465);
+	zephir_array_fetch_key(&index, &_0, ZEPHIR_INTERNED(_zephir_interned[1], "index"), PH_NOISY, "phalcon/Storage/Adapter/Redis.zep", 465);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1255,6 +1242,8 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, checkIndex)
  */
 PHP_METHOD(Phalcon_Storage_Adapter_Redis, setSerializer)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[16];
 	zend_bool _13;
 	zval map;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
@@ -1279,17 +1268,13 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, setSerializer)
 	ZVAL_UNDEF(&_14$$6);
 	ZVAL_UNDEF(&_15$$6);
 	ZVAL_UNDEF(&map);
+	ZEND_TLS zend_string *_zephir_interned[6];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("defaultSerializer", 17, 1);
-	}
-
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_OBJECT_OF_CLASS(connection, zephir_get_internal_ce(SL("redis")))
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 16, __func__);
 	zephir_fetch_params(1, 1, 0, &connection);
 	ZEPHIR_INIT_VAR(&map);
 	zephir_create_array(&map, 2, 0);
@@ -1299,14 +1284,14 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, setSerializer)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_array_update_string(&map, SL("redis_none"), &_0, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&map, ZEPHIR_INTERNED(_zephir_interned[0], "redis_none"), &_0, PH_COPY | PH_SEPARATE);
 	ZEPHIR_INIT_NVAR(&_0);
 	zephir_get_class_constant(&_0, zephir_fetch_class_str_ex(SL("Redis"), ZEND_FETCH_CLASS_DEFAULT | ZEND_FETCH_CLASS_EXCEPTION), SL("SERIALIZER_PHP"));
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_array_update_string(&map, SL("redis_php"), &_0, PH_COPY | PH_SEPARATE);
+	zephir_array_update_key(&map, ZEPHIR_INTERNED(_zephir_interned[1], "redis_php"), &_0, PH_COPY | PH_SEPARATE);
 	ZEPHIR_INIT_NVAR(&_0);
 	ZVAL_STRING(&_0, "\\Redis::SERIALIZER_IGBINARY");
 	ZEPHIR_CALL_FUNCTION(&_1, "defined", &_2, 39, &_0);
@@ -1316,7 +1301,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, setSerializer)
 		ZVAL_STRING(&_3$$3, "\\Redis::SERIALIZER_IGBINARY");
 		ZEPHIR_CALL_FUNCTION(&_4$$3, "constant", &_5, 40, &_3$$3);
 		zephir_check_call_status();
-		zephir_array_update_string(&map, SL("redis_igbinary"), &_4$$3, PH_COPY | PH_SEPARATE);
+		zephir_array_update_key(&map, ZEPHIR_INTERNED(_zephir_interned[2], "redis_igbinary"), &_4$$3, PH_COPY | PH_SEPARATE);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1331,7 +1316,7 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, setSerializer)
 		ZVAL_STRING(&_7$$4, "\\Redis::SERIALIZER_MSGPACK");
 		ZEPHIR_CALL_FUNCTION(&_8$$4, "constant", &_5, 40, &_7$$4);
 		zephir_check_call_status();
-		zephir_array_update_string(&map, SL("redis_msgpack"), &_8$$4, PH_COPY | PH_SEPARATE);
+		zephir_array_update_key(&map, ZEPHIR_INTERNED(_zephir_interned[3], "redis_msgpack"), &_8$$4, PH_COPY | PH_SEPARATE);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
@@ -1346,13 +1331,13 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, setSerializer)
 		ZVAL_STRING(&_10$$5, "\\Redis::SERIALIZER_JSON");
 		ZEPHIR_CALL_FUNCTION(&_11$$5, "constant", &_5, 40, &_10$$5);
 		zephir_check_call_status();
-		zephir_array_update_string(&map, SL("redis_json"), &_11$$5, PH_COPY | PH_SEPARATE);
+		zephir_array_update_key(&map, ZEPHIR_INTERNED(_zephir_interned[4], "redis_json"), &_11$$5, PH_COPY | PH_SEPARATE);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	}
-	zephir_read_property_cached(&_12, this_ptr, _zephir_prop_0, 135, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_12, this_ptr, ZEPHIR_INTERNED(_zephir_interned[5], "defaultSerializer"), 138, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -1368,11 +1353,13 @@ PHP_METHOD(Phalcon_Storage_Adapter_Redis, setSerializer)
 		ZEPHIR_INIT_VAR(&_14$$6);
 		ZEPHIR_INIT_NVAR(&_14$$6);
 		ZVAL_STRING(&_14$$6, "");
-		zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 135, &_14$$6);
+		zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[5], "defaultSerializer"), 138, &_14$$6);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
+		ZEPHIR_RESOLVE_METHOD_CACHED(connection, "setOption", &_zephir_call_cache[0]);
+		zephir_check_call_status();
 		ZEPHIR_INIT_NVAR(&_14$$6);
 		zephir_get_class_constant(&_14$$6, zephir_fetch_class_str_ex(SL("Redis"), ZEND_FETCH_CLASS_DEFAULT | ZEND_FETCH_CLASS_EXCEPTION), SL("OPT_SERIALIZER"));
 		if (UNEXPECTED(EG(exception))) {

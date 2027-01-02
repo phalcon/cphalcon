@@ -12,8 +12,8 @@
 #include <Zend/zend_interfaces.h>
 
 #include "kernel/main.h"
-#include "kernel/memory.h"
 #include "kernel/operators.h"
+#include "kernel/memory.h"
 #include "kernel/fcall.h"
 #include "kernel/main.h"
 #include "kernel/array.h"
@@ -51,6 +51,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Html_Helper_Base)
  */
 PHP_METHOD(Phalcon_Html_Helper_Base, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval attributes;
@@ -63,6 +65,7 @@ PHP_METHOD(Phalcon_Html_Helper_Base, __invoke)
 	ZVAL_UNDEF(&_1$$3);
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&attributes);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(0, 2)
@@ -70,13 +73,13 @@ PHP_METHOD(Phalcon_Html_Helper_Base, __invoke)
 		Z_PARAM_STR_OR_NULL(href)
 		ZEPHIR_Z_PARAM_ARRAY(attributes, attributes_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		attributes_param = ZEND_CALL_ARG(execute_data, 2);
 	}
 	if (!href) {
-		ZEPHIR_INIT_VAR(&href_zv);
+		ZVAL_NULL(&href_zv);
 	} else {
 		zephir_memory_observe(&href_zv);
 	ZVAL_STR_COPY(&href_zv, href);
@@ -99,7 +102,7 @@ PHP_METHOD(Phalcon_Html_Helper_Base, __invoke)
 		}
 		ZEPHIR_CPY_WRT(&attributes, &_0$$3);
 	} else {
-		zephir_array_unset_string(&attributes, SL("href"), PH_SEPARATE);
+		zephir_array_unset_key(&attributes, ZEPHIR_INTERNED(_zephir_interned[0], "href"), PH_SEPARATE);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;

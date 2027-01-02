@@ -101,9 +101,11 @@ interface PdoInterface
     public function query(string statement) -> bool | <\PDOStatement>;
 
     /**
-     * Quotes a value for use in an SQL statement. This differs from
-     * `PDO::quote()` in that it will convert an array into a string of
-     * comma-separated quoted values. The default type is `PDO::PARAM_STR`
+     * Quotes the name of a table or a column for use in an SQL statement. An
+     * array of names gives a string of comma-separated quoted names. The type
+     * is not used.
+     *
+     * This is not `PDO::quote()`: do not use it for a value. Bind the value.
      *
      * @phpstan-param datamapper_quote_value $value
      */

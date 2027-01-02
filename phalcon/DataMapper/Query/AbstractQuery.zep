@@ -17,6 +17,7 @@ namespace Phalcon\DataMapper\Query;
 
 use Phalcon\Contracts\DataMapper\DataMapperTypes;
 use Phalcon\DataMapper\Pdo\Connection;
+use Phalcon\DataMapper\Pdo\Exception\InnerSelectHasValues;
 
 /**
  * Class AbstractQuery
@@ -40,6 +41,14 @@ abstract class AbstractQuery
     protected array store = [];
 
     /**
+     * The columns that have a value from `column()`. A value of `bindValue()`
+     * is not in this list.
+     *
+     * @var array
+     */
+    private array boundColumns = [];
+
+    /**
      * AbstractQuery constructor.
      *
      * @param Connection $connection
@@ -56,9 +65,17 @@ abstract class AbstractQuery
 
     /**
      * Binds a value inline
+     *
+     * @throws InnerSelectHasValues
      */
     public function bindInline(var value, int type = -1) -> string
     {
+        if typeof value === "object" && value instanceof Select {
+            if value->bind !== this->bind && !empty value->getBindValues() {
+                throw new InnerSelectHasValues();
+            }
+        }
+
         return this->bind->bindInline(value, type);
     }
 
@@ -78,6 +95,8 @@ abstract class AbstractQuery
     ) -> <AbstractQuery> {
         this->bind->setValue(key, value, type);
 
+        let this->boundColumns = array_diff_key(this->boundColumns, [key : true]);
+
         return this;
     }
 
@@ -93,6 +112,8 @@ abstract class AbstractQuery
     public function bindValues(array values) -> <AbstractQuery>
     {
         this->bind->setValues(values);
+
+        let this->boundColumns = array_diff_key(this->boundColumns, values);
 
         return this;
     }
@@ -232,6 +253,35 @@ abstract class AbstractQuery
 
             let this->store["FLAGS"] = flags;
         }
+    }
+
+    /**
+     * Start a sub-select
+     */
+    public function subSelect() -> <Select>
+    {
+        return new Select(this->connection, this->bind);
+    }
+
+    /**
+     * Binds the value of a column. Without a value, the one of the last row
+     * does not stay.
+     */
+    protected function bindColumn(string column, var value, int type) -> void
+    {
+        var values;
+
+        if null === value {
+            let values = this->getBindValues();
+
+            if !isset this->boundColumns[column] || !isset values[column] {
+                return;
+            }
+        }
+
+        this->bind->setValue(column, value, type);
+
+        let this->boundColumns[column] = true;
     }
 
     /**

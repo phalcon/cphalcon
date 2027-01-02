@@ -51,6 +51,7 @@ use Phalcon\Contracts\Container\Service\Collection;
 use Phalcon\Contracts\Container\Service\Enumerable;
 use Phalcon\Di\InjectionAwareInterface;
 use ReflectionException;
+use Throwable;
 
 /**
  * @phpstan-import-type container_aliases from ContainerTypes
@@ -231,10 +232,13 @@ class Container implements Collection, Enumerable
     /**
      * Return the service definition
      *
+     * @throws CircularAliasFound
      * @throws ServiceNotFound
      */
     public function getDefinition(string name) -> <ServiceDefinition>
     {
+        let name = this->resolveAlias(name);
+
         if (!array_key_exists(name, this->services)) {
             throw new ServiceNotFound(name);
         }
@@ -245,10 +249,13 @@ class Container implements Collection, Enumerable
     /**
      * Return a stored instance
      *
+     * @throws CircularAliasFound
      * @throws InstanceNotFound
      */
     public function getInstance(string name) -> object
     {
+        let name = this->resolveAlias(name);
+
         if (!array_key_exists(name, this->instances)) {
             throw new InstanceNotFound(name);
         }
@@ -341,17 +348,25 @@ class Container implements Collection, Enumerable
 
     /**
      * Does the service have a definition
+     *
+     * @throws CircularAliasFound
      */
     public function hasDefinition(string name) -> bool
     {
+        let name = this->resolveAlias(name);
+
         return array_key_exists(name, this->services);
     }
 
     /**
      * Does the service have an instance
+     *
+     * @throws CircularAliasFound
      */
     public function hasInstance(string name) -> bool
     {
+        let name = this->resolveAlias(name);
+
         return array_key_exists(name, this->instances);
     }
 
@@ -406,13 +421,19 @@ class Container implements Collection, Enumerable
     }
 
     /**
-     * Set a service
+     * Set a service. If the name is an alias, this replaces the service that
+     * the alias names.
      *
+     * @throws CircularAliasFound
      * @throws NoProcessorFound
      */
     public function set(string name, var definition) -> <ServiceDefinition>
     {
         var processor, def;
+
+        if (array_key_exists(name, this->aliases)) {
+            let name = this->resolveAlias(name);
+        }
 
         let processor = this->findProcessor(definition);
         let def       = processor->process(name, definition, this);
@@ -455,9 +476,13 @@ class Container implements Collection, Enumerable
 
     /**
      * Set a definition
+     *
+     * @throws CircularAliasFound
      */
     public function setDefinition(string name, <ServiceDefinition> definition) -> <static>
     {
+        let name = this->resolveAlias(name);
+
         let this->services[name] = definition;
 
         return this;
@@ -465,9 +490,13 @@ class Container implements Collection, Enumerable
 
     /**
      * Set an instance
+     *
+     * @throws CircularAliasFound
      */
     public function setInstance(string name, object instance, string lifetime) -> <static>
     {
+        let name = this->resolveAlias(name);
+
         let this->instances[name]         = instance;
         let this->instanceLifetimes[name] = lifetime;
 
@@ -508,17 +537,25 @@ class Container implements Collection, Enumerable
 
     /**
      * Remove a definition
+     *
+     * @throws CircularAliasFound
      */
     public function unsetDefinition(string name) -> void
     {
+        let name = this->resolveAlias(name);
+
         unset(this->services[name]);
     }
 
     /**
      * Remove an instance
+     *
+     * @throws CircularAliasFound
      */
     public function unsetInstance(string name) -> void
     {
+        let name = this->resolveAlias(name);
+
         unset(this->instances[name]);
         unset(this->instanceLifetimes[name]);
     }
@@ -608,20 +645,36 @@ class Container implements Collection, Enumerable
      */
     private function resolve(string name, bool cache) -> mixed
     {
-        var definition, instance, lifetime;
+        var definition, exception, instance = null, lifetime;
+        bool isNew;
 
-        if (!array_key_exists(name, this->services)) {
-            if (this->autowire && class_exists(name)) {
-                this->set(name, name);
-            } else {
+        let isNew = !array_key_exists(name, this->services);
+
+        if (isNew) {
+            if (!this->autowire || !class_exists(name)) {
                 throw new ServiceNotFound(name);
             }
+
+            this->set(name, name);
         }
 
         let definition = this->services[name];
-        definition->freeze(this);
 
-        let instance = definition->buildService(this);
+        /**
+         * Remove a new definition when its parameters do not resolve. If it
+         * stays, the class looks like a registered service.
+         */
+        try {
+            definition->freeze(this);
+
+            let instance = definition->buildService(this);
+        } catch Throwable, exception {
+            if (isNew) {
+                unset(this->services[name]);
+            }
+
+            throw exception;
+        }
 
         /**
          * `setDI()` only accepts a `Phalcon\Di\DiInterface` and this container

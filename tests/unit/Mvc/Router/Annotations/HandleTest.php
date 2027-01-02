@@ -13,10 +13,14 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Mvc\Router\Annotations;
 
+use Phalcon\Annotations\Annotation;
 use Phalcon\Mvc\Router\Annotations;
+use Phalcon\Mvc\Router\RouteInterface;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Support\Traits\DiTrait;
 use PHPUnit\Framework\Attributes\BackupGlobals;
+
+use function array_slice;
 
 #[BackupGlobals(true)]
 final class HandleTest extends AbstractUnitTestCase
@@ -128,5 +132,112 @@ final class HandleTest extends AbstractUnitTestCase
             $this->assertSame($route['params'], $router->getParams());
             $this->assertTrue($router->isExactControllerName());
         }
+    }
+
+    /**
+     * Each request has the routes of its own resources one time only, in the
+     * same order as in a new router
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testMvcRouterAnnotationsHandleNextRequest(): void
+    {
+        $router = new Annotations(false);
+        $router->setDI($this->container);
+        $router->setDefaultNamespace('Phalcon\Tests\Support\Controllers');
+        $router->addResource('Products', '/products');
+        $router->addResource('Robots', '/');
+
+        $first = $router->add('/first', 'first::index');
+
+        $router->handle('/products');
+        $this->assertCount(7, $router->getRoutes());
+
+        /** @var RouteInterface $route */
+        $route = $router->getRouteByName('edit-robot');
+        $this->assertSame('/robots/edit/{id:[0-9]+}', $route->getPattern());
+
+        $second = $router->add('/second', 'second::index');
+
+        $router->handle('/products');
+        $this->assertCount(8, $router->getRoutes());
+        $this->assertSame([$first, $second], array_slice($router->getRoutes(), 0, 2));
+
+        /**
+         * The routes of the products do not belong to this request
+         */
+        $router->handle('/robots');
+        $this->assertCount(5, $router->getRoutes());
+        $this->assertSame('robots', $router->getControllerName());
+
+        $route = $router->getRouteByName('edit-robot');
+        $this->assertSame('/robots/edit/{id:[0-9]+}', $route->getPattern());
+        $this->assertSame($route, $router->getRouteById($route->getRouteId()));
+        $this->assertSame($first, $router->getRouteById($first->getRouteId()));
+
+        $router->handle('/second');
+        $this->assertSame('second', $router->getControllerName());
+    }
+
+    /**
+     * A route that the application makes from an annotation stays
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testMvcRouterAnnotationsHandleKeepsRouteOfApplication(): void
+    {
+        $router = new Annotations(false);
+        $router->setDI($this->container);
+        $router->handle('/');
+
+        $router->processActionAnnotation(
+            '',
+            '',
+            'invoices',
+            'listAction',
+            new Annotation(
+                [
+                    'name'      => 'Get',
+                    'arguments' => [
+                        ['expr' => ['type' => 303, 'value' => '/invoices']],
+                    ],
+                ]
+            )
+        );
+
+        $router->handle('/invoices');
+
+        $keys = [$router->getRoutes()[0]->getRouteId() => 0];
+        $router->setKeyRouteIds($keys);
+
+        $router->handle('/invoices');
+
+        $this->assertCount(1, $router->getRoutes());
+        $this->assertSame('invoices', $router->getControllerName());
+        $this->assertSame($keys, $router->getKeyRouteIds());
+    }
+
+    /**
+     * The address of the second request does not have the prefix of the
+     * resource, so a new router does not have its routes
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testMvcRouterAnnotationsHandleOtherPrefix(): void
+    {
+        $router = new Annotations(false);
+        $router->setDI($this->container);
+        $router->setDefaultNamespace('Phalcon\Tests\Support\Controllers');
+        $router->addResource('Robots', '/first');
+
+        $router->handle('/first');
+        $this->assertCount(3, $router->getRoutes());
+
+        $router->handle('/robots');
+        $this->assertCount(0, $router->getRoutes());
+        $this->assertFalse($router->wasMatched());
     }
 }

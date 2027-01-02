@@ -65,9 +65,10 @@ PHP_METHOD(Phalcon_Auth_Guard_GuardLocator, getInterfaceClass)
 PHP_METHOD(Phalcon_Auth_Guard_GuardLocator, getServices)
 {
 
+	ZEND_TLS zend_string *_zephir_interned[2];
 	zephir_create_array(return_value, 2, 0);
-	add_assoc_stringl_ex(return_value, SL("session"), SL("Phalcon\\Auth\\Guard\\Session"));
-	add_assoc_stringl_ex(return_value, SL("token"), SL("Phalcon\\Auth\\Guard\\Token"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[0], "session"), SL("Phalcon\\Auth\\Guard\\Session"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[1], "token"), SL("Phalcon\\Auth\\Guard\\Token"));
 	return;
 }
 

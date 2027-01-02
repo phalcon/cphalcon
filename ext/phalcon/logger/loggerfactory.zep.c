@@ -16,7 +16,7 @@
 #include "kernel/memory.h"
 #include "kernel/fcall.h"
 #include "kernel/array.h"
-#include "kernel/string.h"
+#include "kernel/iterator.h"
 #include "kernel/operators.h"
 #include "ext/date/php_date.h"
 
@@ -58,16 +58,12 @@ PHP_METHOD(Phalcon_Logger_LoggerFactory, __construct)
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&factory_sub);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("adapterFactory", 14, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_OBJECT_OF_CLASS(factory, phalcon_logger_adapterfactory_ce)
 	ZEND_PARSE_PARAMETERS_END();
 	zephir_fetch_params_without_memory_grow(1, 0, &factory);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 973, factory);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "adapterFactory"), 984, factory);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -99,13 +95,14 @@ PHP_METHOD(Phalcon_Logger_LoggerFactory, __construct)
  */
 PHP_METHOD(Phalcon_Logger_LoggerFactory, load)
 {
-	zend_bool _13;
-	zend_string *_7;
-	zend_ulong _6;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[20];
+	zephir_foreach_cursor _7;
+	HashPosition _4;
 	zval data;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *config = NULL, config_sub, adapter, adapterClass, adapterFileName, adapterName, adapterOptions, adapters, name, timezone, options, _0, _1, _2, _3, *_4, *_5, _12, _8$$3, _9$$3, _10$$3, _11$$3, _14$$4, _15$$4, _16$$4, _17$$4;
+	zval *config = NULL, config_sub, adapter, adapterClass, adapterFileName, adapterName, adapterOptions, adapters, name, timezone, options, _0, _1, _2, _3, *_5, _6, _8$$3, _9$$3, _10$$3, _11$$3;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&config_sub);
@@ -122,27 +119,19 @@ PHP_METHOD(Phalcon_Logger_LoggerFactory, load)
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_3);
-	ZVAL_UNDEF(&_12);
+	ZVAL_UNDEF(&_6);
 	ZVAL_UNDEF(&_8$$3);
 	ZVAL_UNDEF(&_9$$3);
 	ZVAL_UNDEF(&_10$$3);
 	ZVAL_UNDEF(&_11$$3);
-	ZVAL_UNDEF(&_14$$4);
-	ZVAL_UNDEF(&_15$$4);
-	ZVAL_UNDEF(&_16$$4);
-	ZVAL_UNDEF(&_17$$4);
 	ZVAL_UNDEF(&data);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[19];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("adapterFactory", 14, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[2];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[10];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(config)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 20, __func__);
 	zephir_fetch_params(1, 1, 0, &config);
 	ZEPHIR_SEPARATE_PARAM(config);
 	ZEPHIR_INIT_VAR(&data);
@@ -156,7 +145,7 @@ PHP_METHOD(Phalcon_Logger_LoggerFactory, load)
 	zephir_check_call_status();
 	ZEPHIR_CPY_WRT(config, &_0);
 	zephir_memory_observe(&name);
-	zephir_array_fetch_string(&name, config, SL("name"), PH_NOISY, "phalcon/Logger/LoggerFactory.zep", 73);
+	zephir_array_fetch_key(&name, config, ZEPHIR_INTERNED(_zephir_interned[0], "name"), PH_NOISY, "phalcon/Logger/LoggerFactory.zep", 73);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -177,25 +166,22 @@ PHP_METHOD(Phalcon_Logger_LoggerFactory, load)
 	ZVAL_STRING(&_3, "adapters");
 	ZEPHIR_CALL_METHOD_CACHED(&adapters, this_ptr, "getArrVal", &_zephir_call_cache[4], &options, &_3, &_2);
 	zephir_check_call_status();
-	if (Z_TYPE_P(&adapters) == IS_STRING) {
-		ZEPHIR_INIT_NVAR(&_3);
-		zephir_string_to_char_array(&_3, &adapters);
-		_4 = &_3;
-	} else {
-		_4 = &adapters;
+	ZEPHIR_INIT_NVAR(&_3);
+	_4 = zephir_foreach_init(&_3, &adapters, 0);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
 	}
-	zephir_is_iterable(_4, 0, "phalcon/Logger/LoggerFactory.zep", 92);
-	if (Z_TYPE_P(_4) == IS_ARRAY) {
-		ZEND_HASH_FOREACH_KEY_VAL(Z_ARRVAL_P(_4), _6, _7, _5)
-		{
-			ZEPHIR_INIT_NVAR(&adapterName);
-			if (_7 != NULL) { 
-				ZVAL_STR_COPY(&adapterName, _7);
-			} else {
-				ZVAL_LONG(&adapterName, _6);
-			}
-			ZEPHIR_INIT_NVAR(&adapter);
-			ZVAL_COPY(&adapter, _5);
+	_7 = zephir_foreach_cursor_at(&_3, _4, 0);
+	while (1) {
+		_5 = zephir_foreach_next(&_3, &_7, 0, &_6);
+		if (!_5) {
+			break;
+		}
+		ZEPHIR_INIT_NVAR(&adapter);
+		ZVAL_COPY_DEREF(&adapter, _5);
+		ZEPHIR_INIT_NVAR(&adapterName);
+		ZVAL_COPY_VALUE(&adapterName, &_6);
 			ZEPHIR_INIT_NVAR(&_8$$3);
 			ZVAL_STRING(&_8$$3, "adapter");
 			ZEPHIR_CALL_METHOD_CACHED(&adapterClass, this_ptr, "getArrVal", &_zephir_call_cache[5], &adapter, &_8$$3);
@@ -210,7 +196,7 @@ PHP_METHOD(Phalcon_Logger_LoggerFactory, load)
 			ZVAL_STRING(&_9$$3, "options");
 			ZEPHIR_CALL_METHOD_CACHED(&adapterOptions, this_ptr, "getArrVal", &_zephir_call_cache[7], &adapter, &_9$$3, &_8$$3);
 			zephir_check_call_status();
-			zephir_read_property_cached(&_10$$3, this_ptr, _zephir_prop_0, 973, PH_NOISY_CC | PH_READONLY);
+			zephir_read_property_cached(&_10$$3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "adapterFactory"), 984, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
@@ -222,56 +208,13 @@ PHP_METHOD(Phalcon_Logger_LoggerFactory, load)
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-		} ZEND_HASH_FOREACH_END();
-	} else {
-		ZEPHIR_CALL_METHOD_CACHED(NULL, _4, "rewind", &_zephir_call_cache[9]);
-		zephir_check_call_status();
-		_13 = 1;
-		while (1) {
-			if (_13) {
-				_13 = 0;
-			} else {
-				ZEPHIR_CALL_METHOD_CACHED(NULL, _4, "next", &_zephir_call_cache[10]);
-				zephir_check_call_status();
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&_12, _4, "valid", &_zephir_call_cache[11]);
-			zephir_check_call_status();
-			if (!zend_is_true(&_12)) {
-				break;
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&adapterName, _4, "key", &_zephir_call_cache[12]);
-			zephir_check_call_status();
-			ZEPHIR_CALL_METHOD_CACHED(&adapter, _4, "current", &_zephir_call_cache[13]);
-			zephir_check_call_status();
-				ZEPHIR_INIT_NVAR(&_14$$4);
-				ZVAL_STRING(&_14$$4, "adapter");
-				ZEPHIR_CALL_METHOD_CACHED(&adapterClass, this_ptr, "getArrVal", &_zephir_call_cache[14], &adapter, &_14$$4);
-				zephir_check_call_status();
-				ZEPHIR_INIT_NVAR(&_14$$4);
-				ZVAL_STRING(&_14$$4, "name");
-				ZEPHIR_CALL_METHOD_CACHED(&adapterFileName, this_ptr, "getArrVal", &_zephir_call_cache[15], &adapter, &_14$$4);
-				zephir_check_call_status();
-				ZEPHIR_INIT_NVAR(&_14$$4);
-				array_init(&_14$$4);
-				ZEPHIR_INIT_NVAR(&_15$$4);
-				ZVAL_STRING(&_15$$4, "options");
-				ZEPHIR_CALL_METHOD_CACHED(&adapterOptions, this_ptr, "getArrVal", &_zephir_call_cache[16], &adapter, &_15$$4, &_14$$4);
-				zephir_check_call_status();
-				zephir_read_property_cached(&_16$$4, this_ptr, _zephir_prop_0, 973, PH_NOISY_CC | PH_READONLY);
-				if (UNEXPECTED(EG(exception))) {
-					ZEPHIR_MM_RESTORE();
-					return;
-				}
-				ZEPHIR_CALL_METHOD_CACHED(&_17$$4, &_16$$4, "newInstance", &_zephir_call_cache[17], &adapterClass, &adapterFileName, &adapterOptions);
-				zephir_check_call_status();
-				zephir_array_update_zval(&data, &adapterName, &_17$$4, PH_COPY | PH_SEPARATE);
-				if (UNEXPECTED(EG(exception))) {
-					ZEPHIR_MM_RESTORE();
-					return;
-				}
-		}
 	}
-	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "newInstance", &_zephir_call_cache[18], &name, &data, &timezone);
+	ZEPHIR_INIT_NVAR(&_3);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "newInstance", &_zephir_call_cache[9], &name, &data, &timezone);
 	zephir_check_call_status();
 	RETURN_MM();
 }
@@ -283,6 +226,8 @@ PHP_METHOD(Phalcon_Logger_LoggerFactory, load)
  */
 PHP_METHOD(Phalcon_Logger_LoggerFactory, newInstance)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval adapters;
@@ -301,8 +246,8 @@ PHP_METHOD(Phalcon_Logger_LoggerFactory, newInstance)
 		ZEPHIR_Z_PARAM_ARRAY(adapters, adapters_param)
 		Z_PARAM_OBJECT_OF_CLASS_OR_NULL(timezone, php_date_get_timezone_ce())
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		adapters_param = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -348,6 +293,8 @@ PHP_METHOD(Phalcon_Logger_LoggerFactory, getExceptionClass)
  */
 PHP_METHOD(Phalcon_Logger_LoggerFactory, getArrVal)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -369,8 +316,8 @@ PHP_METHOD(Phalcon_Logger_LoggerFactory, getArrVal)
 		Z_PARAM_ZVAL_OR_NULL(defaultValue)
 		Z_PARAM_STR_OR_NULL(cast)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	collection_param = ZEND_CALL_ARG(execute_data, 1);
 	index = ZEND_CALL_ARG(execute_data, 2);
 	if (ZEND_NUM_ARGS() > 2) {
@@ -382,7 +329,7 @@ PHP_METHOD(Phalcon_Logger_LoggerFactory, getArrVal)
 		defaultValue = &__$null;
 	}
 	if (!cast) {
-		ZEPHIR_INIT_VAR(&cast_zv);
+		ZVAL_NULL(&cast_zv);
 	} else {
 		zephir_memory_observe(&cast_zv);
 	ZVAL_STR_COPY(&cast_zv, cast);

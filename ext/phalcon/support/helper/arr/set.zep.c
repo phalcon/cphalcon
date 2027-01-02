@@ -44,6 +44,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Helper_Arr_Set)
  */
 PHP_METHOD(Phalcon_Support_Helper_Arr_Set, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[4];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *collection_param = NULL, *value, value_sub, *index = NULL, index_sub, __$null, source;
@@ -63,8 +65,8 @@ PHP_METHOD(Phalcon_Support_Helper_Arr_Set, __invoke)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_ZVAL_OR_NULL(index)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 4, __func__);
 	zephir_fetch_params(1, 2, 1, &collection_param, &value, &index);
 	zephir_get_arrval(&collection, collection_param);
 	if (!index) {
@@ -85,6 +87,8 @@ PHP_METHOD(Phalcon_Support_Helper_Arr_Set, __invoke)
  */
 PHP_METHOD(Phalcon_Support_Helper_Arr_Set, checkNotNull)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *collection_param = NULL, *value, value_sub, *index, index_sub;
 	zval collection;
@@ -97,8 +101,8 @@ PHP_METHOD(Phalcon_Support_Helper_Arr_Set, checkNotNull)
 		Z_PARAM_ZVAL(value)
 		Z_PARAM_ZVAL(index)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_fetch_params(1, 3, 0, &collection_param, &value, &index);
 	zephir_get_arrval(&collection, collection_param);
 	if (Z_TYPE_P(index) != IS_NULL) {
@@ -118,6 +122,8 @@ PHP_METHOD(Phalcon_Support_Helper_Arr_Set, checkNotNull)
  */
 PHP_METHOD(Phalcon_Support_Helper_Arr_Set, checkNull)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *collection_param = NULL, *value, value_sub, *index, index_sub;
 	zval collection;
@@ -130,8 +136,8 @@ PHP_METHOD(Phalcon_Support_Helper_Arr_Set, checkNull)
 		Z_PARAM_ZVAL(value)
 		Z_PARAM_ZVAL(index)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_fetch_params(1, 3, 0, &collection_param, &value, &index);
 	zephir_get_arrval(&collection, collection_param);
 	if (Z_TYPE_P(index) == IS_NULL) {

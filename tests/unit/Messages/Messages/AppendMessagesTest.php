@@ -13,13 +13,58 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Messages\Messages;
 
+use ArrayIterator;
+use ArrayObject;
+use IteratorAggregate;
+use IteratorIterator;
 use Phalcon\Messages\Exception;
 use Phalcon\Messages\Message;
 use Phalcon\Messages\Messages;
+use Phalcon\Support\Collection;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Traversable;
+
+use function array_column;
 
 final class AppendMessagesTest extends AbstractUnitTestCase
 {
+    /**
+     * @return array<string, array{0: Traversable<array-key, Message>}>
+     */
+    public static function provideTraversables(): array
+    {
+        $data = [new Message('one'), new Message('two')];
+
+        return [
+            'iterator'           => [new ArrayIterator($data)],
+            'generator'          => [(static fn () => yield from $data)()],
+            'same keys'          => [
+                (static function () use ($data) {
+                    yield 0 => $data[0];
+                    yield 0 => $data[1];
+                })(),
+            ],
+            'array object'       => [new ArrayObject($data)],
+            'phalcon collection' => [new Collection($data)],
+            'nested aggregate'   => [
+                new class ($data) implements IteratorAggregate {
+                    /**
+                     * @param array<int, Message> $data
+                     */
+                    public function __construct(private array $data)
+                    {
+                    }
+
+                    public function getIterator(): Traversable
+                    {
+                        return new ArrayObject($this->data);
+                    }
+                },
+            ],
+        ];
+    }
+
     /**
      * @author Phalcon Team <team@phalcon.io>
      * @since  2020-09-09
@@ -103,5 +148,51 @@ final class AppendMessagesTest extends AbstractUnitTestCase
         $this->expectExceptionMessage('The messages must be iterable');
 
         (new Messages())->appendMessages(true);
+    }
+
+    /**
+     * @see https://github.com/phalcon/cphalcon/issues/17863
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-28
+     */
+    #[DataProvider('provideTraversables')]
+    public function testMessagesMessagesAppendMessagesTraversable(Traversable $source): void
+    {
+        $messages = new Messages([new Message('zero')]);
+
+        $messages->appendMessages($source);
+
+        $actual = [];
+        foreach ($messages as $message) {
+            $actual[] = $message->getMessage();
+        }
+
+        $this->assertSame(['zero', 'one', 'two'], $actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     * @issue  https://github.com/phalcon/cphalcon/issues/17940
+     */
+    public function testMessagesMessagesAppendMessagesItself(): void
+    {
+        $messages = new Messages([new Message('one'), new Message('two')]);
+
+        $messages->appendMessages($messages);
+
+        $actual = array_column($messages->jsonSerialize(), 'message');
+        $this->assertSame(['one', 'two', 'one', 'two'], $actual);
+
+        /**
+         * An iterator that reads the same collection
+         */
+        $messages = new Messages([new Message('one'), new Message('two')]);
+
+        $messages->appendMessages(new IteratorIterator($messages));
+
+        $actual = array_column($messages->jsonSerialize(), 'message');
+        $this->assertSame(['one', 'two', 'one', 'two'], $actual);
     }
 }

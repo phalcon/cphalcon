@@ -12,8 +12,8 @@
 #include <Zend/zend_interfaces.h>
 
 #include "kernel/main.h"
-#include "kernel/memory.h"
 #include "kernel/operators.h"
+#include "kernel/memory.h"
 #include "kernel/concat.h"
 #include "kernel/fcall.h"
 #include "kernel/object.h"
@@ -36,6 +36,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Image_Exceptions_UnsupportedImageType)
 
 PHP_METHOD(Phalcon_Image_Exceptions_UnsupportedImageType, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zval _0$$4;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -45,16 +47,16 @@ PHP_METHOD(Phalcon_Image_Exceptions_UnsupportedImageType, __construct)
 	ZVAL_UNDEF(&format_zv);
 	ZVAL_UNDEF(&message);
 	ZVAL_UNDEF(&_0$$4);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
 	ZEND_PARSE_PARAMETERS_START(0, 1)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_STR(format)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	if (!format) {
-		format = zend_string_init(ZEND_STRL(""), 0);
-		zephir_memory_observe(&format_zv);
+		format = ZEPHIR_INTERNED(_zephir_interned[0], "");
 		ZVAL_STR(&format_zv, format);
 	} else {
 		zephir_memory_observe(&format_zv);

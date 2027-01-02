@@ -53,6 +53,13 @@ class Annotations extends Router
     protected actionPreformatCallback = null;
 
     /**
+     * The routes that the last handle() added, by object id
+     *
+     * @phpstan-var array<int, RouteInterface>
+     */
+    protected array annotationRoutes = [];
+
+    /**
      * @var string
      */
     protected controllerSuffix = "Controller";
@@ -63,6 +70,11 @@ class Annotations extends Router
      * @phpstan-var list<array{0: string|null, 1: string, 2?: string}>
      */
     protected handlers = [];
+
+    /**
+     * @var bool
+     */
+    protected isHandling = false;
 
     /**
      * @var string
@@ -127,6 +139,13 @@ class Annotations extends Router
         let handlers = this->handlers;
         let controllerSuffix = this->controllerSuffix;
         let annotationsService = container->getShared("annotations");
+
+        /**
+         * The resources depend on the URI, so each request adds its own routes
+         */
+        this->removeAnnotationRoutes();
+
+        let this->isHandling = true;
 
         for scope in handlers {
             if typeof scope != "array" {
@@ -266,6 +285,8 @@ class Annotations extends Router
             }
         }
 
+        let this->isHandling = false;
+
         /**
          * Call the parent handle method()
          */
@@ -375,6 +396,10 @@ class Annotations extends Router
          * Add the route to the router
          */
         let route = this->add(uri, paths);
+
+        if this->isHandling {
+            let this->annotationRoutes[spl_object_id(route)] = route;
+        }
 
         /**
          * Add HTTP constraint methods
@@ -535,5 +560,33 @@ class Annotations extends Router
         }
 
         return value;
+    }
+
+    /**
+     * Removes the routes that the last handle() added. The routes of the
+     * application stay.
+     */
+    private function removeAnnotationRoutes() -> void
+    {
+        var objectId, route;
+        array routes = [];
+
+        if empty this->annotationRoutes {
+            return;
+        }
+
+        for route in this->routes {
+            let objectId = spl_object_id(route);
+
+            if !isset this->annotationRoutes[objectId] {
+                let routes[] = route;
+            }
+        }
+
+        let this->routes            = routes,
+            this->annotationRoutes  = [],
+            this->keyRouteIds       = [],
+            this->keyRouteNames     = [],
+            this->methodRoutesDirty = true;
     }
 }

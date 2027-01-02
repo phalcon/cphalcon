@@ -2,6 +2,143 @@
 
 All notable changes are documented here. The format is based on [Keep a Changelog][keep_a_changelog] and this project adheres to [Semantic Versioning][semantic_versioning].
 
+## [5.26.0](https://github.com/phalcon/cphalcon/releases/tag/v5.26.0) (2027-01-01)
+
+### Tools
+
+- Zephir 1.12.0
+
+### Security
+
+These corrections are for security. We recommend that you update as soon as possible, and that you read the upgrade notes below.
+
+- `Phalcon\ADR\Responder\RedirectResponder` and `Phalcon\Http\Response::redirect()` redirecting to a different host for a local address with a backslash or a control character. [[doc]](https://docs.phalcon.io/5.26/response/)
+- `Phalcon\Auth\Adapter\AbstractAdapter` showing with the time of a failed login if the user exists. [[doc]](https://docs.phalcon.io/5.26/auth/)
+- `Phalcon\Auth\Guard\Token::validate()` accepting an empty token and `false`. [[doc]](https://docs.phalcon.io/5.26/auth/)
+- `Phalcon\Container\Container` giving the dependencies of an earlier object to a new one, also in the next request of a long-running worker. [[doc]](https://docs.phalcon.io/5.26/container/)
+- `Phalcon\DataMapper\Pdo\Connection::__debugInfo()` showing the password in the DSN. [[doc]](https://docs.phalcon.io/5.26/datamapper/)
+- `Phalcon\DataMapper\Pdo\Connection::perform()` accepting text as the type of a bound value. [[doc]](https://docs.phalcon.io/5.26/datamapper/)
+- `Phalcon\DataMapper\Query\Select` as an inner query running with the values of the outer query. [[doc]](https://docs.phalcon.io/5.26/datamapper/)
+- `Phalcon\Db\Dialect\Mysql` not escaping a backslash in the comment of a table. [[doc]](https://docs.phalcon.io/5.26/db-layer/)
+- `Phalcon\Dispatcher\AbstractDispatcher` not calling `initialize()` for some handlers after a forward or an error. [[doc]](https://docs.phalcon.io/5.26/dispatcher/)
+- `Phalcon\Dispatcher\AbstractDispatcher::dispatch()` starting with the returned value and the names of the last dispatch. [[doc]](https://docs.phalcon.io/5.26/dispatcher/)
+- `Phalcon\Encryption\Crypt::decrypt()` accepting an authentication tag that is too short in the GCM and CCM modes. [[doc]](https://docs.phalcon.io/5.26/encryption-crypt/)
+- `Phalcon\Encryption\Security\JWT\Validator` accepting an expired token when the validator is used again. [[doc]](https://docs.phalcon.io/5.26/encryption-security-jwt/)
+- `Phalcon\Filter\Validation` and `Phalcon\Forms\Form` writing data of a request to the internal properties of a model, which permits SQL injection. [[doc]](https://docs.phalcon.io/5.26/forms/)
+- `Phalcon\Filter\Validation\Validator\Alpha` accepting a value that is not correct UTF-8. [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
+- `Phalcon\Filter\Validation\Validator\Between` accepting text when the limits are numbers. [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
+- `Phalcon\Forms\Form` not validating and not filtering the value of an element that has a different `name` attribute. [[doc]](https://docs.phalcon.io/5.26/forms/)
+- `Phalcon\Forms\Form::isValid()` writing the fields that are not in the whitelist to the entity. [[doc]](https://docs.phalcon.io/5.26/forms/)
+- `Phalcon\Http\Request::getClientAddress()` using the header of `setTrustedProxyHeader()` without a check of the sender and of the value. [[doc]](https://docs.phalcon.io/5.26/request/)
+- `Phalcon\Http\Response::redirect()` redirecting to a different host for a named route with a backslash or a control character in a parameter. [[doc]](https://docs.phalcon.io/5.26/response/)
+- `Phalcon\Image\Adapter\AbstractAdapter::rotate()` needing a very long time for a large negative angle. [[doc]](https://docs.phalcon.io/5.26/image/)
+- `Phalcon\Image\Adapter\Imagick` checking the pixel limit for only one frame of an image. [[doc]](https://docs.phalcon.io/5.26/image/)
+- `Phalcon\Messages\Message::jsonSerialize()` giving the fields of a model that is in the metadata. [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
+- `Phalcon\Mvc\Application::handle()` rendering the view of an action that a listener refused. [[doc]](https://docs.phalcon.io/5.26/dispatcher/)
+- `Phalcon\Mvc\Micro::handle()` starting with the returned value and the handler of the last request. [[doc]](https://docs.phalcon.io/5.26/application-micro/)
+- `Phalcon\Mvc\Model\Binder` using text from the route as a PHQL condition. [[doc]](https://docs.phalcon.io/5.26/dispatcher/)
+- `Phalcon\Mvc\Model\Query` replacing the name of a parameter also in the value of a different parameter, which permits SQL injection in an `UPDATE` with an expression. [[doc]](https://docs.phalcon.io/5.26/db-phql/)
+- `Phalcon\Mvc\Model\Query` using the old table of a model in a cached statement with a join or a subselect. [[doc]](https://docs.phalcon.io/5.26/db-phql/)
+- `Phalcon\Mvc\Router::mount()` replacing the condition and the hostname of a route with the ones of its group. [[doc]](https://docs.phalcon.io/5.26/routing/)
+- `Phalcon\Mvc\Url::getBaseUri()` using a value of the client when no base URI is set. [[doc]](https://docs.phalcon.io/5.26/mvc-url/)
+- `Phalcon\Mvc\View\Simple::render()` giving the content of the last render when a listener refuses the render. [[doc]](https://docs.phalcon.io/5.26/views/)
+
+### Changed
+
+- `Phalcon\Auth\Adapter\AbstractAdapter::DUMMY_HASH` is deprecated and not used. [[doc]](https://docs.phalcon.io/5.26/auth/)
+
+### Added
+
+- `Phalcon\DataMapper\Query\Delete::subSelect()`, `Phalcon\DataMapper\Query\Insert::subSelect()` and `Phalcon\DataMapper\Query\Update::subSelect()` to make an inner query with its own values. [[doc]](https://docs.phalcon.io/5.26/datamapper/)
+- `Phalcon\Dispatcher\AbstractDispatcher::wasCanceled()` to check if the action did not run. [[doc]](https://docs.phalcon.io/5.26/dispatcher/)
+- `Phalcon\Filter\Validation::getDataKeys()` and `setDataKeys()` to get and set the keys of the data for the fields that have a different name. [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
+- `Phalcon\Image\ImageFactory` option `maxPixels` to set the pixel limit of the adapter. [[doc]](https://docs.phalcon.io/5.26/image/)
+- `Phalcon\Mvc\Model::isInternalSetter()` to check if a setter belongs to the model itself. [[doc]](https://docs.phalcon.io/5.26/db-models/)
+- `Phalcon\Mvc\View::isPicked()` to check if `pick()` selected a view. [[doc]](https://docs.phalcon.io/5.26/views/)
+- `Phalcon\Session\Manager::reset()` to end the session of a request in a long-running worker. [[doc]](https://docs.phalcon.io/5.26/workers/)
+- Setting `phalcon.form.bind_only_elements` to write only the fields of the form to the entity in `Phalcon\Forms\Form::isValid()`. [[doc]](https://docs.phalcon.io/5.26/forms/)
+
+### Fixed
+
+- `Phalcon\ADR\Container\AdrProvider`, `Phalcon\Container\Provider\Cli` and `Phalcon\Container\Provider\Web` giving a second object for the class name of a service. [#17907](https://github.com/phalcon/cphalcon/issues/17907) [[doc]](https://docs.phalcon.io/5.26/container/)
+- `Phalcon\Cli\Console::setArgument()` throwing an exception when it is called without the arguments. [#17872](https://github.com/phalcon/cphalcon/issues/17872) [[doc]](https://docs.phalcon.io/5.26/application-cli/)
+- `Phalcon\Config\Config::filter()`, `map()`, `sort()` and `where()` throwing `InvalidValueType` for a config with a type and nested items. [#17885](https://github.com/phalcon/cphalcon/issues/17885) [[doc]](https://docs.phalcon.io/5.26/config/)
+- `Phalcon\Container\Container` not using the default value of an optional parameter when it cannot create the class. [#17905](https://github.com/phalcon/cphalcon/issues/17905) [[doc]](https://docs.phalcon.io/5.26/container/)
+- `Phalcon\Container\Container::set()` and the other methods for definitions and instances ignoring an alias. [#17907](https://github.com/phalcon/cphalcon/issues/17907) [[doc]](https://docs.phalcon.io/5.26/container/)
+- `Phalcon\DataMapper\Query\Insert` and `Phalcon\DataMapper\Query\Update` using the value of the last row for a `null`. [[doc]](https://docs.phalcon.io/5.26/datamapper/)
+- `Phalcon\Encryption\Security::checkToken()` throwing a `TypeError` for a token with more than one value. [[doc]](https://docs.phalcon.io/5.26/encryption-security/)
+- `Phalcon\Filter\Validation::getValue()` and `Phalcon\Forms\Form::getValue()` giving a value of the model itself, such as the name of the table, for a field with no value. [[doc]](https://docs.phalcon.io/5.26/forms/)
+- `Phalcon\Filter\Validation\Validator\File\AbstractFile::getFileSizeInBytes()` ignoring a lowercase unit, such as `2mb`. [#17899](https://github.com/phalcon/cphalcon/issues/17899) [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
+- `Phalcon\Filter\Validation\Validator\File`, `Phalcon\Filter\Validation\Validator\Files` and `Phalcon\Filter\Validation\Validator\StringLength` ignoring the `code` and `label` options. [#17929](https://github.com/phalcon/cphalcon/issues/17929) [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
+- `Phalcon\Filter\Validation\Validator\Files` ignoring the labels of `Phalcon\Filter\Validation::setLabels()`. [#17945](https://github.com/phalcon/cphalcon/issues/17945) [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
+- `Phalcon\Forms\Form::bind()` failing with a PHP error for an entity that is not an object. [#17868](https://github.com/phalcon/cphalcon/issues/17868) [[doc]](https://docs.phalcon.io/5.26/forms/)
+- `Phalcon\Html\Helper\Breadcrumbs::add()` overwriting an existing item after a call to `remove()`. [#17876](https://github.com/phalcon/cphalcon/issues/17876) [[doc]](https://docs.phalcon.io/5.26/html-tagfactory/)
+- `Phalcon\Html\Helper\Input\Checkbox` rendering the `unchecked` value in a `<hidden>` tag, which browsers do not send, and printing an `unchecked` value of `0` as text. [#17857](https://github.com/phalcon/cphalcon/issues/17857) [[doc]](https://docs.phalcon.io/5.26/html-tagfactory/)
+- `Phalcon\Http\Request::getBestAccept()`, `getBestCharset()` and `getBestLanguage()` returning `null` for a header with no name. [#17864](https://github.com/phalcon/cphalcon/issues/17864) [[doc]](https://docs.phalcon.io/5.26/request/)
+- `Phalcon\Messages\Messages::appendMessages()` failing for an `IteratorAggregate` object. [#17863](https://github.com/phalcon/cphalcon/issues/17863) [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
+- `Phalcon\Messages\Messages::appendMessages()` using all the memory when a collection appends itself. [#17940](https://github.com/phalcon/cphalcon/issues/17940) [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
+- `Phalcon\Messages\Messages::offsetUnset()` failing for a text key, and removing the wrong message when a message with a text key is before it. [#17940](https://github.com/phalcon/cphalcon/issues/17940) [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
+- `Phalcon\Mvc\Model\Binder` keeping a list without the model in the cache when there is no record for the first request. [[doc]](https://docs.phalcon.io/5.26/dispatcher/)
+- `Phalcon\Mvc\Model\MetaData\Apcu` throwing a `TypeError` when it is created without the options. [#17865](https://github.com/phalcon/cphalcon/issues/17865) [[doc]](https://docs.phalcon.io/5.26/db-models-metadata/)
+- `Phalcon\Mvc\Model\Query` writing `NULL` for a parameter in an expression of an `INSERT`. [[doc]](https://docs.phalcon.io/5.26/db-phql/)
+- `Phalcon\Mvc\Router\Annotations::handle()` adding the routes of the annotations again in each call. [[doc]](https://docs.phalcon.io/5.26/routing/)
+- `Phalcon\Mvc\Url::get()` and `getStatic()` removing a leading slash of a base URI with no scheme, such as `//cdn.example.com/`. [#17924](https://github.com/phalcon/cphalcon/issues/17924) [[doc]](https://docs.phalcon.io/5.26/mvc-url/)
+- `Phalcon\Mvc\View::getRender()` using the view that `pick()` selected for a different render. [[doc]](https://docs.phalcon.io/5.26/views/)
+- `Phalcon\Mvc\View\Engine\Volt::slice()` failing for an `IteratorAggregate` object. [#17863](https://github.com/phalcon/cphalcon/issues/17863) [[doc]](https://docs.phalcon.io/5.26/volt/)
+- `Phalcon\Session\Bag::filter()`, `map()`, `sort()` and `where()` throwing an `ArgumentCountError`. [#17885](https://github.com/phalcon/cphalcon/issues/17885) [[doc]](https://docs.phalcon.io/5.26/session/)
+- `Phalcon\Storage\Serializer\Igbinary::unserialize()` and `Phalcon\Storage\Serializer\Php::unserialize()` not restoring the error handler when the data throws an exception. [#17883](https://github.com/phalcon/cphalcon/issues/17883) [[doc]](https://docs.phalcon.io/5.26/storage/)
+- `Phalcon\Support\Collection::column()` and `where()`, also in `Phalcon\Config\Config`, not finding the keys of nested collections. [#17885](https://github.com/phalcon/cphalcon/issues/17885) [[doc]](https://docs.phalcon.io/5.26/support-collection/)
+- `Phalcon\Support\Helper\Json\Decode` ignoring the `depth` and `options` arguments. [#17866](https://github.com/phalcon/cphalcon/issues/17866) [[doc]](https://docs.phalcon.io/5.26/support-helper/)
+- `Phalcon\Support\Helper\Json\Encode` stopping PHP with a segmentation fault for a resource. [#17866](https://github.com/phalcon/cphalcon/issues/17866) [[doc]](https://docs.phalcon.io/5.26/support-helper/)
+- `Phalcon\Support\Registry::filter()`, `map()`, `sort()` and `where()` throwing an `ArgumentCountError`. [#17867](https://github.com/phalcon/cphalcon/issues/17867) [[doc]](https://docs.phalcon.io/5.26/support-registry/)
+- `Phalcon\Translate\Adapter\Gettext` throwing a `TypeError` for a `locale` option that is a string. [#17912](https://github.com/phalcon/cphalcon/issues/17912) [[doc]](https://docs.phalcon.io/5.26/translate/)
+- `Phalcon\Translate\Adapter\Gettext::has()` and `query()` giving an incorrect result for a translation that is the same as its key, and for an empty key. [#17913](https://github.com/phalcon/cphalcon/issues/17913) [[doc]](https://docs.phalcon.io/5.26/translate/)
+- `Phalcon\Translate\Interpolator\IndexedArray` using all the memory for a format specifier with a very large width. [#17932](https://github.com/phalcon/cphalcon/issues/17932) [[doc]](https://docs.phalcon.io/5.26/translate/)
+
+### Removed
+
+- `Phalcon\Mvc\Model\Query::refreshSchemasInIntermediate()`, which only a child class could call. [[doc]](https://docs.phalcon.io/5.26/db-phql/)
+
+### Upgrade Notes
+
+- `Phalcon\ADR\Responder\RedirectResponder` and `Phalcon\Http\Response::redirect()` now refuse a local address that has a backslash or a control character before `?` or `#`, or a space at the start. For `redirect()`, this also applies to the address of a named route. The client goes to the base URI (`/` for `RedirectResponder`). Before, the browser could open a different host. [[doc]](https://docs.phalcon.io/5.26/response/)
+- `Phalcon\Auth\Adapter\AbstractAdapter::burnHash()` now makes a hash with the work factor of your application. If you have your own adapter, call it only when the credentials have a `password`, as the adapters of Phalcon do. [[doc]](https://docs.phalcon.io/5.26/auth/)
+- `Phalcon\Container\Container` with `Phalcon\ADR\Container\AdrProvider`, `Phalcon\Container\Provider\Cli` or `Phalcon\Container\Provider\Web` now gives the same object for the class name of a service, such as `Phalcon\Http\Response`, and for its interface. Before, the class name gave a second object. If you bind the interface to a class that does not extend the Phalcon class, a constructor that has the Phalcon class as the type now throws a `TypeError`: call `unsetAlias()` with the Phalcon class to get the second object again. If your code has `setAlias(Response::class, ResponseInterface::class)`, remove this line, because it now throws `CircularAliasFound`. [#17907](https://github.com/phalcon/cphalcon/issues/17907) [[doc]](https://docs.phalcon.io/5.26/container/)
+- `Phalcon\Container\Container` now gets the constructor parameters from the container for each new object. Before, it kept the ones of the first object, so two objects shared a `TRANSIENT` service. `Phalcon\Container\Definition\ServiceDefinition::getConstructorArgs()` now returns the arguments of the definition, not the resolved objects. [[doc]](https://docs.phalcon.io/5.26/container/)
+- `Phalcon\Container\Container::set()`, `setDefinition()` and `setInstance()` with the name of an alias now change the service that the alias names. Before, the container ignored the new service. The `get`, `has` and `unset` methods for definitions and instances now also follow an alias. [#17907](https://github.com/phalcon/cphalcon/issues/17907) [[doc]](https://docs.phalcon.io/5.26/container/)
+- `Phalcon\DataMapper\Pdo\Connection` now throws a `TypeError` if the type in a `[value, type]` array is not an integer. Use the `PDO::PARAM_*` constants. [[doc]](https://docs.phalcon.io/5.26/datamapper/)
+- `Phalcon\DataMapper\Query` objects now throw `Phalcon\DataMapper\Pdo\Exception\InnerSelectHasValues` for an inner `Select` that has its own values, also in `join()` and `appendJoin()`. Before, the inner query used the values of the outer one. Make the inner query with `subSelect()` of the outer query. [[doc]](https://docs.phalcon.io/5.26/datamapper/)
+- `Phalcon\DataMapper\Query\Insert` and `Phalcon\DataMapper\Query\Update` now bind `null` for `columns(['x' => null])`, and for `column('x')` after an earlier `column('x', 1)`. Before, the value of the last row stayed. [[doc]](https://docs.phalcon.io/5.26/datamapper/)
+- `Phalcon\Dispatcher\AbstractDispatcher::dispatch()` now removes a value that was set with `setReturnedValue()` before the call. Set it in a listener of `dispatch:beforeDispatchLoop`. [[doc]](https://docs.phalcon.io/5.26/dispatcher/)
+- `Phalcon\Dispatcher\AbstractDispatcher::dispatch()` now calls `initialize()` again for a handler if `initialize()` threw an exception in the last dispatch of the same dispatcher. Before, the action of the next request ran without it. [[doc]](https://docs.phalcon.io/5.26/dispatcher/)
+- `Phalcon\Encryption\Security\JWT\Validator` now reads the time when it validates a token, and `setToken()` removes the errors of the last token. Before, it kept the time of its constructor. [[doc]](https://docs.phalcon.io/5.26/encryption-security-jwt/)
+- `Phalcon\Filter\Validation`, `Phalcon\Forms\Form` and `Phalcon\Mvc\Model::writeAttribute()` now ignore the names of the properties of `Phalcon\Mvc\Model` itself, and no longer call its own setters, such as `setSource()`. [[doc]](https://docs.phalcon.io/5.26/forms/)
+- `Phalcon\Filter\Validation\Validator\Alpha` now refuses a value that is not correct UTF-8, and `Phalcon\Filter\Validation\Validator\Between` with numeric limits now refuses a value that is not a number. [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
+- `Phalcon\Filter\Validation\Validator\File`, `Phalcon\Filter\Validation\Validator\Files` and `Phalcon\Filter\Validation\Validator\StringLength` now use the `code` and `label` options in their messages. Before, they ignored these options: the code was always `0`, and the label came from `Phalcon\Filter\Validation::setLabels()`, which `Files` did not use, or was the name of the field. If you set these options, check the code that reads the message text or `getCode()`. As in the other validators, `code` must be a number, and an array of codes or labels must have an entry for each field. [#17929](https://github.com/phalcon/cphalcon/issues/17929) [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
+- `Phalcon\Forms\Form` now gives the value of an element with a different `name` attribute to the validators of this element. Before, they did not get it, so the form can now refuse data that it accepted. If the request has the name of the element and its `name` attribute, the form uses the value of the attribute, and does not write the other value to the entity. `getValue()` also gives the value of the attribute, so the field keeps its value when the form renders again. The filters of the element now also apply to the value in the entity. Elements with the same attribute, such as radio buttons, keep their own values. [[doc]](https://docs.phalcon.io/5.26/forms/)
+- `Phalcon\Forms\Form::bind()` now throws `Phalcon\Forms\Exceptions\InvalidEntity` for an entity that is not an object. Before, it gave a PHP `Error`. [#17868](https://github.com/phalcon/cphalcon/issues/17868) [[doc]](https://docs.phalcon.io/5.26/forms/)
+- `Phalcon\Forms\Form::isValid()` with an entity also writes the keys of the data that have no element in the form. Set `phalcon.form.bind_only_elements` to `true` to write only the fields of the form. We recommend this setting. It will be the only behavior in the next major version. [[doc]](https://docs.phalcon.io/5.26/forms/)
+- `Phalcon\Forms\Form::isValid()` with a whitelist now writes only the fields of the whitelist to the entity. Before, it wrote all the data. If your application needs more fields, add them to the whitelist. The validators of a field that is not in the whitelist get the value of the entity. [[doc]](https://docs.phalcon.io/5.26/forms/)
+- `Phalcon\Html\Helper\Input\Checkbox` with the `unchecked` attribute now renders `<input type="hidden">`, so browsers send this value. Code that checks only if the field is present (`isset()`, `hasPost()`, `PresenceOf`) must now check its value. If a `Phalcon\Forms\Element\Check` has `unchecked` and also `setUncheckedValue()`, `Phalcon\Forms\Form::bind()` now uses the value of `unchecked`. An array name (`emails[]`) renders no hidden input, because it would add an item to the array. `Phalcon\Html\Helper\Input\Radio` ignores `unchecked`, because the hidden input would replace the selected value of the group. [#17857](https://github.com/phalcon/cphalcon/issues/17857) [[doc]](https://docs.phalcon.io/5.26/html-tagfactory/)
+- `Phalcon\Http\Request::getClientAddress()` now uses the header of `setTrustedProxyHeader()` only if the value is one address, and if the sender is in the list of `setTrustedProxies()` when there is a list. If the header has an address with a port, a list of addresses or other text, the method now returns the address of the proxy. Configure the proxy to send only the address. Only without this header, the method uses `X-Forwarded-For`. [[doc]](https://docs.phalcon.io/5.26/request/)
+- `Phalcon\Image\Adapter\Imagick` now adds the pixels of all frames and pages for the limit of 50,000,000 pixels. Before, it used only one frame. A large animation, TIFF or PDF can now throw `Phalcon\Image\Exceptions\ImageTooLarge`: set a larger `maxPixels`. [[doc]](https://docs.phalcon.io/5.26/image/)
+- `Phalcon\Image\ImageFactory::newInstance()` has a fifth parameter, `int $maxPixels = 0`. If a class of your application replaces this method, add the parameter. [[doc]](https://docs.phalcon.io/5.26/image/)
+- `Phalcon\Messages\Message::jsonSerialize()` now gives the name of the class for an object in the metadata. `getMetaData()` still returns the object. [[doc]](https://docs.phalcon.io/5.26/filter-validation/)
+- `Phalcon\Mvc\Application::handle()` now gives an empty answer if a listener refuses the action and nobody selects a view. Before, it rendered the view of the action. To show a page, call `pick()`, set the returned value or forward to a different action. The event `application:viewRender` is not sent for a refused action. An exception in `dispatch:beforeCallAction` that a listener handles also refuses the action. [[doc]](https://docs.phalcon.io/5.26/dispatcher/)
+- `Phalcon\Mvc\Micro::getActiveHandler()` and `getReturnedValue()` now return `null` in the handler of `notFound()`. Before, they could return the ones of the last request. [[doc]](https://docs.phalcon.io/5.26/application-micro/)
+- `Phalcon\Mvc\Model\Binder` now uses text as the value of the primary key. Before, text was a PHQL condition. If a converter of a route gives a condition, return an array with the parameters of `findFirst()`. If there is no record, the parameter is always `null`. Before, the first request got the original value. Delete the cache of the binder after the update. [[doc]](https://docs.phalcon.io/5.26/dispatcher/)
+- `Phalcon\Mvc\Router::mount()` now keeps the condition and the hostname of a route. If the group also has a condition, the two must accept the request. Before, the ones of the group replaced them. Delete the cache of the router after the update. [[doc]](https://docs.phalcon.io/5.26/routing/)
+- `Phalcon\Mvc\Router\Annotations::handle()` now replaces the routes of its last call. Before, it added them again. Only the names of the routes of the last call are available for `Phalcon\Mvc\Url`. [[doc]](https://docs.phalcon.io/5.26/routing/)
+- `Phalcon\Mvc\Url` now keeps the two leading slashes of a base URI such as `//cdn.example.com/`, so the browser reads the part after them as a host. Before, `//app/` gave links that start with `/app/`. If your base URI is a local path, start it with one slash. [#17924](https://github.com/phalcon/cphalcon/issues/17924) [[doc]](https://docs.phalcon.io/5.26/mvc-url/)
+- `Phalcon\Mvc\Url::getBaseUri()` without a base URI now uses `SCRIPT_NAME` and `SCRIPT_FILENAME`. Before, it used `PHP_SELF`, which can contain text of the client. We recommend that you always call `setBaseUri()`. [[doc]](https://docs.phalcon.io/5.26/mvc-url/)
+- `Phalcon\Mvc\View::getRender()` no longer uses a view that you selected with `pick()` before the call. Call `pick()` in the callback of `getRender()`. [[doc]](https://docs.phalcon.io/5.26/views/)
+- `Phalcon\Mvc\View\Simple::render()` now gives empty content if a listener of `view:beforeRender` returns `false`. Before, it gave the content of the last render. [[doc]](https://docs.phalcon.io/5.26/views/)
+- `Phalcon\Support\Collection::column()` and `where()` now use a key of a nested collection before a method or property with the same name. Before, `column('count')` gave the number of items of each nested collection, also if it had the key `count`. [#17885](https://github.com/phalcon/cphalcon/issues/17885) [[doc]](https://docs.phalcon.io/5.26/support-collection/)
+- `Phalcon\Support\Helper\Json\Decode` now obeys the `depth` and `options` arguments. Before, it ignored them. A call with `JSON_BIGINT_AS_STRING` in `options` (also `79`, the old default value) now returns a large integer as text, and data that is deeper than `depth` now throws `JsonDecodeError`. The default `options` value is now `77`, so the result of a call without `options` does not change: a large integer is a float. [#17866](https://github.com/phalcon/cphalcon/issues/17866) [[doc]](https://docs.phalcon.io/5.26/support-helper/)
+- `Phalcon\Support\Helper\Json\Encode` and `Phalcon\Http\Response::setJsonContent()` now obey the `depth` argument. Before, they ignored it. Data that is deeper than `depth` now throws `JsonEncodeError`. [#17866](https://github.com/phalcon/cphalcon/issues/17866) [[doc]](https://docs.phalcon.io/5.26/support-helper/)
+- `Phalcon\Translate\Interpolator\IndexedArray` now returns the text unchanged if a format specifier has a width of more than three digits, such as `%1000s`, or a width that comes from a value, such as `%*d`. Before, it filled the text with spaces to this width. [#17932](https://github.com/phalcon/cphalcon/issues/17932) [[doc]](https://docs.phalcon.io/5.26/translate/)
+- A loop in the framework over a value that is not iterable, such as `null`, now gives a PHP warning and is skipped, as with `foreach`. Before, it threw an `Exception` with the message "The argument is not initialized or iterable()". [#17866](https://github.com/phalcon/cphalcon/issues/17866)
+
 ## [5.25.0](https://github.com/phalcon/cphalcon/releases/tag/v5.25.0) (2026-12-25)
 
 ### Tools
@@ -367,12 +504,12 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - Column comment concatenated unescaped into the `CREATE TABLE` / `ALTER TABLE` DDL of the MySQL dialect; it is now escaped like the DEFAULT clause. Thanks to [Ilia Alshanetsky](https://ilia.ws)
 - Credential keys interpolated unvalidated into the PHQL built by `Phalcon\Auth\Adapter\Model::retrieveByCredentials()`.
 - Distinct ACL tuples colliding on the same internal key when a role, component or access name contained `!`.
-- Fixed shared memory leak of response headers into other callers
 - JWT audience validated with a loose comparison, so a numeric or boolean `aud` claim satisfied a string audience.
 - Length-dependent HMAC work on the CBC decrypt failure path of `Phalcon\Encryption\Crypt`, which could still tell a padding failure from a MAC mismatch by timing.
 - Malformed ACL snapshot loaded by `Phalcon\Acl\Adapter\Storage` raising `TypeError` or leaving the adapter half loaded, and deep or cyclic object graphs recursing without limit; `InvalidSnapshot` is now thrown before any state changes.
 - Memory leak in the PHQL parser for every rejected literal when `phalcon.orm.enable_literals` is off.
 - Memory leak of the error message on every failed `Phalcon\Mvc\Model\Query\Lang::parsePHQL()` call (syntax and scanner errors); the string was only released at request shutdown.
+- Memory leak of the header array for each `Phalcon\Http\Response\Headers` object that sets a header (5.19.0 to 5.20.2).
 - Memory leak of the message buffer on every Volt syntax error (`Phalcon\Mvc\View\Engine\Volt\Compiler`); the buffer was only released at request shutdown.
 - Namespace middleware bypass in the ADR `Router` through case-variant or separator-injected paths that PHP resolves to the canonical Action class; only the exact declared class name is a match.
 - Non-string elements passed to `Phalcon\Acl\Adapter\Memory::addInherit()` raising a warning and a `TypeError` instead of `InvalidRoleType`.
@@ -486,7 +623,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 ### Changed
 
 - Changed `Phalcon\Filter\Validation\Validator\Callback` to stop binding the callback closure to the validator; to set the message from inside the callback ([#17255](https://github.com/phalcon/cphalcon/issues/17255)), declare a second parameter and call `$validator->setTemplate()` instead of `$this->setTemplate()` [#17499](https://github.com/phalcon/cphalcon/issues/17499) [[doc]](https://docs.phalcon.io/5.19/filter-validation/)
-- Changed `Phalcon\Filter\Validation\Validator\StringLength`, `Phalcon\Filter\Validation\Validator\StringLength\Min` and `Phalcon\Filter\Validation\Validator\StringLength\Max` to treat `min` and `max` as inclusive when the `included` option is not set, matching the class documentation and the behavior before 5.7.0; set `included` to `false` for exclusive boundaries [#17503](https://github.com/phalcon/cphalcon/issues/17503) [[doc]](https://docs.phalcon.io/5.19/filter-validation/)
+- Changed `Phalcon\Filter\Validation\Validator\StringLength`, `Phalcon\Filter\Validation\Validator\StringLength\Min` and `Phalcon\Filter\Validation\Validator\StringLength\Max` to treat `min` and `max` as inclusive when the `included` option is not set, matching the class documentation and the behavior before 5.9.0; set `included` to `false` for exclusive boundaries [#17503](https://github.com/phalcon/cphalcon/issues/17503) [[doc]](https://docs.phalcon.io/5.19/filter-validation/)
 
 ### Added
 
@@ -498,7 +635,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 ### Fixed
 
 - Fixed `Phalcon\Filter\Validation\Validator\Callback` rebinding `$this` in callback closures; the validator is now passed as a second argument to closures that declare one [#17499](https://github.com/phalcon/cphalcon/issues/17499) [[doc]](https://docs.phalcon.io/5.19/filter-validation/)
-- Fixed `Phalcon\Filter\Validation\Validator\StringLength\Min` and `Phalcon\Filter\Validation\Validator\StringLength\Max` rejecting a string with a length exactly equal to `min` or `max` when the `included` option was not set, a regression introduced in 5.7.0 [#17503](https://github.com/phalcon/cphalcon/issues/17503) [[doc]](https://docs.phalcon.io/5.19/filter-validation/)
+- Fixed `Phalcon\Filter\Validation\Validator\StringLength\Min` and `Phalcon\Filter\Validation\Validator\StringLength\Max` rejecting a string with a length exactly equal to `min` or `max` when the `included` option was not set, a regression introduced in 5.9.0 [#17503](https://github.com/phalcon/cphalcon/issues/17503) [[doc]](https://docs.phalcon.io/5.19/filter-validation/)
 - Fixed `Phalcon\Filter\Validation\Validator\StringLength` giving the `includedMinimum`/`includedMaximum` and `messageMinimum`/`messageMaximum` option of one boundary to the validator of the other boundary [#17503](https://github.com/phalcon/cphalcon/issues/17503) [[doc]](https://docs.phalcon.io/5.19/filter-validation/)
 - Fixed `Phalcon\Html\Helper\Input\Generic`, `Phalcon\Html\Helper\Input\Checkbox` and `Phalcon\Html\Helper\Input\Radio` throwing an error when you build them directly without a `Phalcon\Html\Helper\Doctype`. [#17507](https://github.com/phalcon/cphalcon/issues/17507) [[doc]](https://docs.phalcon.io/5.19/html-tagfactory/)
 - Fixed `Phalcon\Image\Adapter\Imagick::processReflection()` applying the reflection to the first frame only of a multi-frame image, because the first two loops changed the `reflection` clone but moved the frame cursor of `this->image` [#17510](https://github.com/phalcon/cphalcon/issues/17510) [[doc]](https://docs.phalcon.io/5.19/image/)
@@ -931,7 +1068,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - Fixed `Phalcon\Annotations\Reader` failing to parse a docblock when an annotation argument is a string literal containing a parenthesis (e.g. `@SomeAnnotation(key='value(')`). The docblock pre-scan that locates each `@Annotation(...)` span counted every `(`/`)`, including those inside quoted values, so an unbalanced parenthesis in a string consumed the rest of the comment and produced a "Scanning error". [#16084](https://github.com/phalcon/cphalcon/issues/16084)
 - Fixed `Phalcon\Di\Injectable::__get()` to no longer cache resolved services as dynamic object properties. Services accessed via magic properties (e.g. `$this->request`) are now re-resolved through the container on each access, so replacing or updating a service in the container is reflected in controllers, views, and other injectable classes. Properties already declared on the class continue to be populated. [#17052](https://github.com/phalcon/cphalcon/issues/17052)
 - Fixed `Phalcon\Encryption\Crypt::decrypt()` to verify the HMAC tag with the constant-time `hash_equals()` instead of the identity operator, removing an observable timing discrepancy in the tag comparison (CWE-208, CWE-347) . The tag is now also verified before the decrypted text is unpadded, and truncated tags are rejected by the unequal-length path of `hash_equals()`. [#17090](https://github.com/phalcon/cphalcon/issues/17090) [[doc]](https://docs.phalcon.io/5.14/encryption-crypt/)
-- Fixed `Phalcon\Mvc\Model\Query\Builder::orderBy()` when the array syntax is used with complex PHQL expressions. Previously any array item containing a space was split as a simple `column direction` pair, corrupting expressions such as `CASE WHEN inv_status_flag = 1 THEN 0 ELSE 1 END ASC`. The builder now only treats a trailing `ASC`/`DESC` as the direction (autoescaping a simple column) and preserves complex expressions verbatim. [#17077](https://github.com/phalcon/cphalcon/issues/17077)
+- Fixed `Phalcon\Mvc\Model\Query\Builder::orderBy()` when the array syntax is used with complex PHQL expressions. Previously any array item containing a space was split as a simple `column direction` pair, corrupting expressions such as `CASE inv_status_flag WHEN 1 THEN 0 ELSE 1 END ASC`. The builder now only treats a trailing `ASC`/`DESC` as the direction (autoescaping a simple column) and preserves complex expressions verbatim. [#17077](https://github.com/phalcon/cphalcon/issues/17077)
 - Fixed `Phalcon\Mvc\Model\Query` (PHQL) parsing of identifiers whose name begins with the `NOT` keyword. Columns, tables, and aliases such as `notice_id` were truncated to `ice_id` (the leading `not` was dropped), causing the database to report the column as unknown - most visibly in `Phalcon\Mvc\Model\Query\Builder` join conditions built via `createBuilder()`. The scanner's re2c backtracking marker shared the token-start pointer, so the `NOT BETWEEN` rule advanced it past `not`; escaped identifiers containing internal escapes (e.g. `[col\[0\]]`) were corrupted by the same root cause. [#16831](https://github.com/phalcon/cphalcon/issues/16831) [#17087](https://github.com/phalcon/cphalcon/issues/17087)
 - Fixed the compilation failure (`'name_zv' undeclared`) in `Phalcon\Container\Container::callableGet()` and `callableNew()`. Both closures captured the typed `string name` parameter directly via `use (name)`. [#17078](https://github.com/phalcon/cphalcon/issues/17078)
 - Fixed the build from emitting a warning for `RedisCluster` not being present at compile time. [#2589](https://github.com/zephir-lang/zephir/pull/2589) [#16977](https://github.com/phalcon/cphalcon/issues/16977)
@@ -950,7 +1087,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 ### Changed
 
 - Alignment with v6; docblocks; sorting; return types; minor fixes (image watermark opacity calc, serializer/helpers, readonly-becoming-mutable, ACL local access). [#17055](https://github.com/phalcon/cphalcon/issues/17055)
-- Changed return types to `-> <static>` or `-> <self>` in various components. The change is a covariant narrowing on implementation methods and does not touch any interface contracts, so userland classes that implement Phalcon interfaces and return the interface type continue to work unchanged. [#17035](https://github.com/phalcon/cphalcon/issues/17035)
+- Changed return types to `-> <static>` or `-> <self>` in various components. The change is a covariant narrowing on implementation methods. It touches one interface contract: `each()`, `filter()`, `map()`, `sort()` and `where()` of `Phalcon\Contracts\Support\Collection` now return `static`, so a class that implements this contract must also return `static`. [#17035](https://github.com/phalcon/cphalcon/issues/17035)
 - Internal performance work across `Autoload`, `Dispatcher`, `Annotations`, `Db`, `Mvc\Model`, `Mvc\Model\Query`, `Tag`, `Assets`, `Acl\Adapter\Memory`, `Http\Request`, `Encryption\Crypt`. Behavior preserved. [#17049](https://github.com/phalcon/cphalcon/issues/17049)
 - Moved CI tools/scripts in `resources/` removed unused ones [#17066](https://github.com/phalcon/cphalcon/pull/17066)
 - Moved docker in `resources/` [#17066](https://github.com/phalcon/cphalcon/pull/17066)
@@ -1905,6 +2042,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - Fixed `Phalcon\Mvc\Model\Query` to use the lifetime in the "cache" service if none has been supplied by the options [#16696](https://github.com/phalcon/cphalcon/issues/16696)
 - Fixed `Phalcon\Session\Adapter\Stream::gc()` to throw an exception if something is wrong with `glob()` [#16713](https://github.com/phalcon/cphalcon/issues/16713)
 - Fixed `Phalcon\Http\Request::getBasicAuth()` to return a `null` password if not defined on the server [#16668](https://github.com/phalcon/cphalcon/issues/16668)
+- Fixed `Phalcon\Filter\Validation\Validator\StringLength::validate()` to correctly use the `include` parameter [#16560](https://github.com/phalcon/cphalcon/issues/16560)
 
 ### Removed
 
@@ -1963,7 +2101,6 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 ### Fixed
 
 - Fixed `Phalcon\Mvc\Cli\Router` to extend the `Phalcon\Mvc\Cli\RouterInterface` [#16551](https://github.com/phalcon/cphalcon/issues/16551)
-- Fixed `Phalcon\Filter\Validation\Validator\StringLength::validate()` to correctly use the `include` parameter [#16560](https://github.com/phalcon/cphalcon/issues/16560)
 - Fixed `Phalcon\Db\Column::TYPE_BINARY` and `Phalcon\Db\Column::TYPE_TINYINTEGER` to have unique values [#16532](https://github.com/phalcon/cphalcon/issues/16532)
 - Fixed `Phalcon\Forms\Form` to bind only existing properties on entities, based on `phalcon.form.strict_entity_property_check` setting. [#16567](https://github.com/phalcon/cphalcon/issues/16567)
 - Fixed `Phalcon\Filter\Sanitize\BoolVal` to correctly handle integers. [#16582](https://github.com/phalcon/cphalcon/issues/16582)

@@ -67,10 +67,11 @@ PHP_METHOD(Phalcon_Auth_Adapter_AdapterLocator, getInterfaceClass)
 PHP_METHOD(Phalcon_Auth_Adapter_AdapterLocator, getServices)
 {
 
+	ZEND_TLS zend_string *_zephir_interned[3];
 	zephir_create_array(return_value, 3, 0);
-	add_assoc_stringl_ex(return_value, SL("memory"), SL("Phalcon\\Auth\\Adapter\\Memory"));
-	add_assoc_stringl_ex(return_value, SL("model"), SL("Phalcon\\Auth\\Adapter\\Model"));
-	add_assoc_stringl_ex(return_value, SL("stream"), SL("Phalcon\\Auth\\Adapter\\Stream"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[0], "memory"), SL("Phalcon\\Auth\\Adapter\\Memory"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[1], "model"), SL("Phalcon\\Auth\\Adapter\\Model"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[2], "stream"), SL("Phalcon\\Auth\\Adapter\\Stream"));
 	return;
 }
 

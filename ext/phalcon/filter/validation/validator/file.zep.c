@@ -16,6 +16,7 @@
 #include "kernel/array.h"
 #include "kernel/fcall.h"
 #include "kernel/operators.h"
+#include "kernel/iterator.h"
 #include "kernel/object.h"
 
 
@@ -113,33 +114,27 @@ ZEPHIR_INIT_CLASS(Phalcon_Filter_Validation_Validator_File)
  */
 PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 {
-	zend_string *_11;
-	zend_ulong _10;
-	zend_bool allowWildcards, _0, _2, _4, _6, _40;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[46];
+	zephir_foreach_cursor _13;
+	HashPosition _10;
+	zend_bool allowWildcards, _0, _2, _4, _6, _41$$7, _44$$7;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zephir_fcall_cache_entry *_14 = NULL;
+	zephir_fcall_cache_entry *_16 = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *options_param = NULL, key, value, included, message, messageFileEmpty, messageIniSize, messageValid, validator, *_9, _39, _1$$3, _3$$4, _5$$5, _7$$6, _8$$6, _12$$7, _13$$7, _15$$7, _16$$7, _17$$7, _18$$7, _19$$7, _20$$7, _21$$7, _22$$8, _24$$9, _26$$10, _28$$11, _30$$11, _31$$12, _33$$13, _35$$14, _37$$15, _41$$20, _42$$20, _43$$20, _44$$20, _45$$20, _46$$20, _47$$20, _48$$20, _49$$20, _50$$21, _52$$22, _54$$23, _56$$24, _58$$24, _59$$25, _61$$26, _63$$27, _65$$28;
-	zval options, _23$$8, _25$$9, _27$$10, _29$$11, _32$$12, _34$$13, _36$$14, _38$$15, _51$$21, _53$$22, _55$$23, _57$$24, _60$$25, _62$$26, _64$$27, _66$$28;
+	zval *options_param = NULL, key, value, included, message, messageFileEmpty, messageIniSize, messageValid, validator, _9, *_11, _12, _1$$3, _3$$4, _5$$5, _7$$6, _8$$6, _14$$7, _15$$7, _17$$7, _18$$7, _19$$7, _20$$7, _21$$7, _22$$7, _23$$7, _24$$8, _26$$9, _28$$10, _30$$11, _32$$11, _33$$12, _35$$13, _37$$14, _39$$15, _42$$20, _43$$20, _45$$21, _46$$21;
+	zval options, _25$$8, _27$$9, _29$$10, _31$$11, _34$$12, _36$$13, _38$$14, _40$$15;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&options);
-	ZVAL_UNDEF(&_23$$8);
-	ZVAL_UNDEF(&_25$$9);
-	ZVAL_UNDEF(&_27$$10);
-	ZVAL_UNDEF(&_29$$11);
-	ZVAL_UNDEF(&_32$$12);
-	ZVAL_UNDEF(&_34$$13);
-	ZVAL_UNDEF(&_36$$14);
-	ZVAL_UNDEF(&_38$$15);
-	ZVAL_UNDEF(&_51$$21);
-	ZVAL_UNDEF(&_53$$22);
-	ZVAL_UNDEF(&_55$$23);
-	ZVAL_UNDEF(&_57$$24);
-	ZVAL_UNDEF(&_60$$25);
-	ZVAL_UNDEF(&_62$$26);
-	ZVAL_UNDEF(&_64$$27);
-	ZVAL_UNDEF(&_66$$28);
+	ZVAL_UNDEF(&_25$$8);
+	ZVAL_UNDEF(&_27$$9);
+	ZVAL_UNDEF(&_29$$10);
+	ZVAL_UNDEF(&_31$$11);
+	ZVAL_UNDEF(&_34$$12);
+	ZVAL_UNDEF(&_36$$13);
+	ZVAL_UNDEF(&_38$$14);
+	ZVAL_UNDEF(&_40$$15);
 	ZVAL_UNDEF(&key);
 	ZVAL_UNDEF(&value);
 	ZVAL_UNDEF(&included);
@@ -148,55 +143,43 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 	ZVAL_UNDEF(&messageIniSize);
 	ZVAL_UNDEF(&messageValid);
 	ZVAL_UNDEF(&validator);
-	ZVAL_UNDEF(&_39);
+	ZVAL_UNDEF(&_9);
+	ZVAL_UNDEF(&_12);
 	ZVAL_UNDEF(&_1$$3);
 	ZVAL_UNDEF(&_3$$4);
 	ZVAL_UNDEF(&_5$$5);
 	ZVAL_UNDEF(&_7$$6);
 	ZVAL_UNDEF(&_8$$6);
-	ZVAL_UNDEF(&_12$$7);
-	ZVAL_UNDEF(&_13$$7);
+	ZVAL_UNDEF(&_14$$7);
 	ZVAL_UNDEF(&_15$$7);
-	ZVAL_UNDEF(&_16$$7);
 	ZVAL_UNDEF(&_17$$7);
 	ZVAL_UNDEF(&_18$$7);
 	ZVAL_UNDEF(&_19$$7);
 	ZVAL_UNDEF(&_20$$7);
 	ZVAL_UNDEF(&_21$$7);
-	ZVAL_UNDEF(&_22$$8);
-	ZVAL_UNDEF(&_24$$9);
-	ZVAL_UNDEF(&_26$$10);
-	ZVAL_UNDEF(&_28$$11);
+	ZVAL_UNDEF(&_22$$7);
+	ZVAL_UNDEF(&_23$$7);
+	ZVAL_UNDEF(&_24$$8);
+	ZVAL_UNDEF(&_26$$9);
+	ZVAL_UNDEF(&_28$$10);
 	ZVAL_UNDEF(&_30$$11);
-	ZVAL_UNDEF(&_31$$12);
-	ZVAL_UNDEF(&_33$$13);
-	ZVAL_UNDEF(&_35$$14);
-	ZVAL_UNDEF(&_37$$15);
-	ZVAL_UNDEF(&_41$$20);
+	ZVAL_UNDEF(&_32$$11);
+	ZVAL_UNDEF(&_33$$12);
+	ZVAL_UNDEF(&_35$$13);
+	ZVAL_UNDEF(&_37$$14);
+	ZVAL_UNDEF(&_39$$15);
 	ZVAL_UNDEF(&_42$$20);
 	ZVAL_UNDEF(&_43$$20);
-	ZVAL_UNDEF(&_44$$20);
-	ZVAL_UNDEF(&_45$$20);
-	ZVAL_UNDEF(&_46$$20);
-	ZVAL_UNDEF(&_47$$20);
-	ZVAL_UNDEF(&_48$$20);
-	ZVAL_UNDEF(&_49$$20);
-	ZVAL_UNDEF(&_50$$21);
-	ZVAL_UNDEF(&_52$$22);
-	ZVAL_UNDEF(&_54$$23);
-	ZVAL_UNDEF(&_56$$24);
-	ZVAL_UNDEF(&_58$$24);
-	ZVAL_UNDEF(&_59$$25);
-	ZVAL_UNDEF(&_61$$26);
-	ZVAL_UNDEF(&_63$$27);
-	ZVAL_UNDEF(&_65$$28);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[56];
+	ZVAL_UNDEF(&_45$$21);
+	ZVAL_UNDEF(&_46$$21);
+	ZEND_TLS zend_string *_zephir_interned[33];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[30];
 	ZEND_PARSE_PARAMETERS_START(0, 1)
 		Z_PARAM_OPTIONAL
 		ZEPHIR_Z_PARAM_ARRAY(options, options_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 46, __func__);
 	zephir_fetch_params(1, 0, 1, &options_param);
 	if (!options_param) {
 		ZEPHIR_INIT_VAR(&options);
@@ -217,7 +200,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 	ZVAL_NULL(&messageValid);
 	ZEPHIR_INIT_VAR(&validator);
 	ZVAL_NULL(&validator);
-	_0 = zephir_array_isset_value_string(&options, SL("messageFileEmpty"));
+	_0 = zephir_array_isset_value_key(&options, ZEPHIR_INTERNED(_zephir_interned[0], "messageFileEmpty"));
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -227,13 +210,13 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 		ZVAL_STRING(&_1$$3, "messageFileEmpty");
 		ZEPHIR_CALL_METHOD_CACHED(&messageFileEmpty, this_ptr, "getArrVal", &_zephir_call_cache[0], &options, &_1$$3);
 		zephir_check_call_status();
-		zephir_array_unset_string(&options, SL("messageFileEmpty"), PH_SEPARATE);
+		zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[0], "messageFileEmpty"), PH_SEPARATE);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	}
-	_2 = zephir_array_isset_value_string(&options, SL("messageIniSize"));
+	_2 = zephir_array_isset_value_key(&options, ZEPHIR_INTERNED(_zephir_interned[1], "messageIniSize"));
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -243,13 +226,13 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 		ZVAL_STRING(&_3$$4, "messageIniSize");
 		ZEPHIR_CALL_METHOD_CACHED(&messageIniSize, this_ptr, "getArrVal", &_zephir_call_cache[1], &options, &_3$$4);
 		zephir_check_call_status();
-		zephir_array_unset_string(&options, SL("messageIniSize"), PH_SEPARATE);
+		zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[1], "messageIniSize"), PH_SEPARATE);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	}
-	_4 = zephir_array_isset_value_string(&options, SL("messageValid"));
+	_4 = zephir_array_isset_value_key(&options, ZEPHIR_INTERNED(_zephir_interned[2], "messageValid"));
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -259,13 +242,13 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 		ZVAL_STRING(&_5$$5, "messageValid");
 		ZEPHIR_CALL_METHOD_CACHED(&messageValid, this_ptr, "getArrVal", &_zephir_call_cache[2], &options, &_5$$5);
 		zephir_check_call_status();
-		zephir_array_unset_string(&options, SL("messageValid"), PH_SEPARATE);
+		zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[2], "messageValid"), PH_SEPARATE);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	}
-	_6 = zephir_array_isset_value_string(&options, SL("allowWildcards"));
+	_6 = zephir_array_isset_value_key(&options, ZEPHIR_INTERNED(_zephir_interned[3], "allowWildcards"));
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -276,318 +259,322 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 		ZEPHIR_CALL_METHOD_CACHED(&_7$$6, this_ptr, "getArrVal", &_zephir_call_cache[3], &options, &_8$$6);
 		zephir_check_call_status();
 		allowWildcards = zephir_get_boolval(&_7$$6);
-		zephir_array_unset_string(&options, SL("allowWildcards"), PH_SEPARATE);
+		zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[3], "allowWildcards"), PH_SEPARATE);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	}
-	zephir_is_iterable(&options, 1, "phalcon/Filter/Validation/Validator/File.zep", 291);
-	if (Z_TYPE_P(&options) == IS_ARRAY) {
-		ZEND_HASH_FOREACH_KEY_VAL(Z_ARRVAL_P(&options), _10, _11, _9)
-		{
-			ZEPHIR_INIT_NVAR(&key);
-			if (_11 != NULL) { 
-				ZVAL_STR_COPY(&key, _11);
-			} else {
-				ZVAL_LONG(&key, _10);
-			}
-			ZEPHIR_INIT_NVAR(&value);
-			ZVAL_COPY(&value, _9);
-			ZEPHIR_INIT_NVAR(&_12$$7);
-			ZVAL_STRING(&_12$$7, "minSize");
-			ZEPHIR_CALL_FUNCTION(&_13$$7, "strcasecmp", &_14, 35, &key, &_12$$7);
+	ZEPHIR_INIT_NVAR(&_9);
+	_10 = zephir_foreach_init(&_9, &options, 0);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	_13 = zephir_foreach_cursor_at(&_9, _10, 0);
+	while (1) {
+		_11 = zephir_foreach_next(&_9, &_13, 0, &_12);
+		if (!_11) {
+			break;
+		}
+		ZEPHIR_INIT_NVAR(&value);
+		ZVAL_COPY_DEREF(&value, _11);
+		ZEPHIR_INIT_NVAR(&key);
+		ZVAL_COPY_VALUE(&key, &_12);
+			ZEPHIR_INIT_NVAR(&_14$$7);
+			ZVAL_STRING(&_14$$7, "minSize");
+			ZEPHIR_CALL_FUNCTION(&_15$$7, "strcasecmp", &_16, 35, &key, &_14$$7);
 			zephir_check_call_status();
-			if (ZEPHIR_IS_LONG_IDENTICAL(&_13$$7, 0)) {
-				ZEPHIR_INIT_NVAR(&_22$$8);
-				ZVAL_STRING(&_22$$8, "messageMinSize");
-				ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[4], &options, &_22$$8);
+			if (ZEPHIR_IS_LONG_IDENTICAL(&_15$$7, 0)) {
+				ZEPHIR_INIT_NVAR(&_24$$8);
+				ZVAL_STRING(&_24$$8, "messageMinSize");
+				ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[4], &options, &_24$$8);
 				zephir_check_call_status();
-				ZEPHIR_INIT_NVAR(&_22$$8);
-				ZVAL_STRING(&_22$$8, "includedMinSize");
-				ZEPHIR_CALL_METHOD_CACHED(&included, this_ptr, "getArrVal", &_zephir_call_cache[5], &options, &_22$$8);
+				ZEPHIR_INIT_NVAR(&_24$$8);
+				ZVAL_STRING(&_24$$8, "includedMinSize");
+				ZEPHIR_CALL_METHOD_CACHED(&included, this_ptr, "getArrVal", &_zephir_call_cache[5], &options, &_24$$8);
 				zephir_check_call_status();
-				ZEPHIR_INIT_NVAR(&_22$$8);
-				object_init_ex(&_22$$8, phalcon_filter_validation_validator_file_size_min_ce);
-				zephir_constructor_start(&_22$$8);
-				ZEPHIR_INIT_NVAR(&_23$$8);
-				zephir_create_array(&_23$$8, 3, 0);
-				zephir_array_update_string(&_23$$8, SL("size"), &value, PH_COPY | PH_SEPARATE);
-				zephir_array_update_string(&_23$$8, SL("message"), &message, PH_COPY | PH_SEPARATE);
-				zephir_array_update_string(&_23$$8, SL("included"), &included, PH_COPY | PH_SEPARATE);
-				ZEPHIR_CALL_METHOD_CACHED(NULL, &_22$$8, "__construct", &_zephir_call_cache[6], &_23$$8);
+				ZEPHIR_INIT_NVAR(&_24$$8);
+				object_init_ex(&_24$$8, phalcon_filter_validation_validator_file_size_min_ce);
+				zephir_constructor_start(&_24$$8);
+				ZEPHIR_INIT_NVAR(&_25$$8);
+				zephir_create_array(&_25$$8, 3, 0);
+				zephir_array_update_key(&_25$$8, ZEPHIR_INTERNED(_zephir_interned[4], "size"), &value, PH_COPY | PH_SEPARATE);
+				zephir_array_update_key(&_25$$8, ZEPHIR_INTERNED(_zephir_interned[5], "message"), &message, PH_COPY | PH_SEPARATE);
+				zephir_array_update_key(&_25$$8, ZEPHIR_INTERNED(_zephir_interned[6], "included"), &included, PH_COPY | PH_SEPARATE);
+				ZEPHIR_CALL_METHOD_CACHED(NULL, &_24$$8, "__construct", &_zephir_call_cache[6], &_25$$8);
 				zephir_check_call_status();
-				zephir_constructor_finish(&_22$$8);
-				ZEPHIR_CPY_WRT(&validator, &_22$$8);
-				ZEPHIR_INIT_NVAR(&_22$$8);
-				zephir_array_unset_string(&options, SL("minSize"), PH_SEPARATE);
+				zephir_constructor_finish(&_24$$8);
+				ZEPHIR_CPY_WRT(&validator, &_24$$8);
+				ZEPHIR_INIT_NVAR(&_24$$8);
+				zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[7], "minSize"), PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				zephir_array_unset_string(&options, SL("messageMinSize"), PH_SEPARATE);
+				zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[8], "messageMinSize"), PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-				zephir_array_unset_string(&options, SL("includedMinSize"), PH_SEPARATE);
+				zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[9], "includedMinSize"), PH_SEPARATE);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
 			} else {
-				ZEPHIR_INIT_NVAR(&_12$$7);
-				ZVAL_STRING(&_12$$7, "maxSize");
-				ZEPHIR_CALL_FUNCTION(&_15$$7, "strcasecmp", &_14, 35, &key, &_12$$7);
+				ZEPHIR_INIT_NVAR(&_14$$7);
+				ZVAL_STRING(&_14$$7, "maxSize");
+				ZEPHIR_CALL_FUNCTION(&_17$$7, "strcasecmp", &_16, 35, &key, &_14$$7);
 				zephir_check_call_status();
-				if (ZEPHIR_IS_LONG_IDENTICAL(&_15$$7, 0)) {
-					ZEPHIR_INIT_NVAR(&_24$$9);
-					ZVAL_STRING(&_24$$9, "messageSize");
-					ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[7], &options, &_24$$9);
+				if (ZEPHIR_IS_LONG_IDENTICAL(&_17$$7, 0)) {
+					ZEPHIR_INIT_NVAR(&_26$$9);
+					ZVAL_STRING(&_26$$9, "messageSize");
+					ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[7], &options, &_26$$9);
 					zephir_check_call_status();
-					ZEPHIR_INIT_NVAR(&_24$$9);
-					ZVAL_STRING(&_24$$9, "includedSize");
-					ZEPHIR_CALL_METHOD_CACHED(&included, this_ptr, "getArrVal", &_zephir_call_cache[8], &options, &_24$$9);
+					ZEPHIR_INIT_NVAR(&_26$$9);
+					ZVAL_STRING(&_26$$9, "includedSize");
+					ZEPHIR_CALL_METHOD_CACHED(&included, this_ptr, "getArrVal", &_zephir_call_cache[8], &options, &_26$$9);
 					zephir_check_call_status();
-					ZEPHIR_INIT_NVAR(&_24$$9);
-					object_init_ex(&_24$$9, phalcon_filter_validation_validator_file_size_max_ce);
-					zephir_constructor_start(&_24$$9);
-					ZEPHIR_INIT_NVAR(&_25$$9);
-					zephir_create_array(&_25$$9, 3, 0);
-					zephir_array_update_string(&_25$$9, SL("size"), &value, PH_COPY | PH_SEPARATE);
-					zephir_array_update_string(&_25$$9, SL("message"), &message, PH_COPY | PH_SEPARATE);
-					zephir_array_update_string(&_25$$9, SL("included"), &included, PH_COPY | PH_SEPARATE);
-					ZEPHIR_CALL_METHOD_CACHED(NULL, &_24$$9, "__construct", &_zephir_call_cache[9], &_25$$9);
+					ZEPHIR_INIT_NVAR(&_26$$9);
+					object_init_ex(&_26$$9, phalcon_filter_validation_validator_file_size_max_ce);
+					zephir_constructor_start(&_26$$9);
+					ZEPHIR_INIT_NVAR(&_27$$9);
+					zephir_create_array(&_27$$9, 3, 0);
+					zephir_array_update_key(&_27$$9, ZEPHIR_INTERNED(_zephir_interned[4], "size"), &value, PH_COPY | PH_SEPARATE);
+					zephir_array_update_key(&_27$$9, ZEPHIR_INTERNED(_zephir_interned[5], "message"), &message, PH_COPY | PH_SEPARATE);
+					zephir_array_update_key(&_27$$9, ZEPHIR_INTERNED(_zephir_interned[6], "included"), &included, PH_COPY | PH_SEPARATE);
+					ZEPHIR_CALL_METHOD_CACHED(NULL, &_26$$9, "__construct", &_zephir_call_cache[9], &_27$$9);
 					zephir_check_call_status();
-					zephir_constructor_finish(&_24$$9);
-					ZEPHIR_CPY_WRT(&validator, &_24$$9);
-					ZEPHIR_INIT_NVAR(&_24$$9);
-					zephir_array_unset_string(&options, SL("maxSize"), PH_SEPARATE);
+					zephir_constructor_finish(&_26$$9);
+					ZEPHIR_CPY_WRT(&validator, &_26$$9);
+					ZEPHIR_INIT_NVAR(&_26$$9);
+					zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[10], "maxSize"), PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					zephir_array_unset_string(&options, SL("messageSize"), PH_SEPARATE);
+					zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[11], "messageSize"), PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
-					zephir_array_unset_string(&options, SL("includedSize"), PH_SEPARATE);
+					zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[12], "includedSize"), PH_SEPARATE);
 					if (UNEXPECTED(EG(exception))) {
 						ZEPHIR_MM_RESTORE();
 						return;
 					}
 				} else {
-					ZEPHIR_INIT_NVAR(&_12$$7);
-					ZVAL_STRING(&_12$$7, "equalSize");
-					ZEPHIR_CALL_FUNCTION(&_16$$7, "strcasecmp", &_14, 35, &key, &_12$$7);
+					ZEPHIR_INIT_NVAR(&_14$$7);
+					ZVAL_STRING(&_14$$7, "equalSize");
+					ZEPHIR_CALL_FUNCTION(&_18$$7, "strcasecmp", &_16, 35, &key, &_14$$7);
 					zephir_check_call_status();
-					if (ZEPHIR_IS_LONG_IDENTICAL(&_16$$7, 0)) {
-						ZEPHIR_INIT_NVAR(&_26$$10);
-						ZVAL_STRING(&_26$$10, "messageEqualSize");
-						ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[10], &options, &_26$$10);
+					if (ZEPHIR_IS_LONG_IDENTICAL(&_18$$7, 0)) {
+						ZEPHIR_INIT_NVAR(&_28$$10);
+						ZVAL_STRING(&_28$$10, "messageEqualSize");
+						ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[10], &options, &_28$$10);
 						zephir_check_call_status();
-						ZEPHIR_INIT_NVAR(&_26$$10);
-						object_init_ex(&_26$$10, phalcon_filter_validation_validator_file_size_equal_ce);
-						zephir_constructor_start(&_26$$10);
-						ZEPHIR_INIT_NVAR(&_27$$10);
-						zephir_create_array(&_27$$10, 2, 0);
-						zephir_array_update_string(&_27$$10, SL("size"), &value, PH_COPY | PH_SEPARATE);
-						zephir_array_update_string(&_27$$10, SL("message"), &message, PH_COPY | PH_SEPARATE);
-						ZEPHIR_CALL_METHOD_CACHED(NULL, &_26$$10, "__construct", &_zephir_call_cache[11], &_27$$10);
+						ZEPHIR_INIT_NVAR(&_28$$10);
+						object_init_ex(&_28$$10, phalcon_filter_validation_validator_file_size_equal_ce);
+						zephir_constructor_start(&_28$$10);
+						ZEPHIR_INIT_NVAR(&_29$$10);
+						zephir_create_array(&_29$$10, 2, 0);
+						zephir_array_update_key(&_29$$10, ZEPHIR_INTERNED(_zephir_interned[4], "size"), &value, PH_COPY | PH_SEPARATE);
+						zephir_array_update_key(&_29$$10, ZEPHIR_INTERNED(_zephir_interned[5], "message"), &message, PH_COPY | PH_SEPARATE);
+						ZEPHIR_CALL_METHOD_CACHED(NULL, &_28$$10, "__construct", &_zephir_call_cache[11], &_29$$10);
 						zephir_check_call_status();
-						zephir_constructor_finish(&_26$$10);
-						ZEPHIR_CPY_WRT(&validator, &_26$$10);
-						ZEPHIR_INIT_NVAR(&_26$$10);
-						zephir_array_unset_string(&options, SL("equalSize"), PH_SEPARATE);
+						zephir_constructor_finish(&_28$$10);
+						ZEPHIR_CPY_WRT(&validator, &_28$$10);
+						ZEPHIR_INIT_NVAR(&_28$$10);
+						zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[13], "equalSize"), PH_SEPARATE);
 						if (UNEXPECTED(EG(exception))) {
 							ZEPHIR_MM_RESTORE();
 							return;
 						}
-						zephir_array_unset_string(&options, SL("messageEqualSize"), PH_SEPARATE);
+						zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[14], "messageEqualSize"), PH_SEPARATE);
 						if (UNEXPECTED(EG(exception))) {
 							ZEPHIR_MM_RESTORE();
 							return;
 						}
 					} else {
-						ZEPHIR_INIT_NVAR(&_12$$7);
-						ZVAL_STRING(&_12$$7, "allowedTypes");
-						ZEPHIR_CALL_FUNCTION(&_17$$7, "strcasecmp", &_14, 35, &key, &_12$$7);
+						ZEPHIR_INIT_NVAR(&_14$$7);
+						ZVAL_STRING(&_14$$7, "allowedTypes");
+						ZEPHIR_CALL_FUNCTION(&_19$$7, "strcasecmp", &_16, 35, &key, &_14$$7);
 						zephir_check_call_status();
-						if (ZEPHIR_IS_LONG_IDENTICAL(&_17$$7, 0)) {
-							ZEPHIR_INIT_NVAR(&_28$$11);
-							ZVAL_STRING(&_28$$11, "messageType");
-							ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[12], &options, &_28$$11);
-							zephir_check_call_status();
-							ZEPHIR_INIT_NVAR(&_28$$11);
-							object_init_ex(&_28$$11, phalcon_filter_validation_validator_file_mimetype_ce);
-							zephir_constructor_start(&_28$$11);
-							ZEPHIR_INIT_NVAR(&_29$$11);
-							zephir_create_array(&_29$$11, 3, 0);
-							zephir_array_update_string(&_29$$11, SL("types"), &value, PH_COPY | PH_SEPARATE);
-							zephir_array_update_string(&_29$$11, SL("message"), &message, PH_COPY | PH_SEPARATE);
+						if (ZEPHIR_IS_LONG_IDENTICAL(&_19$$7, 0)) {
 							ZEPHIR_INIT_NVAR(&_30$$11);
-							ZVAL_BOOL(&_30$$11, allowWildcards);
-							zephir_array_update_string(&_29$$11, SL("allowWildcards"), &_30$$11, PH_COPY | PH_SEPARATE);
-							ZEPHIR_CALL_METHOD_CACHED(NULL, &_28$$11, "__construct", &_zephir_call_cache[13], &_29$$11);
+							ZVAL_STRING(&_30$$11, "messageType");
+							ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[12], &options, &_30$$11);
 							zephir_check_call_status();
-							zephir_constructor_finish(&_28$$11);
-							ZEPHIR_CPY_WRT(&validator, &_28$$11);
-							ZEPHIR_INIT_NVAR(&_28$$11);
-							zephir_array_unset_string(&options, SL("allowedTypes"), PH_SEPARATE);
+							ZEPHIR_INIT_NVAR(&_30$$11);
+							object_init_ex(&_30$$11, phalcon_filter_validation_validator_file_mimetype_ce);
+							zephir_constructor_start(&_30$$11);
+							ZEPHIR_INIT_NVAR(&_31$$11);
+							zephir_create_array(&_31$$11, 3, 0);
+							zephir_array_update_key(&_31$$11, ZEPHIR_INTERNED(_zephir_interned[15], "types"), &value, PH_COPY | PH_SEPARATE);
+							zephir_array_update_key(&_31$$11, ZEPHIR_INTERNED(_zephir_interned[5], "message"), &message, PH_COPY | PH_SEPARATE);
+							ZEPHIR_INIT_NVAR(&_32$$11);
+							ZVAL_BOOL(&_32$$11, allowWildcards);
+							zephir_array_update_key(&_31$$11, ZEPHIR_INTERNED(_zephir_interned[3], "allowWildcards"), &_32$$11, PH_COPY | PH_SEPARATE);
+							ZEPHIR_CALL_METHOD_CACHED(NULL, &_30$$11, "__construct", &_zephir_call_cache[13], &_31$$11);
+							zephir_check_call_status();
+							zephir_constructor_finish(&_30$$11);
+							ZEPHIR_CPY_WRT(&validator, &_30$$11);
+							ZEPHIR_INIT_NVAR(&_30$$11);
+							zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[16], "allowedTypes"), PH_SEPARATE);
 							if (UNEXPECTED(EG(exception))) {
 								ZEPHIR_MM_RESTORE();
 								return;
 							}
-							zephir_array_unset_string(&options, SL("messageType"), PH_SEPARATE);
+							zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[17], "messageType"), PH_SEPARATE);
 							if (UNEXPECTED(EG(exception))) {
 								ZEPHIR_MM_RESTORE();
 								return;
 							}
 						} else {
-							ZEPHIR_INIT_NVAR(&_12$$7);
-							ZVAL_STRING(&_12$$7, "maxResolution");
-							ZEPHIR_CALL_FUNCTION(&_18$$7, "strcasecmp", &_14, 35, &key, &_12$$7);
+							ZEPHIR_INIT_NVAR(&_14$$7);
+							ZVAL_STRING(&_14$$7, "maxResolution");
+							ZEPHIR_CALL_FUNCTION(&_20$$7, "strcasecmp", &_16, 35, &key, &_14$$7);
 							zephir_check_call_status();
-							if (ZEPHIR_IS_LONG_IDENTICAL(&_18$$7, 0)) {
-								ZEPHIR_INIT_NVAR(&_31$$12);
-								ZVAL_STRING(&_31$$12, "messageMaxResolution");
-								ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[14], &options, &_31$$12);
+							if (ZEPHIR_IS_LONG_IDENTICAL(&_20$$7, 0)) {
+								ZEPHIR_INIT_NVAR(&_33$$12);
+								ZVAL_STRING(&_33$$12, "messageMaxResolution");
+								ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[14], &options, &_33$$12);
 								zephir_check_call_status();
-								ZEPHIR_INIT_NVAR(&_31$$12);
-								ZVAL_STRING(&_31$$12, "includedMaxResolution");
-								ZEPHIR_CALL_METHOD_CACHED(&included, this_ptr, "getArrVal", &_zephir_call_cache[15], &options, &_31$$12);
+								ZEPHIR_INIT_NVAR(&_33$$12);
+								ZVAL_STRING(&_33$$12, "includedMaxResolution");
+								ZEPHIR_CALL_METHOD_CACHED(&included, this_ptr, "getArrVal", &_zephir_call_cache[15], &options, &_33$$12);
 								zephir_check_call_status();
-								ZEPHIR_INIT_NVAR(&_31$$12);
-								object_init_ex(&_31$$12, phalcon_filter_validation_validator_file_resolution_max_ce);
-								zephir_constructor_start(&_31$$12);
-								ZEPHIR_INIT_NVAR(&_32$$12);
-								zephir_create_array(&_32$$12, 3, 0);
-								zephir_array_update_string(&_32$$12, SL("resolution"), &value, PH_COPY | PH_SEPARATE);
-								zephir_array_update_string(&_32$$12, SL("included"), &included, PH_COPY | PH_SEPARATE);
-								zephir_array_update_string(&_32$$12, SL("message"), &message, PH_COPY | PH_SEPARATE);
-								ZEPHIR_CALL_METHOD_CACHED(NULL, &_31$$12, "__construct", &_zephir_call_cache[16], &_32$$12);
+								ZEPHIR_INIT_NVAR(&_33$$12);
+								object_init_ex(&_33$$12, phalcon_filter_validation_validator_file_resolution_max_ce);
+								zephir_constructor_start(&_33$$12);
+								ZEPHIR_INIT_NVAR(&_34$$12);
+								zephir_create_array(&_34$$12, 3, 0);
+								zephir_array_update_key(&_34$$12, ZEPHIR_INTERNED(_zephir_interned[18], "resolution"), &value, PH_COPY | PH_SEPARATE);
+								zephir_array_update_key(&_34$$12, ZEPHIR_INTERNED(_zephir_interned[6], "included"), &included, PH_COPY | PH_SEPARATE);
+								zephir_array_update_key(&_34$$12, ZEPHIR_INTERNED(_zephir_interned[5], "message"), &message, PH_COPY | PH_SEPARATE);
+								ZEPHIR_CALL_METHOD_CACHED(NULL, &_33$$12, "__construct", &_zephir_call_cache[16], &_34$$12);
 								zephir_check_call_status();
-								zephir_constructor_finish(&_31$$12);
-								ZEPHIR_CPY_WRT(&validator, &_31$$12);
-								ZEPHIR_INIT_NVAR(&_31$$12);
-								zephir_array_unset_string(&options, SL("maxResolution"), PH_SEPARATE);
+								zephir_constructor_finish(&_33$$12);
+								ZEPHIR_CPY_WRT(&validator, &_33$$12);
+								ZEPHIR_INIT_NVAR(&_33$$12);
+								zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[19], "maxResolution"), PH_SEPARATE);
 								if (UNEXPECTED(EG(exception))) {
 									ZEPHIR_MM_RESTORE();
 									return;
 								}
-								zephir_array_unset_string(&options, SL("includedMaxResolution"), PH_SEPARATE);
+								zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[20], "includedMaxResolution"), PH_SEPARATE);
 								if (UNEXPECTED(EG(exception))) {
 									ZEPHIR_MM_RESTORE();
 									return;
 								}
-								zephir_array_unset_string(&options, SL("messageMaxResolution"), PH_SEPARATE);
+								zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[21], "messageMaxResolution"), PH_SEPARATE);
 								if (UNEXPECTED(EG(exception))) {
 									ZEPHIR_MM_RESTORE();
 									return;
 								}
 							} else {
-								ZEPHIR_INIT_NVAR(&_12$$7);
-								ZVAL_STRING(&_12$$7, "minResolution");
-								ZEPHIR_CALL_FUNCTION(&_19$$7, "strcasecmp", &_14, 35, &key, &_12$$7);
+								ZEPHIR_INIT_NVAR(&_14$$7);
+								ZVAL_STRING(&_14$$7, "minResolution");
+								ZEPHIR_CALL_FUNCTION(&_21$$7, "strcasecmp", &_16, 35, &key, &_14$$7);
 								zephir_check_call_status();
-								if (ZEPHIR_IS_LONG_IDENTICAL(&_19$$7, 0)) {
-									ZEPHIR_INIT_NVAR(&_33$$13);
-									ZVAL_STRING(&_33$$13, "messageMinResolution");
-									ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[17], &options, &_33$$13);
+								if (ZEPHIR_IS_LONG_IDENTICAL(&_21$$7, 0)) {
+									ZEPHIR_INIT_NVAR(&_35$$13);
+									ZVAL_STRING(&_35$$13, "messageMinResolution");
+									ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[17], &options, &_35$$13);
 									zephir_check_call_status();
-									ZEPHIR_INIT_NVAR(&_33$$13);
-									ZVAL_STRING(&_33$$13, "includedMinResolution");
-									ZEPHIR_CALL_METHOD_CACHED(&included, this_ptr, "getArrVal", &_zephir_call_cache[18], &options, &_33$$13);
+									ZEPHIR_INIT_NVAR(&_35$$13);
+									ZVAL_STRING(&_35$$13, "includedMinResolution");
+									ZEPHIR_CALL_METHOD_CACHED(&included, this_ptr, "getArrVal", &_zephir_call_cache[18], &options, &_35$$13);
 									zephir_check_call_status();
-									ZEPHIR_INIT_NVAR(&_33$$13);
-									object_init_ex(&_33$$13, phalcon_filter_validation_validator_file_resolution_min_ce);
-									zephir_constructor_start(&_33$$13);
-									ZEPHIR_INIT_NVAR(&_34$$13);
-									zephir_create_array(&_34$$13, 3, 0);
-									zephir_array_update_string(&_34$$13, SL("resolution"), &value, PH_COPY | PH_SEPARATE);
-									zephir_array_update_string(&_34$$13, SL("included"), &included, PH_COPY | PH_SEPARATE);
-									zephir_array_update_string(&_34$$13, SL("message"), &message, PH_COPY | PH_SEPARATE);
-									ZEPHIR_CALL_METHOD_CACHED(NULL, &_33$$13, "__construct", &_zephir_call_cache[19], &_34$$13);
+									ZEPHIR_INIT_NVAR(&_35$$13);
+									object_init_ex(&_35$$13, phalcon_filter_validation_validator_file_resolution_min_ce);
+									zephir_constructor_start(&_35$$13);
+									ZEPHIR_INIT_NVAR(&_36$$13);
+									zephir_create_array(&_36$$13, 3, 0);
+									zephir_array_update_key(&_36$$13, ZEPHIR_INTERNED(_zephir_interned[18], "resolution"), &value, PH_COPY | PH_SEPARATE);
+									zephir_array_update_key(&_36$$13, ZEPHIR_INTERNED(_zephir_interned[6], "included"), &included, PH_COPY | PH_SEPARATE);
+									zephir_array_update_key(&_36$$13, ZEPHIR_INTERNED(_zephir_interned[5], "message"), &message, PH_COPY | PH_SEPARATE);
+									ZEPHIR_CALL_METHOD_CACHED(NULL, &_35$$13, "__construct", &_zephir_call_cache[19], &_36$$13);
 									zephir_check_call_status();
-									zephir_constructor_finish(&_33$$13);
-									ZEPHIR_CPY_WRT(&validator, &_33$$13);
-									ZEPHIR_INIT_NVAR(&_33$$13);
-									zephir_array_unset_string(&options, SL("minResolution"), PH_SEPARATE);
+									zephir_constructor_finish(&_35$$13);
+									ZEPHIR_CPY_WRT(&validator, &_35$$13);
+									ZEPHIR_INIT_NVAR(&_35$$13);
+									zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[22], "minResolution"), PH_SEPARATE);
 									if (UNEXPECTED(EG(exception))) {
 										ZEPHIR_MM_RESTORE();
 										return;
 									}
-									zephir_array_unset_string(&options, SL("includedMinResolution"), PH_SEPARATE);
+									zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[23], "includedMinResolution"), PH_SEPARATE);
 									if (UNEXPECTED(EG(exception))) {
 										ZEPHIR_MM_RESTORE();
 										return;
 									}
-									zephir_array_unset_string(&options, SL("messageMinResolution"), PH_SEPARATE);
+									zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[24], "messageMinResolution"), PH_SEPARATE);
 									if (UNEXPECTED(EG(exception))) {
 										ZEPHIR_MM_RESTORE();
 										return;
 									}
 								} else {
-									ZEPHIR_INIT_NVAR(&_12$$7);
-									ZVAL_STRING(&_12$$7, "equalResolution");
-									ZEPHIR_CALL_FUNCTION(&_20$$7, "strcasecmp", &_14, 35, &key, &_12$$7);
+									ZEPHIR_INIT_NVAR(&_14$$7);
+									ZVAL_STRING(&_14$$7, "equalResolution");
+									ZEPHIR_CALL_FUNCTION(&_22$$7, "strcasecmp", &_16, 35, &key, &_14$$7);
 									zephir_check_call_status();
-									if (ZEPHIR_IS_LONG_IDENTICAL(&_20$$7, 0)) {
-										ZEPHIR_INIT_NVAR(&_35$$14);
-										ZVAL_STRING(&_35$$14, "messageEqualResolution");
-										ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[20], &options, &_35$$14);
+									if (ZEPHIR_IS_LONG_IDENTICAL(&_22$$7, 0)) {
+										ZEPHIR_INIT_NVAR(&_37$$14);
+										ZVAL_STRING(&_37$$14, "messageEqualResolution");
+										ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[20], &options, &_37$$14);
 										zephir_check_call_status();
-										ZEPHIR_INIT_NVAR(&_35$$14);
-										object_init_ex(&_35$$14, phalcon_filter_validation_validator_file_resolution_equal_ce);
-										zephir_constructor_start(&_35$$14);
-										ZEPHIR_INIT_NVAR(&_36$$14);
-										zephir_create_array(&_36$$14, 2, 0);
-										zephir_array_update_string(&_36$$14, SL("resolution"), &value, PH_COPY | PH_SEPARATE);
-										zephir_array_update_string(&_36$$14, SL("message"), &message, PH_COPY | PH_SEPARATE);
-										ZEPHIR_CALL_METHOD_CACHED(NULL, &_35$$14, "__construct", &_zephir_call_cache[21], &_36$$14);
+										ZEPHIR_INIT_NVAR(&_37$$14);
+										object_init_ex(&_37$$14, phalcon_filter_validation_validator_file_resolution_equal_ce);
+										zephir_constructor_start(&_37$$14);
+										ZEPHIR_INIT_NVAR(&_38$$14);
+										zephir_create_array(&_38$$14, 2, 0);
+										zephir_array_update_key(&_38$$14, ZEPHIR_INTERNED(_zephir_interned[18], "resolution"), &value, PH_COPY | PH_SEPARATE);
+										zephir_array_update_key(&_38$$14, ZEPHIR_INTERNED(_zephir_interned[5], "message"), &message, PH_COPY | PH_SEPARATE);
+										ZEPHIR_CALL_METHOD_CACHED(NULL, &_37$$14, "__construct", &_zephir_call_cache[21], &_38$$14);
 										zephir_check_call_status();
-										zephir_constructor_finish(&_35$$14);
-										ZEPHIR_CPY_WRT(&validator, &_35$$14);
-										ZEPHIR_INIT_NVAR(&_35$$14);
-										zephir_array_unset_string(&options, SL("equalResolution"), PH_SEPARATE);
+										zephir_constructor_finish(&_37$$14);
+										ZEPHIR_CPY_WRT(&validator, &_37$$14);
+										ZEPHIR_INIT_NVAR(&_37$$14);
+										zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[25], "equalResolution"), PH_SEPARATE);
 										if (UNEXPECTED(EG(exception))) {
 											ZEPHIR_MM_RESTORE();
 											return;
 										}
-										zephir_array_unset_string(&options, SL("messageEqualResolution"), PH_SEPARATE);
+										zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[26], "messageEqualResolution"), PH_SEPARATE);
 										if (UNEXPECTED(EG(exception))) {
 											ZEPHIR_MM_RESTORE();
 											return;
 										}
 									} else {
-										ZEPHIR_INIT_NVAR(&_12$$7);
-										ZVAL_STRING(&_12$$7, "aspectRatio");
-										ZEPHIR_CALL_FUNCTION(&_21$$7, "strcasecmp", &_14, 35, &key, &_12$$7);
+										ZEPHIR_INIT_NVAR(&_14$$7);
+										ZVAL_STRING(&_14$$7, "aspectRatio");
+										ZEPHIR_CALL_FUNCTION(&_23$$7, "strcasecmp", &_16, 35, &key, &_14$$7);
 										zephir_check_call_status();
-										if (ZEPHIR_IS_LONG_IDENTICAL(&_21$$7, 0)) {
-											ZEPHIR_INIT_NVAR(&_37$$15);
-											ZVAL_STRING(&_37$$15, "messageAspectRatio");
-											ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[22], &options, &_37$$15);
+										if (ZEPHIR_IS_LONG_IDENTICAL(&_23$$7, 0)) {
+											ZEPHIR_INIT_NVAR(&_39$$15);
+											ZVAL_STRING(&_39$$15, "messageAspectRatio");
+											ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[22], &options, &_39$$15);
 											zephir_check_call_status();
-											ZEPHIR_INIT_NVAR(&_37$$15);
-											object_init_ex(&_37$$15, phalcon_filter_validation_validator_file_resolution_aspectratio_ce);
-											zephir_constructor_start(&_37$$15);
-											ZEPHIR_INIT_NVAR(&_38$$15);
-											zephir_create_array(&_38$$15, 2, 0);
-											zephir_array_update_string(&_38$$15, SL("ratio"), &value, PH_COPY | PH_SEPARATE);
-											zephir_array_update_string(&_38$$15, SL("message"), &message, PH_COPY | PH_SEPARATE);
-											ZEPHIR_CALL_METHOD_CACHED(NULL, &_37$$15, "__construct", &_zephir_call_cache[23], &_38$$15);
+											ZEPHIR_INIT_NVAR(&_39$$15);
+											object_init_ex(&_39$$15, phalcon_filter_validation_validator_file_resolution_aspectratio_ce);
+											zephir_constructor_start(&_39$$15);
+											ZEPHIR_INIT_NVAR(&_40$$15);
+											zephir_create_array(&_40$$15, 2, 0);
+											zephir_array_update_key(&_40$$15, ZEPHIR_INTERNED(_zephir_interned[27], "ratio"), &value, PH_COPY | PH_SEPARATE);
+											zephir_array_update_key(&_40$$15, ZEPHIR_INTERNED(_zephir_interned[5], "message"), &message, PH_COPY | PH_SEPARATE);
+											ZEPHIR_CALL_METHOD_CACHED(NULL, &_39$$15, "__construct", &_zephir_call_cache[23], &_40$$15);
 											zephir_check_call_status();
-											zephir_constructor_finish(&_37$$15);
-											ZEPHIR_CPY_WRT(&validator, &_37$$15);
-											ZEPHIR_INIT_NVAR(&_37$$15);
-											zephir_array_unset_string(&options, SL("aspectRatio"), PH_SEPARATE);
+											zephir_constructor_finish(&_39$$15);
+											ZEPHIR_CPY_WRT(&validator, &_39$$15);
+											ZEPHIR_INIT_NVAR(&_39$$15);
+											zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[28], "aspectRatio"), PH_SEPARATE);
 											if (UNEXPECTED(EG(exception))) {
 												ZEPHIR_MM_RESTORE();
 												return;
 											}
-											zephir_array_unset_string(&options, SL("messageAspectRatio"), PH_SEPARATE);
+											zephir_array_unset_key(&options, ZEPHIR_INTERNED(_zephir_interned[29], "messageAspectRatio"), PH_SEPARATE);
 											if (UNEXPECTED(EG(exception))) {
 												ZEPHIR_MM_RESTORE();
 												return;
@@ -614,360 +601,56 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
 				ZEPHIR_CALL_METHOD_CACHED(NULL, &validator, "setMessageValid", &_zephir_call_cache[26], &messageValid);
 				zephir_check_call_status();
 			}
-			zephir_update_property_array_append(this_ptr, SL("validators"), &validator);
+			_41$$7 = zephir_array_isset_value_key(&options, ZEPHIR_INTERNED(_zephir_interned[30], "code"));
 			if (UNEXPECTED(EG(exception))) {
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-		} ZEND_HASH_FOREACH_END();
-	} else {
-		ZEPHIR_CALL_METHOD_CACHED(NULL, &options, "rewind", &_zephir_call_cache[27]);
-		zephir_check_call_status();
-		_40 = 1;
-		while (1) {
-			if (_40) {
-				_40 = 0;
-			} else {
-				ZEPHIR_CALL_METHOD_CACHED(NULL, &options, "next", &_zephir_call_cache[28]);
+			if (_41$$7) {
+				ZEPHIR_RESOLVE_METHOD_CACHED(&validator, "setOption", &_zephir_call_cache[27]);
 				zephir_check_call_status();
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&_39, &options, "valid", &_zephir_call_cache[29]);
-			zephir_check_call_status();
-			if (!zend_is_true(&_39)) {
-				break;
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&key, &options, "key", &_zephir_call_cache[30]);
-			zephir_check_call_status();
-			ZEPHIR_CALL_METHOD_CACHED(&value, &options, "current", &_zephir_call_cache[31]);
-			zephir_check_call_status();
-				ZEPHIR_INIT_NVAR(&_41$$20);
-				ZVAL_STRING(&_41$$20, "minSize");
-				ZEPHIR_CALL_FUNCTION(&_42$$20, "strcasecmp", &_14, 35, &key, &_41$$20);
-				zephir_check_call_status();
-				if (ZEPHIR_IS_LONG_IDENTICAL(&_42$$20, 0)) {
-					ZEPHIR_INIT_NVAR(&_50$$21);
-					ZVAL_STRING(&_50$$21, "messageMinSize");
-					ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[32], &options, &_50$$21);
-					zephir_check_call_status();
-					ZEPHIR_INIT_NVAR(&_50$$21);
-					ZVAL_STRING(&_50$$21, "includedMinSize");
-					ZEPHIR_CALL_METHOD_CACHED(&included, this_ptr, "getArrVal", &_zephir_call_cache[33], &options, &_50$$21);
-					zephir_check_call_status();
-					ZEPHIR_INIT_NVAR(&_50$$21);
-					object_init_ex(&_50$$21, phalcon_filter_validation_validator_file_size_min_ce);
-					zephir_constructor_start(&_50$$21);
-					ZEPHIR_INIT_NVAR(&_51$$21);
-					zephir_create_array(&_51$$21, 3, 0);
-					zephir_array_update_string(&_51$$21, SL("size"), &value, PH_COPY | PH_SEPARATE);
-					zephir_array_update_string(&_51$$21, SL("message"), &message, PH_COPY | PH_SEPARATE);
-					zephir_array_update_string(&_51$$21, SL("included"), &included, PH_COPY | PH_SEPARATE);
-					ZEPHIR_CALL_METHOD_CACHED(NULL, &_50$$21, "__construct", &_zephir_call_cache[34], &_51$$21);
-					zephir_check_call_status();
-					zephir_constructor_finish(&_50$$21);
-					ZEPHIR_CPY_WRT(&validator, &_50$$21);
-					ZEPHIR_INIT_NVAR(&_50$$21);
-					zephir_array_unset_string(&options, SL("minSize"), PH_SEPARATE);
-					if (UNEXPECTED(EG(exception))) {
-						ZEPHIR_MM_RESTORE();
-						return;
-					}
-					zephir_array_unset_string(&options, SL("messageMinSize"), PH_SEPARATE);
-					if (UNEXPECTED(EG(exception))) {
-						ZEPHIR_MM_RESTORE();
-						return;
-					}
-					zephir_array_unset_string(&options, SL("includedMinSize"), PH_SEPARATE);
-					if (UNEXPECTED(EG(exception))) {
-						ZEPHIR_MM_RESTORE();
-						return;
-					}
-				} else {
-					ZEPHIR_INIT_NVAR(&_41$$20);
-					ZVAL_STRING(&_41$$20, "maxSize");
-					ZEPHIR_CALL_FUNCTION(&_43$$20, "strcasecmp", &_14, 35, &key, &_41$$20);
-					zephir_check_call_status();
-					if (ZEPHIR_IS_LONG_IDENTICAL(&_43$$20, 0)) {
-						ZEPHIR_INIT_NVAR(&_52$$22);
-						ZVAL_STRING(&_52$$22, "messageSize");
-						ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[35], &options, &_52$$22);
-						zephir_check_call_status();
-						ZEPHIR_INIT_NVAR(&_52$$22);
-						ZVAL_STRING(&_52$$22, "includedSize");
-						ZEPHIR_CALL_METHOD_CACHED(&included, this_ptr, "getArrVal", &_zephir_call_cache[36], &options, &_52$$22);
-						zephir_check_call_status();
-						ZEPHIR_INIT_NVAR(&_52$$22);
-						object_init_ex(&_52$$22, phalcon_filter_validation_validator_file_size_max_ce);
-						zephir_constructor_start(&_52$$22);
-						ZEPHIR_INIT_NVAR(&_53$$22);
-						zephir_create_array(&_53$$22, 3, 0);
-						zephir_array_update_string(&_53$$22, SL("size"), &value, PH_COPY | PH_SEPARATE);
-						zephir_array_update_string(&_53$$22, SL("message"), &message, PH_COPY | PH_SEPARATE);
-						zephir_array_update_string(&_53$$22, SL("included"), &included, PH_COPY | PH_SEPARATE);
-						ZEPHIR_CALL_METHOD_CACHED(NULL, &_52$$22, "__construct", &_zephir_call_cache[37], &_53$$22);
-						zephir_check_call_status();
-						zephir_constructor_finish(&_52$$22);
-						ZEPHIR_CPY_WRT(&validator, &_52$$22);
-						ZEPHIR_INIT_NVAR(&_52$$22);
-						zephir_array_unset_string(&options, SL("maxSize"), PH_SEPARATE);
-						if (UNEXPECTED(EG(exception))) {
-							ZEPHIR_MM_RESTORE();
-							return;
-						}
-						zephir_array_unset_string(&options, SL("messageSize"), PH_SEPARATE);
-						if (UNEXPECTED(EG(exception))) {
-							ZEPHIR_MM_RESTORE();
-							return;
-						}
-						zephir_array_unset_string(&options, SL("includedSize"), PH_SEPARATE);
-						if (UNEXPECTED(EG(exception))) {
-							ZEPHIR_MM_RESTORE();
-							return;
-						}
-					} else {
-						ZEPHIR_INIT_NVAR(&_41$$20);
-						ZVAL_STRING(&_41$$20, "equalSize");
-						ZEPHIR_CALL_FUNCTION(&_44$$20, "strcasecmp", &_14, 35, &key, &_41$$20);
-						zephir_check_call_status();
-						if (ZEPHIR_IS_LONG_IDENTICAL(&_44$$20, 0)) {
-							ZEPHIR_INIT_NVAR(&_54$$23);
-							ZVAL_STRING(&_54$$23, "messageEqualSize");
-							ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[38], &options, &_54$$23);
-							zephir_check_call_status();
-							ZEPHIR_INIT_NVAR(&_54$$23);
-							object_init_ex(&_54$$23, phalcon_filter_validation_validator_file_size_equal_ce);
-							zephir_constructor_start(&_54$$23);
-							ZEPHIR_INIT_NVAR(&_55$$23);
-							zephir_create_array(&_55$$23, 2, 0);
-							zephir_array_update_string(&_55$$23, SL("size"), &value, PH_COPY | PH_SEPARATE);
-							zephir_array_update_string(&_55$$23, SL("message"), &message, PH_COPY | PH_SEPARATE);
-							ZEPHIR_CALL_METHOD_CACHED(NULL, &_54$$23, "__construct", &_zephir_call_cache[39], &_55$$23);
-							zephir_check_call_status();
-							zephir_constructor_finish(&_54$$23);
-							ZEPHIR_CPY_WRT(&validator, &_54$$23);
-							ZEPHIR_INIT_NVAR(&_54$$23);
-							zephir_array_unset_string(&options, SL("equalSize"), PH_SEPARATE);
-							if (UNEXPECTED(EG(exception))) {
-								ZEPHIR_MM_RESTORE();
-								return;
-							}
-							zephir_array_unset_string(&options, SL("messageEqualSize"), PH_SEPARATE);
-							if (UNEXPECTED(EG(exception))) {
-								ZEPHIR_MM_RESTORE();
-								return;
-							}
-						} else {
-							ZEPHIR_INIT_NVAR(&_41$$20);
-							ZVAL_STRING(&_41$$20, "allowedTypes");
-							ZEPHIR_CALL_FUNCTION(&_45$$20, "strcasecmp", &_14, 35, &key, &_41$$20);
-							zephir_check_call_status();
-							if (ZEPHIR_IS_LONG_IDENTICAL(&_45$$20, 0)) {
-								ZEPHIR_INIT_NVAR(&_56$$24);
-								ZVAL_STRING(&_56$$24, "messageType");
-								ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[40], &options, &_56$$24);
-								zephir_check_call_status();
-								ZEPHIR_INIT_NVAR(&_56$$24);
-								object_init_ex(&_56$$24, phalcon_filter_validation_validator_file_mimetype_ce);
-								zephir_constructor_start(&_56$$24);
-								ZEPHIR_INIT_NVAR(&_57$$24);
-								zephir_create_array(&_57$$24, 3, 0);
-								zephir_array_update_string(&_57$$24, SL("types"), &value, PH_COPY | PH_SEPARATE);
-								zephir_array_update_string(&_57$$24, SL("message"), &message, PH_COPY | PH_SEPARATE);
-								ZEPHIR_INIT_NVAR(&_58$$24);
-								ZVAL_BOOL(&_58$$24, allowWildcards);
-								zephir_array_update_string(&_57$$24, SL("allowWildcards"), &_58$$24, PH_COPY | PH_SEPARATE);
-								ZEPHIR_CALL_METHOD_CACHED(NULL, &_56$$24, "__construct", &_zephir_call_cache[41], &_57$$24);
-								zephir_check_call_status();
-								zephir_constructor_finish(&_56$$24);
-								ZEPHIR_CPY_WRT(&validator, &_56$$24);
-								ZEPHIR_INIT_NVAR(&_56$$24);
-								zephir_array_unset_string(&options, SL("allowedTypes"), PH_SEPARATE);
-								if (UNEXPECTED(EG(exception))) {
-									ZEPHIR_MM_RESTORE();
-									return;
-								}
-								zephir_array_unset_string(&options, SL("messageType"), PH_SEPARATE);
-								if (UNEXPECTED(EG(exception))) {
-									ZEPHIR_MM_RESTORE();
-									return;
-								}
-							} else {
-								ZEPHIR_INIT_NVAR(&_41$$20);
-								ZVAL_STRING(&_41$$20, "maxResolution");
-								ZEPHIR_CALL_FUNCTION(&_46$$20, "strcasecmp", &_14, 35, &key, &_41$$20);
-								zephir_check_call_status();
-								if (ZEPHIR_IS_LONG_IDENTICAL(&_46$$20, 0)) {
-									ZEPHIR_INIT_NVAR(&_59$$25);
-									ZVAL_STRING(&_59$$25, "messageMaxResolution");
-									ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[42], &options, &_59$$25);
-									zephir_check_call_status();
-									ZEPHIR_INIT_NVAR(&_59$$25);
-									ZVAL_STRING(&_59$$25, "includedMaxResolution");
-									ZEPHIR_CALL_METHOD_CACHED(&included, this_ptr, "getArrVal", &_zephir_call_cache[43], &options, &_59$$25);
-									zephir_check_call_status();
-									ZEPHIR_INIT_NVAR(&_59$$25);
-									object_init_ex(&_59$$25, phalcon_filter_validation_validator_file_resolution_max_ce);
-									zephir_constructor_start(&_59$$25);
-									ZEPHIR_INIT_NVAR(&_60$$25);
-									zephir_create_array(&_60$$25, 3, 0);
-									zephir_array_update_string(&_60$$25, SL("resolution"), &value, PH_COPY | PH_SEPARATE);
-									zephir_array_update_string(&_60$$25, SL("included"), &included, PH_COPY | PH_SEPARATE);
-									zephir_array_update_string(&_60$$25, SL("message"), &message, PH_COPY | PH_SEPARATE);
-									ZEPHIR_CALL_METHOD_CACHED(NULL, &_59$$25, "__construct", &_zephir_call_cache[44], &_60$$25);
-									zephir_check_call_status();
-									zephir_constructor_finish(&_59$$25);
-									ZEPHIR_CPY_WRT(&validator, &_59$$25);
-									ZEPHIR_INIT_NVAR(&_59$$25);
-									zephir_array_unset_string(&options, SL("maxResolution"), PH_SEPARATE);
-									if (UNEXPECTED(EG(exception))) {
-										ZEPHIR_MM_RESTORE();
-										return;
-									}
-									zephir_array_unset_string(&options, SL("includedMaxResolution"), PH_SEPARATE);
-									if (UNEXPECTED(EG(exception))) {
-										ZEPHIR_MM_RESTORE();
-										return;
-									}
-									zephir_array_unset_string(&options, SL("messageMaxResolution"), PH_SEPARATE);
-									if (UNEXPECTED(EG(exception))) {
-										ZEPHIR_MM_RESTORE();
-										return;
-									}
-								} else {
-									ZEPHIR_INIT_NVAR(&_41$$20);
-									ZVAL_STRING(&_41$$20, "minResolution");
-									ZEPHIR_CALL_FUNCTION(&_47$$20, "strcasecmp", &_14, 35, &key, &_41$$20);
-									zephir_check_call_status();
-									if (ZEPHIR_IS_LONG_IDENTICAL(&_47$$20, 0)) {
-										ZEPHIR_INIT_NVAR(&_61$$26);
-										ZVAL_STRING(&_61$$26, "messageMinResolution");
-										ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[45], &options, &_61$$26);
-										zephir_check_call_status();
-										ZEPHIR_INIT_NVAR(&_61$$26);
-										ZVAL_STRING(&_61$$26, "includedMinResolution");
-										ZEPHIR_CALL_METHOD_CACHED(&included, this_ptr, "getArrVal", &_zephir_call_cache[46], &options, &_61$$26);
-										zephir_check_call_status();
-										ZEPHIR_INIT_NVAR(&_61$$26);
-										object_init_ex(&_61$$26, phalcon_filter_validation_validator_file_resolution_min_ce);
-										zephir_constructor_start(&_61$$26);
-										ZEPHIR_INIT_NVAR(&_62$$26);
-										zephir_create_array(&_62$$26, 3, 0);
-										zephir_array_update_string(&_62$$26, SL("resolution"), &value, PH_COPY | PH_SEPARATE);
-										zephir_array_update_string(&_62$$26, SL("included"), &included, PH_COPY | PH_SEPARATE);
-										zephir_array_update_string(&_62$$26, SL("message"), &message, PH_COPY | PH_SEPARATE);
-										ZEPHIR_CALL_METHOD_CACHED(NULL, &_61$$26, "__construct", &_zephir_call_cache[47], &_62$$26);
-										zephir_check_call_status();
-										zephir_constructor_finish(&_61$$26);
-										ZEPHIR_CPY_WRT(&validator, &_61$$26);
-										ZEPHIR_INIT_NVAR(&_61$$26);
-										zephir_array_unset_string(&options, SL("minResolution"), PH_SEPARATE);
-										if (UNEXPECTED(EG(exception))) {
-											ZEPHIR_MM_RESTORE();
-											return;
-										}
-										zephir_array_unset_string(&options, SL("includedMinResolution"), PH_SEPARATE);
-										if (UNEXPECTED(EG(exception))) {
-											ZEPHIR_MM_RESTORE();
-											return;
-										}
-										zephir_array_unset_string(&options, SL("messageMinResolution"), PH_SEPARATE);
-										if (UNEXPECTED(EG(exception))) {
-											ZEPHIR_MM_RESTORE();
-											return;
-										}
-									} else {
-										ZEPHIR_INIT_NVAR(&_41$$20);
-										ZVAL_STRING(&_41$$20, "equalResolution");
-										ZEPHIR_CALL_FUNCTION(&_48$$20, "strcasecmp", &_14, 35, &key, &_41$$20);
-										zephir_check_call_status();
-										if (ZEPHIR_IS_LONG_IDENTICAL(&_48$$20, 0)) {
-											ZEPHIR_INIT_NVAR(&_63$$27);
-											ZVAL_STRING(&_63$$27, "messageEqualResolution");
-											ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[48], &options, &_63$$27);
-											zephir_check_call_status();
-											ZEPHIR_INIT_NVAR(&_63$$27);
-											object_init_ex(&_63$$27, phalcon_filter_validation_validator_file_resolution_equal_ce);
-											zephir_constructor_start(&_63$$27);
-											ZEPHIR_INIT_NVAR(&_64$$27);
-											zephir_create_array(&_64$$27, 2, 0);
-											zephir_array_update_string(&_64$$27, SL("resolution"), &value, PH_COPY | PH_SEPARATE);
-											zephir_array_update_string(&_64$$27, SL("message"), &message, PH_COPY | PH_SEPARATE);
-											ZEPHIR_CALL_METHOD_CACHED(NULL, &_63$$27, "__construct", &_zephir_call_cache[49], &_64$$27);
-											zephir_check_call_status();
-											zephir_constructor_finish(&_63$$27);
-											ZEPHIR_CPY_WRT(&validator, &_63$$27);
-											ZEPHIR_INIT_NVAR(&_63$$27);
-											zephir_array_unset_string(&options, SL("equalResolution"), PH_SEPARATE);
-											if (UNEXPECTED(EG(exception))) {
-												ZEPHIR_MM_RESTORE();
-												return;
-											}
-											zephir_array_unset_string(&options, SL("messageEqualResolution"), PH_SEPARATE);
-											if (UNEXPECTED(EG(exception))) {
-												ZEPHIR_MM_RESTORE();
-												return;
-											}
-										} else {
-											ZEPHIR_INIT_NVAR(&_41$$20);
-											ZVAL_STRING(&_41$$20, "aspectRatio");
-											ZEPHIR_CALL_FUNCTION(&_49$$20, "strcasecmp", &_14, 35, &key, &_41$$20);
-											zephir_check_call_status();
-											if (ZEPHIR_IS_LONG_IDENTICAL(&_49$$20, 0)) {
-												ZEPHIR_INIT_NVAR(&_65$$28);
-												ZVAL_STRING(&_65$$28, "messageAspectRatio");
-												ZEPHIR_CALL_METHOD_CACHED(&message, this_ptr, "getArrVal", &_zephir_call_cache[50], &options, &_65$$28);
-												zephir_check_call_status();
-												ZEPHIR_INIT_NVAR(&_65$$28);
-												object_init_ex(&_65$$28, phalcon_filter_validation_validator_file_resolution_aspectratio_ce);
-												zephir_constructor_start(&_65$$28);
-												ZEPHIR_INIT_NVAR(&_66$$28);
-												zephir_create_array(&_66$$28, 2, 0);
-												zephir_array_update_string(&_66$$28, SL("ratio"), &value, PH_COPY | PH_SEPARATE);
-												zephir_array_update_string(&_66$$28, SL("message"), &message, PH_COPY | PH_SEPARATE);
-												ZEPHIR_CALL_METHOD_CACHED(NULL, &_65$$28, "__construct", &_zephir_call_cache[51], &_66$$28);
-												zephir_check_call_status();
-												zephir_constructor_finish(&_65$$28);
-												ZEPHIR_CPY_WRT(&validator, &_65$$28);
-												ZEPHIR_INIT_NVAR(&_65$$28);
-												zephir_array_unset_string(&options, SL("aspectRatio"), PH_SEPARATE);
-												if (UNEXPECTED(EG(exception))) {
-													ZEPHIR_MM_RESTORE();
-													return;
-												}
-												zephir_array_unset_string(&options, SL("messageAspectRatio"), PH_SEPARATE);
-												if (UNEXPECTED(EG(exception))) {
-													ZEPHIR_MM_RESTORE();
-													return;
-												}
-											} else {
-												continue;
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-				if (Z_TYPE_P(&messageFileEmpty) != IS_NULL) {
-					ZEPHIR_CALL_METHOD_CACHED(NULL, &validator, "setMessageFileEmpty", &_zephir_call_cache[52], &messageFileEmpty);
-					zephir_check_call_status();
-				}
-				if (Z_TYPE_P(&messageIniSize) != IS_NULL) {
-					ZEPHIR_CALL_METHOD_CACHED(NULL, &validator, "setMessageIniSize", &_zephir_call_cache[53], &messageIniSize);
-					zephir_check_call_status();
-				}
-				if (Z_TYPE_P(&messageValid) != IS_NULL) {
-					ZEPHIR_CALL_METHOD_CACHED(NULL, &validator, "setMessageValid", &_zephir_call_cache[54], &messageValid);
-					zephir_check_call_status();
-				}
-				zephir_update_property_array_append(this_ptr, SL("validators"), &validator);
+				ZEPHIR_OBS_NVAR(&_42$$20);
+				zephir_array_fetch_key(&_42$$20, &options, ZEPHIR_INTERNED(_zephir_interned[30], "code"), PH_NOISY, "phalcon/Filter/Validation/Validator/File.zep", 289);
 				if (UNEXPECTED(EG(exception))) {
 					ZEPHIR_MM_RESTORE();
 					return;
 				}
-		}
+				ZEPHIR_INIT_NVAR(&_43$$20);
+				ZVAL_STRING(&_43$$20, "code");
+				ZEPHIR_CALL_METHOD_CACHED(NULL, &validator, "setOption", &_zephir_call_cache[27], &_43$$20, &_42$$20);
+				zephir_check_call_status();
+			}
+			_44$$7 = zephir_array_isset_value_key(&options, ZEPHIR_INTERNED(_zephir_interned[31], "label"));
+			if (UNEXPECTED(EG(exception))) {
+				ZEPHIR_MM_RESTORE();
+				return;
+			}
+			if (_44$$7) {
+				ZEPHIR_RESOLVE_METHOD_CACHED(&validator, "setOption", &_zephir_call_cache[28]);
+				zephir_check_call_status();
+				ZEPHIR_OBS_NVAR(&_45$$21);
+				zephir_array_fetch_key(&_45$$21, &options, ZEPHIR_INTERNED(_zephir_interned[31], "label"), PH_NOISY, "phalcon/Filter/Validation/Validator/File.zep", 293);
+				if (UNEXPECTED(EG(exception))) {
+					ZEPHIR_MM_RESTORE();
+					return;
+				}
+				ZEPHIR_INIT_NVAR(&_46$$21);
+				ZVAL_STRING(&_46$$21, "label");
+				ZEPHIR_CALL_METHOD_CACHED(NULL, &validator, "setOption", &_zephir_call_cache[28], &_46$$21, &_45$$21);
+				zephir_check_call_status();
+			}
+			zephir_update_property_array_append_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[32], "validators"), 794, &validator);
+			if (UNEXPECTED(EG(exception))) {
+				ZEPHIR_MM_RESTORE();
+				return;
+			}
 	}
-	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_filter_validation_validator_file_ce, getThis(), "__construct", &_zephir_call_cache[55], &options);
+	ZEPHIR_INIT_NVAR(&_9);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	ZEPHIR_CALL_PARENT_CACHED(NULL, phalcon_filter_validation_validator_file_ce, getThis(), "__construct", &_zephir_call_cache[29], &options);
 	zephir_check_call_status();
 	ZEPHIR_MM_RESTORE();
 }
@@ -982,6 +665,8 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, __construct)
  */
 PHP_METHOD(Phalcon_Filter_Validation_Validator_File, getArrVal)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -1003,8 +688,8 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, getArrVal)
 		Z_PARAM_ZVAL_OR_NULL(defaultValue)
 		Z_PARAM_STR_OR_NULL(cast)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	collection_param = ZEND_CALL_ARG(execute_data, 1);
 	index = ZEND_CALL_ARG(execute_data, 2);
 	if (ZEND_NUM_ARGS() > 2) {
@@ -1016,7 +701,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File, getArrVal)
 		defaultValue = &__$null;
 	}
 	if (!cast) {
-		ZEPHIR_INIT_VAR(&cast_zv);
+		ZVAL_NULL(&cast_zv);
 	} else {
 		zephir_memory_observe(&cast_zv);
 	ZVAL_STR_COPY(&cast_zv, cast);

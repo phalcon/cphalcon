@@ -71,16 +71,12 @@ PHP_METHOD(Phalcon_Annotations_Models_MetaData_Source, __construct)
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&table_zv);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("table", 5, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_STR(table)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&table_zv, table);
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 420, &table_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "table"), 427, &table_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}
@@ -94,6 +90,8 @@ PHP_METHOD(Phalcon_Annotations_Models_MetaData_Source, __construct)
  */
 PHP_METHOD(Phalcon_Annotations_Models_MetaData_Source, getTable)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
 	zend_bool _3;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -110,8 +108,8 @@ PHP_METHOD(Phalcon_Annotations_Models_MetaData_Source, getTable)
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_OBJECT_OF_CLASS(annotations, phalcon_annotations_collection_ce)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	zephir_fetch_params(1, 1, 0, &annotations);
 	ZEPHIR_INIT_VAR(&_1);
 	ZVAL_STRING(&_1, "Source");
@@ -162,6 +160,8 @@ PHP_METHOD(Phalcon_Annotations_Models_MetaData_Source, getTable)
  */
 PHP_METHOD(Phalcon_Annotations_Models_MetaData_Source, getTableFromAdapter)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -178,8 +178,8 @@ PHP_METHOD(Phalcon_Annotations_Models_MetaData_Source, getTableFromAdapter)
 		Z_PARAM_ZVAL(adapter)
 		Z_PARAM_STR(className)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	adapter = ZEND_CALL_ARG(execute_data, 1);
 	zephir_memory_observe(&className_zv);
 	ZVAL_STR_COPY(&className_zv, className);

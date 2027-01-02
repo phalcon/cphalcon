@@ -234,10 +234,11 @@ class Response implements ResponseInterface, InjectionAwareInterface, EventsAwar
              * absolute or protocol-relative target, otherwise a request-derived
              * value such as "//evil.tld" or "http://evil.tld" becomes an open
              * redirect (CWE-601). Drop such a target and route through the local
-             * url service instead.
+             * url service instead. Browsers read a backslash as a slash, and
+             * remove control characters and a space at the start.
              */
             if typeof location == "string" &&
-                preg_match("~^(?:[a-z][a-z0-9+.\\-]*:|//)~i", location) {
+                preg_match("~^(?:[a-z][a-z0-9+.\\-]*:|//| |[^?#]*[\\\\\\x00-\\x1F\\x7F])~i", location) {
                 let location = "";
             }
 
@@ -249,6 +250,13 @@ class Response implements ResponseInterface, InjectionAwareInterface, EventsAwar
         if !header {
             let url = <UrlInterface> container->getShared("url"),
                 header = url->get(location);
+
+            /**
+             * A parameter of a named route can also have such a character
+             */
+            if !externalRedirect && preg_match("~^[^?#]*[\\\\\\x00-\\x1F\\x7F]~", header) {
+                let header = url->get("");
+            }
         }
 
         if container->has("view") {

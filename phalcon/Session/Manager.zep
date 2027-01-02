@@ -22,6 +22,7 @@ use Phalcon\Session\Exceptions\SessionModificationDenied;
 use Phalcon\Traits\Php\HeaderTrait;
 use Phalcon\Traits\Support\Helper\Arr\GetTrait;
 use SessionHandlerInterface;
+use Throwable;
 
 /**
  * Session manager class
@@ -33,6 +34,11 @@ class Manager extends AbstractInjectionAware implements ManagerInterface
     use GetTrait;
     use HeaderTrait;
 
+    /**
+     * The id of the last request is not valid after reset(). The session
+     * belongs to the process, so the mark is the same for all managers.
+     */
+    private static bool isReset = false;
     private ?<SessionHandlerInterface> adapter = null;
     private string name = "";
     /**
@@ -165,6 +171,10 @@ class Manager extends AbstractInjectionAware implements ManagerInterface
      */
     public function getId() -> string
     {
+        if self::isReset {
+            return "";
+        }
+
         return session_id();
     }
 
@@ -237,6 +247,37 @@ class Manager extends AbstractInjectionAware implements ManagerInterface
     }
 
     /**
+     * Ends the session of a request, in a process that serves more than one
+     * request. It writes and closes the session. The next start() uses the id
+     * of the cookie of the next request, or a new id.
+     */
+    public function reset() -> void
+    {
+        var error, exception, key;
+
+        let error = null;
+
+        try {
+            session_write_close();
+        } catch Throwable, exception {
+            // The data is not for the next request, also after an error
+            let error = exception;
+        }
+
+        if typeof _SESSION == "array" {
+            for key in array_keys(_SESSION) {
+                unset _SESSION[key];
+            }
+        }
+
+        let self::isReset = true;
+
+        if error !== null {
+            throw error;
+        }
+    }
+
+    /**
      * Sets a session variable in an application context
      */
     public function set(string key, var value) -> void
@@ -279,6 +320,8 @@ class Manager extends AbstractInjectionAware implements ManagerInterface
         }
 
         session_id(sessionId);
+
+        let self::isReset = false;
 
         return this;
     }
@@ -330,7 +373,7 @@ class Manager extends AbstractInjectionAware implements ManagerInterface
      */
     public function start() -> bool
     {
-        var name, value;
+        var name, sessionId, value;
 
         /**
          * Check if the session exists
@@ -368,6 +411,19 @@ class Manager extends AbstractInjectionAware implements ManagerInterface
          * Register the adapter
          */
         session_set_save_handler(this->adapter);
+
+        /**
+         * PHP keeps the id of the last request of this process
+         */
+        if self::isReset {
+            if !fetch sessionId, _COOKIE[name] {
+                let sessionId = "";
+            }
+
+            session_id(sessionId);
+
+            let self::isReset = false;
+        }
 
         /**
          * Start the session

@@ -12,8 +12,8 @@
 #include <Zend/zend_interfaces.h>
 
 #include "kernel/main.h"
-#include "kernel/memory.h"
 #include "kernel/string.h"
+#include "kernel/memory.h"
 #include "kernel/fcall.h"
 #include "kernel/operators.h"
 #include "kernel/concat.h"
@@ -44,6 +44,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Helper_Str_Decrement)
  */
 PHP_METHOD(Phalcon_Support_Helper_Str_Decrement, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[8];
 	zend_bool _0, _2;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS, number = 0;
@@ -58,18 +60,18 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Decrement, __invoke)
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_3);
 	ZVAL_UNDEF(&_4);
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(1, 2)
 		Z_PARAM_STR(text)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_STR(separator)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 8, __func__);
 	zephir_memory_observe(&text_zv);
 	ZVAL_STR_COPY(&text_zv, text);
 	if (!separator) {
-		separator = zend_string_init(ZEND_STRL("_"), 0);
-		zephir_memory_observe(&separator_zv);
+		separator = ZEPHIR_INTERNED(_zephir_interned[0], "_");
 		ZVAL_STR(&separator_zv, separator);
 	} else {
 		zephir_memory_observe(&separator_zv);
@@ -83,7 +85,7 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Decrement, __invoke)
 	}
 	ZEPHIR_OBSERVE_IF_UNDEF(&parts);
 	ZEPHIR_MAKE_REF(&parts);
-	ZEPHIR_CALL_FUNCTION(&last, "end", NULL, 165, &parts);
+	ZEPHIR_CALL_FUNCTION(&last, "end", NULL, 168, &parts);
 	ZEPHIR_UNREF(&parts);
 	zephir_check_call_status();
 	_0 = zephir_fast_count_int(&parts) < 2;
@@ -92,7 +94,7 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Decrement, __invoke)
 		ZVAL_STRING(&_1, "");
 		_2 = !ZEPHIR_IS_IDENTICAL(&_1, &last);
 		if (_2) {
-			ZEPHIR_CALL_FUNCTION(&_3, "ctype_digit", NULL, 152, &last);
+			ZEPHIR_CALL_FUNCTION(&_3, "ctype_digit", NULL, 153, &last);
 			zephir_check_call_status();
 			_2 = !zephir_is_true(&_3);
 		}
@@ -103,7 +105,7 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Decrement, __invoke)
 	}
 	ZEPHIR_OBSERVE_IF_UNDEF(&parts);
 	ZEPHIR_MAKE_REF(&parts);
-	ZEPHIR_CALL_FUNCTION(NULL, "array_pop", NULL, 105, &parts);
+	ZEPHIR_CALL_FUNCTION(NULL, "array_pop", NULL, 106, &parts);
 	ZEPHIR_UNREF(&parts);
 	zephir_check_call_status();
 	number = (zephir_get_intval(&last) - 1);

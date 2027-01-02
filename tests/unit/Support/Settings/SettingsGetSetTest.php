@@ -42,6 +42,10 @@ final class SettingsGetSetTest extends AbstractUnitTestCase
         $this->assertSame($expected, $actual);
 
         $expected = false;
+        $actual   = Settings::get('form.bind_only_elements');
+        $this->assertSame($expected, $actual);
+
+        $expected = false;
         $actual   = Settings::get('form.strict_entity_property_check');
         $this->assertSame($expected, $actual);
 
@@ -228,6 +232,7 @@ final class SettingsGetSetTest extends AbstractUnitTestCase
     public function testSupportSettingsSetAllKnownKeys(): void
     {
         $keys = [
+            'form.bind_only_elements',
             'form.strict_entity_property_check',
             'orm.call_setters_on_hydration',
             'orm.case_insensitive_column_map',

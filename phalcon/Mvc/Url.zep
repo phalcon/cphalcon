@@ -208,6 +208,14 @@ class Url extends AbstractInjectionAware implements UrlInterface
         if local {
             let strUri = (string) uri;
             let uri = (new ReduceSlashes())->__invoke(baseUri . strUri);
+
+            /**
+             * A base URI such as "//cdn.example.com/" has no scheme, and its
+             * two leading slashes are not a duplicate
+             */
+            if preg_match("#^//[^/]#", baseUri) {
+                let uri = "/" . uri;
+            }
         }
 
         if arguments {
@@ -254,16 +262,12 @@ class Url extends AbstractInjectionAware implements UrlInterface
      */
     public function getBaseUri() -> string
     {
-        var baseUri, phpSelf, uri;
+        var baseUri, uri;
 
         let baseUri = this->baseUri;
 
         if baseUri === null {
-            if fetch phpSelf, _SERVER["PHP_SELF"] {
-                let uri = phalcon_get_uri(phpSelf);
-            } else {
-                let uri = null;
-            }
+            let uri = this->getScriptDirectory();
 
             if !uri {
                 let baseUri = "/";
@@ -372,5 +376,34 @@ class Url extends AbstractInjectionAware implements UrlInterface
         let this->staticBaseUri = staticBaseUri;
 
         return this;
+    }
+
+    /**
+     * Returns the name of the directory of the script. Some servers put the
+     * rest of the address, which the client writes, after the file name.
+     */
+    private function getScriptDirectory() -> string
+    {
+        var directory, file, name, path, position;
+
+        if !fetch name, _SERVER["SCRIPT_NAME"] {
+            return "";
+        }
+
+        if !fetch file, _SERVER["SCRIPT_FILENAME"] {
+            return "";
+        }
+
+        let file     = basename(file),
+            position = strpos(name . "/", "/" . file . "/");
+
+        if file === "" || position === false {
+            return "";
+        }
+
+        let path      = substr(name, 0, position + 1),
+            directory = phalcon_get_uri(path);
+
+        return directory;
     }
 }

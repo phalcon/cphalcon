@@ -375,6 +375,12 @@ class Micro extends Injectable implements ArrayAccess, EventsAwareInterface
             throw new ContainerRequired();
         }
 
+        /**
+         * A request does not get the handler and the value of the last one
+         */
+        let this->activeHandler = null,
+            this->returnedValue = null;
+
         try {
             let returnedValue = null;
 

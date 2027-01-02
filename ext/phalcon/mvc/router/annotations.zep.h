@@ -14,6 +14,7 @@ PHP_METHOD(Phalcon_Mvc_Router_Annotations, setActionPreformatCallback);
 PHP_METHOD(Phalcon_Mvc_Router_Annotations, getActionPreformatCallback);
 PHP_METHOD(Phalcon_Mvc_Router_Annotations, setControllerSuffix);
 PHP_METHOD(Phalcon_Mvc_Router_Annotations, resolveArgument);
+PHP_METHOD(Phalcon_Mvc_Router_Annotations, removeAnnotationRoutes);
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_phalcon_mvc_router_annotations_addmoduleresource, 0, 2, MAY_BE_STATIC)
 	ZEND_ARG_TYPE_INFO(0, module, IS_STRING, 0)
@@ -68,6 +69,9 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_mvc_router_annotations_resolveargument, 0
 	ZEND_ARG_TYPE_INFO(0, name, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_router_annotations_removeannotationroutes, 0, 0, IS_VOID, 0)
+ZEND_END_ARG_INFO()
+
 ZEPHIR_INIT_FUNCS(phalcon_mvc_router_annotations_method_entry) {
 	PHP_ME(Phalcon_Mvc_Router_Annotations, addModuleResource, arginfo_phalcon_mvc_router_annotations_addmoduleresource, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Router_Annotations, addResource, arginfo_phalcon_mvc_router_annotations_addresource, ZEND_ACC_PUBLIC)
@@ -80,5 +84,6 @@ ZEPHIR_INIT_FUNCS(phalcon_mvc_router_annotations_method_entry) {
 PHP_ME(Phalcon_Mvc_Router_Annotations, getActionPreformatCallback, arginfo_phalcon_mvc_router_annotations_getactionpreformatcallback, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Router_Annotations, setControllerSuffix, arginfo_phalcon_mvc_router_annotations_setcontrollersuffix, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Router_Annotations, resolveArgument, arginfo_phalcon_mvc_router_annotations_resolveargument, ZEND_ACC_PROTECTED)
+	PHP_ME(Phalcon_Mvc_Router_Annotations, removeAnnotationRoutes, arginfo_phalcon_mvc_router_annotations_removeannotationroutes, ZEND_ACC_PRIVATE)
 	PHP_FE_END
 };

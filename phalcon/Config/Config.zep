@@ -219,11 +219,33 @@ class Config extends Collection implements ConfigInterface
      */
     protected function cloneEmpty(array data = []) -> <static>
     {
-        var copy;
+        var copy, key, value;
 
         let copy = clone this;
 
-        copy->replace(data);
+        if (null === this->type) {
+            copy->replace(data);
+
+            return copy;
+        }
+
+        copy->clear();
+
+        /**
+         * A nested config checked its values when it was built. Thus only the
+         * other values need the type check.
+         */
+        for key, value in data {
+            if (typeof value === "object" && value instanceof ConfigInterface) {
+                let copy->type = null;
+            } else {
+                let copy->type = this->type;
+            }
+
+            copy->setData(key, value);
+        }
+
+        let copy->type = this->type;
 
         return copy;
     }

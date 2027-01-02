@@ -38,6 +38,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Support_Helper_Str_Includes)
 
 PHP_METHOD(Phalcon_Support_Helper_Str_Includes, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[3];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval haystack_zv, needle_zv, _0;
@@ -50,8 +52,8 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Includes, __invoke)
 		Z_PARAM_STR(haystack)
 		Z_PARAM_STR(needle)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 	zephir_memory_observe(&haystack_zv);
 	ZVAL_STR_COPY(&haystack_zv, haystack);
 	zephir_memory_observe(&needle_zv);

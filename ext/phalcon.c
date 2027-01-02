@@ -378,6 +378,7 @@ zend_class_entry *phalcon_http_request_exception_ce;
 zend_class_entry *phalcon_mvc_model_metadata_ce;
 zend_class_entry *phalcon_annotations_exception_ce;
 zend_class_entry *phalcon_auth_adapter_abstractadapter_ce;
+zend_class_entry *phalcon_datamapper_pdo_exception_exception_ce;
 zend_class_entry *phalcon_db_adapter_abstractadapter_ce;
 zend_class_entry *phalcon_dispatcher_exception_ce;
 zend_class_entry *phalcon_events_abstracteventsaware_ce;
@@ -397,7 +398,6 @@ zend_class_entry *phalcon_auth_access_abstractaccess_ce;
 zend_class_entry *phalcon_auth_adapter_config_abstractadapterconfig_ce;
 zend_class_entry *phalcon_cli_console_exception_ce;
 zend_class_entry *phalcon_cli_router_exception_ce;
-zend_class_entry *phalcon_datamapper_pdo_exception_exception_ce;
 zend_class_entry *phalcon_datamapper_query_abstractconditions_ce;
 zend_class_entry *phalcon_db_adapter_pdo_abstractpdo_ce;
 zend_class_entry *phalcon_db_dialect_ce;
@@ -473,9 +473,6 @@ zend_class_entry *phalcon_support_collection_exception_ce;
 zend_class_entry *phalcon_support_debug_exception_ce;
 zend_class_entry *phalcon_time_clock_exception_ce;
 zend_class_entry *phalcon_0__closure_ce;
-zend_class_entry *phalcon_100__closure_ce;
-zend_class_entry *phalcon_101__closure_ce;
-zend_class_entry *phalcon_102__closure_ce;
 zend_class_entry *phalcon_10__closure_ce;
 zend_class_entry *phalcon_11__closure_ce;
 zend_class_entry *phalcon_12__closure_ce;
@@ -573,7 +570,6 @@ zend_class_entry *phalcon_95__closure_ce;
 zend_class_entry *phalcon_96__closure_ce;
 zend_class_entry *phalcon_97__closure_ce;
 zend_class_entry *phalcon_98__closure_ce;
-zend_class_entry *phalcon_99__closure_ce;
 zend_class_entry *phalcon_9__closure_ce;
 zend_class_entry *phalcon_acl_adapter_storage_ce;
 zend_class_entry *phalcon_acl_component_ce;
@@ -803,6 +799,7 @@ zend_class_entry *phalcon_datamapper_pdo_events_ce;
 zend_class_entry *phalcon_datamapper_pdo_exception_cannotdisconnect_ce;
 zend_class_entry *phalcon_datamapper_pdo_exception_connectionnotfound_ce;
 zend_class_entry *phalcon_datamapper_pdo_exception_drivernotsupported_ce;
+zend_class_entry *phalcon_datamapper_pdo_exception_innerselecthasvalues_ce;
 zend_class_entry *phalcon_datamapper_pdo_exception_operationcancelled_ce;
 zend_class_entry *phalcon_datamapper_pdo_exception_unknowndrivermethod_ce;
 zend_class_entry *phalcon_datamapper_pdo_exception_unknownquerymethod_ce;
@@ -1400,6 +1397,7 @@ zend_class_entry *phalcon_mvc_router_exceptions_requestserviceunavailable_ce;
 zend_class_entry *phalcon_mvc_router_exceptions_unknownhttpmethod_ce;
 zend_class_entry *phalcon_mvc_router_exceptions_wrongpathskey_ce;
 zend_class_entry *phalcon_mvc_router_group_ce;
+zend_class_entry *phalcon_mvc_router_groupbeforematch_ce;
 zend_class_entry *phalcon_mvc_router_route_ce;
 zend_class_entry *phalcon_mvc_router_routerfactory_ce;
 zend_class_entry *phalcon_mvc_url_ce;
@@ -1642,6 +1640,7 @@ ZEND_DECLARE_MODULE_GLOBALS(phalcon)
 PHP_INI_BEGIN()
 	STD_PHP_INI_BOOLEAN("phalcon.db.escape_identifiers", "1", PHP_INI_ALL, OnUpdateBool, db.escape_identifiers, zend_phalcon_globals, phalcon_globals)
 	STD_PHP_INI_BOOLEAN("phalcon.db.force_casting", "0", PHP_INI_ALL, OnUpdateBool, db.force_casting, zend_phalcon_globals, phalcon_globals)
+	STD_PHP_INI_BOOLEAN("phalcon.form.bind_only_elements", "0", PHP_INI_ALL, OnUpdateBool, form.bind_only_elements, zend_phalcon_globals, phalcon_globals)
 	STD_PHP_INI_BOOLEAN("phalcon.form.strict_entity_property_check", "0", PHP_INI_ALL, OnUpdateBool, form.strict_entity_property_check, zend_phalcon_globals, phalcon_globals)
 	STD_PHP_INI_ENTRY("phalcon.orm.cache_level", "3", PHP_INI_ALL, OnUpdateLong, orm.cache_level, zend_phalcon_globals, phalcon_globals)
 	STD_PHP_INI_BOOLEAN("phalcon.orm.call_setters_on_hydration", "0", PHP_INI_ALL, OnUpdateBool, orm.call_setters_on_hydration, zend_phalcon_globals, phalcon_globals)
@@ -1666,42 +1665,6 @@ PHP_INI_BEGIN()
 	STD_PHP_INI_BOOLEAN("phalcon.orm.dynamic_update", "1", PHP_INI_ALL, OnUpdateBool, orm.dynamic_update, zend_phalcon_globals, phalcon_globals)
 	STD_PHP_INI_BOOLEAN("phalcon.warning.enable", "1", PHP_INI_ALL, OnUpdateBool, warning.enable, zend_phalcon_globals, phalcon_globals)
 PHP_INI_END()
-
-/**
- * Directives whose globals are put back to their php.ini value at the start
- * of every request. globals_set() writes the struct member directly, so the
- * engine cannot restore it the way it restores an ini_set(); without this the
- * value would survive into the next request. Module-scoped globals are
- * deliberately absent: they are set up once per process.
- */
-static const char *const zephir_request_ini_entries[] = {
-	"phalcon.db.escape_identifiers",
-	"phalcon.db.force_casting",
-	"phalcon.form.strict_entity_property_check",
-	"phalcon.orm.cache_level",
-	"phalcon.orm.call_setters_on_hydration",
-	"phalcon.orm.case_insensitive_column_map",
-	"phalcon.orm.cast_last_insert_id_to_int",
-	"phalcon.orm.cast_on_hydrate",
-	"phalcon.orm.column_renaming",
-	"phalcon.orm.disable_assign_setters",
-	"phalcon.orm.enable_implicit_joins",
-	"phalcon.orm.enable_literals",
-	"phalcon.orm.events",
-	"phalcon.orm.exception_on_failed_save",
-	"phalcon.orm.exception_on_failed_metadata_save",
-	"phalcon.orm.ignore_unknown_columns",
-	"phalcon.orm.late_state_binding",
-	"phalcon.orm.not_null_validations",
-	"phalcon.orm.resultset_empty_left_join_model",
-	"phalcon.orm.resultset_prefetch_records",
-	"phalcon.orm.unique_cache_id",
-	"phalcon.orm.update_snapshot_on_save",
-	"phalcon.orm.virtual_foreign_keys",
-	"phalcon.orm.dynamic_update",
-	"phalcon.warning.enable",
-	NULL
-};
 
 static PHP_MINIT_FUNCTION(phalcon)
 {
@@ -2061,6 +2024,7 @@ static PHP_MINIT_FUNCTION(phalcon)
 	ZEPHIR_INIT(Phalcon_Mvc_Model_MetaData);
 	ZEPHIR_INIT(Phalcon_Annotations_Exception);
 	ZEPHIR_INIT(Phalcon_Auth_Adapter_AbstractAdapter);
+	ZEPHIR_INIT(Phalcon_DataMapper_Pdo_Exception_Exception);
 	ZEPHIR_INIT(Phalcon_Db_Adapter_AbstractAdapter);
 	ZEPHIR_INIT(Phalcon_Dispatcher_Exception);
 	ZEPHIR_INIT(Phalcon_Events_AbstractEventsAware);
@@ -2080,7 +2044,6 @@ static PHP_MINIT_FUNCTION(phalcon)
 	ZEPHIR_INIT(Phalcon_Auth_Adapter_Config_AbstractAdapterConfig);
 	ZEPHIR_INIT(Phalcon_Cli_Console_Exception);
 	ZEPHIR_INIT(Phalcon_Cli_Router_Exception);
-	ZEPHIR_INIT(Phalcon_DataMapper_Pdo_Exception_Exception);
 	ZEPHIR_INIT(Phalcon_DataMapper_Query_AbstractConditions);
 	ZEPHIR_INIT(Phalcon_Db_Adapter_Pdo_AbstractPdo);
 	ZEPHIR_INIT(Phalcon_Db_Dialect);
@@ -2383,6 +2346,7 @@ static PHP_MINIT_FUNCTION(phalcon)
 	ZEPHIR_INIT(Phalcon_DataMapper_Pdo_Exception_CannotDisconnect);
 	ZEPHIR_INIT(Phalcon_DataMapper_Pdo_Exception_ConnectionNotFound);
 	ZEPHIR_INIT(Phalcon_DataMapper_Pdo_Exception_DriverNotSupported);
+	ZEPHIR_INIT(Phalcon_DataMapper_Pdo_Exception_InnerSelectHasValues);
 	ZEPHIR_INIT(Phalcon_DataMapper_Pdo_Exception_OperationCancelled);
 	ZEPHIR_INIT(Phalcon_DataMapper_Pdo_Exception_UnknownDriverMethod);
 	ZEPHIR_INIT(Phalcon_DataMapper_Pdo_Exception_UnknownQueryMethod);
@@ -2980,6 +2944,7 @@ static PHP_MINIT_FUNCTION(phalcon)
 	ZEPHIR_INIT(Phalcon_Mvc_Router_Exceptions_UnknownHttpMethod);
 	ZEPHIR_INIT(Phalcon_Mvc_Router_Exceptions_WrongPathsKey);
 	ZEPHIR_INIT(Phalcon_Mvc_Router_Group);
+	ZEPHIR_INIT(Phalcon_Mvc_Router_GroupBeforeMatch);
 	ZEPHIR_INIT(Phalcon_Mvc_Router_Route);
 	ZEPHIR_INIT(Phalcon_Mvc_Router_RouterFactory);
 	ZEPHIR_INIT(Phalcon_Mvc_Url);
@@ -3217,9 +3182,6 @@ static PHP_MINIT_FUNCTION(phalcon)
 	ZEPHIR_INIT(Phalcon_Translate_Interpolator_IndexedArray);
 	ZEPHIR_INIT(Phalcon_Translate_TranslateFactory);
 	ZEPHIR_INIT(phalcon_0__closure);
-	ZEPHIR_INIT(phalcon_100__closure);
-	ZEPHIR_INIT(phalcon_101__closure);
-	ZEPHIR_INIT(phalcon_102__closure);
 	ZEPHIR_INIT(phalcon_10__closure);
 	ZEPHIR_INIT(phalcon_11__closure);
 	ZEPHIR_INIT(phalcon_12__closure);
@@ -3317,7 +3279,6 @@ static PHP_MINIT_FUNCTION(phalcon)
 	ZEPHIR_INIT(phalcon_96__closure);
 	ZEPHIR_INIT(phalcon_97__closure);
 	ZEPHIR_INIT(phalcon_98__closure);
-	ZEPHIR_INIT(phalcon_99__closure);
 	ZEPHIR_INIT(phalcon_9__closure);
 	
 	return SUCCESS;
@@ -3356,6 +3317,9 @@ static void php_zephir_init_globals(zend_phalcon_globals *phalcon_globals)
 	/* Recursive Lock */
 	phalcon_globals->recursive_lock = 0;
 
+	/* Static variables */
+	phalcon_globals->static_variables = NULL;
+
 	/* Static cache */
 	memset(phalcon_globals->scache, '\0', sizeof(zephir_fcall_cache_entry*) * ZEPHIR_MAX_CACHE_SLOTS);
 
@@ -3374,7 +3338,33 @@ static void php_zephir_init_module_globals(zend_phalcon_globals *phalcon_globals
 {
 	/* No request yet: a call site's inline cache starts zeroed, so it never matches */
 	phalcon_globals->request_number = 0;
+	phalcon_globals->db.zephir_ini_escape_identifiers = NULL;
+	phalcon_globals->db.zephir_ini_force_casting = NULL;
+	phalcon_globals->form.zephir_ini_bind_only_elements = NULL;
+	phalcon_globals->form.zephir_ini_strict_entity_property_check = NULL;
+	phalcon_globals->orm.zephir_ini_cache_level = NULL;
+	phalcon_globals->orm.zephir_ini_call_setters_on_hydration = NULL;
+	phalcon_globals->orm.zephir_ini_case_insensitive_column_map = NULL;
+	phalcon_globals->orm.zephir_ini_cast_last_insert_id_to_int = NULL;
+	phalcon_globals->orm.zephir_ini_cast_on_hydrate = NULL;
+	phalcon_globals->orm.zephir_ini_column_renaming = NULL;
+	phalcon_globals->orm.zephir_ini_disable_assign_setters = NULL;
+	phalcon_globals->orm.zephir_ini_enable_implicit_joins = NULL;
+	phalcon_globals->orm.zephir_ini_enable_literals = NULL;
+	phalcon_globals->orm.zephir_ini_events = NULL;
+	phalcon_globals->orm.zephir_ini_exception_on_failed_save = NULL;
+	phalcon_globals->orm.zephir_ini_exception_on_failed_metadata_save = NULL;
+	phalcon_globals->orm.zephir_ini_ignore_unknown_columns = NULL;
+	phalcon_globals->orm.zephir_ini_late_state_binding = NULL;
+	phalcon_globals->orm.zephir_ini_not_null_validations = NULL;
+	phalcon_globals->orm.zephir_ini_resultset_empty_left_join_model = NULL;
 	phalcon_globals->orm.zephir_owned_resultset_prefetch_records = NULL;
+	phalcon_globals->orm.zephir_ini_resultset_prefetch_records = NULL;
+	phalcon_globals->orm.zephir_ini_unique_cache_id = NULL;
+	phalcon_globals->orm.zephir_ini_update_snapshot_on_save = NULL;
+	phalcon_globals->orm.zephir_ini_virtual_foreign_keys = NULL;
+	phalcon_globals->orm.zephir_ini_dynamic_update = NULL;
+	phalcon_globals->warning.zephir_ini_enable = NULL;
 }
 
 void zephir_init_static_properties_Phalcon_Filter_Validation();
@@ -3387,7 +3377,6 @@ static PHP_RINIT_FUNCTION(phalcon)
 
 	php_zephir_init_globals(phalcon_globals_ptr);
 	phalcon_globals_ptr->request_number++;
-	zephir_ini_activate_globals(zephir_request_ini_entries);
 	zephir_initialize_memory(phalcon_globals_ptr);
 
 		zephir_init_static_properties_Phalcon_Filter_Validation();

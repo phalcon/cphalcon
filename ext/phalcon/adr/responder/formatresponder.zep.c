@@ -16,7 +16,7 @@
 #include "kernel/memory.h"
 #include "kernel/operators.h"
 #include "kernel/fcall.h"
-#include "kernel/string.h"
+#include "kernel/iterator.h"
 #include "kernel/array.h"
 
 
@@ -57,23 +57,21 @@ ZEPHIR_INIT_CLASS(Phalcon_ADR_Responder_FormatResponder)
 
 PHP_METHOD(Phalcon_ADR_Responder_FormatResponder, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval *formatters_param = NULL;
 	zval formatters;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&formatters);
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("formatters", 10, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
 	ZEND_PARSE_PARAMETERS_START(0, 1)
 		Z_PARAM_OPTIONAL
 		ZEPHIR_Z_PARAM_ARRAY(formatters, formatters_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 0, 1, &formatters_param);
 	if (!formatters_param) {
 		ZEPHIR_INIT_VAR(&formatters);
@@ -81,7 +79,7 @@ PHP_METHOD(Phalcon_ADR_Responder_FormatResponder, __construct)
 	} else {
 		zephir_get_arrval(&formatters, formatters_param);
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 371, &formatters);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "formatters"), 378, &formatters);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -91,11 +89,15 @@ PHP_METHOD(Phalcon_ADR_Responder_FormatResponder, __construct)
 
 PHP_METHOD(Phalcon_ADR_Responder_FormatResponder, __invoke)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[15];
+	zephir_foreach_cursor _7;
+	HashPosition _5;
 	zval _3;
-	zend_bool _0, _9;
+	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *request, request_sub, *response, response_sub, *payload, payload_sub, accept, chosen, formatter, _1, _2, _4, *_5, *_6, _8, _12, _13, _14, _7$$4, _10$$6, _11$$8;
+	zval *request, request_sub, *response, response_sub, *payload, payload_sub, accept, chosen, formatter, _1, _2, _4, *_6, _10, _11, _12, _8$$4, _9$$6;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&request_sub);
@@ -107,31 +109,25 @@ PHP_METHOD(Phalcon_ADR_Responder_FormatResponder, __invoke)
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_2);
 	ZVAL_UNDEF(&_4);
-	ZVAL_UNDEF(&_8);
+	ZVAL_UNDEF(&_10);
+	ZVAL_UNDEF(&_11);
 	ZVAL_UNDEF(&_12);
-	ZVAL_UNDEF(&_13);
-	ZVAL_UNDEF(&_14);
-	ZVAL_UNDEF(&_7$$4);
-	ZVAL_UNDEF(&_10$$6);
-	ZVAL_UNDEF(&_11$$8);
+	ZVAL_UNDEF(&_8$$4);
+	ZVAL_UNDEF(&_9$$6);
 	ZVAL_UNDEF(&_3);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[11];
-	static zend_string *_zephir_prop_0 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("formatters", 10, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[1];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[6];
 	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJECT_OF_CLASS(request, phalcon_http_requestinterface_ce)
 		Z_PARAM_OBJECT_OF_CLASS(response, phalcon_http_responseinterface_ce)
 		Z_PARAM_OBJECT_OF_CLASS(payload, phalcon_contracts_adr_payload_payload_ce)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 15, __func__);
 	zephir_fetch_params(1, 3, 0, &request, &response, &payload);
 	ZEPHIR_INIT_VAR(&chosen);
 	ZVAL_NULL(&chosen);
-	_0 = zephir_isempty_property_fast(this_ptr, _zephir_prop_0);
+	_0 = zephir_isempty_property_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "formatters"), 378);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -150,77 +146,61 @@ PHP_METHOD(Phalcon_ADR_Responder_FormatResponder, __invoke)
 		return;
 	}
 	ZEPHIR_CPY_WRT(&accept, &_3);
-	zephir_read_property_cached(&_4, this_ptr, _zephir_prop_0, 371, PH_NOISY_CC | PH_READONLY);
+	zephir_read_property_cached(&_4, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "formatters"), 378, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	if (Z_TYPE_P(&_4) == IS_STRING) {
-		ZEPHIR_INIT_NVAR(&_2);
-		zephir_string_to_char_array(&_2, &_4);
-		_5 = &_2;
-	} else {
-		_5 = &_4;
+	ZEPHIR_INIT_NVAR(&_2);
+	_5 = zephir_foreach_init(&_2, &_4, 0);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
 	}
-	zephir_is_iterable(_5, 0, "phalcon/ADR/Responder/FormatResponder.zep", 61);
-	if (Z_TYPE_P(_5) == IS_ARRAY) {
-		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(_5), _6)
-		{
-			ZEPHIR_INIT_NVAR(&formatter);
-			ZVAL_COPY(&formatter, _6);
-			ZEPHIR_CALL_METHOD_CACHED(&_7$$4, &formatter, "accepts", &_zephir_call_cache[1], &accept);
+	_7 = zephir_foreach_cursor_at(&_2, _5, 0);
+	while (1) {
+		_6 = zephir_foreach_next(&_2, &_7, 0, NULL);
+		if (!_6) {
+			break;
+		}
+		ZEPHIR_INIT_NVAR(&formatter);
+		ZVAL_COPY_DEREF(&formatter, _6);
+			ZEPHIR_CALL_METHOD_CACHED(&_8$$4, &formatter, "accepts", &_zephir_call_cache[1], &accept);
 			zephir_check_call_status();
-			if (zephir_is_true(&_7$$4)) {
+			if (zephir_is_true(&_8$$4)) {
 				ZEPHIR_CPY_WRT(&chosen, &formatter);
 				break;
 			}
-		} ZEND_HASH_FOREACH_END();
-	} else {
-		ZEPHIR_CALL_METHOD_CACHED(NULL, _5, "rewind", &_zephir_call_cache[2]);
-		zephir_check_call_status();
-		_9 = 1;
-		while (1) {
-			if (_9) {
-				_9 = 0;
-			} else {
-				ZEPHIR_CALL_METHOD_CACHED(NULL, _5, "next", &_zephir_call_cache[3]);
-				zephir_check_call_status();
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&_8, _5, "valid", &_zephir_call_cache[4]);
-			zephir_check_call_status();
-			if (!zend_is_true(&_8)) {
-				break;
-			}
-			ZEPHIR_CALL_METHOD_CACHED(&formatter, _5, "current", &_zephir_call_cache[5]);
-			zephir_check_call_status();
-				ZEPHIR_CALL_METHOD_CACHED(&_10$$6, &formatter, "accepts", &_zephir_call_cache[6], &accept);
-				zephir_check_call_status();
-				if (zephir_is_true(&_10$$6)) {
-					ZEPHIR_CPY_WRT(&chosen, &formatter);
-					break;
-				}
-		}
+	}
+	ZEPHIR_INIT_NVAR(&_2);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
 	}
 	if (Z_TYPE_P(&chosen) == IS_NULL) {
-		zephir_read_property_cached(&_11$$8, this_ptr, _zephir_prop_0, 371, PH_NOISY_CC | PH_READONLY);
+		zephir_read_property_cached(&_9$$6, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "formatters"), 378, PH_NOISY_CC | PH_READONLY);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 		ZEPHIR_OBS_NVAR(&chosen);
-		zephir_array_fetch_long(&chosen, &_11$$8, 0, PH_NOISY, "phalcon/ADR/Responder/FormatResponder.zep", 62);
+		zephir_array_fetch_long(&chosen, &_9$$6, 0, PH_NOISY, "phalcon/ADR/Responder/FormatResponder.zep", 62);
 		if (UNEXPECTED(EG(exception))) {
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
 	}
-	ZEPHIR_CALL_METHOD_CACHED(&_13, &chosen, "contentType", &_zephir_call_cache[7]);
+	ZEPHIR_RESOLVE_METHOD_CACHED(response, "setContentType", &_zephir_call_cache[2]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(&_12, response, "setContentType", &_zephir_call_cache[8], &_13);
+	ZEPHIR_CALL_METHOD_CACHED(&_11, &chosen, "contentType", &_zephir_call_cache[3]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(&_14, &chosen, "format", &_zephir_call_cache[9], payload);
+	ZEPHIR_CALL_METHOD_CACHED(&_10, response, "setContentType", &_zephir_call_cache[2], &_11);
 	zephir_check_call_status();
-	ZEPHIR_CALL_METHOD_CACHED(NULL, &_12, "setContent", &_zephir_call_cache[10], &_14);
+	ZEPHIR_RESOLVE_METHOD_CACHED(&_10, "setContent", &_zephir_call_cache[4]);
+	zephir_check_call_status();
+	ZEPHIR_CALL_METHOD_CACHED(&_12, &chosen, "format", &_zephir_call_cache[5], payload);
+	zephir_check_call_status();
+	ZEPHIR_CALL_METHOD_CACHED(NULL, &_10, "setContent", &_zephir_call_cache[4], &_12);
 	zephir_check_call_status();
 	RETVAL_ZVAL(response, 1, 0);
 	RETURN_MM();

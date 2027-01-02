@@ -18,10 +18,37 @@ use Phalcon\Filter\Validation\Validator\Between;
 use Phalcon\Messages\Message;
 use Phalcon\Messages\Messages;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
 
 final class ValidateTest extends AbstractUnitTestCase
 {
+    /**
+     * @return array<string, array{mixed, mixed, mixed, bool}>
+     */
+    public static function providerValues(): array
+    {
+        return [
+            'number'                    => [1, 100, 5, true],
+            'number as text'            => [1, 100, '5', true],
+            'decimal number'            => [1, 100, 5.5, true],
+            'limits as text'            => ['1', '100', '5', true],
+            'lowest number'             => [1, 100, '1', true],
+            'highest number'            => [1, 100, '100', true],
+            'number, too high'          => ['1', '100', '101', false],
+            'text after the number'     => [1, 100, '1 OR 1=1', false],
+            'HTML after the number'     => [1, 9, '5<script>', false],
+            'text, limits as text'      => ['1', '9', '5<script>', false],
+            'boolean'                   => [1, 100, true, false],
+            'null, 0 is permitted'      => [0, 9, null, true],
+            'null, 0 is not permitted'  => [1, 9, null, false],
+            'empty text'                => [0, 9, '', false],
+            'date'                      => ['2026-01-01', '2026-12-31', '2026-06-01', true],
+            'date, too high'            => ['2026-01-01', '2026-12-31', '2027-06-01', false],
+            'date, one limit is a year' => ['2026', '2026-12-31', '2026-06-01', true],
+        ];
+    }
+
     /**
      * @author Wojciech Ślawski <jurigag@gmail.com>
      * @since  2016-06-05
@@ -242,5 +269,24 @@ final class ValidateTest extends AbstractUnitTestCase
             0,
             $messages->count()
         );
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('providerValues')]
+    public function testFilterValidationValidatorBetweenValidateValues(
+        mixed $minimum,
+        mixed $maximum,
+        mixed $value,
+        bool $expected
+    ): void {
+        $validation = new Validation();
+        $validation->add('field', new Between(['minimum' => $minimum, 'maximum' => $maximum]));
+
+        $messages = $validation->validate(['field' => $value]);
+
+        $this->assertCount($expected ? 0 : 1, $messages);
     }
 }

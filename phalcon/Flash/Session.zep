@@ -156,7 +156,7 @@ class Session extends AbstractFlash
          * `output()` is an echo API. With implicit flush enabled the messages
          * have been echoed, so the accumulation buffer can be cleared. With it
          * disabled, `outputMessage()` has filled the buffer instead - do not
-         * destroy it, leave the rendered messages reachable via `getMessages()`.
+         * destroy it. `getMessages()` reads the session, not this buffer.
          */
         if (true === this->implicitFlush) {
             parent::clear();

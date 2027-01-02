@@ -12,8 +12,8 @@
 #include <Zend/zend_interfaces.h>
 
 #include "kernel/main.h"
-#include "kernel/memory.h"
 #include "kernel/object.h"
+#include "kernel/memory.h"
 #include "kernel/operators.h"
 
 
@@ -91,6 +91,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Annotations_Router_Route)
  */
 PHP_METHOD(Phalcon_Annotations_Router_Route, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[6];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zval paths, converters;
 	zval route_zv, *methods = NULL, methods_sub, name_zv, *paths_param = NULL, *converters_param = NULL, *beforeMatch = NULL, beforeMatch_sub, __$null;
@@ -104,31 +106,7 @@ PHP_METHOD(Phalcon_Annotations_Router_Route, __construct)
 	ZVAL_NULL(&__$null);
 	ZVAL_UNDEF(&paths);
 	ZVAL_UNDEF(&converters);
-	static zend_string *_zephir_prop_0 = NULL;
-	static zend_string *_zephir_prop_1 = NULL;
-	static zend_string *_zephir_prop_2 = NULL;
-	static zend_string *_zephir_prop_3 = NULL;
-	static zend_string *_zephir_prop_4 = NULL;
-	static zend_string *_zephir_prop_5 = NULL;
-	if (UNEXPECTED(!_zephir_prop_0)) {
-		_zephir_prop_0 = zend_string_init("route", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_1)) {
-		_zephir_prop_1 = zend_string_init("methods", 7, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_2)) {
-		_zephir_prop_2 = zend_string_init("name", 4, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_3)) {
-		_zephir_prop_3 = zend_string_init("paths", 5, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_4)) {
-		_zephir_prop_4 = zend_string_init("converters", 10, 1);
-	}
-	if (UNEXPECTED(!_zephir_prop_5)) {
-		_zephir_prop_5 = zend_string_init("beforeMatch", 11, 1);
-	}
-
+	ZEND_TLS zend_string *_zephir_interned[6];
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(1, 6)
 		Z_PARAM_STR(route)
@@ -139,8 +117,8 @@ PHP_METHOD(Phalcon_Annotations_Router_Route, __construct)
 		ZEPHIR_Z_PARAM_ARRAY(converters, converters_param)
 		Z_PARAM_ZVAL_OR_NULL(beforeMatch)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 	if (ZEND_NUM_ARGS() > 1) {
 		methods = ZEND_CALL_ARG(execute_data, 2);
 	}
@@ -153,17 +131,15 @@ PHP_METHOD(Phalcon_Annotations_Router_Route, __construct)
 	if (ZEND_NUM_ARGS() > 5) {
 		beforeMatch = ZEND_CALL_ARG(execute_data, 6);
 	}
-	zephir_memory_observe(&route_zv);
-	ZVAL_STR_COPY(&route_zv, route);
+	ZVAL_STR(&route_zv, route);
 	if (!methods) {
 		methods = &methods_sub;
 		methods = &__$null;
 	}
 	if (!name) {
-		ZEPHIR_INIT_VAR(&name_zv);
+		ZVAL_NULL(&name_zv);
 	} else {
-		zephir_memory_observe(&name_zv);
-	ZVAL_STR_COPY(&name_zv, name);
+		ZVAL_STR(&name_zv, name);
 	}
 	if (!paths_param) {
 		ZEPHIR_INIT_VAR(&paths);
@@ -181,32 +157,32 @@ PHP_METHOD(Phalcon_Annotations_Router_Route, __construct)
 		beforeMatch = &beforeMatch_sub;
 		beforeMatch = &__$null;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_0, 40, &route_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "route"), 40, &route_zv);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_1, 41, methods);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "methods"), 41, methods);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_2, 42, &name_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[2], "name"), 42, &name_zv);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_3, 43, &paths);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[3], "paths"), 43, &paths);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_4, 44, &converters);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[4], "converters"), 44, &converters);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_update_property_zval_cached(this_ptr, _zephir_prop_5, 45, beforeMatch);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[5], "beforeMatch"), 45, beforeMatch);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;

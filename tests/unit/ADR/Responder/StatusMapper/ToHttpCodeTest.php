@@ -16,6 +16,7 @@ namespace Phalcon\Tests\Unit\ADR\Responder\StatusMapper;
 use Phalcon\ADR\Payload\Status;
 use Phalcon\ADR\Responder\StatusMapper;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 final class ToHttpCodeTest extends AbstractUnitTestCase
 {
@@ -48,9 +49,8 @@ final class ToHttpCodeTest extends AbstractUnitTestCase
 
     /**
      * Unit Tests Phalcon\ADR\Responder\StatusMapper :: toHttpCode()
-     *
-     * @dataProvider statusProvider
      */
+    #[DataProvider('statusProvider')]
     public function testAdrResponderStatusMapperToHttpCode(string $status, int $expected): void
     {
         $mapper = new StatusMapper();

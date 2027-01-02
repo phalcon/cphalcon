@@ -88,6 +88,8 @@ PHP_METHOD(Phalcon_Container_Definition_Processor_StringProcessor, canProcess)
  */
 PHP_METHOD(Phalcon_Container_Definition_Processor_StringProcessor, process)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[7];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval name_zv, *definition, definition_sub, *container, container_sub, def, _0, _1, _2;
@@ -106,8 +108,8 @@ PHP_METHOD(Phalcon_Container_Definition_Processor_StringProcessor, process)
 		Z_PARAM_ZVAL(definition)
 		Z_PARAM_OBJECT(container)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 	definition = ZEND_CALL_ARG(execute_data, 2);
 	container = ZEND_CALL_ARG(execute_data, 3);
 	zephir_memory_observe(&name_zv);

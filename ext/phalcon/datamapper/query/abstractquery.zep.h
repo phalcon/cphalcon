@@ -21,6 +21,8 @@ PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, resetLimit);
 PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, resetOrderBy);
 PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, resetWhere);
 PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, setFlag);
+PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, subSelect);
+PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, bindColumn);
 PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, buildFlags);
 PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, buildReturning);
 PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, indent);
@@ -92,6 +94,16 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_datamapper_query_abstrac
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, enable, _IS_BOOL, 0, "true")
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_phalcon_datamapper_query_abstractquery_subselect, 0, 0, Phalcon\\DataMapper\\Query\\Select, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_datamapper_query_abstractquery_bindcolumn, 0, 3, IS_VOID, 0)
+
+	ZEND_ARG_TYPE_INFO(0, column, IS_STRING, 0)
+	ZEND_ARG_INFO(0, value)
+	ZEND_ARG_TYPE_INFO(0, type, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_datamapper_query_abstractquery_buildflags, 0, 0, 0)
 ZEND_END_ARG_INFO()
 
@@ -122,6 +134,8 @@ PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, perform, arginfo_phalcon_datamapp
 	PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, resetOrderBy, arginfo_phalcon_datamapper_query_abstractquery_resetorderby, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, resetWhere, arginfo_phalcon_datamapper_query_abstractquery_resetwhere, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, setFlag, arginfo_phalcon_datamapper_query_abstractquery_setflag, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, subSelect, arginfo_phalcon_datamapper_query_abstractquery_subselect, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, bindColumn, arginfo_phalcon_datamapper_query_abstractquery_bindcolumn, ZEND_ACC_PROTECTED)
 PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, buildFlags, arginfo_phalcon_datamapper_query_abstractquery_buildflags, ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, buildReturning, arginfo_phalcon_datamapper_query_abstractquery_buildreturning, ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, indent, arginfo_phalcon_datamapper_query_abstractquery_indent, ZEND_ACC_PROTECTED)

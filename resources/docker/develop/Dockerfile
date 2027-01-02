@@ -113,7 +113,7 @@ sed -i -e "s/;owner = www-data/owner = ${USER}/g" /usr/local/etc/php-fpm.d/www.c
 sed -i -e "s/;user = www-data/user = ${USER}/g" /usr/local/etc/php-fpm.d/www.conf
 sed -i -e "s/;group = www-data/group = ${GROUP}/g" /usr/local/etc/php-fpm.d/www.conf
 # Healthcheck script
-curl -fsSL -o /usr/local/bin/php-fpm-healthcheck \
+curl -fsSL --retry 3 -o /usr/local/bin/php-fpm-healthcheck \
     https://raw.githubusercontent.com/renatomefi/php-fpm-healthcheck/master/php-fpm-healthcheck
 chown "${USER}:${GROUP}" /usr/local/bin/php-fpm-healthcheck
 chmod 0770 /usr/local/bin/php-fpm-healthcheck
@@ -284,7 +284,7 @@ EOT
 FROM base AS prod
 
 ARG PHP_VERSION=8.4
-ARG PHALCON_VERSION="v5.25.0"
+ARG PHALCON_VERSION="v5.26.0"
 ARG USER=phalcon
 
 ENV PATH=/app/bin:/app:${PATH} \

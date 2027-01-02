@@ -257,6 +257,20 @@ final class ValidateTest extends AbstractUnitTestCase
     }
 
     /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFilterValidationValidatorAlphaValidateIncorrectUtf8(): void
+    {
+        $validation = new Validation();
+        $validation->add('name', new Alpha());
+
+        $this->assertCount(1, $validation->validate(['name' => "\xFF<script>alert(1)</script>"]));
+        $this->assertCount(1, $validation->validate(['name' => "Asd\xFF"]));
+        $this->assertCount(0, $validation->validate(['name' => 'Ñandú']));
+    }
+
+    /**
      * @author Wojciech Ślawski <jurigag@gmail.com>
      * @since  2016-06-05
      */

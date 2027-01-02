@@ -248,16 +248,22 @@ class Request extends AbstractInjectionAware implements RequestInterface, Reques
 
         // if trustForwardedHeader == true, the $address is deemed a proxy IP, or we get it from a trusted header
         if trustForwardedHeader {
-            // If trustedProxyHeader is not empty, it takes priority before we check for X-Forwarded-For
-            if this->trustedProxyHeader !== "" {
-                if fetch trustedProxyHeaderIp, server[this->trustedProxyHeader] {
-                    return trustedProxyHeaderIp;
-                }
-            }
             // if $this->trustedProxies is not empty, we verify if the REMOTE_ADDR is a trusted proxy,
-            // and if not, we do not parse the X-Forwarded-For proxy header, return REMOTE_ADDR directly
+            // and if not, we do not read the proxy headers, return REMOTE_ADDR directly
             if !empty(this->trustedProxies) && !this->isProxyTrusted(address) {
                 return address;
+            }
+            // If trustedProxyHeader is not empty, it takes priority before we check for X-Forwarded-For.
+            // The client can write X-Forwarded-For, so it does not replace a value that is not an address
+            if this->trustedProxyHeader !== "" {
+                if fetch trustedProxyHeaderIp, server[this->trustedProxyHeader] {
+                    let trustedProxyHeaderIp = filter_var(trustedProxyHeaderIp, FILTER_VALIDATE_IP);
+                    if trustedProxyHeaderIp === false {
+                        return address;
+                    }
+
+                    return trustedProxyHeaderIp;
+                }
             }
             // if either trustedProxies are empty or we trust the proxy, parse the header HTTP_X_FORWARDED_FOR
             fetch forwarded, server["HTTP_X_FORWARDED_FOR"];
@@ -1538,16 +1544,19 @@ class Request extends AbstractInjectionAware implements RequestInterface, Reques
             selectedName = "";
 
         for accept in qualityParts {
-            if i == 0 {
-                let quality = (double) accept["quality"],
-                    selectedName = accept[name];
-            } else {
-                let acceptQuality = (double) accept["quality"];
+            if !isset accept[name] {
+                continue;
+            }
 
-                if acceptQuality > quality {
-                    let quality = acceptQuality,
-                        selectedName = accept[name];
-                }
+            let acceptQuality = 0.0;
+
+            if isset accept["quality"] {
+                let acceptQuality = (double) accept["quality"];
+            }
+
+            if i == 0 || acceptQuality > quality {
+                let quality = acceptQuality,
+                    selectedName = accept[name];
             }
 
             let i++;

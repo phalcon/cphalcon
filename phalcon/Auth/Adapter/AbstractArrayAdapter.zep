@@ -55,7 +55,9 @@ abstract class AbstractArrayAdapter extends AbstractAdapter
             }
         }
 
-        this->burnHash();
+        if array_key_exists("password", credentials) {
+            this->burnHash();
+        }
 
         return null;
     }

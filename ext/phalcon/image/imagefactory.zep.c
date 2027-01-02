@@ -47,6 +47,8 @@ ZEPHIR_INIT_CLASS(Phalcon_Image_ImageFactory)
  */
 PHP_METHOD(Phalcon_Image_ImageFactory, __construct)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
 	zval *services_param = NULL;
@@ -59,8 +61,8 @@ PHP_METHOD(Phalcon_Image_ImageFactory, __construct)
 		Z_PARAM_OPTIONAL
 		ZEPHIR_Z_PARAM_ARRAY(services, services_param)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
 	zephir_fetch_params(1, 0, 1, &services_param);
 	if (!services_param) {
 		ZEPHIR_INIT_VAR(&services);
@@ -79,33 +81,38 @@ PHP_METHOD(Phalcon_Image_ImageFactory, __construct)
  * @phpstan-param ConfigInterface|image_factory_config $config
  *
  * @param array|ConfigInterface $config = [
- *     'adapter' => 'gd',
- *     'file'    => 'image.jpg',
- *     'height'  => null,
- *     'width'   => null
+ *     'adapter'   => 'gd',
+ *     'file'      => 'image.jpg',
+ *     'height'    => null,
+ *     'maxPixels' => 0,
+ *     'width'     => null
  * ]
  */
 PHP_METHOD(Phalcon_Image_ImageFactory, load)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[9];
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *config = NULL, config_sub, height, file, name, width, _0, _1, _2;
+	zval *config = NULL, config_sub, height, file, maxPixels, name, width, _0, _1, _2;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&config_sub);
 	ZVAL_UNDEF(&height);
 	ZVAL_UNDEF(&file);
+	ZVAL_UNDEF(&maxPixels);
 	ZVAL_UNDEF(&name);
 	ZVAL_UNDEF(&width);
 	ZVAL_UNDEF(&_0);
 	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_2);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[7];
+	ZEND_TLS zend_string *_zephir_interned[1];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[8];
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_ZVAL(config)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 9, __func__);
 	zephir_fetch_params(1, 1, 0, &config);
 	ZEPHIR_SEPARATE_PARAM(config);
 	ZEPHIR_CALL_METHOD_CACHED(&_0, this_ptr, "checkConfig", &_zephir_call_cache[0], config);
@@ -122,12 +129,12 @@ PHP_METHOD(Phalcon_Image_ImageFactory, load)
 	zephir_check_call_status();
 	ZEPHIR_CPY_WRT(config, &_0);
 	zephir_memory_observe(&name);
-	zephir_array_fetch_string(&name, config, SL("adapter"), PH_NOISY, "phalcon/Image/ImageFactory.zep", 63);
+	zephir_array_fetch_key(&name, config, ZEPHIR_INTERNED(_zephir_interned[0], "adapter"), PH_NOISY, "phalcon/Image/ImageFactory.zep", 64);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	zephir_array_unset_string(config, SL("adapter"), PH_SEPARATE);
+	zephir_array_unset_key(config, ZEPHIR_INTERNED(_zephir_interned[0], "adapter"), PH_SEPARATE);
 	if (UNEXPECTED(EG(exception))) {
 		ZEPHIR_MM_RESTORE();
 		return;
@@ -142,50 +149,63 @@ PHP_METHOD(Phalcon_Image_ImageFactory, load)
 	ZEPHIR_CALL_METHOD_CACHED(&height, this_ptr, "getArrVal", &_zephir_call_cache[4], config, &_1, &_2);
 	zephir_check_call_status();
 	ZEPHIR_INIT_NVAR(&_1);
+	ZVAL_STRING(&_1, "maxPixels");
+	ZVAL_LONG(&_2, 0);
+	ZEPHIR_CALL_METHOD_CACHED(&maxPixels, this_ptr, "getArrVal", &_zephir_call_cache[5], config, &_1, &_2);
+	zephir_check_call_status();
+	ZEPHIR_INIT_NVAR(&_1);
 	ZVAL_STRING(&_1, "width");
 	ZVAL_NULL(&_2);
-	ZEPHIR_CALL_METHOD_CACHED(&width, this_ptr, "getArrVal", &_zephir_call_cache[5], config, &_1, &_2);
+	ZEPHIR_CALL_METHOD_CACHED(&width, this_ptr, "getArrVal", &_zephir_call_cache[6], config, &_1, &_2);
 	zephir_check_call_status();
-	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "newInstance", &_zephir_call_cache[6], &name, &file, &width, &height);
+	ZEPHIR_RETURN_CALL_METHOD_CACHED(this_ptr, "newInstance", &_zephir_call_cache[7], &name, &file, &width, &height, &maxPixels);
 	zephir_check_call_status();
 	RETURN_MM();
 }
 
 /**
- * Creates a new instance
+ * Creates a new instance. Zero for `maxPixels` is the default limit of the
+ * adapter.
  *
  * @throws BaseException
  */
 PHP_METHOD(Phalcon_Image_ImageFactory, newInstance)
 {
-	zval _0;
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[6];
+	zval arguments;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zend_long width = 0, height = 0, ZEPHIR_LAST_CALL_STATUS;
-	zval name_zv, file_zv, *width_param = NULL, *height_param = NULL, definition, _1;
+	zend_long width = 0, height = 0, maxPixels = 0, ZEPHIR_LAST_CALL_STATUS;
+	zval name_zv, file_zv, *width_param = NULL, *height_param = NULL, *maxPixels_param = NULL, definition, _0, _1$$3;
 	zend_string *name = NULL, *file = NULL;
 	zval *this_ptr = getThis();
 
 	ZVAL_UNDEF(&name_zv);
 	ZVAL_UNDEF(&file_zv);
 	ZVAL_UNDEF(&definition);
-	ZVAL_UNDEF(&_1);
 	ZVAL_UNDEF(&_0);
+	ZVAL_UNDEF(&_1$$3);
+	ZVAL_UNDEF(&arguments);
 	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
 	bool is_null_true = 1;
-	ZEND_PARSE_PARAMETERS_START(2, 4)
+	ZEND_PARSE_PARAMETERS_START(2, 5)
 		Z_PARAM_STR(name)
 		Z_PARAM_STR(file)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG_OR_NULL(width, is_null_true)
 		Z_PARAM_LONG_OR_NULL(height, is_null_true)
+		Z_PARAM_LONG(maxPixels)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 6, __func__);
 	if (ZEND_NUM_ARGS() > 2) {
 		width_param = ZEND_CALL_ARG(execute_data, 3);
 	}
 	if (ZEND_NUM_ARGS() > 3) {
 		height_param = ZEND_CALL_ARG(execute_data, 4);
+	}
+	if (ZEND_NUM_ARGS() > 4) {
+		maxPixels_param = ZEND_CALL_ARG(execute_data, 5);
 	}
 	zephir_memory_observe(&name_zv);
 	ZVAL_STR_COPY(&name_zv, name);
@@ -193,16 +213,25 @@ PHP_METHOD(Phalcon_Image_ImageFactory, newInstance)
 	ZVAL_STR_COPY(&file_zv, file);
 	ZEPHIR_CALL_METHOD_CACHED(&definition, this_ptr, "getService", &_zephir_call_cache[0], &name_zv);
 	zephir_check_call_status();
+	ZEPHIR_INIT_VAR(&arguments);
+	zephir_create_array(&arguments, 3, 0);
+	zephir_array_fast_append(&arguments, &file_zv);
 	ZEPHIR_INIT_VAR(&_0);
-	zephir_create_array(&_0, 3, 0);
-	zephir_array_fast_append(&_0, &file_zv);
-	ZEPHIR_INIT_VAR(&_1);
-	ZVAL_LONG(&_1, width);
-	zephir_array_fast_append(&_0, &_1);
-	ZEPHIR_INIT_NVAR(&_1);
-	ZVAL_LONG(&_1, height);
-	zephir_array_fast_append(&_0, &_1);
-	ZEPHIR_LAST_CALL_STATUS = zephir_create_instance_params(return_value, &definition, &_0);
+	ZVAL_LONG(&_0, width);
+	zephir_array_fast_append(&arguments, &_0);
+	ZEPHIR_INIT_NVAR(&_0);
+	ZVAL_LONG(&_0, height);
+	zephir_array_fast_append(&arguments, &_0);
+	if (maxPixels > 0) {
+		ZEPHIR_INIT_VAR(&_1$$3);
+		ZVAL_LONG(&_1$$3, maxPixels);
+		zephir_array_append(&arguments, &_1$$3, PH_SEPARATE, "phalcon/Image/ImageFactory.zep", 100);
+		if (UNEXPECTED(EG(exception))) {
+			ZEPHIR_MM_RESTORE();
+			return;
+		}
+	}
+	ZEPHIR_LAST_CALL_STATUS = zephir_create_instance_params(return_value, &definition, &arguments);
 	zephir_check_call_status();
 	RETURN_MM();
 }
@@ -226,9 +255,10 @@ PHP_METHOD(Phalcon_Image_ImageFactory, getExceptionClass)
 PHP_METHOD(Phalcon_Image_ImageFactory, getServices)
 {
 
+	ZEND_TLS zend_string *_zephir_interned[2];
 	zephir_create_array(return_value, 2, 0);
-	add_assoc_stringl_ex(return_value, SL("gd"), SL("Phalcon\\Image\\Adapter\\Gd"));
-	add_assoc_stringl_ex(return_value, SL("imagick"), SL("Phalcon\\Image\\Adapter\\Imagick"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[0], "gd"), SL("Phalcon\\Image\\Adapter\\Gd"));
+	zephir_array_add_key_stringl(return_value, ZEPHIR_INTERNED(_zephir_interned[1], "imagick"), SL("Phalcon\\Image\\Adapter\\Imagick"));
 	return;
 }
 
@@ -242,6 +272,8 @@ PHP_METHOD(Phalcon_Image_ImageFactory, getServices)
  */
 PHP_METHOD(Phalcon_Image_ImageFactory, getArrVal)
 {
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[5];
 	zend_bool _0;
 	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
 	zend_long ZEPHIR_LAST_CALL_STATUS;
@@ -263,8 +295,8 @@ PHP_METHOD(Phalcon_Image_ImageFactory, getArrVal)
 		Z_PARAM_ZVAL_OR_NULL(defaultValue)
 		Z_PARAM_STR_OR_NULL(cast)
 	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = pecalloc(1, sizeof(zephir_method_globals), 0);
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, __func__);
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 5, __func__);
 	collection_param = ZEND_CALL_ARG(execute_data, 1);
 	index = ZEND_CALL_ARG(execute_data, 2);
 	if (ZEND_NUM_ARGS() > 2) {
@@ -276,7 +308,7 @@ PHP_METHOD(Phalcon_Image_ImageFactory, getArrVal)
 		defaultValue = &__$null;
 	}
 	if (!cast) {
-		ZEPHIR_INIT_VAR(&cast_zv);
+		ZVAL_NULL(&cast_zv);
 	} else {
 		zephir_memory_observe(&cast_zv);
 	ZVAL_STR_COPY(&cast_zv, cast);

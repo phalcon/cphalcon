@@ -25,6 +25,21 @@ final class SetArgumentTest extends AbstractUnitTestCase
     /**
      * @return array[]
      */
+    public static function getExamplesNoArguments(): array
+    {
+        return [
+            'no argument'              => [[]],
+            'null'                     => [[null]],
+            'null, as an array'        => [[null, false]],
+            'null, without the shift'  => [[null, true, false]],
+            'empty array'              => [[[]]],
+            'empty array, as an array' => [[[], false]],
+        ];
+    }
+
+    /**
+     * @return array[]
+     */
     public static function getExamplesRouter(): array
     {
         return [
@@ -253,6 +268,44 @@ final class SetArgumentTest extends AbstractUnitTestCase
             'last'    => true,
         ];
         $actual   = $dispatcher->getOptions();
+        $this->assertSame($expected, $actual);
+    }
+
+    /**
+     * A call without the arguments clears the arguments and the options that
+     * were set before.
+     *
+     * @issue  https://github.com/phalcon/cphalcon/issues/17872
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2026-12-29
+     */
+    #[DataProvider('getExamplesNoArguments')]
+    public function testCliConsoleSetArgumentNoArguments(array $parameters): void
+    {
+        $di      = new DiFactoryDefault();
+        $console = new CliConsole($di);
+
+        /** @var Dispatcher $dispatcher */
+        $dispatcher = $di->getShared('dispatcher');
+        $dispatcher->setDefaultNamespace('Phalcon\Tests\Support\Tasks');
+
+        $console->setArgument(['php', 'echo', '--country=usa']);
+
+        $actual = $console->setArgument(...$parameters);
+        $this->assertSame($console, $actual);
+
+        $console->handle();
+
+        $expected = 'main';
+        $actual   = $dispatcher->getTaskName();
+        $this->assertSame($expected, $actual);
+
+        $expected = [];
+        $actual   = $dispatcher->getOptions();
+        $this->assertSame($expected, $actual);
+
+        $expected = 'mainAction';
+        $actual   = $dispatcher->getReturnedValue();
         $this->assertSame($expected, $actual);
     }
 

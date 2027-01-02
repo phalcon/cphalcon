@@ -166,7 +166,7 @@ final class OrderByTest extends AbstractDatabaseTestCase
             ->addFrom(Invoices::class)
             ->orderBy(
                 [
-                    'CASE WHEN inv_status_flag = 1 THEN 0 ELSE 1 END ASC',
+                    'CASE inv_status_flag WHEN 1 THEN 0 ELSE 1 END ASC',
                     'NOT inv_status_flag',
                     'inv_title DESC',
                 ]
@@ -176,7 +176,7 @@ final class OrderByTest extends AbstractDatabaseTestCase
 
         $expected = 'SELECT inv_id, inv_title '
             . 'FROM [Phalcon\Tests\Support\Models\Invoices] '
-            . 'ORDER BY CASE WHEN inv_status_flag = 1 THEN 0 ELSE 1 END ASC, '
+            . 'ORDER BY CASE inv_status_flag WHEN 1 THEN 0 ELSE 1 END ASC, '
             . 'NOT inv_status_flag, [inv_title] DESC';
         $actual   = $phql;
         $this->assertEquals($expected, $actual);

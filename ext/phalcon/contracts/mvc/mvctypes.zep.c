@@ -127,6 +127,7 @@
  *     hostname?: string,
  *     routes?: mixed,
  * }
+ * @phpstan-type mvc_router_dumped_condition array{group: mixed, route: mixed}|callable|null
  * @phpstan-type mvc_router_dumped_route array{
  *     class: class-string<RouteInterface>,
  *     pattern: string,
@@ -135,8 +136,15 @@
  *     hostname: string|null,
  *     name: string|null,
  *     id: string,
- *     beforeMatch: callable|null,
+ *     beforeMatch: mvc_router_dumped_condition,
  *     converters: mixed,
+ * }
+ * @phpstan-type mvc_router_dumped_route_meta array{
+ *     pattern: string,
+ *     isRegex: bool,
+ *     hostname: string|null,
+ *     hostRegex: string|null,
+ *     beforeMatch: mvc_router_dumped_condition,
  * }
  * @phpstan-type mvc_router_dump array{
  *     version: int,
@@ -150,7 +158,13 @@
  *     combinedRegexByMethod: mvc_router_regex_chunks,
  *     combinedRegexDisabled: mvc_router_regex_disabled,
  *     combinedRegexMarkMap: mvc_router_regex_mark_map,
- *     routeMeta: array<string, mvc_router_route_meta>,
+ *     routeMeta: array<string, mvc_router_dumped_route_meta>,
+ * }
+ * @phpstan-type mvc_router_mounted_route array{
+ *     condition: mixed,
+ *     hostname: string|null,
+ *     routeCondition: mixed,
+ *     routeHostname: string|null,
  * }
  * @phpstan-type mvc_volt_node array<array-key, mixed>
  * @phpstan-type mvc_query_ast array{

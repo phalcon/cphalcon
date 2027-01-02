@@ -12,6 +12,12 @@
 
     <rule ref="Phalcon"/>
 
+    <!-- create_sid() is the name that SessionIdInterface requires. -->
+    <rule ref="PSR1.Methods.CamelCapsMethodName.NotCamelCaps">
+        <exclude-pattern>*/Phalcon/Session/Adapter/AbstractAdapter.php</exclude-pattern>
+        <exclude-pattern>*/Phalcon/Session/Adapter/Noop.php</exclude-pattern>
+    </rule>
+
     <!-- Files to scan -->
     <file>../tests/benchmarks</file>
     <file>../tests/database</file>

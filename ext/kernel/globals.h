@@ -42,14 +42,35 @@ typedef zend_function zephir_fcall_cache_entry;
  * is the request that filled it: a class declared by a request is freed when
  * that request ends, and another class can take its address in the next.
  *
+ * `name` and `lc_name` are the method name of the call site, as written and
+ * lower-cased, made the first time the site misses and kept for the life of
+ * the process, so that no call makes or folds the name again. They are
+ * shared, marked interned and never refcounted (see fcall.c).
+ *
  * @see https://github.com/zephir-lang/zephir/issues/2790
+ * @see https://github.com/zephir-lang/zephir/issues/2793
  */
 typedef struct _zephir_method_cache {
 	zend_class_entry *ce;
 	const zend_class_entry *scope;
 	zend_function *func;
 	uint64_t request;
+	zend_string *name;
+	zend_string *lc_name;
 } zephir_method_cache;
+
+/**
+ * The kernel's cache of a function PHP or an extension provides, such as
+ * str_replace(), kept for the life of the process. `generation` is the
+ * module start that filled it: a cache kept across a restart of the engine,
+ * whose functions were freed, is not used.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2793
+ */
+typedef struct _zephir_builtin_function_cache {
+	zend_function *func;
+	uint32_t generation;
+} zephir_builtin_function_cache;
 
 /**
  * The cache record of one static property access: the zval the property of
