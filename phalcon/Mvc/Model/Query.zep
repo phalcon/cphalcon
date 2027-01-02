@@ -4671,7 +4671,8 @@ class Query implements QueryInterface, InjectionAwareInterface
     /**
      * Replaces each parameter in an expression with its escaped value. This
      * occurs before the dialect writes the SQL, so a value is never searched
-     * for the name of a parameter.
+     * for the name of a parameter. The value of `LIMIT` and `OFFSET` is an
+     * integer, also if the parameter is text.
      *
      * @throws BindParameterNotInPlaceholders
      *
@@ -4682,7 +4683,8 @@ class Query implements QueryInterface, InjectionAwareInterface
     private function replacePlaceholders(
         <AdapterInterface> connection,
         array expression,
-        array bindParams
+        array bindParams,
+        bool isLimit = false
     ) -> array {
         var item, key, name, part, type, values;
         array literals, result;
@@ -4704,6 +4706,8 @@ class Query implements QueryInterface, InjectionAwareInterface
                 for item in values {
                     if item === null {
                         let literals[] = "NULL";
+                    } elseif isLimit {
+                        let literals[] = (string) intval((string) item);
                     } elseif typeof item == "integer" || typeof item == "double" {
                         let literals[] = (string) item;
                     } else {
@@ -4722,7 +4726,12 @@ class Query implements QueryInterface, InjectionAwareInterface
 
         for key, part in expression {
             if typeof part == "array" {
-                let result[key] = this->replacePlaceholders(connection, part, bindParams);
+                let result[key] = this->replacePlaceholders(
+                    connection,
+                    part,
+                    bindParams,
+                    key === "number" || key === "offset"
+                );
             } else {
                 let result[key] = part;
             }

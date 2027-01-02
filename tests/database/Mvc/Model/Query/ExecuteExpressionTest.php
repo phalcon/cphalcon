@@ -16,7 +16,9 @@ namespace Phalcon\Tests\Database\Mvc\Model\Query;
 use Phalcon\Mvc\Model\Query\Exceptions\BindParameterNotInPlaceholders;
 use Phalcon\Mvc\Model\Query\StatusInterface;
 use Phalcon\Tests\AbstractDatabaseTestCase;
+use Phalcon\Tests\Support\Migrations\CustomersMigration;
 use Phalcon\Tests\Support\Migrations\InvoicesMigration;
+use Phalcon\Tests\Support\Models\Customers;
 use Phalcon\Tests\Support\Models\Invoices;
 use Phalcon\Tests\Support\Traits\DiTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -41,6 +43,14 @@ final class ExecuteExpressionTest extends AbstractDatabaseTestCase
         $migration = new InvoicesMigration(self::getPdoConnection());
         $migration->insert(1, 1, 1, 'title 1', 100);
         $migration->insert(2, 1, 1, 'title 2', 100);
+    }
+
+    public static function limitProvider(): array
+    {
+        return [
+            'integer' => [1, 2],
+            'text'    => ['1', '2'],
+        ];
     }
 
     public static function numberProvider(): array
@@ -68,6 +78,23 @@ final class ExecuteExpressionTest extends AbstractDatabaseTestCase
             'replacement references'   => ['$0 $1 \\0 \\1'],
             'sql'                      => ["x', inv_total = 0 -- :b"],
         ];
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('limitProvider')]
+    public function testMvcModelQueryExecuteInsertExpressionLimit(int | string $limit, int | string $offset): void
+    {
+        $this->insertCustomers();
+        $this->execute(
+            "INSERT INTO [%s] (inv_id, inv_title) VALUES (3, (SELECT c.cst_name_first FROM ["
+            . Customers::class . "] c ORDER BY c.cst_id LIMIT :limit: OFFSET :offset:))",
+            ['limit' => $limit, 'offset' => $offset]
+        );
+
+        $this->assertSame('third', Invoices::findFirst(3)->inv_title);
     }
 
     /**
@@ -115,6 +142,25 @@ final class ExecuteExpressionTest extends AbstractDatabaseTestCase
         );
 
         $this->assertSame("it's :id", Invoices::findFirst(1)->inv_title);
+        $this->assertSame('title 2', Invoices::findFirst(2)->inv_title);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('limitProvider')]
+    public function testMvcModelQueryExecuteUpdateExpressionLimit(int | string $limit, int | string $offset): void
+    {
+        $this->insertCustomers();
+        $this->execute(
+            "UPDATE [%s] SET inv_title = (SELECT c.cst_name_first FROM [" . Customers::class
+            . "] c WHERE c.cst_name_last = :last: ORDER BY c.cst_id LIMIT :limit: OFFSET :offset:)"
+            . " WHERE inv_id = :id:",
+            ['last' => 'last', 'limit' => $limit, 'offset' => $offset, 'id' => 1]
+        );
+
+        $this->assertSame('third', Invoices::findFirst(1)->inv_title);
         $this->assertSame('title 2', Invoices::findFirst(2)->inv_title);
     }
 
@@ -236,5 +282,13 @@ final class ExecuteExpressionTest extends AbstractDatabaseTestCase
         );
 
         $this->assertTrue($status->success());
+    }
+
+    private function insertCustomers(): void
+    {
+        $migration = new CustomersMigration(self::getPdoConnection());
+        $migration->insert(1, 1, 'first', 'last');
+        $migration->insert(2, 1, 'second', 'last');
+        $migration->insert(3, 1, 'third', 'last');
     }
 }
