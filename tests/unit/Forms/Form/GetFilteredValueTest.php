@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Phalcon\Tests\Unit\Forms\Form;
 
 use Phalcon\Forms\Element\CheckGroup;
+use Phalcon\Forms\Element\Radio;
 use Phalcon\Forms\Element\Text;
 use Phalcon\Forms\Form;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
@@ -64,6 +65,22 @@ final class GetFilteredValueTest extends AbstractUnitTestCase
         $this->assertSame('ONE', $form->getFilteredValue('firstName'));
 
         $form->bind(['firstName' => 'two']);
+        $this->assertNull($form->getFilteredValue('firstName'));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testGetFilteredValueDifferentNameFromPost(): void
+    {
+        $_POST = ['first' => 'one', 'firstName' => 'two'];
+
+        $form = new Form();
+        $form->add((new Text('firstName', ['name' => 'first']))->setFilters(['upper']));
+        $this->assertSame('ONE', $form->getFilteredValue('firstName'));
+
+        $_POST = ['firstName' => 'two'];
         $this->assertNull($form->getFilteredValue('firstName'));
     }
 
@@ -141,6 +158,26 @@ final class GetFilteredValueTest extends AbstractUnitTestCase
         $form->bind($_POST, null, ['other']);
 
         $this->assertSame('TEST', $form->getFilteredValue('name'));
+    }
+
+    /**
+     * The submitted value of a group is not the value of each of its elements
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testGetFilteredValueSameName(): void
+    {
+        $form = new Form();
+        $form->add((new Radio('small', ['name' => 'size']))->setDefault('s')->setFilters(['upper']));
+        $form->add((new Radio('large', ['name' => 'size']))->setDefault('l')->setFilters(['upper']));
+
+        $_POST = ['size' => 'l', 'small' => 'other'];
+        $this->assertSame('s', $form->getFilteredValue('small'));
+
+        $form->bind($_POST);
+        $this->assertSame('s', $form->getFilteredValue('small'));
+        $this->assertSame('l', $form->getFilteredValue('large'));
     }
 
     public function testGetFilteredValueWithEntity(): void

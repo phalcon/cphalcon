@@ -53,6 +53,22 @@ final class SetDataKeysTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2027-01-01
      */
+    public function testFilterValidationSetDataKeysBind(): void
+    {
+        $entity     = (object) ['email' => '', 'user_email' => ''];
+        $validation = new Validation();
+        $validation->setFilters('user_email', ['trim']);
+        $validation->setDataKeys(['user_email' => 'email']);
+        $validation->bind($entity, ['email' => ' new ', 'user_email' => ' old ']);
+
+        $this->assertSame('new', $entity->email);
+        $this->assertSame('old', $entity->user_email);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
     public function testFilterValidationSetDataKeysEntity(): void
     {
         $entity = (object) ['email' => ' new ', 'user_email' => ' old '];

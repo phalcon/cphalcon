@@ -55,6 +55,13 @@ interface ValidationInterface
     public function bind(var entity, var data, array whitelist = []) -> <ValidationInterface>;
 
     /**
+     * Returns the keys of the data for the fields that have a different name
+     *
+     * @return array<array-key, string>
+     */
+    public function getDataKeys() -> array;
+
+    /**
      * Returns the bound entity
      *
      * @return object

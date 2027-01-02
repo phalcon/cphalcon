@@ -364,6 +364,11 @@ abstract class AbstractElement implements ElementInterface
             value  = this->getValue(),
             helper = this->getLocalTagFactory()->getInstance(this->method);
 
+        // A name such as "roles[]" has a list, which is not the value of one element
+        if typeof value == "array" {
+            let value = this->value;
+        }
+
         if isset attributes["value"] {
             let value = attributes["value"];
             unset attributes["value"];

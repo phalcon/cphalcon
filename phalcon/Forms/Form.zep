@@ -444,12 +444,14 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
      */
     public function getFilteredValue(string name) -> var | null
     {
-        var container, dataKey, element, filter, filters, rawValue, value;
+        var container, element, filter, filters, key, rawValue, value;
 
-        let dataKey = this->getDataKey(name);
+        let key = this->getValueKey(name);
 
-        if fetch value, this->filteredData[dataKey] {
-            return value;
+        if key !== null {
+            if fetch value, this->filteredData[key] {
+                return value;
+            }
         }
 
         let value = this->getValue(name);
@@ -460,12 +462,12 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
 
         let filters = element->getFilters();
 
-        if empty filters {
+        if empty filters || key === null {
             return value;
         }
 
-        if !fetch rawValue, this->data[name] {
-            if !fetch rawValue, _POST[name] {
+        if !fetch rawValue, this->data[key] {
+            if !fetch rawValue, _POST[key] {
                 return value;
             }
         }
@@ -581,7 +583,7 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
      */
     public function getValue(string name) -> var | null
     {
-        var entity, value, data, internalEntity, element;
+        var entity, value, data, internalEntity, element, key;
         array forbidden;
         string method;
 
@@ -612,20 +614,22 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
             }
         }
 
-        if typeof data == "array" {
+        let key = this->getValueKey(name);
+
+        if key !== null {
             /**
              * Check if the data is in the data array
              */
-            if fetch value, data[name] {
+            if fetch value, data[key] {
                 return value;
             }
-        }
 
-        /**
-         * Check if the name is in the _POST superglobal
-         */
-        if fetch value, _POST[name] {
-            return value;
+            /**
+             * Check if the name is in the _POST superglobal
+             */
+            if fetch value, _POST[key] {
+                return value;
+            }
         }
 
         let forbidden = [
@@ -708,8 +712,7 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
     public function isValid(var data = null, var entity = null, array whitelist = []) -> bool
     {
         var messages, element, validators, name, filters, validator, validation,
-            dataKey, elementMessage;
-        array dataKeys;
+            dataKey, dataKeys, elementMessage;
         bool validationStatus;
 
         if empty this->elements {
@@ -754,9 +757,20 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
             let validation = new Validation();
         }
 
-        let dataKeys = [];
+        /**
+         * The validators get the value of the "name" attribute. The
+         * application can have keys for other fields.
+         */
+        let dataKeys = validation->getDataKeys();
 
         for element in this->elements {
+            let name    = element->getName(),
+                dataKey = this->getDataKey(name);
+
+            if dataKey !== name {
+                let dataKeys[name] = dataKey;
+            }
+
             let validators = element->getValidators();
 
             /**
@@ -766,20 +780,6 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
 
             if empty validators && empty filters {
                 continue;
-            }
-
-            /**
-             * Element's name
-             */
-            let name = element->getName();
-
-            /**
-             * The validators get the value of the "name" attribute
-             */
-            let dataKey = this->getDataKey(name);
-
-            if dataKey !== name {
-                let dataKeys[name] = dataKey;
             }
 
             /**
@@ -1114,6 +1114,35 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
         }
 
         return elements;
+    }
+
+    /**
+     * Returns the key in the request of the value of an element. Elements with
+     * the same key, such as radio buttons, keep their own values: the
+     * submitted value is not the value of each of them.
+     */
+    private function getValueKey(string name) -> string | null
+    {
+        var dataKey, element;
+        int count = 0;
+
+        let dataKey = this->getDataKey(name);
+
+        if dataKey === name {
+            return name;
+        }
+
+        for element in this->elements {
+            if dataKey === this->getDataKey(element->getName()) {
+                let count++;
+            }
+        }
+
+        if count > 1 {
+            return null;
+        }
+
+        return dataKey;
     }
 
     /**
