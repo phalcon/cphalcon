@@ -462,13 +462,16 @@ final class CachedDispatcherTest extends AbstractUnitTestCase
 
                 $restored = $this->getRouter(false);
                 $restored->loadDispatcher($path);
-                $restored->handle('/x');
 
-                $this->assertSame($other === $route, $restored->wasMatched());
-                $this->assertInstanceOf(
-                    GroupBeforeMatch::class,
-                    $restored->getRoutes()[0]->getBeforeMatch()
-                );
+                foreach (['/x', '/x/1'] as $position => $uri) {
+                    $restored->handle($uri);
+
+                    $this->assertSame($other === $route, $restored->wasMatched());
+                    $this->assertInstanceOf(
+                        GroupBeforeMatch::class,
+                        $restored->getRoutes()[$position]->getBeforeMatch()
+                    );
+                }
                 @unlink($path);
             }
         } finally {
@@ -481,6 +484,7 @@ final class CachedDispatcherTest extends AbstractUnitTestCase
         $group = new Group();
         $group->beforeMatch($groupCondition);
         $group->add('/x', ['controller' => 'x'])->beforeMatch($routeCondition);
+        $group->add('/x/{id:[0-9]+}', ['controller' => 'x'])->beforeMatch($routeCondition);
 
         $router = $this->getRouter(false);
         $router->mount($group);

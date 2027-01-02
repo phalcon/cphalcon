@@ -104,6 +104,30 @@ final class GetFilteredValueTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2027-01-01
      */
+    public function testGetFilteredValueFilterRunsOnce(): void
+    {
+        $calls = 0;
+        $this->container->getShared('filter')->set(
+            'count',
+            function (string $value) use (&$calls): string {
+                $calls++;
+
+                return $value;
+            }
+        );
+
+        $form = new Form();
+        $form->add((new Text('name'))->setFilters(['count']));
+        $form->bind(['name' => 'test']);
+
+        $this->assertSame('test', $form->getFilteredValue('name'));
+        $this->assertSame(1, $calls);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
     public function testGetFilteredValueNoValue(): void
     {
         $form = new Form();
