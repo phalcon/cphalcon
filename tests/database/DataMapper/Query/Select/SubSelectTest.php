@@ -17,6 +17,7 @@ use Phalcon\DataMapper\Pdo\Exception\InnerSelectHasValues;
 use Phalcon\DataMapper\Query\QueryFactory;
 use Phalcon\Tests\AbstractDatabaseTestCase;
 use Phalcon\Tests\Database\DataMapper\Fake\RowsTrait;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 
 use function preg_replace;
@@ -27,6 +28,61 @@ use function preg_replace;
 final class SubSelectTest extends AbstractDatabaseTestCase
 {
     use RowsTrait;
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function providerJoinMethods(): array
+    {
+        return [
+            'appendJoin' => ['appendJoin'],
+            'join'       => ['join'],
+        ];
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('providerJoinMethods')]
+    public function testDMQuerySelectJoinInnerSelectWithValues(string $method): void
+    {
+        $connection = self::getDataMapperConnection();
+        $factory    = new QueryFactory();
+        $inner      = $factory->newSelect($connection);
+        $select     = $factory->newSelect($connection);
+
+        $inner->columns(['cst_id'])->from('co_customers')->where('cst_status_flag = ', 5);
+        $select->from('co_invoices');
+
+        $this->expectException(InnerSelectHasValues::class);
+
+        if ('join' === $method) {
+            $select->join($select::JOIN_LEFT, 'co_customers', 'cst_id IN ', $inner);
+        } else {
+            $select->join($select::JOIN_LEFT, 'co_customers', 'cst_id = inv_cst_id');
+            $select->appendJoin(' AND cst_id IN ', $inner);
+        }
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testDMQuerySelectJoinSubSelectWithValues(): void
+    {
+        $select = (new QueryFactory())->newSelect(self::getDataMapperConnection());
+        $inner  = $select->subSelect();
+
+        $inner->columns(['cst_id'])->from('co_customers')->where('cst_status_flag = ', 5);
+        $select
+            ->from('co_invoices')
+            ->join($select::JOIN_LEFT, 'co_customers', 'cst_id IN ', $inner)
+            ->where('inv_id > ', 2)
+        ;
+
+        $this->assertSame([5, 2], array_column(array_values($select->getBindValues()), 0));
+    }
 
     /**
      * @author Phalcon Team <team@phalcon.io>
