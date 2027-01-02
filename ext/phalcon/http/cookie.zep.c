@@ -356,7 +356,7 @@ PHP_METHOD(Phalcon_Http_Cookie, delete)
 	}
 	ZEPHIR_INIT_NVAR(&_1);
 	ZVAL_STRING(&_1, "");
-	ZEPHIR_CALL_FUNCTION(NULL, "setcookie", NULL, 169, &_3, &_1, &options);
+	ZEPHIR_CALL_FUNCTION(NULL, "setcookie", NULL, 171, &_3, &_1, &options);
 	zephir_check_call_status();
 	ZEPHIR_MM_RESTORE();
 }
@@ -1036,7 +1036,7 @@ PHP_METHOD(Phalcon_Http_Cookie, send)
 	}
 	ZEPHIR_CALL_METHOD_CACHED(&options, this_ptr, "getCookieOptions", &_zephir_call_cache[8], &_11);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(NULL, "setcookie", NULL, 169, &name, &encryptValue, &options);
+	ZEPHIR_CALL_FUNCTION(NULL, "setcookie", NULL, 171, &name, &encryptValue, &options);
 	zephir_check_call_status();
 	RETURN_THIS();
 }

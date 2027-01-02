@@ -274,19 +274,19 @@ PHP_METHOD(Phalcon_Support_Debug_ReportBuilder, build)
 	zephir_check_call_status();
 	ZEPHIR_RESOLVE_METHOD_CACHED(&report, "setIncludedFiles", &_zephir_call_cache[19]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&_23, "get_included_files", NULL, 275);
+	ZEPHIR_CALL_FUNCTION(&_23, "get_included_files", NULL, 277);
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &report, "setIncludedFiles", &_zephir_call_cache[19], &_23);
 	zephir_check_call_status();
 	ZEPHIR_RESOLVE_METHOD_CACHED(&report, "setMemoryUsage", &_zephir_call_cache[20]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&_24, "memory_get_usage", NULL, 251, &__$true);
+	ZEPHIR_CALL_FUNCTION(&_24, "memory_get_usage", NULL, 253, &__$true);
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &report, "setMemoryUsage", &_zephir_call_cache[20], &_24);
 	zephir_check_call_status();
 	ZEPHIR_RESOLVE_METHOD_CACHED(&report, "setPeakMemoryUsage", &_zephir_call_cache[21]);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&_25, "memory_get_peak_usage", NULL, 276, &__$true);
+	ZEPHIR_CALL_FUNCTION(&_25, "memory_get_peak_usage", NULL, 278, &__$true);
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(NULL, &report, "setPeakMemoryUsage", &_zephir_call_cache[21], &_25);
 	zephir_check_call_status();
@@ -660,12 +660,12 @@ PHP_METHOD(Phalcon_Support_Debug_ReportBuilder, readLines)
 		zephir_check_call_status();
 		_3$$3 = zephir_is_true(&_2$$3);
 		if (_3$$3) {
-			ZEPHIR_CALL_FUNCTION(&_4$$3, "is_readable", NULL, 163, &file_zv);
+			ZEPHIR_CALL_FUNCTION(&_4$$3, "is_readable", NULL, 165, &file_zv);
 			zephir_check_call_status();
 			_3$$3 = zephir_is_true(&_4$$3);
 		}
 		if (_3$$3) {
-			ZEPHIR_CALL_FUNCTION(&lines, "file", NULL, 277, &file_zv);
+			ZEPHIR_CALL_FUNCTION(&lines, "file", NULL, 279, &file_zv);
 			zephir_check_call_status();
 		}
 		if (ZEPHIR_IS_FALSE_IDENTICAL(&lines)) {
@@ -736,7 +736,7 @@ PHP_METHOD(Phalcon_Support_Debug_ReportBuilder, resolveClassLink)
 	ZVAL_STR_COPY(&className_zv, className);
 	ZEPHIR_INIT_VAR(&_0);
 	ZVAL_STRING(&_0, "Phalcon\\");
-	ZEPHIR_CALL_FUNCTION(&_1, "str_starts_with", NULL, 172, &className_zv, &_0);
+	ZEPHIR_CALL_FUNCTION(&_1, "str_starts_with", NULL, 174, &className_zv, &_0);
 	zephir_check_call_status();
 	if (zephir_is_true(&_1)) {
 		ZEPHIR_INIT_VAR(&parts);

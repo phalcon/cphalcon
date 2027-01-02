@@ -209,7 +209,7 @@ PHP_METHOD(Phalcon_Messages_Messages, appendMessages)
 			return;
 		}
 	} else {
-		ZEPHIR_CALL_FUNCTION(&newMessages, "iterator_to_array", NULL, 229, messages, &__$false);
+		ZEPHIR_CALL_FUNCTION(&newMessages, "iterator_to_array", NULL, 231, messages, &__$false);
 		zephir_check_call_status();
 		ZEPHIR_INIT_NVAR(&_3$$5);
 		_4$$5 = zephir_foreach_init(&_3$$5, &newMessages, 0);

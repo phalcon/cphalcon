@@ -190,13 +190,13 @@ PHP_METHOD(Phalcon_Time_Clock_FrozenClock, adjust)
 	zephir_memory_observe(&modifier_zv);
 	ZVAL_STR_COPY(&modifier_zv, modifier);
 	failed = 0;
-	ZEPHIR_CALL_FUNCTION(&_0, "phpversion", NULL, 285);
+	ZEPHIR_CALL_FUNCTION(&_0, "phpversion", NULL, 287);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_1);
 	ZVAL_STRING(&_1, "8.3");
 	ZEPHIR_INIT_VAR(&_2);
 	ZVAL_STRING(&_2, ">=");
-	ZEPHIR_CALL_FUNCTION(&_3, "version_compare", NULL, 222, &_0, &_1, &_2);
+	ZEPHIR_CALL_FUNCTION(&_3, "version_compare", NULL, 224, &_0, &_1, &_2);
 	zephir_check_call_status();
 	if (zephir_is_true(&_3)) {
 

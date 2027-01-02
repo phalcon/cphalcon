@@ -367,7 +367,7 @@ PHP_METHOD(Phalcon_Mvc_View_Simple, partial)
 			return;
 		}
 	}
-	ZEPHIR_CALL_FUNCTION(NULL, "ob_end_clean", NULL, 238);
+	ZEPHIR_CALL_FUNCTION(NULL, "ob_end_clean", NULL, 240);
 	zephir_check_call_status();
 	zephir_read_property_cached(&_2, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "content"), 1259, PH_NOISY_CC | PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {
@@ -480,7 +480,7 @@ PHP_METHOD(Phalcon_Mvc_View_Simple, render)
 	zephir_fast_array_merge(&mergedParams, &viewParams, &params);
 	ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "internalRender", &_zephir_call_cache[0], &path_zv, &mergedParams);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(NULL, "ob_end_clean", NULL, 238);
+	ZEPHIR_CALL_FUNCTION(NULL, "ob_end_clean", NULL, 240);
 	zephir_check_call_status();
 	RETURN_MM_MEMBER_TYPED(getThis(), "content", IS_STRING);
 }

@@ -372,7 +372,7 @@ PHP_METHOD(Phalcon_Paginator_Adapter_QueryBuilder, paginate)
 			zephir_fast_trim(&_7$$10, &builderColumns, NULL , ZEPHIR_TRIM_BOTH);
 			ZEPHIR_INIT_VAR(&_8$$10);
 			ZVAL_STRING(&_8$$10, "DISTINCT ");
-			ZEPHIR_CALL_FUNCTION(&_9$$10, "stripos", NULL, 171, &_7$$10, &_8$$10);
+			ZEPHIR_CALL_FUNCTION(&_9$$10, "stripos", NULL, 173, &_7$$10, &_8$$10);
 			zephir_check_call_status();
 			_6$$10 = ZEPHIR_IS_LONG_IDENTICAL(&_9$$10, 0);
 		}

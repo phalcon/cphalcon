@@ -289,7 +289,7 @@ PHP_METHOD(Phalcon_Html_Breadcrumbs, render)
 	zephir_array_keys(&urls, &elements);
 	ZEPHIR_OBSERVE_IF_UNDEF(&urls);
 	ZEPHIR_MAKE_REF(&urls);
-	ZEPHIR_CALL_FUNCTION(&lastUrl, "end", NULL, 166, &urls);
+	ZEPHIR_CALL_FUNCTION(&lastUrl, "end", NULL, 168, &urls);
 	ZEPHIR_UNREF(&urls);
 	zephir_check_call_status();
 	zephir_memory_observe(&lastLabel);

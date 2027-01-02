@@ -542,7 +542,7 @@ PHP_METHOD(Phalcon_Support_Debug_Renderer_HtmlRenderer, escapeString)
 	ZVAL_LONG(&_3, (3 | 8));
 	ZEPHIR_INIT_VAR(&_4);
 	ZVAL_STRING(&_4, "utf-8");
-	ZEPHIR_RETURN_CALL_FUNCTION("htmlentities", NULL, 272, &_0, &_3, &_4);
+	ZEPHIR_RETURN_CALL_FUNCTION("htmlentities", NULL, 274, &_0, &_3, &_4);
 	zephir_check_call_status();
 	RETURN_MM();
 }
@@ -887,7 +887,7 @@ PHP_METHOD(Phalcon_Support_Debug_Renderer_HtmlRenderer, formatBytes)
 		return;
 	}
 	ZVAL_LONG(&_0, 1);
-	ZEPHIR_RETURN_CALL_FUNCTION("number_format", NULL, 274, &amount, &_0);
+	ZEPHIR_RETURN_CALL_FUNCTION("number_format", NULL, 276, &amount, &_0);
 	zephir_check_call_status();
 	RETURN_MM();
 }
@@ -1169,7 +1169,7 @@ PHP_METHOD(Phalcon_Support_Debug_Renderer_HtmlRenderer, renderFragment)
 		ZVAL_LONG(&_15$$3, (3 | 8));
 		ZEPHIR_INIT_NVAR(&_16$$3);
 		ZVAL_STRING(&_16$$3, "UTF-8");
-		ZEPHIR_CALL_FUNCTION(&_17$$3, "htmlentities", &_18, 272, &_9$$3, &_15$$3, &_16$$3);
+		ZEPHIR_CALL_FUNCTION(&_17$$3, "htmlentities", &_18, 274, &_9$$3, &_15$$3, &_16$$3);
 		zephir_check_call_status();
 		zephir_array_update_key(&_10$$3, ZEPHIR_INTERNED(_zephir_interned[6], "src"), &_17$$3, PH_COPY | PH_SEPARATE);
 		ZEPHIR_CALL_METHOD_CACHED(&_7$$3, this_ptr, "toInterpolate", &_zephir_call_cache[2], &_8$$3, &_10$$3);

@@ -335,7 +335,7 @@ PHP_METHOD(Phalcon_Queue_Adapter_Stream_StreamContext, popMessage)
 		zephir_check_call_status();
 		RETURN_MM_NULL();
 	}
-	ZEPHIR_CALL_FUNCTION(&contents, "stream_get_contents", NULL, 248, &pointer);
+	ZEPHIR_CALL_FUNCTION(&contents, "stream_get_contents", NULL, 250, &pointer);
 	zephir_check_call_status();
 	ZEPHIR_INIT_NVAR(&_1);
 	ZEPHIR_INIT_VAR(&_5);
@@ -377,9 +377,9 @@ PHP_METHOD(Phalcon_Queue_Adapter_Stream_StreamContext, popMessage)
 		ZVAL_STRING(&remaining, "");
 	}
 	ZVAL_LONG(&_2, 0);
-	ZEPHIR_CALL_FUNCTION(NULL, "ftruncate", NULL, 249, &pointer, &_2);
+	ZEPHIR_CALL_FUNCTION(NULL, "ftruncate", NULL, 251, &pointer, &_2);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(NULL, "rewind", NULL, 250, &pointer);
+	ZEPHIR_CALL_FUNCTION(NULL, "rewind", NULL, 252, &pointer);
 	zephir_check_call_status();
 	ZEPHIR_CALL_METHOD_CACHED(NULL, this_ptr, "phpFwrite", &_zephir_call_cache[5], &pointer, &remaining);
 	zephir_check_call_status();

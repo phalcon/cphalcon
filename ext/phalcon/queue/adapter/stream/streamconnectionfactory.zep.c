@@ -120,7 +120,7 @@ PHP_METHOD(Phalcon_Queue_Adapter_Stream_StreamConnectionFactory, createContext)
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 7, __func__);
 
-	ZEPHIR_CALL_FUNCTION(&storageDir, "sys_get_temp_dir", NULL, 247);
+	ZEPHIR_CALL_FUNCTION(&storageDir, "sys_get_temp_dir", NULL, 249);
 	zephir_check_call_status();
 	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "options"), 1321, PH_READONLY);
 	if (UNEXPECTED(EG(exception))) {

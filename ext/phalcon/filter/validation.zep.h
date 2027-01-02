@@ -11,6 +11,7 @@ PHP_METHOD(Phalcon_Filter_Validation, appendMessage);
 PHP_METHOD(Phalcon_Filter_Validation, bind);
 PHP_METHOD(Phalcon_Filter_Validation, fails);
 PHP_METHOD(Phalcon_Filter_Validation, getData);
+PHP_METHOD(Phalcon_Filter_Validation, getDataKeys);
 PHP_METHOD(Phalcon_Filter_Validation, getEntity);
 PHP_METHOD(Phalcon_Filter_Validation, getFilters);
 PHP_METHOD(Phalcon_Filter_Validation, getLabel);
@@ -61,6 +62,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_filter_validation_fails,
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_filter_validation_getdata, 0, 0, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_filter_validation_getdatakeys, 0, 0, IS_ARRAY, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_filter_validation_getentity, 0, 0, 0)
@@ -155,6 +159,7 @@ ZEPHIR_INIT_FUNCS(phalcon_filter_validation_method_entry) {
 	PHP_ME(Phalcon_Filter_Validation, bind, arginfo_phalcon_filter_validation_bind, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Filter_Validation, fails, arginfo_phalcon_filter_validation_fails, ZEND_ACC_PUBLIC)
 PHP_ME(Phalcon_Filter_Validation, getData, arginfo_phalcon_filter_validation_getdata, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Filter_Validation, getDataKeys, arginfo_phalcon_filter_validation_getdatakeys, ZEND_ACC_PUBLIC)
 PHP_ME(Phalcon_Filter_Validation, getEntity, arginfo_phalcon_filter_validation_getentity, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Filter_Validation, getFilters, arginfo_phalcon_filter_validation_getfilters, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Filter_Validation, getLabel, arginfo_phalcon_filter_validation_getlabel, ZEND_ACC_PUBLIC)

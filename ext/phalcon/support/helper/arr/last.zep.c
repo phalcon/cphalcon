@@ -76,7 +76,7 @@ PHP_METHOD(Phalcon_Support_Helper_Arr_Last, __invoke)
 	zephir_check_call_status();
 	ZEPHIR_OBSERVE_IF_UNDEF(&filtered);
 	ZEPHIR_MAKE_REF(&filtered);
-	ZEPHIR_RETURN_CALL_FUNCTION("end", NULL, 166, &filtered);
+	ZEPHIR_RETURN_CALL_FUNCTION("end", NULL, 168, &filtered);
 	ZEPHIR_UNREF(&filtered);
 	zephir_check_call_status();
 	RETURN_MM();

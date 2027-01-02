@@ -262,7 +262,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_CreditCard, verifyByLuhnAlgorithm
 	}
 	ZEPHIR_CALL_FUNCTION(&_10, "str_split", &_2, 69, &hash);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&result, "array_sum", NULL, 159, &_10);
+	ZEPHIR_CALL_FUNCTION(&result, "array_sum", NULL, 160, &_10);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_11);
 	zephir_mod_zval_long(&_11, &result, 10);

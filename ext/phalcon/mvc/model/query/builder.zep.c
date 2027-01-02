@@ -1318,7 +1318,7 @@ PHP_METHOD(Phalcon_Mvc_Model_Query_Builder, getModels)
 	if (_1) {
 		ZEPHIR_OBSERVE_IF_UNDEF(&models);
 		ZEPHIR_MAKE_REF(&models);
-		ZEPHIR_RETURN_CALL_FUNCTION("reset", NULL, 234, &models);
+		ZEPHIR_RETURN_CALL_FUNCTION("reset", NULL, 236, &models);
 		ZEPHIR_UNREF(&models);
 		zephir_check_call_status();
 		RETURN_MM();

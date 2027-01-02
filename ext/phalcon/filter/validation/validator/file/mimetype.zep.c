@@ -181,7 +181,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File_MimeType, validate)
 	zephir_check_call_status();
 	if (zephir_is_true(&_4)) {
 		ZVAL_LONG(&_5$$6, 16);
-		ZEPHIR_CALL_FUNCTION(&tmp, "finfo_open", NULL, 160, &_5$$6);
+		ZEPHIR_CALL_FUNCTION(&tmp, "finfo_open", NULL, 161, &_5$$6);
 		zephir_check_call_status();
 		if (zephir_is_true(&tmp)) {
 			zephir_memory_observe(&_6$$7);
@@ -190,7 +190,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_File_MimeType, validate)
 				ZEPHIR_MM_RESTORE();
 				return;
 			}
-			ZEPHIR_CALL_FUNCTION(&mime, "finfo_file", NULL, 161, &tmp, &_6$$7);
+			ZEPHIR_CALL_FUNCTION(&mime, "finfo_file", NULL, 162, &tmp, &_6$$7);
 			zephir_check_call_status();
 		}
 	}

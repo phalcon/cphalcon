@@ -140,7 +140,7 @@ PHP_METHOD(Phalcon_Support_Debug, __construct)
 	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
 	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
 
-	ZEPHIR_CALL_FUNCTION(&_0, "ob_get_level", NULL, 267);
+	ZEPHIR_CALL_FUNCTION(&_0, "ob_get_level", NULL, 269);
 	zephir_check_call_status();
 	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "outputLevel"), 1375, &_0);
 	if (UNEXPECTED(EG(exception))) {
@@ -233,7 +233,7 @@ PHP_METHOD(Phalcon_Support_Debug, debugVar)
 	zephir_create_array(&_0, 3, 0);
 	zephir_array_fast_append(&_0, variable);
 	ZVAL_LONG(&_1, 2);
-	ZEPHIR_CALL_FUNCTION(&_2, "debug_backtrace", NULL, 268, &_1);
+	ZEPHIR_CALL_FUNCTION(&_2, "debug_backtrace", NULL, 270, &_1);
 	zephir_check_call_status();
 	zephir_array_fast_append(&_0, &_2);
 	ZEPHIR_INIT_VAR(&_3);
@@ -445,7 +445,7 @@ PHP_METHOD(Phalcon_Support_Debug, listenExceptions)
 	ZEPHIR_INIT_VAR(&_1);
 	ZVAL_STRING(&_1, "onUncaughtException");
 	zephir_array_fast_append(&_0, &_1);
-	ZEPHIR_CALL_FUNCTION(NULL, "set_exception_handler", NULL, 269, &_0);
+	ZEPHIR_CALL_FUNCTION(NULL, "set_exception_handler", NULL, 271, &_0);
 	zephir_check_call_status();
 	RETURN_THIS();
 }
@@ -483,7 +483,7 @@ PHP_METHOD(Phalcon_Support_Debug, listenLowSeverity)
 	ZEPHIR_INIT_NVAR(&_1);
 	ZVAL_STRING(&_1, "onUncaughtException");
 	zephir_array_fast_append(&_2, &_1);
-	ZEPHIR_CALL_FUNCTION(NULL, "set_exception_handler", NULL, 269, &_2);
+	ZEPHIR_CALL_FUNCTION(NULL, "set_exception_handler", NULL, 271, &_2);
 	zephir_check_call_status();
 	RETURN_THIS();
 }
@@ -532,7 +532,7 @@ PHP_METHOD(Phalcon_Support_Debug, onUncaughtException)
 	while (1) {
 		_0 = zephir_is_true(&discarded);
 		if (_0) {
-			ZEPHIR_CALL_FUNCTION(&_1, "ob_get_level", &_2, 267);
+			ZEPHIR_CALL_FUNCTION(&_1, "ob_get_level", &_2, 269);
 			zephir_check_call_status();
 			zephir_read_property_cached(&_3, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "outputLevel"), 1375, PH_NOISY_CC | PH_READONLY);
 			if (UNEXPECTED(EG(exception))) {
@@ -549,7 +549,7 @@ PHP_METHOD(Phalcon_Support_Debug, onUncaughtException)
 		if (!(_0)) {
 			break;
 		}
-		ZEPHIR_CALL_FUNCTION(&discarded, "ob_end_clean", &_5, 238);
+		ZEPHIR_CALL_FUNCTION(&discarded, "ob_end_clean", &_5, 240);
 		zephir_check_call_status();
 	}
 	zephir_read_static_property_cached(&_6, phalcon_support_debug_ce, phalcon_support_debug_ce, SL("isActive"), &_zephir_sprop_cache[0], PH_NOISY_CC | PH_READONLY);

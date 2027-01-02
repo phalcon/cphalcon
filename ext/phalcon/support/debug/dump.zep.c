@@ -954,7 +954,7 @@ PHP_METHOD(Phalcon_Support_Debug_Dump, output)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		ZEPHIR_CALL_FUNCTION(&_26$$7, "get_parent_class", &_27, 270, variable);
+		ZEPHIR_CALL_FUNCTION(&_26$$7, "get_parent_class", &_27, 272, variable);
 		zephir_check_call_status();
 		if (!ZEPHIR_IS_FALSE_IDENTICAL(&_26$$7)) {
 			ZEPHIR_INIT_VAR(&_28$$8);
@@ -968,7 +968,7 @@ PHP_METHOD(Phalcon_Support_Debug_Dump, output)
 			ZEPHIR_CALL_METHOD_CACHED(&_30$$8, this_ptr, "getStyle", &_zephir_call_cache[11], &_28$$8);
 			zephir_check_call_status();
 			zephir_array_update_key(&_29$$8, ZEPHIR_INTERNED(_zephir_interned[0], "style"), &_30$$8, PH_COPY | PH_SEPARATE);
-			ZEPHIR_CALL_FUNCTION(&_30$$8, "get_parent_class", &_27, 270, variable);
+			ZEPHIR_CALL_FUNCTION(&_30$$8, "get_parent_class", &_27, 272, variable);
 			zephir_check_call_status();
 			zephir_array_update_key(&_29$$8, ZEPHIR_INTERNED(_zephir_interned[4], "parent"), &_30$$8, PH_COPY | PH_SEPARATE);
 			ZEPHIR_CPY_WRT(&context, &_29$$8);
@@ -1209,7 +1209,7 @@ PHP_METHOD(Phalcon_Support_Debug_Dump, output)
 				}
 			}
 		}
-		ZEPHIR_CALL_FUNCTION(&attr, "get_class_methods", NULL, 271, variable);
+		ZEPHIR_CALL_FUNCTION(&attr, "get_class_methods", NULL, 273, variable);
 		zephir_check_call_status();
 		ZEPHIR_INIT_NVAR(&_23$$7);
 		ZVAL_STRING(&_23$$7, "objectMethods");
@@ -1495,9 +1495,9 @@ PHP_METHOD(Phalcon_Support_Debug_Dump, output)
 		ZVAL_LONG(&_119$$22, 4);
 		ZEPHIR_INIT_NVAR(&_115$$22);
 		ZVAL_STRING(&_115$$22, "utf-8");
-		ZEPHIR_CALL_FUNCTION(&_118$$22, "htmlentities", NULL, 272, variable, &_119$$22, &_115$$22);
+		ZEPHIR_CALL_FUNCTION(&_118$$22, "htmlentities", NULL, 274, variable, &_119$$22, &_115$$22);
 		zephir_check_call_status();
-		ZEPHIR_CALL_FUNCTION(&_120$$22, "nl2br", NULL, 273, &_118$$22);
+		ZEPHIR_CALL_FUNCTION(&_120$$22, "nl2br", NULL, 275, &_118$$22);
 		zephir_check_call_status();
 		zephir_array_update_key(&_117$$22, ZEPHIR_INTERNED(_zephir_interned[9], "var"), &_120$$22, PH_COPY | PH_SEPARATE);
 		ZEPHIR_CPY_WRT(&context, &_117$$22);

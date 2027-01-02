@@ -466,7 +466,7 @@ PHP_METHOD(Phalcon_Mvc_Url, get)
 			}
 			ZEPHIR_OBSERVE_IF_UNDEF(&existing);
 			ZEPHIR_MAKE_REF(&existing);
-			ZEPHIR_CALL_FUNCTION(NULL, "parse_str", NULL, 175, &_33$$21, &existing);
+			ZEPHIR_CALL_FUNCTION(NULL, "parse_str", NULL, 177, &_33$$21, &existing);
 			ZEPHIR_UNREF(&existing);
 			zephir_check_call_status();
 			ZEPHIR_CPY_WRT(&_34$$21, arguments);
@@ -484,7 +484,7 @@ PHP_METHOD(Phalcon_Mvc_Url, get)
 			ZEPHIR_INIT_NVAR(&queryPos);
 			ZVAL_BOOL(&queryPos, 0);
 		}
-		ZEPHIR_CALL_FUNCTION(&queryString, "http_build_query", NULL, 237, arguments);
+		ZEPHIR_CALL_FUNCTION(&queryString, "http_build_query", NULL, 239, arguments);
 		zephir_check_call_status();
 		_38$$20 = Z_TYPE_P(&queryString) == IS_STRING;
 		if (_38$$20) {
