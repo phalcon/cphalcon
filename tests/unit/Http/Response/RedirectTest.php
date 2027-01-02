@@ -13,12 +13,29 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Http\Response;
 
+use Phalcon\Mvc\Router;
+use Phalcon\Mvc\Url;
 use Phalcon\Tests\Support\Page\Http;
 use Phalcon\Tests\Unit\Http\Helper\AbstractHttpBase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 final class RedirectTest extends AbstractHttpBase
 {
+    /**
+     * @return array<string, array{string, string|null, string}>
+     */
+    public static function providerNamedRoute(): array
+    {
+        return [
+            'path'                       => ['en', null, '/en/index'],
+            'slash'                      => ['/example.com', null, '/example.com/index'],
+            'backslash'                  => ['\\example.com', null, '/'],
+            'tab'                        => ["\t/example.com", null, '/'],
+            'route with a hostname'      => ['en', 'www.phalcon.io', '//www.phalcon.io/en/index'],
+            'hostname and a backslash'   => ['\\example.com', 'www.phalcon.io', '/'],
+        ];
+    }
+
     /**
      * Browsers read a backslash as a slash, and remove a tab, a line end and
      * white space at the start
@@ -111,6 +128,29 @@ final class RedirectTest extends AbstractHttpBase
 
         $actual = $headers->get(Http::HTTP_302_FOUND);
         $this->assertNull($actual);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('providerNamedRoute')]
+    public function testHttpResponseRedirectNamedRoute(string $language, ?string $hostname, string $expected): void
+    {
+        $router = new Router(false);
+        $route  = $router->add('/{lang}/index', 'index::index')->setName('index-lang');
+        if (null !== $hostname) {
+            $route->setHostname($hostname);
+        }
+
+        $url = new Url($router);
+        $url->setBaseUri('/');
+        $this->container->setShared('url', $url);
+
+        $response = $this->getResponseObject();
+        $response->redirect(['for' => 'index-lang', 'lang' => $language]);
+
+        $this->assertSame($expected, $response->getHeaders()->get(Http::LOCATION));
     }
 
     /**
