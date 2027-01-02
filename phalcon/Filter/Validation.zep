@@ -242,7 +242,7 @@ class Validation extends Injectable implements ValidationInterface
      */
     public function bind(var entity, var data, array whitelist = []) -> <static>
     {
-        var container, field, value, fieldFilters, filterService, filters, method;
+        var container, field, value, fieldFilters, filterService, filters, method, name;
 
         let this->data = data;
         this->setEntity(entity);
@@ -288,7 +288,16 @@ class Validation extends Injectable implements ValidationInterface
                 continue;
             }
 
-            if fetch fieldFilters, filters[field] {
+            /**
+             * The filters use the name of the field, not its key
+             */
+            let name = array_search(field, this->dataKeys, true);
+
+            if name === false {
+                let name = field;
+            }
+
+            if fetch fieldFilters, filters[name] {
                 let value = filterService->sanitize(value, fieldFilters);
             }
             /**
@@ -323,6 +332,16 @@ class Validation extends Injectable implements ValidationInterface
     public function getData() -> var
     {
         return this->data;
+    }
+
+    /**
+     * Returns the keys of the data for the fields that have a different name
+     *
+     * @return array<array-key, string>
+     */
+    public function getDataKeys() -> array
+    {
+        return this->dataKeys;
     }
 
     /**

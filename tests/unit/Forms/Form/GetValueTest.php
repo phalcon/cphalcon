@@ -13,17 +13,22 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Forms\Form;
 
+use Phalcon\Forms\Element\Check;
+use Phalcon\Forms\Element\Hidden;
+use Phalcon\Forms\Element\Radio;
 use Phalcon\Forms\Element\Text;
 use Phalcon\Forms\Form;
 use Phalcon\Html\Escaper;
 use Phalcon\Html\TagFactory;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Unit\Forms\Fake\FakeFormCustomValue;
+use PHPUnit\Framework\Attributes\BackupGlobals;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Class GetValueTest extends AbstractUnitTestCase
  */
+#[BackupGlobals(true)]
 final class GetValueTest extends AbstractUnitTestCase
 {
     /**
@@ -53,6 +58,30 @@ final class GetValueTest extends AbstractUnitTestCase
 
     /**
      * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormGetValueDifferentName(): void
+    {
+        $form = new Form();
+        $form->add((new Text('user_email', ['name' => 'email']))->setDefault('default'));
+
+        $this->assertSame('default', $form->getValue('user_email'));
+
+        $_POST = ['user_email' => 'post, element'];
+        $this->assertSame('post, element', $form->getValue('user_email'));
+
+        $_POST['email'] = 'post, attribute';
+        $this->assertSame('post, attribute', $form->getValue('user_email'));
+
+        $form->bind(['user_email' => 'data, element']);
+        $this->assertSame('data, element', $form->getValue('user_email'));
+
+        $form->bind(['user_email' => 'data, element', 'email' => 'data, attribute']);
+        $this->assertSame('data, attribute', $form->getValue('user_email'));
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
      * @since  2024-01-01
      */
     public function testFormsFormGetValueForbiddenNameReturnsNull(): void
@@ -77,5 +106,30 @@ final class GetValueTest extends AbstractUnitTestCase
 
         $actual = $form->getValue($name);
         $this->assertNull($actual);
+    }
+
+    /**
+     * The submitted value of a group is not the value of each of its elements
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormGetValueSameName(): void
+    {
+        $form = new Form();
+        $form->add((new Radio('small', ['name' => 'size']))->setDefault('s'));
+        $form->add((new Radio('large', ['name' => 'size']))->setDefault('l'));
+        $form->add((new Hidden('news_no', ['name' => 'news']))->setDefault('0'));
+        $form->add((new Check('news_yes', ['name' => 'news']))->setDefault('1'));
+
+        $expected = ['small' => 's', 'large' => 'l', 'news_no' => '0', 'news_yes' => '1'];
+        $values   = fn () => array_map(fn ($element) => $element->getValue(), $form->getElements());
+        $this->assertSame($expected, $values());
+
+        $_POST = ['size' => 'l', 'news' => '1', 'small' => 'other'];
+        $this->assertSame($expected, $values());
+
+        $form->bind(['size' => 'l', 'news' => '1', 'small' => 'other']);
+        $this->assertSame($expected, $values());
     }
 }

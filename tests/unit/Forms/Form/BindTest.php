@@ -137,6 +137,49 @@ final class BindTest extends AbstractUnitTestCase
     }
 
     /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormBindCheckboxDifferentName(): void
+    {
+        $form = new Form();
+        $form->add((new Check('terms_box', ['name' => 'terms']))->setUncheckedValue('0'));
+
+        $entity = new stdClass();
+        $form->bind(['terms_box' => '1'], $entity);
+        $this->assertSame(['terms_box' => '1'], (array) $entity);
+        $this->assertSame('1', $form->getFilteredValue('terms_box'));
+
+        $entity = new stdClass();
+        $form->bind(['terms' => '1'], $entity);
+        $this->assertSame(['terms' => '1'], (array) $entity);
+
+        $entity = new stdClass();
+        $form->bind([], $entity);
+        $this->assertSame(['terms' => '0'], (array) $entity);
+        $this->assertSame('0', $form->getFilteredValue('terms_box'));
+    }
+
+    /**
+     * Two elements that use the name of each other
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormBindCheckboxDifferentNameSwapped(): void
+    {
+        $form = new Form();
+        $form->add((new Check('one', ['name' => 'two']))->setUncheckedValue('0'));
+        $form->add((new Check('two', ['name' => 'one']))->setUncheckedValue('0'));
+
+        $entity = new stdClass();
+        $form->bind(['one' => '1'], $entity);
+
+        $this->assertSame('1', $entity->one);
+        $this->assertSame('0', $entity->two);
+    }
+
+    /**
      * Issue #16982 - When the checkbox IS submitted, the explicit POST value
      * must win over the registered unchecked value.
      */

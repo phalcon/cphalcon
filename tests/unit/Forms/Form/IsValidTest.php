@@ -17,10 +17,12 @@ use Phalcon\Filter\Filter;
 use Phalcon\Filter\Validation;
 use Phalcon\Filter\Validation\ValidationInterface;
 use Phalcon\Filter\Validation\Validator\Alnum;
+use Phalcon\Filter\Validation\Validator\Confirmation;
 use Phalcon\Filter\Validation\Validator\Email;
 use Phalcon\Filter\Validation\Validator\Numericality;
 use Phalcon\Filter\Validation\Validator\PresenceOf;
 use Phalcon\Filter\Validation\Validator\Regex;
+use Phalcon\Forms\Element\Password;
 use Phalcon\Forms\Element\Text;
 use Phalcon\Forms\Exceptions\InvalidEntity;
 use Phalcon\Forms\Form;
@@ -355,6 +357,23 @@ final class IsValidTest extends AbstractUnitTestCase
     }
 
     /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidDifferentNameConfirmation(): void
+    {
+        $form = new Form();
+        $form->add(new Password('password', ['name' => 'pwd']));
+        $form->add(
+            (new Password('confirm', ['name' => 'pwd2']))->addValidator(new Confirmation(['with' => 'password']))
+        );
+
+        $this->assertTrue($form->isValid(['pwd' => 'secret', 'pwd2' => 'secret']));
+        $this->assertFalse($form->isValid(['pwd' => 'secret', 'pwd2' => 'other']));
+        $this->assertCount(1, $form->getMessagesFor('confirm'));
+    }
+
+    /**
      * The name of the element is the key if the request does not have the
      * other one.
      *
@@ -374,6 +393,43 @@ final class IsValidTest extends AbstractUnitTestCase
         $this->assertTrue($form->isValid(['email' => 'team@phalcon.io'], $entity));
         $this->assertTrue($form->isValid(['user_email' => 'team@phalcon.io'], $entity));
         $this->assertSame('team@phalcon.io', $entity->user_email);
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('bindOnlyElementsProvider')]
+    public function testFormsFormIsValidDifferentNameFilters(bool $setting): void
+    {
+        Settings::set('form.bind_only_elements', $setting);
+
+        $entity = new stdClass();
+        $form   = new Form();
+        $form->add((new Text('user_email', ['name' => 'email']))->setFilters(['striptags']));
+
+        $this->assertTrue($form->isValid(['email' => '<b>one</b>'], $entity));
+        $this->assertSame(['email' => 'one'], (array) $entity);
+        $this->assertSame('one', $form->getFilteredValue('user_email'));
+    }
+
+    /**
+     * The application can set keys for the fields of its own validation
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidDifferentNameKeysOfValidation(): void
+    {
+        $validation = new Validation();
+        $validation->add('code', new PresenceOf());
+        $validation->setDataKeys(['code' => 'number']);
+
+        $form = $this->getFormWithDifferentName();
+        $form->setValidation($validation);
+
+        $this->assertTrue($form->isValid(['email' => 'team@phalcon.io', 'number' => '1']));
+        $this->assertSame('1', $validation->getValue('code'));
     }
 
     /**
@@ -434,6 +490,21 @@ final class IsValidTest extends AbstractUnitTestCase
         $this->assertTrue($form->isValid($data, $entity));
         $this->assertSame('team@phalcon.io', $entity->email);
         $this->assertSame($expected, $entity->user_email ?? null);
+    }
+
+    /**
+     * The value of the form is the one that the validators got
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testFormsFormIsValidDifferentNameValue(): void
+    {
+        $form = $this->getFormWithDifferentName();
+        $data = ['email' => 'team@phalcon.io', 'user_email' => 'not an email'];
+
+        $this->assertTrue($form->isValid($data));
+        $this->assertSame('team@phalcon.io', $form->getValue('user_email'));
     }
 
     /**
