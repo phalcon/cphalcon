@@ -105,6 +105,7 @@ These sponsors and backers support Phalcon and Zephir. To join them, become a sp
 <a href="https://github.com/raicabogdan"><img src="https://avatars.githubusercontent.com/u/4399340?v=4" alt="Bogdan Raica" title="Bogdan Raica" width="60" height="60"></a>
 <a href="https://opencollective.com/christian-jay-bayno"><img src="https://images.opencollective.com/christian-jay-bayno/c6aab1d/avatar.png" alt="Ceage10" title="Ceage10" width="60" height="60"></a>
 <a href="https://github.com/6trading"><img src="https://avatars.githubusercontent.com/u/12135941?u=befb955111226257bb44aec408af3229904d2831&amp;v=4" alt="Chris" title="Chris" width="60" height="60"></a>
+<a href="https://github.com/Arhell"><img src="https://avatars.githubusercontent.com/u/26163841?u=9224651dce830d4a96952d8df08db1041ff71d3a&amp;v=4" alt="Ihor Sychevskyi" title="Ihor Sychevskyi" width="60" height="60"></a>
 <a href="https://github.com/iogates"><img src="https://avatars.githubusercontent.com/u/86652317?v=4" alt="ioGates" title="ioGates" width="60" height="60"></a>
 <a href="https://aircode.pl/"><img src="https://images.opencollective.com/aircode/3e9590d/avatar.png" alt="Mateusz Pająk / Aircode" title="Mateusz Pająk / Aircode" width="60" height="60"></a>
 <a href="https://github.com/dredasss"><img src="https://avatars.githubusercontent.com/u/38747389?u=ee99a8bb28ee6bedbbea6325d49d4eb99080d421&amp;v=4" alt="Nerijus Alex" title="Nerijus Alex" width="60" height="60"></a>
