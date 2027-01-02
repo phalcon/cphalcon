@@ -23,6 +23,19 @@ use PHPUnit\Framework\Attributes\DataProvider;
 final class GetClientAddressTest extends AbstractHttpBase
 {
     /**
+     * @return array<string, array{string}>
+     */
+    public static function providerIncorrectProxyHeader(): array
+    {
+        return [
+            'address with a port'   => ['25.25.25.7:51234'],
+            'empty'                 => [''],
+            'more than one address' => ['25.25.25.7, 8.8.4.4'],
+            'text'                  => ['any text'],
+        ];
+    }
+
+    /**
      * @return array<string, array{string, list<string>, string, string}>
      */
     public static function providerProxyHeader(): array
@@ -111,21 +124,24 @@ final class GetClientAddressTest extends AbstractHttpBase
     }
 
     /**
+     * The client can write the other header
+     *
      * @author Phalcon Team <team@phalcon.io>
      * @since  2027-01-01
      */
-    public function testHttpRequestGetClientAddressProxyHeaderIncorrect(): void
+    #[DataProvider('providerIncorrectProxyHeader')]
+    public function testHttpRequestGetClientAddressProxyHeaderIncorrect(string $header): void
     {
         $_SERVER['REMOTE_ADDR']          = '10.0.0.1';
         $_SERVER['HTTP_X_FORWARDED_FOR'] = '8.8.8.8, 10.0.0.1';
-        $_SERVER['HTTP_X_REAL_IP']       = 'any text';
+        $_SERVER['HTTP_X_REAL_IP']       = $header;
 
         $request = new Request();
         $request->setDI(new FactoryDefault());
         $request->setTrustedProxies(['10.0.0.1']);
         $request->setTrustedProxyHeader('HTTP_X_REAL_IP');
 
-        $this->assertSame('8.8.8.8', $request->getClientAddress(true));
+        $this->assertSame('10.0.0.1', $request->getClientAddress(true));
     }
 
     /**
