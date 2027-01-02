@@ -62,28 +62,23 @@ final class GroupBeforeMatch
     }
 
     /**
-     * The router writes its cache file with `var_export()`
-     *
-     * @phpstan-param array{group: mixed, route: mixed} $data
-     */
-    public static function __set_state(array data) -> <GroupBeforeMatch>
-    {
-        return new GroupBeforeMatch(data["group"], data["route"]);
-    }
-
-    /**
-     * Returns the condition of the route
-     */
-    public function getRouteCondition() -> var
-    {
-        return this->route;
-    }
-
-    /**
      * Checks if one of the conditions is a closure. A closure cannot be cached.
      */
     public function hasClosure() -> bool
     {
         return this->group instanceof Closure || this->route instanceof Closure;
+    }
+
+    /**
+     * Returns the two conditions. A cache of the router has no objects.
+     *
+     * @phpstan-return array{group: mixed, route: mixed}
+     */
+    public function toArray() -> array
+    {
+        return [
+            "group" : this->group,
+            "route" : this->route
+        ];
     }
 }

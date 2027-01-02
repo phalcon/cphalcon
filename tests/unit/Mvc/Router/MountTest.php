@@ -191,6 +191,44 @@ final class MountTest extends AbstractUnitTestCase
         $this->assertSame(2, $count);
     }
 
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testMvcRouterMountTwiceNewValues(): void
+    {
+        $accept = fn () => true;
+        $refuse = fn () => false;
+        $group  = new Group();
+        $group->add('/one', 'one::index');
+        $group->add('/two', 'two::index')->setHostname('admin.phalcon.io')->beforeMatch($accept);
+
+        $group->setHostname('www.phalcon.io');
+        $group->beforeMatch($refuse);
+        $router = $this->getRouter(false);
+        $router->mount($group);
+
+        $router->handle('/one');
+        $this->assertFalse($router->wasMatched());
+
+        $group->setHostname('api.phalcon.io');
+        $group->beforeMatch($accept);
+        $this->getRouter(false)->mount($group);
+
+        [$first, $second] = $group->getRoutes();
+        $this->assertSame('api.phalcon.io', $first->getHostname());
+        $this->assertSame($accept, $first->getBeforeMatch());
+        $this->assertSame('admin.phalcon.io', $second->getHostname());
+        $this->assertSame($accept, $second->getBeforeMatch());
+
+        $group->beforeMatch($refuse);
+        $this->getRouter(false)->mount($group);
+
+        $condition = $second->getBeforeMatch();
+        $this->assertInstanceOf(GroupBeforeMatch::class, $condition);
+        $this->assertSame(['group' => $refuse, 'route' => $accept], $condition->toArray());
+    }
+
     private function getRouterWithGroup(mixed $groupCondition, mixed $routeCondition): Router
     {
         $group = new Group();
