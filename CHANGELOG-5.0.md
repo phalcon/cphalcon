@@ -2,6 +2,16 @@
 
 All notable changes are documented here. The format is based on [Keep a Changelog][keep_a_changelog] and this project adheres to [Semantic Versioning][semantic_versioning].
 
+## [Unreleased](https://github.com/phalcon/cphalcon/releases/tag/vx.x.x) (xxxx-xx-xx)
+
+### Fixed
+
+- `Phalcon\Filter\Validation\Validator\File` and `Phalcon\Filter\Validation\Validator\Files` with `allowEmpty` failing for a file input with no selected file (`UPLOAD_ERR_NO_FILE`). [#17948](https://github.com/phalcon/cphalcon/issues/17948) [[doc]](https://docs.phalcon.io/5.27/filter-validation/)
+
+### Upgrade Notes
+
+- `Phalcon\Filter\Validation\Validator\File` with `allowEmpty` now accepts a file input with no selected file. Before, it gave the message of `messageFileEmpty`. `Phalcon\Filter\Validation\Validator\Files` with `allowEmpty` now also skips the missing files when other files are sent. If the file is required, remove `allowEmpty`. [#17948](https://github.com/phalcon/cphalcon/issues/17948) [[doc]](https://docs.phalcon.io/5.27/filter-validation/)
+
 ## [5.26.0](https://github.com/phalcon/cphalcon/releases/tag/v5.26.0) (2027-01-01)
 
 ### Tools
