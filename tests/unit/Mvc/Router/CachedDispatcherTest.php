@@ -238,6 +238,31 @@ final class CachedDispatcherTest extends AbstractUnitTestCase
     }
 
     /**
+     * A cache can refuse objects, for example with the option `allowedClasses`
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testGroupConditionRoundTripNoClasses(): void
+    {
+        $accept = [self::class, 'returnTrue'];
+        $other  = [self::class, 'fakeCallable'];
+        $refuse = [self::class, 'returnFalse'];
+
+        foreach ([[$accept, $other], [$accept, $refuse], [$refuse, $accept]] as [$group, $route]) {
+            $router = $this->getRouterWithGroup($group, $route);
+            $router->handle('/x');
+            $dump = serialize($router->buildDispatcherDump());
+
+            $restored = $this->getRouter(false);
+            $restored->loadDispatcherFromArray(unserialize($dump, ['allowed_classes' => false]));
+            $restored->handle('/x');
+
+            $this->assertSame($other === $route, $restored->wasMatched());
+        }
+    }
+
+    /**
      * @author Phalcon Team <team@phalcon.io>
      * @since  2026-05-21
      */

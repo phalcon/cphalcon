@@ -45,6 +45,7 @@ use Phalcon\Mvc\Router\GroupInterface;
 use Phalcon\Mvc\Router\Route;
 use Phalcon\Mvc\Router\RouteInterface;
 use Phalcon\Traits\Php\FileTrait;
+use WeakMap;
 
 /**
  * Phalcon\Mvc\Router is the standard framework router. Routing is the
@@ -82,6 +83,7 @@ use Phalcon\Traits\Php\FileTrait;
  * @phpstan-import-type mvc_router_index_buckets from MvcTypes
  * @phpstan-import-type mvc_router_matches from MvcTypes
  * @phpstan-import-type mvc_router_method_buckets from MvcTypes
+ * @phpstan-import-type mvc_router_mounted_route from MvcTypes
  * @phpstan-import-type mvc_router_params from MvcTypes
  * @phpstan-import-type mvc_router_paths from MvcTypes
  * @phpstan-import-type mvc_router_regex_chunks from MvcTypes
@@ -301,6 +303,14 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
     protected uriSource = self::URI_SOURCE_GET_URL;
 
     protected bool wasMatched = false;
+
+    /**
+     * The values that mount() gave to the routes of a group, and the values of
+     * the routes themselves. A group can be mounted again with new values.
+     *
+     * @phpstan-var WeakMap<RouteInterface, mvc_router_mounted_route>|null
+     */
+    private static ?<WeakMap> mountedRoutes = null;
 
     /**
      * Phalcon\Mvc\Router constructor
@@ -673,7 +683,8 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
         var route, cb, converters, convName, converter, dumpedRoutes,
             routeToIdx, scalarIdx, scalarSubKey, scalarVal,
             methodRoutesScalar, candidatesScalar, staticScalar,
-            innerKey, innerVal, mostInnerVal, mostInnerArr;
+            innerKey, innerVal, mostInnerVal, mostInnerArr,
+            meta, routeId, routeMeta;
 
         if this->methodRoutesDirty {
             this->rebuildMethodIndex();
@@ -707,6 +718,10 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
                         );
                     }
                 }
+            }
+
+            if typeof cb == "object" && cb instanceof GroupBeforeMatch {
+                let cb = cb->toArray();
             }
 
             let dumpedRoutes[] = [
@@ -752,6 +767,19 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
             }
         }
 
+        /**
+         * The condition of a route is also in the data of the route
+         */
+        let routeMeta = [];
+        for routeId, meta in this->routeMeta {
+            let cb = meta["beforeMatch"];
+            if typeof cb == "object" && cb instanceof GroupBeforeMatch {
+                let cb = cb->toArray();
+            }
+
+            let routeMeta[routeId] = array_merge(meta, ["beforeMatch": cb]);
+        }
+
         return [
             "version":                1,
             "routes":                 dumpedRoutes,
@@ -764,7 +792,7 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
             "combinedRegexByMethod":  this->combinedRegexByMethod,
             "combinedRegexDisabled":  this->combinedRegexDisabled,
             "combinedRegexMarkMap":   this->combinedRegexMarkMap,
-            "routeMeta":              this->routeMeta
+            "routeMeta":              routeMeta
         ];
     }
 
@@ -1627,7 +1655,8 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
         var routeData, route, routeClass, beforeMatch, converters,
             convName, converter, rebuiltRoutes, methodRoutesRehydrated,
             candidatesRehydrated, staticRehydrated, innerKey, innerVal,
-            scalarIdx, scalarSubKey, mostInnerVal, mostInnerArr;
+            scalarIdx, scalarSubKey, mostInnerVal, mostInnerArr,
+            beforeMatches, meta, routeId, routeMeta;
         int dumpVersion;
 
         if !isset dump["version"] {
@@ -1646,6 +1675,7 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
             throw new Exception("Router cache is missing 'routes' field");
         }
 
+        let beforeMatches = [];
         let rebuiltRoutes = [];
 
         for routeData in dump["routes"] {
@@ -1663,9 +1693,16 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
             route->setRouteId(routeData["id"]);
 
             let beforeMatch = routeData["beforeMatch"];
+            if typeof beforeMatch == "array" && isset beforeMatch["group"] {
+                let beforeMatch = new GroupBeforeMatch(beforeMatch["group"], beforeMatch["route"]);
+            }
+
             if beforeMatch !== null {
                 route->beforeMatch(beforeMatch);
             }
+
+            let routeId                = routeData["id"],
+                beforeMatches[routeId] = beforeMatch;
 
             let converters = routeData["converters"];
             if typeof converters === "array" {
@@ -1709,6 +1746,16 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
             }
         }
 
+        let routeMeta = [];
+        for routeId, meta in dump["routeMeta"] {
+            let beforeMatch = null;
+            if isset beforeMatches[routeId] {
+                let beforeMatch = beforeMatches[routeId];
+            }
+
+            let routeMeta[routeId] = array_merge(meta, ["beforeMatch": beforeMatch]);
+        }
+
         let this->methodRoutes           = methodRoutesRehydrated,
             this->candidatesByMethod     = candidatesRehydrated,
             this->staticByMethod         = staticRehydrated,
@@ -1718,7 +1765,7 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
             this->combinedRegexByMethod  = dump["combinedRegexByMethod"],
             this->combinedRegexDisabled  = dump["combinedRegexDisabled"],
             this->combinedRegexMarkMap   = dump["combinedRegexMarkMap"],
-            this->routeMeta              = dump["routeMeta"],
+            this->routeMeta              = routeMeta,
             this->keyRouteIds            = [],
             this->keyRouteNames          = [],
             this->methodRoutesDirty      = false;
@@ -1811,8 +1858,8 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
      */
     public function mount(<GroupInterface> group) -> <static>
     {
-        var groupRoutes, beforeMatch, hostname, route, routeCondition,
-            eventsManager;
+        var groupRoutes, beforeMatch, hostname, mounted, mountedRoutes,
+            route, routeCondition, routeHostname, eventsManager;
 
         let eventsManager = this->eventsManager;
 
@@ -1826,46 +1873,62 @@ class Router extends AbstractInjectionAware implements RouterInterface, EventsAw
             throw new EmptyGroupOfRoutes();
         }
 
-        /**
-         * Get the before-match condition
-         */
-        let beforeMatch = group->getBeforeMatch();
+        let beforeMatch = group->getBeforeMatch(),
+            hostname    = group->getHostName();
 
-        if beforeMatch !== null {
-            for route in groupRoutes {
-                let routeCondition = route->getBeforeMatch();
+        if self::mountedRoutes === null {
+            let self::mountedRoutes = new WeakMap();
+        }
 
-                // The group is mounted again
-                if typeof routeCondition == "object" && routeCondition instanceof GroupBeforeMatch {
-                    let routeCondition = routeCondition->getRouteCondition();
+        let mountedRoutes = self::mountedRoutes;
+
+        for route in groupRoutes {
+            let routeCondition = route->getBeforeMatch(),
+                routeHostname  = route->getHostName();
+
+            /**
+             * The group is mounted again: the values of the last mount are
+             * not the ones of the route
+             */
+            if mountedRoutes->offsetExists(route) {
+                let mounted = mountedRoutes->offsetGet(route);
+
+                if routeCondition === mounted["condition"] {
+                    let routeCondition = mounted["routeCondition"];
                 }
 
-                /**
-                 * The condition of the group does not replace the one of the
-                 * route
-                 */
-                if routeCondition !== null && beforeMatch !== routeCondition {
+                if routeHostname === mounted["hostname"] {
+                    let routeHostname = mounted["routeHostname"];
+                }
+            }
+
+            /**
+             * The condition of the group does not replace the one of the route
+             */
+            if beforeMatch !== null {
+                if routeCondition === null || beforeMatch === routeCondition {
+                    route->beforeMatch(beforeMatch);
+                } else {
                     route->beforeMatch(
                         new GroupBeforeMatch(beforeMatch, routeCondition)
                     );
-                } else {
-                    route->beforeMatch(beforeMatch);
                 }
             }
-        }
 
-        // Get the hostname restriction
-        let hostname = group->getHostName();
-
-        if hostname !== null {
-            for route in groupRoutes {
-                if route->getHostName() === null {
-                    route->setHostName(hostname);
-                }
+            if hostname !== null && routeHostname === null {
+                route->setHostName(hostname);
             }
-        }
 
-        for route in groupRoutes {
+            mountedRoutes->offsetSet(
+                route,
+                [
+                    "condition"      : route->getBeforeMatch(),
+                    "hostname"       : route->getHostName(),
+                    "routeCondition" : routeCondition,
+                    "routeHostname"  : routeHostname
+                ]
+            );
+
             this->attach(route);
         }
 
