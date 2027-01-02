@@ -57,7 +57,7 @@ PHP_METHOD(Phalcon_Annotations_Router_RoutePrefix, __construct)
 		Z_PARAM_STR(prefix)
 	ZEND_PARSE_PARAMETERS_END();
 	ZVAL_STR(&prefix_zv, prefix);
-	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "prefix"), 429, &prefix_zv);
+	zephir_update_property_zval_cached(this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "prefix"), 430, &prefix_zv);
 	if (UNEXPECTED(EG(exception))) {
 		return;
 	}

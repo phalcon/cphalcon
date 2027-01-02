@@ -1717,7 +1717,7 @@ PHP_METHOD(Phalcon_Encryption_Security, processUserToken)
 	ZVAL_UNDEF(&_0$$3);
 	ZVAL_UNDEF(&_1$$3);
 	ZVAL_UNDEF(&_2$$4);
-	ZEND_TLS zephir_method_cache _zephir_call_cache[2];
+	ZEND_TLS zephir_method_cache _zephir_call_cache[3];
 	bool is_null_true = 1;
 	ZEND_PARSE_PARAMETERS_START(1, 2)
 		Z_PARAM_STR(tokenKey)
@@ -1743,14 +1743,16 @@ PHP_METHOD(Phalcon_Encryption_Security, processUserToken)
 		ZEPHIR_CALL_METHOD_CACHED(&request, this_ptr, "getLocalService", &_zephir_call_cache[0], &_0$$3, &_1$$3);
 		zephir_check_call_status();
 		if (Z_TYPE_P(&request) != IS_NULL) {
+			ZEPHIR_CALL_METHOD_CACHED(&userToken, &request, "getPost", &_zephir_call_cache[1], &tokenKey_zv);
+			zephir_check_call_status();
+			if (Z_TYPE_P(&userToken) == IS_ARRAY) {
+				RETURN_MM_NULL();
+			}
 			ZEPHIR_INIT_VAR(&_2$$4);
 			ZVAL_STRING(&_2$$4, "string");
-			ZEPHIR_CALL_METHOD_CACHED(&userToken, &request, "getPost", &_zephir_call_cache[1], &tokenKey_zv, &_2$$4);
+			ZEPHIR_CALL_METHOD_CACHED(&userToken, &request, "getPost", &_zephir_call_cache[2], &tokenKey_zv, &_2$$4);
 			zephir_check_call_status();
 		}
-	}
-	if (Z_TYPE_P(&userToken) == IS_ARRAY) {
-		RETURN_MM_NULL();
 	}
 	RETURN_CCTOR(&userToken);
 }

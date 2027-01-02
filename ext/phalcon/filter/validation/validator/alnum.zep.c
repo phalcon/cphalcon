@@ -153,7 +153,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Alnum, validate)
 		ZEPHIR_MM_RESTORE();
 		return;
 	}
-	ZEPHIR_CALL_FUNCTION(&_3, "ctype_alnum", NULL, 157, &_2);
+	ZEPHIR_CALL_FUNCTION(&_3, "ctype_alnum", NULL, 158, &_2);
 	zephir_check_call_status();
 	if (!(zephir_is_true(&_3))) {
 		ZEPHIR_RESOLVE_METHOD_CACHED(validation, "appendMessage", &_zephir_call_cache[3]);

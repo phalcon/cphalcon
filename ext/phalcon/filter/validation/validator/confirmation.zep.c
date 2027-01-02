@@ -301,7 +301,7 @@ PHP_METHOD(Phalcon_Filter_Validation_Validator_Confirmation, compare)
 			return;
 		}
 	}
-	ZEPHIR_CALL_FUNCTION(&_9, "strcmp", NULL, 158, &a, &b);
+	ZEPHIR_CALL_FUNCTION(&_9, "strcmp", NULL, 159, &a, &b);
 	zephir_check_call_status();
 	RETURN_MM_BOOL(ZEPHIR_IS_LONG_IDENTICAL(&_9, 0));
 }

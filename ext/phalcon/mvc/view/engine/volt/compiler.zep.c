@@ -3446,7 +3446,7 @@ PHP_METHOD(Phalcon_Mvc_View_Engine_Volt_Compiler, expression)
 						zephir_create_closure_ex(&_11$$8, NULL, phalcon_92__closure_ce, SL("__invoke"));
 						ZEPHIR_INIT_NVAR(&_12$$8);
 						ZVAL_STRING(&_12$$8, "/\\\\.|'/s");
-						ZEPHIR_CALL_FUNCTION(&_13$$8, "preg_replace_callback", &_14, 228, &_12$$8, &_11$$8, &name);
+						ZEPHIR_CALL_FUNCTION(&_13$$8, "preg_replace_callback", &_14, 229, &_12$$8, &_11$$8, &name);
 						zephir_check_call_status();
 						ZEPHIR_INIT_NVAR(&_15$$8);
 						ZEPHIR_CONCAT_SVSV(&_15$$8, "'", &_13$$8, "' => ", &singleExprCode);
@@ -3723,7 +3723,7 @@ PHP_METHOD(Phalcon_Mvc_View_Engine_Volt_Compiler, expression)
 				}
 				ZEPHIR_INIT_NVAR(&_25$$32);
 				ZVAL_STRING(&_25$$32, "/\\\\.|'/s");
-				ZEPHIR_CALL_FUNCTION(&_26$$32, "preg_replace_callback", &_14, 228, &_25$$32, &_23$$32, &_24$$32);
+				ZEPHIR_CALL_FUNCTION(&_26$$32, "preg_replace_callback", &_14, 229, &_25$$32, &_23$$32, &_24$$32);
 				zephir_check_call_status();
 				ZEPHIR_CONCAT_SVS(&exprCode, "'", &_26$$32, "'");
 				if (UNEXPECTED(EG(exception))) {
@@ -3742,7 +3742,7 @@ PHP_METHOD(Phalcon_Mvc_View_Engine_Volt_Compiler, expression)
 				}
 				ZEPHIR_INIT_NVAR(&_29$$33);
 				ZVAL_STRING(&_29$$33, "/\\\\.|[\"$]/s");
-				ZEPHIR_CALL_FUNCTION(&_30$$33, "preg_replace_callback", &_14, 228, &_29$$33, &_27$$33, &_28$$33);
+				ZEPHIR_CALL_FUNCTION(&_30$$33, "preg_replace_callback", &_14, 229, &_29$$33, &_27$$33, &_28$$33);
 				zephir_check_call_status();
 				ZEPHIR_CONCAT_SVS(&exprCode, "\"", &_30$$33, "\"");
 				if (UNEXPECTED(EG(exception))) {
@@ -5719,7 +5719,7 @@ PHP_METHOD(Phalcon_Mvc_View_Engine_Volt_Compiler, getFinalPath)
 			ZEPHIR_MM_RESTORE();
 			return;
 		}
-		ZEPHIR_CALL_FUNCTION(&_3$$4, "dirname", NULL, 240, &_2$$4);
+		ZEPHIR_CALL_FUNCTION(&_3$$4, "dirname", NULL, 241, &_2$$4);
 		zephir_check_call_status();
 		ZEPHIR_CONCAT_VSV(return_value, &_3$$4, "/", &path_zv);
 		if (UNEXPECTED(EG(exception))) {
@@ -7276,7 +7276,7 @@ PHP_METHOD(Phalcon_Mvc_View_Engine_Volt_Compiler, isAbsolutePath)
 	if (_1) {
 		ZEPHIR_INIT_VAR(&_2);
 		zephir_substr(&_2, &path_zv, 0 , 1 , 0);
-		ZEPHIR_CALL_FUNCTION(&_3, "ctype_alpha", NULL, 241, &_2);
+		ZEPHIR_CALL_FUNCTION(&_3, "ctype_alpha", NULL, 242, &_2);
 		zephir_check_call_status();
 		_1 = zephir_is_true(&_3);
 	}

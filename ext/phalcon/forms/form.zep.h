@@ -45,6 +45,7 @@ PHP_METHOD(Phalcon_Forms_Form, setWhitelist);
 PHP_METHOD(Phalcon_Forms_Form, valid);
 PHP_METHOD(Phalcon_Forms_Form, getDataKey);
 PHP_METHOD(Phalcon_Forms_Form, getElementsByDataKey);
+PHP_METHOD(Phalcon_Forms_Form, getValueKey);
 PHP_METHOD(Phalcon_Forms_Form, isInternalField);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_forms_form___construct, 0, 0, 0)
@@ -211,6 +212,10 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_forms_form_getelementsbydatakey, 0, 0, IS_ARRAY, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_forms_form_getvaluekey, 0, 1, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(0, name, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_forms_form_isinternalfield, 0, 2, _IS_BOOL, 0)
 	ZEND_ARG_INFO(0, entity)
 	ZEND_ARG_TYPE_INFO(0, field, IS_STRING, 0)
@@ -259,6 +264,7 @@ PHP_ME(Phalcon_Forms_Form, getEntity, arginfo_phalcon_forms_form_getentity, ZEND
 	PHP_ME(Phalcon_Forms_Form, valid, arginfo_phalcon_forms_form_valid, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Forms_Form, getDataKey, arginfo_phalcon_forms_form_getdatakey, ZEND_ACC_PRIVATE)
 	PHP_ME(Phalcon_Forms_Form, getElementsByDataKey, arginfo_phalcon_forms_form_getelementsbydatakey, ZEND_ACC_PRIVATE)
+	PHP_ME(Phalcon_Forms_Form, getValueKey, arginfo_phalcon_forms_form_getvaluekey, ZEND_ACC_PRIVATE)
 	PHP_ME(Phalcon_Forms_Form, isInternalField, arginfo_phalcon_forms_form_isinternalfield, ZEND_ACC_PRIVATE)
 	PHP_FE_END
 };

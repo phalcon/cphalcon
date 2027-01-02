@@ -168,61 +168,6 @@ PHP_METHOD(Phalcon_Mvc_Router_GroupBeforeMatch, __invoke)
 }
 
 /**
- * The router writes its cache file with `var_export()`
- *
- * @phpstan-param array{group: mixed, route: mixed} $data
- */
-PHP_METHOD(Phalcon_Mvc_Router_GroupBeforeMatch, __set_state)
-{
-	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
-	zval *ZEPHIR_METHOD_SLOTS[3];
-	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
-	zend_long ZEPHIR_LAST_CALL_STATUS;
-	zval *data_param = NULL, _0, _1;
-	zval data;
-
-	ZVAL_UNDEF(&data);
-	ZVAL_UNDEF(&_0);
-	ZVAL_UNDEF(&_1);
-	ZEND_TLS zend_string *_zephir_interned[2];
-	ZEND_TLS zephir_method_cache _zephir_call_cache[1];
-	ZEND_PARSE_PARAMETERS_START(1, 1)
-		ZEPHIR_Z_PARAM_ARRAY(data, data_param)
-	ZEND_PARSE_PARAMETERS_END();
-	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
-	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 3, __func__);
-	zephir_fetch_params(1, 1, 0, &data_param);
-	zephir_get_arrval(&data, data_param);
-	object_init_ex(return_value, phalcon_mvc_router_groupbeforematch_ce);
-	zephir_constructor_start(return_value);
-	zephir_memory_observe(&_0);
-	zephir_array_fetch_key(&_0, &data, ZEPHIR_INTERNED(_zephir_interned[0], "group"), PH_NOISY, "phalcon/Mvc/Router/GroupBeforeMatch.zep", 71);
-	if (UNEXPECTED(EG(exception))) {
-		ZEPHIR_MM_RESTORE();
-		return;
-	}
-	zephir_memory_observe(&_1);
-	zephir_array_fetch_key(&_1, &data, ZEPHIR_INTERNED(_zephir_interned[1], "route"), PH_NOISY, "phalcon/Mvc/Router/GroupBeforeMatch.zep", 71);
-	if (UNEXPECTED(EG(exception))) {
-		ZEPHIR_MM_RESTORE();
-		return;
-	}
-	ZEPHIR_CALL_METHOD_CACHED(NULL, return_value, "__construct", &_zephir_call_cache[0], &_0, &_1);
-	zephir_check_call_status();
-	zephir_constructor_finish(return_value);
-	RETURN_MM();
-}
-
-/**
- * Returns the condition of the route
- */
-PHP_METHOD(Phalcon_Mvc_Router_GroupBeforeMatch, getRouteCondition)
-{
-
-	RETURN_MEMBER(getThis(), "route");
-}
-
-/**
  * Checks if one of the conditions is a closure. A closure cannot be cached.
  */
 PHP_METHOD(Phalcon_Mvc_Router_GroupBeforeMatch, hasClosure)
@@ -257,5 +202,41 @@ PHP_METHOD(Phalcon_Mvc_Router_GroupBeforeMatch, hasClosure)
 		_1 = zephir_is_instance_of(&_2, SL("Closure"));
 	}
 	RETURN_MM_BOOL(_1);
+}
+
+/**
+ * Returns the two conditions. A cache of the router has no objects.
+ *
+ * @phpstan-return array{group: mixed, route: mixed}
+ */
+PHP_METHOD(Phalcon_Mvc_Router_GroupBeforeMatch, toArray)
+{
+	zephir_method_globals ZEPHIR_METHOD_GLOBALS;
+	zval *ZEPHIR_METHOD_SLOTS[1];
+	zval _0;
+	zephir_method_globals *ZEPHIR_METHOD_GLOBALS_PTR = NULL;
+	zval *this_ptr = getThis();
+
+	ZVAL_UNDEF(&_0);
+	ZEND_TLS zend_string *_zephir_interned[2];
+	ZEPHIR_METHOD_GLOBALS_PTR = &ZEPHIR_METHOD_GLOBALS;
+	zephir_memory_grow_stack(ZEPHIR_METHOD_GLOBALS_PTR, ZEPHIR_METHOD_SLOTS, 1, __func__);
+
+	zephir_create_array(return_value, 2, 0);
+	zephir_memory_observe(&_0);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[0], "group"), 1179, PH_NOISY_CC);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	zephir_array_update_key(return_value, ZEPHIR_INTERNED(_zephir_interned[0], "group"), &_0, PH_COPY | PH_SEPARATE);
+	ZEPHIR_OBS_NVAR(&_0);
+	zephir_read_property_cached(&_0, this_ptr, ZEPHIR_INTERNED(_zephir_interned[1], "route"), 1180, PH_NOISY_CC);
+	if (UNEXPECTED(EG(exception))) {
+		ZEPHIR_MM_RESTORE();
+		return;
+	}
+	zephir_array_update_key(return_value, ZEPHIR_INTERNED(_zephir_interned[1], "route"), &_0, PH_COPY | PH_SEPARATE);
+	RETURN_MM();
 }
 

@@ -120,9 +120,9 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Dynamic, __invoke)
 		zephir_memory_observe(&separator_zv);
 	ZVAL_STR_COPY(&separator_zv, separator);
 	}
-	ZEPHIR_CALL_FUNCTION(&_0, "mb_substr_count", &_1, 281, &text, &leftDelimiter_zv);
+	ZEPHIR_CALL_FUNCTION(&_0, "mb_substr_count", &_1, 282, &text, &leftDelimiter_zv);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&_2, "mb_substr_count", &_1, 281, &text, &rightDelimiter_zv);
+	ZEPHIR_CALL_FUNCTION(&_2, "mb_substr_count", &_1, 282, &text, &rightDelimiter_zv);
 	zephir_check_call_status();
 	if (UNEXPECTED(!ZEPHIR_IS_IDENTICAL(&_0, &_2))) {
 		ZEPHIR_INIT_VAR(&_3$$3);
@@ -137,11 +137,11 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Dynamic, __invoke)
 	}
 	ZEPHIR_INIT_VAR(&_4);
 	ZVAL_STRING(&_4, "/");
-	ZEPHIR_CALL_FUNCTION(&ldS, "preg_quote", &_5, 174, &leftDelimiter_zv, &_4);
+	ZEPHIR_CALL_FUNCTION(&ldS, "preg_quote", &_5, 175, &leftDelimiter_zv, &_4);
 	zephir_check_call_status();
 	ZEPHIR_INIT_NVAR(&_4);
 	ZVAL_STRING(&_4, "/");
-	ZEPHIR_CALL_FUNCTION(&rdS, "preg_quote", &_5, 174, &rightDelimiter_zv, &_4);
+	ZEPHIR_CALL_FUNCTION(&rdS, "preg_quote", &_5, 175, &rightDelimiter_zv, &_4);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_6);
 	ZEPHIR_CONCAT_SVSVVSVS(&_6, "/", &ldS, "([^", &ldS, &rdS, "]+)", &rdS, "/");
@@ -227,7 +227,7 @@ PHP_METHOD(Phalcon_Support_Helper_Str_Dynamic, __invoke)
 				}
 				ZEPHIR_INIT_NVAR(&_19$$6);
 				ZVAL_STRING(&_19$$6, "/");
-				ZEPHIR_CALL_FUNCTION(&sub, "preg_quote", &_5, 174, &_18$$6, &_19$$6);
+				ZEPHIR_CALL_FUNCTION(&sub, "preg_quote", &_5, 175, &_18$$6, &_19$$6);
 				zephir_check_call_status();
 				ZEPHIR_INIT_NVAR(&_20$$6);
 				ZEPHIR_CONCAT_SVS(&_20$$6, "/", &sub, "/");

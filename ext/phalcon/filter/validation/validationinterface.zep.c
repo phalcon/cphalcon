@@ -62,6 +62,12 @@ ZEPHIR_DOC_METHOD(Phalcon_Filter_Validation_ValidationInterface, appendMessage);
  */
 ZEPHIR_DOC_METHOD(Phalcon_Filter_Validation_ValidationInterface, bind);
 /**
+ * Returns the keys of the data for the fields that have a different name
+ *
+ * @return array<array-key, string>
+ */
+ZEPHIR_DOC_METHOD(Phalcon_Filter_Validation_ValidationInterface, getDataKeys);
+/**
  * Returns the bound entity
  *
  * @return object

@@ -106,7 +106,7 @@ PHP_METHOD(Phalcon_Support_Helper_File_Basename, __invoke)
 	ZVAL_STRING(&_3, "/");
 	ZEPHIR_INIT_VAR(&_4);
 	ZVAL_STRING(&_4, "@");
-	ZEPHIR_CALL_FUNCTION(&_5, "preg_quote", &_6, 174, &_3, &_4);
+	ZEPHIR_CALL_FUNCTION(&_5, "preg_quote", &_6, 175, &_3, &_4);
 	zephir_check_call_status();
 	ZEPHIR_INIT_VAR(&_7);
 	ZEPHIR_CONCAT_SVS(&_7, "@[^", &_5, "]+$@");
@@ -133,7 +133,7 @@ PHP_METHOD(Phalcon_Support_Helper_File_Basename, __invoke)
 	if (1 != ZEPHIR_IS_EMPTY(&suffix_zv)) {
 		ZEPHIR_INIT_VAR(&_8$$3);
 		ZVAL_STRING(&_8$$3, "@");
-		ZEPHIR_CALL_FUNCTION(&_9$$3, "preg_quote", &_6, 174, &suffix_zv, &_8$$3);
+		ZEPHIR_CALL_FUNCTION(&_9$$3, "preg_quote", &_6, 175, &suffix_zv, &_8$$3);
 		zephir_check_call_status();
 		ZEPHIR_INIT_VAR(&_10$$3);
 		ZEPHIR_CONCAT_SVS(&_10$$3, "@", &_9$$3, "$@");

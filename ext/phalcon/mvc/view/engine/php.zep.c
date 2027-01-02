@@ -79,7 +79,7 @@ PHP_METHOD(Phalcon_Mvc_View_Engine_Php, render)
 	zephir_memory_observe(&path_zv);
 	ZVAL_STR_COPY(&path_zv, path);
 	if (mustClean) {
-		ZEPHIR_CALL_FUNCTION(NULL, "ob_clean", NULL, 239);
+		ZEPHIR_CALL_FUNCTION(NULL, "ob_clean", NULL, 240);
 		zephir_check_call_status();
 	}
 	if (Z_TYPE_P(params) == IS_ARRAY) {
@@ -124,7 +124,7 @@ PHP_METHOD(Phalcon_Mvc_View_Engine_Php, render)
 		}
 		ZEPHIR_RESOLVE_METHOD_CACHED(&_6$$6, "setContent", &_zephir_call_cache[0]);
 		zephir_check_call_status();
-		ZEPHIR_CALL_FUNCTION(&_7$$6, "ob_get_contents", NULL, 230);
+		ZEPHIR_CALL_FUNCTION(&_7$$6, "ob_get_contents", NULL, 231);
 		zephir_check_call_status();
 		ZEPHIR_CALL_METHOD_CACHED(NULL, &_6$$6, "setContent", &_zephir_call_cache[0], &_7$$6);
 		ZEPHIR_INIT_NVAR(&_6$$6);

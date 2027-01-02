@@ -496,7 +496,7 @@ PHP_METHOD(Phalcon_Mvc_Application, handle)
 					if (zephir_is_true(&isCanceled)) {
 						ZEPHIR_RESOLVE_METHOD_CACHED(&view, "setContent", &_zephir_call_cache[44]);
 						zephir_check_call_status();
-						ZEPHIR_CALL_FUNCTION(&_42$$35, "ob_get_contents", NULL, 230);
+						ZEPHIR_CALL_FUNCTION(&_42$$35, "ob_get_contents", NULL, 231);
 						zephir_check_call_status();
 						ZEPHIR_CALL_METHOD_CACHED(NULL, &view, "setContent", &_zephir_call_cache[44], &_42$$35);
 						zephir_check_call_status();

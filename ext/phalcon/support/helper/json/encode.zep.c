@@ -166,9 +166,9 @@ PHP_METHOD(Phalcon_Support_Helper_Json_Encode, toEncode)
 	ZVAL_LONG(&_2, depth);
 	ZEPHIR_CALL_FUNCTION(&encoded, "json_encode", &_0, 103, data, &_1, &_2);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&error, "json_last_error", NULL, 226);
+	ZEPHIR_CALL_FUNCTION(&error, "json_last_error", NULL, 227);
 	zephir_check_call_status();
-	ZEPHIR_CALL_FUNCTION(&message, "json_last_error_msg", NULL, 227);
+	ZEPHIR_CALL_FUNCTION(&message, "json_last_error_msg", NULL, 228);
 	zephir_check_call_status();
 	if (!ZEPHIR_IS_LONG_IDENTICAL(&error, 0)) {
 		ZEPHIR_CALL_FUNCTION(NULL, "json_encode", &_0, 103, &__$null);
