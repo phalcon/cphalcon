@@ -15,9 +15,14 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - `Phalcon\Mvc\Micro\Collection` and `Phalcon\Mvc\Micro\CollectionInterface` no longer declare the `$handler` parameter as `callable`, because a handler can also be the name of a method. [#17861](https://github.com/phalcon/cphalcon/issues/17861)
 - `Phalcon\Annotations\AnnotationsFactory::load()` now has the return type `Phalcon\Annotations\Adapter\AdapterInterface`. [#17896](https://github.com/phalcon/cphalcon/issues/17896)
 - `Phalcon\Assets\Manager`, `Phalcon\Forms\Element\AbstractElement` and `Phalcon\Forms\Form` now accept `Phalcon\Contracts\Html\TagLocator`. [#17893](https://github.com/phalcon/cphalcon/issues/17893)
+- `Phalcon\Auth\Adapter\AbstractAdapter::validateCredentials()` now refuses a password that is not text.
 - `Phalcon\Auth\Guard\Session`, `Phalcon\Encryption\Security\JWT\Validator` and `Phalcon\Logger\AbstractLogger` now accept `Phalcon\Contracts\Time\Clock`. [#17879](https://github.com/phalcon/cphalcon/issues/17879)
 - `Phalcon\Container\Provider\Cli`, `Phalcon\Container\Provider\Web` and `Phalcon\ADR\Container\AdrProvider` now register the tag locator with `Phalcon\Contracts\Html\TagLocator`. [#17906](https://github.com/phalcon/cphalcon/issues/17906)
 - `Phalcon\Factory\AbstractFactory::getExceptionClass()` is now abstract. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
+- `Phalcon\Forms\Form` now accepts only the `name` attribute of an element as the key of its value in the data.
+- `Phalcon\Forms\Form` now uses the value of an element with a name such as `roles[]`.
+- `Phalcon\Forms\Form::isValid()` now always writes only the fields of the form to the entity.
+- `Phalcon\Mvc\View::reset()` and `getRender()` now also remove the disabled levels.
 - `Phalcon\Support\AbstractLocator`, `Phalcon\Auth\Adapter\AdapterLocator` and `Phalcon\Auth\Guard\GuardLocator` no longer accept a container. [#17895](https://github.com/phalcon/cphalcon/issues/17895)
 - `Phalcon\Translate\Adapter\Gettext` now changes only the locale of its `category`. The default is now `LC_MESSAGES`. [#17917](https://github.com/phalcon/cphalcon/issues/17917)
 - `Phalcon\Translate\Adapter\Gettext` now gives all translations in UTF-8. [#17917](https://github.com/phalcon/cphalcon/issues/17917)
@@ -45,7 +50,9 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - Added `Phalcon\Translate\Exceptions\LocaleNotInstalled`. [#17916](https://github.com/phalcon/cphalcon/issues/17916)
 - `Phalcon\Auth\Guard\Session::fromOptions()` now finds a clock: the service that `services.clock` names in the options, then `Phalcon\Contracts\Time\Clock` from the container, then the system clock in UTC. [#17882](https://github.com/phalcon/cphalcon/issues/17882)
 - `Phalcon\Container\Provider\Cli`, `Phalcon\Container\Provider\Web` and `Phalcon\ADR\Container\AdrProvider` now register `Phalcon\Contracts\Time\Clock`, a system clock in UTC. [#17906](https://github.com/phalcon/cphalcon/issues/17906)
+- Added `getDataKeys()`, `setDataKeys()` and `setEntity()` to `Phalcon\Filter\Validation\ValidationInterface`.
 - `Phalcon\Logger\LoggerFactory` now accepts a clock: the optional `$clock` parameter of `newInstance()` and the optional `clock` key of `load()`. [#17881](https://github.com/phalcon/cphalcon/issues/17881)
+- Added `reset()` to `Phalcon\Session\ManagerInterface`.
 
 ### Fixed
 
@@ -55,6 +62,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 ### Removed
 
 - The protected `$timezone` property of `Phalcon\Logger\AbstractLogger`. No code used it. [#17881](https://github.com/phalcon/cphalcon/issues/17881)
+- `Phalcon\Auth\Adapter\AbstractAdapter::DUMMY_HASH`.
 - `Phalcon\Factory\AbstractConfigFactory`. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
 - `exception` from the validators of `Phalcon\Filter\Validation\ValidatorFactory`. [#17896](https://github.com/phalcon/cphalcon/issues/17896)
 - `checkConfig()`, `checkConfigElement()`, `getException()` and `$services` from `Phalcon\Factory\AbstractFactory`. [#17894](https://github.com/phalcon/cphalcon/issues/17894)
@@ -104,5 +112,10 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - If your adapter implements the interface and does not extend `Phalcon\Translate\Adapter\AbstractAdapter`, add the method `_()`. It gives the same result as `t()`. This change is manual. [#17918](https://github.com/phalcon/cphalcon/issues/17918)
 - If your code uses `Phalcon\Html\Breadcrumbs`, use the helper: `$tagLocator->breadcrumbs()`. The helper has different markup. To keep the old markup, call `$tagLocator->breadcrumbs('', '')->setTemplate('<dl>%items%</dl>', '<dt><a href="%link%">%text%</a></dt>', '<dt>%text%</dt>')->setSeparator('<dt> / </dt>')`. `remove()` of the helper uses the index of the crumb, not its link. The helper keeps crumbs that have the same link, and it shows one single crumb without a link. This change is manual. [#17938](https://github.com/phalcon/cphalcon/issues/17938)
 - If your code calls `remove()` of `Phalcon\Html\Helper\Breadcrumbs`, subtract 1 from the index: the first crumb now has the index 0. After `remove()`, the crumbs that follow get a new index, so an index is correct only until the next call. To remove more than one crumb, start with the highest index: `remove(1)` and then `remove(3)` is now `remove(2)` and then `remove(0)`. The keys in the result of `toArray()` also change. The result of `render()` does not change. This change is manual. [#17939](https://github.com/phalcon/cphalcon/issues/17939)
-
-
+- `Phalcon\Forms\Form::isValid()` with an entity no longer writes a key of the data that has no element in the form. This is the behavior of 5.26 with the setting `phalcon.form.bind_only_elements`, which is not in this version. If your application needs such a key, add an element for it, or write the value to the entity. This change is manual.
+- If an element of a form has a `name` attribute that is different from its name, the data must have the `name` attribute. The form now ignores the name of the element. If a test or a client sends the name of the element, change it. This change is manual.
+- If a form has an element with a name such as `roles[]`, for example `Phalcon\Forms\Element\Group\CheckGroup`, the form now gives the list to the validators and writes it to the property `roles` of the entity. Before, the form did not find this value. Check the validators of the element and the type of the property. This change is manual.
+- If your class implements `Phalcon\Filter\Validation\ValidationInterface` and does not extend `Phalcon\Filter\Validation`, add the methods `getDataKeys()`, `setDataKeys()` and `setEntity()`. If your class implements `Phalcon\Session\ManagerInterface` and does not extend `Phalcon\Session\Manager`, add the method `reset()`. Without them, PHP stops with a fatal error. These changes are manual.
+- If your adapter uses `DUMMY_HASH` of `Phalcon\Auth\Adapter\AbstractAdapter`, call `burnHash()`. This change is manual.
+- `Phalcon\Mvc\View::getRender()` no longer uses the levels that you disabled before the call. Call `disableLevel()` in the callback of `getRender()`. After `reset()`, call `disableLevel()` again. This change is manual.
+- If your application gives a password that is a number to `Phalcon\Auth`, change it to text. This change is manual.
