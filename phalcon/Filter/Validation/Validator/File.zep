@@ -298,4 +298,25 @@ class File extends AbstractValidatorComposite
 
         parent::__construct(options);
     }
+
+    /**
+     * Checks whether the field can be considered empty. A file field with no
+     * selected file (`UPLOAD_ERR_NO_FILE`) has no value.
+     */
+    public function isAllowEmpty(<Validation> validation, string field) -> bool
+    {
+        var value;
+
+        let value = validation->getValue(field);
+
+        if (
+            typeof value === "array" &&
+            isset value["error"] &&
+            value["error"] === UPLOAD_ERR_NO_FILE
+        ) {
+            let value = null;
+        }
+
+        return this->allowEmpty(field, value);
+    }
 }
