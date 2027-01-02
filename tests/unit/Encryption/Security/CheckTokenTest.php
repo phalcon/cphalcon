@@ -110,6 +110,10 @@ final class CheckTokenTest extends AbstractUnitTestCase
         $this->assertFalse($security->checkToken($tokenKey, [$token]));
         $this->assertFalse($security->checkToken($tokenKey, []));
 
+        $_POST = [$tokenKey => [[$token]]];
+
+        $this->assertFalse($security->checkToken());
+
         $_POST = [$tokenKey => $token];
 
         $this->assertTrue($security->checkToken());
