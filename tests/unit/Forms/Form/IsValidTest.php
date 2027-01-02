@@ -585,6 +585,30 @@ final class IsValidTest extends AbstractUnitTestCase
     }
 
     /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('bindOnlyElementsProvider')]
+    public function testFormsFormIsValidWhitelist(bool $setting): void
+    {
+        Settings::set('form.bind_only_elements', $setting);
+
+        $data = ['name' => 'new', 'role' => 'admin'];
+        $form = new Form();
+        $form->add((new Text('name'))->addValidator(new PresenceOf()));
+        $form->add((new Text('role'))->addValidator(new PresenceOf()));
+
+        $entity = (object) ['name' => 'old', 'role' => 'user'];
+        $this->assertTrue($form->isValid($data, $entity, ['name']));
+        $this->assertSame(['name' => 'new', 'role' => 'user'], (array) $entity);
+
+        $entity = (object) ['name' => 'old', 'role' => 'user'];
+        $form->setWhitelist(['role']);
+        $this->assertTrue($form->isValid($data, $entity));
+        $this->assertSame(['name' => 'old', 'role' => 'admin'], (array) $entity);
+    }
+
+    /**
      * Tests that isValid() without parameters uses the entity stored at
      * construction time and that allowEmpty=[null,''] skips validation for
      * null and empty-string values even when the form is bound to an entity
