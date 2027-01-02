@@ -3742,6 +3742,8 @@ static PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, resetLimit);
 static PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, resetOrderBy);
 static PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, resetWhere);
 static PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, setFlag);
+static PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, subSelect);
+static PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, bindColumn);
 static PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, buildFlags);
 static PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, buildReturning);
 static PHP_METHOD(Phalcon_DataMapper_Query_AbstractQuery, indent);
@@ -3813,6 +3815,16 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_datamapper_query_abstrac
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, enable, _IS_BOOL, 0, "true")
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_phalcon_datamapper_query_abstractquery_subselect, 0, 0, Phalcon\\DataMapper\\Query\\Select, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_datamapper_query_abstractquery_bindcolumn, 0, 3, IS_VOID, 0)
+
+	ZEND_ARG_TYPE_INFO(0, column, IS_STRING, 0)
+	ZEND_ARG_INFO(0, value)
+	ZEND_ARG_TYPE_INFO(0, type, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_datamapper_query_abstractquery_buildflags, 0, 0, 0)
 ZEND_END_ARG_INFO()
 
@@ -3843,6 +3855,8 @@ PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, perform, arginfo_phalcon_datamapp
 	PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, resetOrderBy, arginfo_phalcon_datamapper_query_abstractquery_resetorderby, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, resetWhere, arginfo_phalcon_datamapper_query_abstractquery_resetwhere, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, setFlag, arginfo_phalcon_datamapper_query_abstractquery_setflag, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, subSelect, arginfo_phalcon_datamapper_query_abstractquery_subselect, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, bindColumn, arginfo_phalcon_datamapper_query_abstractquery_bindcolumn, ZEND_ACC_PROTECTED)
 PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, buildFlags, arginfo_phalcon_datamapper_query_abstractquery_buildflags, ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, buildReturning, arginfo_phalcon_datamapper_query_abstractquery_buildreturning, ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_DataMapper_Query_AbstractQuery, indent, arginfo_phalcon_datamapper_query_abstractquery_indent, ZEND_ACC_PROTECTED)
@@ -4705,6 +4719,11 @@ ZEPHIR_INIT_FUNCS(phalcon_datamapper_pdo_connection_pdointerface_method_entry) {
 	PHP_ABSTRACT_ME(Phalcon_DataMapper_Pdo_Connection_PdoInterface, setAttribute, arginfo_phalcon_datamapper_pdo_connection_pdointerface_setattribute)
 	PHP_FE_END
 };
+
+zend_class_entry *phalcon_datamapper_pdo_exception_exception_ce;
+
+ZEPHIR_INIT_CLASS(Phalcon_DataMapper_Pdo_Exception_Exception);
+
 
 zend_class_entry *phalcon_db_adapter_abstractadapter_ce;
 
@@ -6314,11 +6333,6 @@ ZEPHIR_INIT_FUNCS(phalcon_datamapper_pdo_connection_connectioninterface_method_e
 	PHP_ABSTRACT_ME(Phalcon_DataMapper_Pdo_Connection_ConnectionInterface, setProfiler, arginfo_phalcon_datamapper_pdo_connection_connectioninterface_setprofiler)
 	PHP_FE_END
 };
-
-zend_class_entry *phalcon_datamapper_pdo_exception_exception_ce;
-
-ZEPHIR_INIT_CLASS(Phalcon_DataMapper_Pdo_Exception_Exception);
-
 
 zend_class_entry *phalcon_datamapper_query_abstractconditions_ce;
 
@@ -10154,11 +10168,14 @@ static PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, setParameter);
 static PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, setParameters);
 static PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, setParams);
 static PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, setReturnedValue);
+static PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, wasCanceled);
 static PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, wasForwarded);
 static PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, handleException);
 static PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, resolveEmptyProperties);
 static PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, throwDispatchException);
 static PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, toCamelCase);
+static PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, clearLastDispatch);
+static PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, runDispatchLoop);
 static PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, getEventsManager);
 static PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, setEventsManager);
 static PHP_METHOD(Phalcon_Dispatcher_AbstractDispatcher, fireManagerEvent);
@@ -10315,6 +10332,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_dispatcher_abstractdispa
 	ZEND_ARG_INFO(0, value)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_dispatcher_abstractdispatcher_wascanceled, 0, 0, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_dispatcher_abstractdispatcher_wasforwarded, 0, 0, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
@@ -10332,6 +10352,12 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_dispatcher_abstractdispatcher_tocamelcase, 0, 1, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO(0, input, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_dispatcher_abstractdispatcher_clearlastdispatch, 0, 0, IS_VOID, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_dispatcher_abstractdispatcher_rundispatchloop, 0, 0, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_phalcon_dispatcher_abstractdispatcher_geteventsmanager, 0, 0, Phalcon\\Events\\ManagerInterface, 1)
@@ -10387,11 +10413,14 @@ PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, getReturnedValue, arginfo_phalcon_
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, setParameters, arginfo_phalcon_dispatcher_abstractdispatcher_setparameters, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, setParams, arginfo_phalcon_dispatcher_abstractdispatcher_setparams, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, setReturnedValue, arginfo_phalcon_dispatcher_abstractdispatcher_setreturnedvalue, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, wasCanceled, arginfo_phalcon_dispatcher_abstractdispatcher_wascanceled, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, wasForwarded, arginfo_phalcon_dispatcher_abstractdispatcher_wasforwarded, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, handleException, arginfo_phalcon_dispatcher_abstractdispatcher_handleexception, ZEND_ACC_ABSTRACT|ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, resolveEmptyProperties, arginfo_phalcon_dispatcher_abstractdispatcher_resolveemptyproperties, ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, throwDispatchException, arginfo_phalcon_dispatcher_abstractdispatcher_throwdispatchexception, ZEND_ACC_ABSTRACT|ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, toCamelCase, arginfo_phalcon_dispatcher_abstractdispatcher_tocamelcase, ZEND_ACC_PROTECTED)
+	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, clearLastDispatch, arginfo_phalcon_dispatcher_abstractdispatcher_clearlastdispatch, ZEND_ACC_PRIVATE)
+PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, runDispatchLoop, arginfo_phalcon_dispatcher_abstractdispatcher_rundispatchloop, ZEND_ACC_PRIVATE)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, getEventsManager, arginfo_phalcon_dispatcher_abstractdispatcher_geteventsmanager, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, setEventsManager, arginfo_phalcon_dispatcher_abstractdispatcher_seteventsmanager, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Dispatcher_AbstractDispatcher, fireManagerEvent, arginfo_phalcon_dispatcher_abstractdispatcher_firemanagerevent, ZEND_ACC_PROTECTED)
@@ -25596,6 +25625,20 @@ ZEPHIR_INIT_FUNCS(phalcon_datamapper_pdo_exception_drivernotsupported_method_ent
 	PHP_FE_END
 };
 
+zend_class_entry *phalcon_datamapper_pdo_exception_innerselecthasvalues_ce;
+
+ZEPHIR_INIT_CLASS(Phalcon_DataMapper_Pdo_Exception_InnerSelectHasValues);
+
+static PHP_METHOD(Phalcon_DataMapper_Pdo_Exception_InnerSelectHasValues, __construct);
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_datamapper_pdo_exception_innerselecthasvalues___construct, 0, 0, 0)
+ZEND_END_ARG_INFO()
+
+ZEPHIR_INIT_FUNCS(phalcon_datamapper_pdo_exception_innerselecthasvalues_method_entry) {
+PHP_ME(Phalcon_DataMapper_Pdo_Exception_InnerSelectHasValues, __construct, arginfo_phalcon_datamapper_pdo_exception_innerselecthasvalues___construct, ZEND_ACC_PUBLIC|ZEND_ACC_CTOR)
+	PHP_FE_END
+};
+
 zend_class_entry *phalcon_datamapper_pdo_exception_operationcancelled_ce;
 
 ZEPHIR_INIT_CLASS(Phalcon_DataMapper_Pdo_Exception_OperationCancelled);
@@ -26055,7 +26098,6 @@ static PHP_METHOD(Phalcon_DataMapper_Query_Select, having);
 static PHP_METHOD(Phalcon_DataMapper_Query_Select, join);
 static PHP_METHOD(Phalcon_DataMapper_Query_Select, orHaving);
 static PHP_METHOD(Phalcon_DataMapper_Query_Select, reset);
-static PHP_METHOD(Phalcon_DataMapper_Query_Select, subSelect);
 static PHP_METHOD(Phalcon_DataMapper_Query_Select, union);
 static PHP_METHOD(Phalcon_DataMapper_Query_Select, unionAll);
 static PHP_METHOD(Phalcon_DataMapper_Query_Select, getCurrentStatement);
@@ -26138,9 +26180,6 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_datamapper_query_select_reset, 0, 0, IS_VOID, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_phalcon_datamapper_query_select_subselect, 0, 0, Phalcon\\DataMapper\\Query\\Select, 0)
-ZEND_END_ARG_INFO()
-
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_phalcon_datamapper_query_select_union, 0, 0, Phalcon\\DataMapper\\Query\\Select, 0)
 ZEND_END_ARG_INFO()
 
@@ -26174,7 +26213,6 @@ ZEPHIR_INIT_FUNCS(phalcon_datamapper_query_select_method_entry) {
 	PHP_ME(Phalcon_DataMapper_Query_Select, join, arginfo_phalcon_datamapper_query_select_join, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_DataMapper_Query_Select, orHaving, arginfo_phalcon_datamapper_query_select_orhaving, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_DataMapper_Query_Select, reset, arginfo_phalcon_datamapper_query_select_reset, ZEND_ACC_PUBLIC)
-	PHP_ME(Phalcon_DataMapper_Query_Select, subSelect, arginfo_phalcon_datamapper_query_select_subselect, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_DataMapper_Query_Select, union, arginfo_phalcon_datamapper_query_select_union, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_DataMapper_Query_Select, unionAll, arginfo_phalcon_datamapper_query_select_unionall, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_DataMapper_Query_Select, getCurrentStatement, arginfo_phalcon_datamapper_query_select_getcurrentstatement, ZEND_ACC_PROTECTED)
@@ -32351,6 +32389,7 @@ static PHP_METHOD(Phalcon_Filter_Validation, appendMessage);
 static PHP_METHOD(Phalcon_Filter_Validation, bind);
 static PHP_METHOD(Phalcon_Filter_Validation, fails);
 static PHP_METHOD(Phalcon_Filter_Validation, getData);
+static PHP_METHOD(Phalcon_Filter_Validation, getDataKeys);
 static PHP_METHOD(Phalcon_Filter_Validation, getEntity);
 static PHP_METHOD(Phalcon_Filter_Validation, getFilters);
 static PHP_METHOD(Phalcon_Filter_Validation, getLabel);
@@ -32361,12 +32400,14 @@ static PHP_METHOD(Phalcon_Filter_Validation, getValueByData);
 static PHP_METHOD(Phalcon_Filter_Validation, getValueByEntity);
 static PHP_METHOD(Phalcon_Filter_Validation, rule);
 static PHP_METHOD(Phalcon_Filter_Validation, rules);
+static PHP_METHOD(Phalcon_Filter_Validation, setDataKeys);
 static PHP_METHOD(Phalcon_Filter_Validation, setEntity);
 static PHP_METHOD(Phalcon_Filter_Validation, setFilters);
 static PHP_METHOD(Phalcon_Filter_Validation, setLabels);
 static PHP_METHOD(Phalcon_Filter_Validation, setValidators);
 static PHP_METHOD(Phalcon_Filter_Validation, validate);
 static PHP_METHOD(Phalcon_Filter_Validation, preChecking);
+static PHP_METHOD(Phalcon_Filter_Validation, isInternalField);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_filter_validation___construct, 0, 0, 0)
 ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, validators, IS_ARRAY, 0, "[]")
@@ -32399,6 +32440,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_filter_validation_fails,
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_filter_validation_getdata, 0, 0, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_filter_validation_getdatakeys, 0, 0, IS_ARRAY, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_filter_validation_getentity, 0, 0, 0)
@@ -32442,6 +32486,10 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_phalcon_filter_validation_rules,
 	ZEND_ARG_ARRAY_INFO(0, validators, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_phalcon_filter_validation_setdatakeys, 0, 1, MAY_BE_STATIC)
+	ZEND_ARG_ARRAY_INFO(0, dataKeys, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_filter_validation_setentity, 0, 1, IS_VOID, 0)
 
 	ZEND_ARG_INFO(0, entity)
@@ -32472,6 +32520,11 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_filter_validation_preche
 	ZEND_ARG_OBJ_INFO(0, validator, Phalcon\\Filter\\Validation\\ValidatorInterface, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_filter_validation_isinternalfield, 0, 2, _IS_BOOL, 0)
+	ZEND_ARG_INFO(0, entity)
+	ZEND_ARG_TYPE_INFO(0, field, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_filter_validation_zephir_init_static_properties_phalcon_filter_validation, 0, 0, 0)
 ZEND_END_ARG_INFO()
 
@@ -32484,6 +32537,7 @@ ZEPHIR_INIT_FUNCS(phalcon_filter_validation_method_entry) {
 	PHP_ME(Phalcon_Filter_Validation, bind, arginfo_phalcon_filter_validation_bind, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Filter_Validation, fails, arginfo_phalcon_filter_validation_fails, ZEND_ACC_PUBLIC)
 PHP_ME(Phalcon_Filter_Validation, getData, arginfo_phalcon_filter_validation_getdata, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Filter_Validation, getDataKeys, arginfo_phalcon_filter_validation_getdatakeys, ZEND_ACC_PUBLIC)
 PHP_ME(Phalcon_Filter_Validation, getEntity, arginfo_phalcon_filter_validation_getentity, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Filter_Validation, getFilters, arginfo_phalcon_filter_validation_getfilters, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Filter_Validation, getLabel, arginfo_phalcon_filter_validation_getlabel, ZEND_ACC_PUBLIC)
@@ -32494,12 +32548,14 @@ PHP_ME(Phalcon_Filter_Validation, getEntity, arginfo_phalcon_filter_validation_g
 	PHP_ME(Phalcon_Filter_Validation, getValueByEntity, arginfo_phalcon_filter_validation_getvaluebyentity, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Filter_Validation, rule, arginfo_phalcon_filter_validation_rule, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Filter_Validation, rules, arginfo_phalcon_filter_validation_rules, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Filter_Validation, setDataKeys, arginfo_phalcon_filter_validation_setdatakeys, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Filter_Validation, setEntity, arginfo_phalcon_filter_validation_setentity, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Filter_Validation, setFilters, arginfo_phalcon_filter_validation_setfilters, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Filter_Validation, setLabels, arginfo_phalcon_filter_validation_setlabels, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Filter_Validation, setValidators, arginfo_phalcon_filter_validation_setvalidators, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Filter_Validation, validate, arginfo_phalcon_filter_validation_validate, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Filter_Validation, preChecking, arginfo_phalcon_filter_validation_prechecking, ZEND_ACC_PROTECTED)
+	PHP_ME(Phalcon_Filter_Validation, isInternalField, arginfo_phalcon_filter_validation_isinternalfield, ZEND_ACC_PRIVATE)
 	PHP_FE_END
 };
 
@@ -34117,6 +34173,11 @@ static PHP_METHOD(Phalcon_Forms_Form, setUserOptions);
 static PHP_METHOD(Phalcon_Forms_Form, setValidation);
 static PHP_METHOD(Phalcon_Forms_Form, setWhitelist);
 static PHP_METHOD(Phalcon_Forms_Form, valid);
+static PHP_METHOD(Phalcon_Forms_Form, getDataKey);
+static PHP_METHOD(Phalcon_Forms_Form, getDataKeys);
+static PHP_METHOD(Phalcon_Forms_Form, getValueKeys);
+static PHP_METHOD(Phalcon_Forms_Form, isInternalField);
+static PHP_METHOD(Phalcon_Forms_Form, removeElementNames);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_forms_form___construct, 0, 0, 0)
 	ZEND_ARG_INFO_WITH_DEFAULT_VALUE(0, entity, "null")
@@ -34275,6 +34336,26 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_forms_form_valid, 0, 0, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_forms_form_getdatakey, 0, 1, IS_STRING, 0)
+	ZEND_ARG_TYPE_INFO(0, name, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_forms_form_getdatakeys, 0, 0, IS_ARRAY, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_forms_form_getvaluekeys, 0, 1, IS_ARRAY, 0)
+	ZEND_ARG_TYPE_INFO(0, name, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_forms_form_isinternalfield, 0, 2, _IS_BOOL, 0)
+	ZEND_ARG_INFO(0, entity)
+	ZEND_ARG_TYPE_INFO(0, field, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_forms_form_removeelementnames, 0, 1, IS_ARRAY, 0)
+	ZEND_ARG_ARRAY_INFO(0, data, 0)
+ZEND_END_ARG_INFO()
+
 ZEPHIR_INIT_FUNCS(phalcon_forms_form_method_entry) {
 	PHP_ME(Phalcon_Forms_Form, __construct, arginfo_phalcon_forms_form___construct, ZEND_ACC_PUBLIC|ZEND_ACC_CTOR)
 	PHP_ME(Phalcon_Forms_Form, add, arginfo_phalcon_forms_form_add, ZEND_ACC_PUBLIC)
@@ -34316,6 +34397,11 @@ PHP_ME(Phalcon_Forms_Form, getEntity, arginfo_phalcon_forms_form_getentity, ZEND
 	PHP_ME(Phalcon_Forms_Form, setValidation, arginfo_phalcon_forms_form_setvalidation, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Forms_Form, setWhitelist, arginfo_phalcon_forms_form_setwhitelist, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Forms_Form, valid, arginfo_phalcon_forms_form_valid, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Forms_Form, getDataKey, arginfo_phalcon_forms_form_getdatakey, ZEND_ACC_PRIVATE)
+	PHP_ME(Phalcon_Forms_Form, getDataKeys, arginfo_phalcon_forms_form_getdatakeys, ZEND_ACC_PRIVATE)
+	PHP_ME(Phalcon_Forms_Form, getValueKeys, arginfo_phalcon_forms_form_getvaluekeys, ZEND_ACC_PRIVATE)
+	PHP_ME(Phalcon_Forms_Form, isInternalField, arginfo_phalcon_forms_form_isinternalfield, ZEND_ACC_PRIVATE)
+	PHP_ME(Phalcon_Forms_Form, removeElementNames, arginfo_phalcon_forms_form_removeelementnames, ZEND_ACC_PRIVATE)
 	PHP_FE_END
 };
 
@@ -35525,6 +35611,15 @@ zend_class_entry *phalcon_html_helper_input_radio_ce;
 
 ZEPHIR_INIT_CLASS(Phalcon_Html_Helper_Input_Radio);
 
+static PHP_METHOD(Phalcon_Html_Helper_Input_Radio, processUnchecked);
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_html_helper_input_radio_processunchecked, 0, 0, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEPHIR_INIT_FUNCS(phalcon_html_helper_input_radio_method_entry) {
+	PHP_ME(Phalcon_Html_Helper_Input_Radio, processUnchecked, arginfo_phalcon_html_helper_input_radio_processunchecked, ZEND_ACC_PROTECTED)
+	PHP_FE_END
+};
 
 zend_class_entry *phalcon_html_helper_input_radiogroup_ce;
 
@@ -37919,6 +38014,7 @@ static PHP_METHOD(Phalcon_Image_Adapter_Imagick, processSave);
 static PHP_METHOD(Phalcon_Image_Adapter_Imagick, processSharpen);
 static PHP_METHOD(Phalcon_Image_Adapter_Imagick, processText);
 static PHP_METHOD(Phalcon_Image_Adapter_Imagick, processWatermark);
+static PHP_METHOD(Phalcon_Image_Adapter_Imagick, assertFramesLimit);
 static PHP_METHOD(Phalcon_Image_Adapter_Imagick, check);
 static PHP_METHOD(Phalcon_Image_Adapter_Imagick, setFramesFormat);
 static PHP_METHOD(Phalcon_Image_Adapter_Imagick, phpFclose);
@@ -38051,6 +38147,11 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_image_adapter_imagick_pr
 	ZEND_ARG_TYPE_INFO(0, opacity, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_image_adapter_imagick_assertframeslimit, 0, 1, IS_VOID, 0)
+
+	ZEND_ARG_INFO(0, image)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_image_adapter_imagick_check, 0, 0, IS_VOID, 0)
 ZEND_END_ARG_INFO()
 
@@ -38144,6 +38245,7 @@ PHP_ME(Phalcon_Image_Adapter_Imagick, __destruct, arginfo_phalcon_image_adapter_
 	PHP_ME(Phalcon_Image_Adapter_Imagick, processSharpen, arginfo_phalcon_image_adapter_imagick_processsharpen, ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_Image_Adapter_Imagick, processText, arginfo_phalcon_image_adapter_imagick_processtext, ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_Image_Adapter_Imagick, processWatermark, arginfo_phalcon_image_adapter_imagick_processwatermark, ZEND_ACC_PROTECTED)
+	PHP_ME(Phalcon_Image_Adapter_Imagick, assertFramesLimit, arginfo_phalcon_image_adapter_imagick_assertframeslimit, ZEND_ACC_PRIVATE)
 	PHP_ME(Phalcon_Image_Adapter_Imagick, check, arginfo_phalcon_image_adapter_imagick_check, ZEND_ACC_PRIVATE)
 	PHP_ME(Phalcon_Image_Adapter_Imagick, setFramesFormat, arginfo_phalcon_image_adapter_imagick_setframesformat, ZEND_ACC_PRIVATE)
 	PHP_ME(Phalcon_Image_Adapter_Imagick, phpFclose, arginfo_phalcon_image_adapter_imagick_phpfclose, ZEND_ACC_PROTECTED|ZEND_ACC_STATIC)
@@ -38378,6 +38480,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_phalcon_image_imagefactory_newins
 	ZEND_ARG_TYPE_INFO(0, file, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, width, IS_LONG, 1, "null")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, height, IS_LONG, 1, "null")
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, maxPixels, IS_LONG, 0, "0")
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_image_imagefactory_getexceptionclass, 0, 0, IS_STRING, 0)
@@ -39042,6 +39145,7 @@ static PHP_METHOD(Phalcon_Messages_Message, setField);
 static PHP_METHOD(Phalcon_Messages_Message, setMessage);
 static PHP_METHOD(Phalcon_Messages_Message, setMetaData);
 static PHP_METHOD(Phalcon_Messages_Message, setType);
+static PHP_METHOD(Phalcon_Messages_Message, replaceObjects);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_messages_message___construct, 0, 0, 1)
 	ZEND_ARG_TYPE_INFO(0, message, IS_STRING, 0)
@@ -39092,6 +39196,10 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_phalcon_messages_message_settype,
 	ZEND_ARG_TYPE_INFO(0, type, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_messages_message_replaceobjects, 0, 1, IS_ARRAY, 0)
+	ZEND_ARG_ARRAY_INFO(0, metaData, 0)
+ZEND_END_ARG_INFO()
+
 ZEPHIR_INIT_FUNCS(phalcon_messages_message_method_entry) {
 	PHP_ME(Phalcon_Messages_Message, __construct, arginfo_phalcon_messages_message___construct, ZEND_ACC_PUBLIC|ZEND_ACC_CTOR)
 	PHP_ME(Phalcon_Messages_Message, __toString, arginfo_phalcon_messages_message___tostring, ZEND_ACC_PUBLIC)
@@ -39106,6 +39214,7 @@ ZEPHIR_INIT_FUNCS(phalcon_messages_message_method_entry) {
 	PHP_ME(Phalcon_Messages_Message, setMessage, arginfo_phalcon_messages_message_setmessage, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Messages_Message, setMetaData, arginfo_phalcon_messages_message_setmetadata, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Messages_Message, setType, arginfo_phalcon_messages_message_settype, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Messages_Message, replaceObjects, arginfo_phalcon_messages_message_replaceobjects, ZEND_ACC_PRIVATE)
 	PHP_FE_END
 };
 
@@ -39285,6 +39394,7 @@ static PHP_METHOD(Phalcon_Mvc_Application, handle);
 static PHP_METHOD(Phalcon_Mvc_Application, sendCookiesOnHandleRequest);
 static PHP_METHOD(Phalcon_Mvc_Application, sendHeadersOnHandleRequest);
 static PHP_METHOD(Phalcon_Mvc_Application, useImplicitView);
+static PHP_METHOD(Phalcon_Mvc_Application, isViewCanceled);
 static PHP_METHOD(Phalcon_Mvc_Application, phpFclose);
 static PHP_METHOD(Phalcon_Mvc_Application, phpFgetCsv);
 static PHP_METHOD(Phalcon_Mvc_Application, phpFileExists);
@@ -39311,6 +39421,11 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_phalcon_mvc_application_useimplicitview, 0, 1, MAY_BE_STATIC)
 	ZEND_ARG_TYPE_INFO(0, implicitView, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_application_isviewcanceled, 0, 2, _IS_BOOL, 0)
+	ZEND_ARG_INFO(0, dispatcher)
+	ZEND_ARG_INFO(0, view)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_application_phpfclose, 0, 1, _IS_BOOL, 0)
@@ -39382,6 +39497,7 @@ ZEPHIR_INIT_FUNCS(phalcon_mvc_application_method_entry) {
 	PHP_ME(Phalcon_Mvc_Application, sendCookiesOnHandleRequest, arginfo_phalcon_mvc_application_sendcookiesonhandlerequest, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Application, sendHeadersOnHandleRequest, arginfo_phalcon_mvc_application_sendheadersonhandlerequest, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Application, useImplicitView, arginfo_phalcon_mvc_application_useimplicitview, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Mvc_Application, isViewCanceled, arginfo_phalcon_mvc_application_isviewcanceled, ZEND_ACC_PRIVATE)
 	PHP_ME(Phalcon_Mvc_Application, phpFclose, arginfo_phalcon_mvc_application_phpfclose, ZEND_ACC_PROTECTED|ZEND_ACC_STATIC)
 	PHP_ME(Phalcon_Mvc_Application, phpFgetCsv, arginfo_phalcon_mvc_application_phpfgetcsv, ZEND_ACC_PROTECTED|ZEND_ACC_STATIC)
 	PHP_ME(Phalcon_Mvc_Application, phpFileExists, arginfo_phalcon_mvc_application_phpfileexists, ZEND_ACC_PROTECTED|ZEND_ACC_STATIC)
@@ -40209,6 +40325,7 @@ static PHP_METHOD(Phalcon_Mvc_Model, getWriteConnectionService);
 static PHP_METHOD(Phalcon_Mvc_Model, hasChanged);
 static PHP_METHOD(Phalcon_Mvc_Model, hasSnapshotData);
 static PHP_METHOD(Phalcon_Mvc_Model, hasUpdated);
+static PHP_METHOD(Phalcon_Mvc_Model, isInternalSetter);
 static PHP_METHOD(Phalcon_Mvc_Model, isRelationshipLoaded);
 static PHP_METHOD(Phalcon_Mvc_Model, jsonSerialize);
 static PHP_METHOD(Phalcon_Mvc_Model, readAttribute);
@@ -40487,6 +40604,10 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_model_hasupdated, 0, 0, _IS_BOOL, 0)
 	ZEND_ARG_INFO_WITH_DEFAULT_VALUE(0, fieldName, "null")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, allFields, _IS_BOOL, 0, "false")
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_model_isinternalsetter, 0, 1, _IS_BOOL, 0)
+	ZEND_ARG_TYPE_INFO(0, setter, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_model_isrelationshiploaded, 0, 1, _IS_BOOL, 0)
@@ -40797,6 +40918,7 @@ ZEPHIR_INIT_FUNCS(phalcon_mvc_model_method_entry) {
 	PHP_ME(Phalcon_Mvc_Model, hasChanged, arginfo_phalcon_mvc_model_haschanged, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Model, hasSnapshotData, arginfo_phalcon_mvc_model_hassnapshotdata, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Model, hasUpdated, arginfo_phalcon_mvc_model_hasupdated, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Mvc_Model, isInternalSetter, arginfo_phalcon_mvc_model_isinternalsetter, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Model, isRelationshipLoaded, arginfo_phalcon_mvc_model_isrelationshiploaded, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Model, jsonSerialize, arginfo_phalcon_mvc_model_jsonserialize, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Model, readAttribute, arginfo_phalcon_mvc_model_readattribute, ZEND_ACC_PUBLIC)
@@ -42847,7 +42969,7 @@ static PHP_METHOD(Phalcon_Mvc_Model_MetaData_Apcu, __construct);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_mvc_model_metadata_apcu___construct, 0, 0, 1)
 	ZEND_ARG_OBJ_INFO(0, factory, Phalcon\\Cache\\AdapterFactory, 0)
-ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, options, IS_ARRAY, 1, "null")
+ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, options, IS_ARRAY, 0, "[]")
 ZEND_END_ARG_INFO()
 
 ZEPHIR_INIT_FUNCS(phalcon_mvc_model_metadata_apcu_method_entry) {
@@ -43318,7 +43440,10 @@ static PHP_METHOD(Phalcon_Mvc_Model_Query, prepareDelete);
 static PHP_METHOD(Phalcon_Mvc_Model_Query, prepareInsert);
 static PHP_METHOD(Phalcon_Mvc_Model_Query, prepareSelect);
 static PHP_METHOD(Phalcon_Mvc_Model_Query, prepareUpdate);
-static PHP_METHOD(Phalcon_Mvc_Model_Query, refreshSchemasInIntermediate);
+static PHP_METHOD(Phalcon_Mvc_Model_Query, getPlaceholderNames);
+static PHP_METHOD(Phalcon_Mvc_Model_Query, hasSameSources);
+static PHP_METHOD(Phalcon_Mvc_Model_Query, loadModel);
+static PHP_METHOD(Phalcon_Mvc_Model_Query, replacePlaceholders);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_mvc_model_query___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, phql, IS_STRING, 1, "null")
@@ -43549,8 +43674,24 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_model_query_prepareupdate, 0, 0, IS_ARRAY, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_model_query_refreshschemasinintermediate, 0, 1, IS_ARRAY, 0)
-	ZEND_ARG_ARRAY_INFO(0, irPhql, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_model_query_getplaceholdernames, 0, 1, IS_ARRAY, 0)
+	ZEND_ARG_ARRAY_INFO(0, expression, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_model_query_hassamesources, 0, 1, _IS_BOOL, 0)
+	ZEND_ARG_TYPE_INFO(0, cacheKey, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_phalcon_mvc_model_query_loadmodel, 0, 2, Phalcon\\Mvc\\ModelInterface, 0)
+	ZEND_ARG_OBJ_INFO(0, manager, Phalcon\\Mvc\\Model\\ManagerInterface, 0)
+	ZEND_ARG_TYPE_INFO(0, modelName, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_model_query_replaceplaceholders, 0, 3, IS_ARRAY, 0)
+	ZEND_ARG_OBJ_INFO(0, connection, Phalcon\\Db\\Adapter\\AdapterInterface, 0)
+	ZEND_ARG_ARRAY_INFO(0, expression, 0)
+	ZEND_ARG_ARRAY_INFO(0, bindParams, 0)
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, isLimit, _IS_BOOL, 0, "false")
 ZEND_END_ARG_INFO()
 
 ZEPHIR_INIT_FUNCS(phalcon_mvc_model_query_method_entry) {
@@ -43606,7 +43747,10 @@ ZEPHIR_INIT_FUNCS(phalcon_mvc_model_query_method_entry) {
 	PHP_ME(Phalcon_Mvc_Model_Query, prepareInsert, arginfo_phalcon_mvc_model_query_prepareinsert, ZEND_ACC_FINAL|ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_Mvc_Model_Query, prepareSelect, arginfo_phalcon_mvc_model_query_prepareselect, ZEND_ACC_FINAL|ZEND_ACC_PROTECTED)
 	PHP_ME(Phalcon_Mvc_Model_Query, prepareUpdate, arginfo_phalcon_mvc_model_query_prepareupdate, ZEND_ACC_FINAL|ZEND_ACC_PROTECTED)
-	PHP_ME(Phalcon_Mvc_Model_Query, refreshSchemasInIntermediate, arginfo_phalcon_mvc_model_query_refreshschemasinintermediate, ZEND_ACC_FINAL|ZEND_ACC_PROTECTED)
+	PHP_ME(Phalcon_Mvc_Model_Query, getPlaceholderNames, arginfo_phalcon_mvc_model_query_getplaceholdernames, ZEND_ACC_PRIVATE)
+	PHP_ME(Phalcon_Mvc_Model_Query, hasSameSources, arginfo_phalcon_mvc_model_query_hassamesources, ZEND_ACC_PRIVATE)
+	PHP_ME(Phalcon_Mvc_Model_Query, loadModel, arginfo_phalcon_mvc_model_query_loadmodel, ZEND_ACC_PRIVATE)
+	PHP_ME(Phalcon_Mvc_Model_Query, replacePlaceholders, arginfo_phalcon_mvc_model_query_replaceplaceholders, ZEND_ACC_PRIVATE)
 	PHP_FE_END
 };
 
@@ -45432,6 +45576,7 @@ static PHP_METHOD(Phalcon_Mvc_Router_Annotations, setActionPreformatCallback);
 static PHP_METHOD(Phalcon_Mvc_Router_Annotations, getActionPreformatCallback);
 static PHP_METHOD(Phalcon_Mvc_Router_Annotations, setControllerSuffix);
 static PHP_METHOD(Phalcon_Mvc_Router_Annotations, resolveArgument);
+static PHP_METHOD(Phalcon_Mvc_Router_Annotations, removeAnnotationRoutes);
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_phalcon_mvc_router_annotations_addmoduleresource, 0, 2, MAY_BE_STATIC)
 	ZEND_ARG_TYPE_INFO(0, module, IS_STRING, 0)
@@ -45486,6 +45631,9 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_mvc_router_annotations_resolveargument, 0
 	ZEND_ARG_TYPE_INFO(0, name, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_router_annotations_removeannotationroutes, 0, 0, IS_VOID, 0)
+ZEND_END_ARG_INFO()
+
 ZEPHIR_INIT_FUNCS(phalcon_mvc_router_annotations_method_entry) {
 	PHP_ME(Phalcon_Mvc_Router_Annotations, addModuleResource, arginfo_phalcon_mvc_router_annotations_addmoduleresource, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Router_Annotations, addResource, arginfo_phalcon_mvc_router_annotations_addresource, ZEND_ACC_PUBLIC)
@@ -45498,6 +45646,7 @@ ZEPHIR_INIT_FUNCS(phalcon_mvc_router_annotations_method_entry) {
 PHP_ME(Phalcon_Mvc_Router_Annotations, getActionPreformatCallback, arginfo_phalcon_mvc_router_annotations_getactionpreformatcallback, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Router_Annotations, setControllerSuffix, arginfo_phalcon_mvc_router_annotations_setcontrollersuffix, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Router_Annotations, resolveArgument, arginfo_phalcon_mvc_router_annotations_resolveargument, ZEND_ACC_PROTECTED)
+	PHP_ME(Phalcon_Mvc_Router_Annotations, removeAnnotationRoutes, arginfo_phalcon_mvc_router_annotations_removeannotationroutes, ZEND_ACC_PRIVATE)
 	PHP_FE_END
 };
 
@@ -45885,6 +46034,40 @@ PHP_ME(Phalcon_Mvc_Router_Group, getBeforeMatch, arginfo_phalcon_mvc_router_grou
 	PHP_FE_END
 };
 
+zend_class_entry *phalcon_mvc_router_groupbeforematch_ce;
+
+ZEPHIR_INIT_CLASS(Phalcon_Mvc_Router_GroupBeforeMatch);
+
+static PHP_METHOD(Phalcon_Mvc_Router_GroupBeforeMatch, __construct);
+static PHP_METHOD(Phalcon_Mvc_Router_GroupBeforeMatch, __invoke);
+static PHP_METHOD(Phalcon_Mvc_Router_GroupBeforeMatch, hasClosure);
+static PHP_METHOD(Phalcon_Mvc_Router_GroupBeforeMatch, toArray);
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_mvc_router_groupbeforematch___construct, 0, 0, 2)
+	ZEND_ARG_INFO(0, group)
+	ZEND_ARG_INFO(0, route)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_router_groupbeforematch___invoke, 0, 3, _IS_BOOL, 0)
+	ZEND_ARG_TYPE_INFO(0, uri, IS_STRING, 0)
+	ZEND_ARG_OBJ_INFO(0, route, Phalcon\\Mvc\\Router\\RouteInterface, 0)
+	ZEND_ARG_OBJ_INFO(0, router, Phalcon\\Mvc\\RouterInterface, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_router_groupbeforematch_hasclosure, 0, 0, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_router_groupbeforematch_toarray, 0, 0, IS_ARRAY, 0)
+ZEND_END_ARG_INFO()
+
+ZEPHIR_INIT_FUNCS(phalcon_mvc_router_groupbeforematch_method_entry) {
+	PHP_ME(Phalcon_Mvc_Router_GroupBeforeMatch, __construct, arginfo_phalcon_mvc_router_groupbeforematch___construct, ZEND_ACC_PUBLIC|ZEND_ACC_CTOR)
+	PHP_ME(Phalcon_Mvc_Router_GroupBeforeMatch, __invoke, arginfo_phalcon_mvc_router_groupbeforematch___invoke, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Mvc_Router_GroupBeforeMatch, hasClosure, arginfo_phalcon_mvc_router_groupbeforematch_hasclosure, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Mvc_Router_GroupBeforeMatch, toArray, arginfo_phalcon_mvc_router_groupbeforematch_toarray, ZEND_ACC_PUBLIC)
+	PHP_FE_END
+};
+
 zend_class_entry *phalcon_mvc_router_route_ce;
 
 ZEPHIR_INIT_CLASS(Phalcon_Mvc_Router_Route);
@@ -46093,6 +46276,7 @@ static PHP_METHOD(Phalcon_Mvc_Url, path);
 static PHP_METHOD(Phalcon_Mvc_Url, setBasePath);
 static PHP_METHOD(Phalcon_Mvc_Url, setBaseUri);
 static PHP_METHOD(Phalcon_Mvc_Url, setStaticBaseUri);
+static PHP_METHOD(Phalcon_Mvc_Url, getScriptDirectory);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_mvc_url___construct, 0, 0, 0)
 	ZEND_ARG_OBJ_TYPE_MASK(0, router, Phalcon\\Mvc\\RouterInterface, MAY_BE_NULL, "null")
@@ -46135,6 +46319,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_phalcon_mvc_url_setstaticbaseuri,
 	ZEND_ARG_TYPE_INFO(0, staticBaseUri, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_url_getscriptdirectory, 0, 0, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
 ZEPHIR_INIT_FUNCS(phalcon_mvc_url_method_entry) {
 	PHP_ME(Phalcon_Mvc_Url, __construct, arginfo_phalcon_mvc_url___construct, ZEND_ACC_PUBLIC|ZEND_ACC_CTOR)
 	PHP_ME(Phalcon_Mvc_Url, get, arginfo_phalcon_mvc_url_get, ZEND_ACC_PUBLIC)
@@ -46146,6 +46333,7 @@ ZEPHIR_INIT_FUNCS(phalcon_mvc_url_method_entry) {
 	PHP_ME(Phalcon_Mvc_Url, setBasePath, arginfo_phalcon_mvc_url_setbasepath, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Url, setBaseUri, arginfo_phalcon_mvc_url_setbaseuri, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_Url, setStaticBaseUri, arginfo_phalcon_mvc_url_setstaticbaseuri, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Mvc_Url, getScriptDirectory, arginfo_phalcon_mvc_url_getscriptdirectory, ZEND_ACC_PRIVATE)
 	PHP_FE_END
 };
 
@@ -46223,6 +46411,7 @@ static PHP_METHOD(Phalcon_Mvc_View, getRenderLevel);
 static PHP_METHOD(Phalcon_Mvc_View, getViewsDir);
 static PHP_METHOD(Phalcon_Mvc_View, has);
 static PHP_METHOD(Phalcon_Mvc_View, isDisabled);
+static PHP_METHOD(Phalcon_Mvc_View, isPicked);
 static PHP_METHOD(Phalcon_Mvc_View, partial);
 static PHP_METHOD(Phalcon_Mvc_View, pick);
 static PHP_METHOD(Phalcon_Mvc_View, processRender);
@@ -46359,6 +46548,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_view_has, 0, 1, _IS_
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_view_isdisabled, 0, 0, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_mvc_view_ispicked, 0, 0, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_mvc_view_partial, 0, 0, 1)
@@ -46585,6 +46777,7 @@ ZEPHIR_INIT_FUNCS(phalcon_mvc_view_method_entry) {
 	PHP_ME(Phalcon_Mvc_View, getViewsDir, arginfo_phalcon_mvc_view_getviewsdir, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_View, has, arginfo_phalcon_mvc_view_has, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_View, isDisabled, arginfo_phalcon_mvc_view_isdisabled, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Mvc_View, isPicked, arginfo_phalcon_mvc_view_ispicked, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_View, partial, arginfo_phalcon_mvc_view_partial, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_View, pick, arginfo_phalcon_mvc_view_pick, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Mvc_View, processRender, arginfo_phalcon_mvc_view_processrender, ZEND_ACC_PUBLIC)
@@ -50341,6 +50534,7 @@ static PHP_METHOD(Phalcon_Session_Bag, init);
 static PHP_METHOD(Phalcon_Session_Bag, remove);
 static PHP_METHOD(Phalcon_Session_Bag, set);
 static PHP_METHOD(Phalcon_Session_Bag, setDI);
+static PHP_METHOD(Phalcon_Session_Bag, cloneEmpty);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_session_bag___construct, 0, 0, 2)
 	ZEND_ARG_OBJ_INFO(0, session, Phalcon\\Session\\ManagerInterface, 0)
@@ -50374,6 +50568,10 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_session_bag_setdi, 0, 1,
 	ZEND_ARG_OBJ_INFO(0, container, Phalcon\\Di\\DiInterface, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_phalcon_session_bag_cloneempty, 0, 0, MAY_BE_STATIC)
+ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, data, IS_ARRAY, 0, "[]")
+ZEND_END_ARG_INFO()
+
 ZEPHIR_INIT_FUNCS(phalcon_session_bag_method_entry) {
 	PHP_ME(Phalcon_Session_Bag, __construct, arginfo_phalcon_session_bag___construct, ZEND_ACC_PUBLIC|ZEND_ACC_CTOR)
 	PHP_ME(Phalcon_Session_Bag, clear, arginfo_phalcon_session_bag_clear, ZEND_ACC_PUBLIC)
@@ -50382,6 +50580,7 @@ ZEPHIR_INIT_FUNCS(phalcon_session_bag_method_entry) {
 	PHP_ME(Phalcon_Session_Bag, remove, arginfo_phalcon_session_bag_remove, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Session_Bag, set, arginfo_phalcon_session_bag_set, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Session_Bag, setDI, arginfo_phalcon_session_bag_setdi, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Session_Bag, cloneEmpty, arginfo_phalcon_session_bag_cloneempty, ZEND_ACC_PROTECTED)
 	PHP_FE_END
 };
 
@@ -50474,6 +50673,7 @@ static PHP_METHOD(Phalcon_Session_Manager, getOptions);
 static PHP_METHOD(Phalcon_Session_Manager, has);
 static PHP_METHOD(Phalcon_Session_Manager, regenerateId);
 static PHP_METHOD(Phalcon_Session_Manager, remove);
+static PHP_METHOD(Phalcon_Session_Manager, reset);
 static PHP_METHOD(Phalcon_Session_Manager, set);
 static PHP_METHOD(Phalcon_Session_Manager, setAdapter);
 static PHP_METHOD(Phalcon_Session_Manager, setId);
@@ -50545,6 +50745,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_session_manager_remove, 
 	ZEND_ARG_TYPE_INFO(0, key, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_session_manager_reset, 0, 0, IS_VOID, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_session_manager_set, 0, 2, IS_VOID, 0)
 
 	ZEND_ARG_TYPE_INFO(0, key, IS_STRING, 0)
@@ -50604,6 +50807,7 @@ ZEPHIR_INIT_FUNCS(phalcon_session_manager_method_entry) {
 	PHP_ME(Phalcon_Session_Manager, has, arginfo_phalcon_session_manager_has, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Session_Manager, regenerateId, arginfo_phalcon_session_manager_regenerateid, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Session_Manager, remove, arginfo_phalcon_session_manager_remove, ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Session_Manager, reset, arginfo_phalcon_session_manager_reset, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Session_Manager, set, arginfo_phalcon_session_manager_set, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Session_Manager, setAdapter, arginfo_phalcon_session_manager_setadapter, ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Session_Manager, setId, arginfo_phalcon_session_manager_setid, ZEND_ACC_PUBLIC)
@@ -52307,14 +52511,14 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_support_helper_json_decode___invoke, 0, 0
 	ZEND_ARG_TYPE_INFO(0, data, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, associative, _IS_BOOL, 0, "false")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, depth, IS_LONG, 0, "512")
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, options, IS_LONG, 0, "79")
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, options, IS_LONG, 0, "77")
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_support_helper_json_decode_todecode, 0, 0, 1)
 	ZEND_ARG_TYPE_INFO(0, data, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, associative, _IS_BOOL, 0, "false")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, depth, IS_LONG, 0, "512")
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, options, IS_LONG, 0, "79")
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, options, IS_LONG, 0, "77")
 ZEND_END_ARG_INFO()
 
 ZEPHIR_INIT_FUNCS(phalcon_support_helper_json_decode_method_entry) {
@@ -53055,6 +53259,7 @@ static PHP_METHOD(Phalcon_Support_Registry, set);
 static PHP_METHOD(Phalcon_Support_Registry, toArray);
 static PHP_METHOD(Phalcon_Support_Registry, toJson);
 static PHP_METHOD(Phalcon_Support_Registry, unserialize);
+static PHP_METHOD(Phalcon_Support_Registry, cloneEmpty);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_support_registry___construct, 0, 0, 0)
 ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, data, IS_ARRAY, 0, "[]")
@@ -53151,6 +53356,10 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_phalcon_support_registry_unseria
 	ZEND_ARG_TYPE_INFO(0, data, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_phalcon_support_registry_cloneempty, 0, 0, MAY_BE_STATIC)
+ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, data, IS_ARRAY, 0, "[]")
+ZEND_END_ARG_INFO()
+
 ZEPHIR_INIT_FUNCS(phalcon_support_registry_method_entry) {
 	PHP_ME(Phalcon_Support_Registry, __construct, arginfo_phalcon_support_registry___construct, ZEND_ACC_FINAL|ZEND_ACC_PUBLIC|ZEND_ACC_CTOR)
 	PHP_ME(Phalcon_Support_Registry, __get, arginfo_phalcon_support_registry___get, ZEND_ACC_FINAL|ZEND_ACC_PUBLIC)
@@ -53174,6 +53383,7 @@ ZEPHIR_INIT_FUNCS(phalcon_support_registry_method_entry) {
 	PHP_ME(Phalcon_Support_Registry, toArray, arginfo_phalcon_support_registry_toarray, ZEND_ACC_FINAL|ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Support_Registry, toJson, arginfo_phalcon_support_registry_tojson, ZEND_ACC_FINAL|ZEND_ACC_PUBLIC)
 	PHP_ME(Phalcon_Support_Registry, unserialize, arginfo_phalcon_support_registry_unserialize, ZEND_ACC_FINAL|ZEND_ACC_PUBLIC)
+	PHP_ME(Phalcon_Support_Registry, cloneEmpty, arginfo_phalcon_support_registry_cloneempty, ZEND_ACC_FINAL|ZEND_ACC_PROTECTED)
 	PHP_FE_END
 };
 
@@ -54318,7 +54528,7 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_traits_support_helper_json_decodetrait_to
 	ZEND_ARG_TYPE_INFO(0, data, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, associative, _IS_BOOL, 0, "false")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, depth, IS_LONG, 0, "512")
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, options, IS_LONG, 0, "79")
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, options, IS_LONG, 0, "77")
 ZEND_END_ARG_INFO()
 
 ZEPHIR_INIT_FUNCS(phalcon_traits_support_helper_json_decodetrait_method_entry) {
@@ -56370,7 +56580,7 @@ ZEPHIR_INIT_CLASS(phalcon_91__closure);
 static PHP_METHOD(phalcon_91__closure, __invoke);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_91__closure___invoke, 0, 0, 1)
-	ZEND_ARG_INFO(0, matches)
+	ZEND_ARG_INFO(0, action)
 ZEND_END_ARG_INFO()
 
 ZEPHIR_INIT_FUNCS(phalcon_91__closure_method_entry) {
@@ -56384,9 +56594,8 @@ ZEPHIR_INIT_CLASS(phalcon_92__closure);
 
 static PHP_METHOD(phalcon_92__closure, __invoke);
 
-ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_92__closure___invoke, 0, 0, 2)
-	ZEND_ARG_INFO(0, a)
-	ZEND_ARG_INFO(0, b)
+ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_92__closure___invoke, 0, 0, 1)
+	ZEND_ARG_INFO(0, matches)
 ZEND_END_ARG_INFO()
 
 ZEPHIR_INIT_FUNCS(phalcon_92__closure_method_entry) {
@@ -56400,9 +56609,8 @@ ZEPHIR_INIT_CLASS(phalcon_93__closure);
 
 static PHP_METHOD(phalcon_93__closure, __invoke);
 
-ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_93__closure___invoke, 0, 0, 2)
-	ZEND_ARG_INFO(0, a)
-	ZEND_ARG_INFO(0, b)
+ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_93__closure___invoke, 0, 0, 1)
+	ZEND_ARG_INFO(0, matches)
 ZEND_END_ARG_INFO()
 
 ZEPHIR_INIT_FUNCS(phalcon_93__closure_method_entry) {
@@ -56417,7 +56625,7 @@ ZEPHIR_INIT_CLASS(phalcon_94__closure);
 static PHP_METHOD(phalcon_94__closure, __invoke);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_94__closure___invoke, 0, 0, 1)
-	ZEND_ARG_INFO(0, action)
+	ZEND_ARG_INFO(0, matches)
 ZEND_END_ARG_INFO()
 
 ZEPHIR_INIT_FUNCS(phalcon_94__closure_method_entry) {
@@ -56431,8 +56639,11 @@ ZEPHIR_INIT_CLASS(phalcon_95__closure);
 
 static PHP_METHOD(phalcon_95__closure, __invoke);
 
-ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_95__closure___invoke, 0, 0, 1)
-	ZEND_ARG_INFO(0, matches)
+ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_95__closure___invoke, 0, 0, 4)
+	ZEND_ARG_INFO(0, number)
+	ZEND_ARG_INFO(0, message)
+	ZEND_ARG_INFO(0, file)
+	ZEND_ARG_INFO(0, line)
 ZEND_END_ARG_INFO()
 
 ZEPHIR_INIT_FUNCS(phalcon_95__closure_method_entry) {
@@ -56447,7 +56658,7 @@ ZEPHIR_INIT_CLASS(phalcon_96__closure);
 static PHP_METHOD(phalcon_96__closure, __invoke);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_96__closure___invoke, 0, 0, 1)
-	ZEND_ARG_INFO(0, matches)
+	ZEND_ARG_INFO(0, element)
 ZEND_END_ARG_INFO()
 
 ZEPHIR_INIT_FUNCS(phalcon_96__closure_method_entry) {
@@ -56462,7 +56673,7 @@ ZEPHIR_INIT_CLASS(phalcon_97__closure);
 static PHP_METHOD(phalcon_97__closure, __invoke);
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_97__closure___invoke, 0, 0, 1)
-	ZEND_ARG_INFO(0, matches)
+	ZEND_ARG_INFO(0, element)
 ZEND_END_ARG_INFO()
 
 ZEPHIR_INIT_FUNCS(phalcon_97__closure_method_entry) {
@@ -56476,78 +56687,15 @@ ZEPHIR_INIT_CLASS(phalcon_98__closure);
 
 static PHP_METHOD(phalcon_98__closure, __invoke);
 
-ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_98__closure___invoke, 0, 0, 1)
-	ZEND_ARG_INFO(0, matches)
+ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_98__closure___invoke, 0, 0, 4)
+	ZEND_ARG_INFO(0, number)
+	ZEND_ARG_INFO(0, message)
+	ZEND_ARG_INFO(0, file)
+	ZEND_ARG_INFO(0, line)
 ZEND_END_ARG_INFO()
 
 ZEPHIR_INIT_FUNCS(phalcon_98__closure_method_entry) {
 	PHP_ME(phalcon_98__closure, __invoke, arginfo_phalcon_98__closure___invoke, ZEND_ACC_PUBLIC|ZEND_ACC_FINAL)
-	PHP_FE_END
-};
-
-zend_class_entry *phalcon_99__closure_ce;
-
-ZEPHIR_INIT_CLASS(phalcon_99__closure);
-
-static PHP_METHOD(phalcon_99__closure, __invoke);
-
-ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_99__closure___invoke, 0, 0, 4)
-	ZEND_ARG_INFO(0, number)
-	ZEND_ARG_INFO(0, message)
-	ZEND_ARG_INFO(0, file)
-	ZEND_ARG_INFO(0, line)
-ZEND_END_ARG_INFO()
-
-ZEPHIR_INIT_FUNCS(phalcon_99__closure_method_entry) {
-	PHP_ME(phalcon_99__closure, __invoke, arginfo_phalcon_99__closure___invoke, ZEND_ACC_PUBLIC|ZEND_ACC_FINAL)
-	PHP_FE_END
-};
-
-zend_class_entry *phalcon_100__closure_ce;
-
-ZEPHIR_INIT_CLASS(phalcon_100__closure);
-
-static PHP_METHOD(phalcon_100__closure, __invoke);
-
-ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_100__closure___invoke, 0, 0, 1)
-	ZEND_ARG_INFO(0, element)
-ZEND_END_ARG_INFO()
-
-ZEPHIR_INIT_FUNCS(phalcon_100__closure_method_entry) {
-	PHP_ME(phalcon_100__closure, __invoke, arginfo_phalcon_100__closure___invoke, ZEND_ACC_PUBLIC|ZEND_ACC_FINAL)
-	PHP_FE_END
-};
-
-zend_class_entry *phalcon_101__closure_ce;
-
-ZEPHIR_INIT_CLASS(phalcon_101__closure);
-
-static PHP_METHOD(phalcon_101__closure, __invoke);
-
-ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_101__closure___invoke, 0, 0, 1)
-	ZEND_ARG_INFO(0, element)
-ZEND_END_ARG_INFO()
-
-ZEPHIR_INIT_FUNCS(phalcon_101__closure_method_entry) {
-	PHP_ME(phalcon_101__closure, __invoke, arginfo_phalcon_101__closure___invoke, ZEND_ACC_PUBLIC|ZEND_ACC_FINAL)
-	PHP_FE_END
-};
-
-zend_class_entry *phalcon_102__closure_ce;
-
-ZEPHIR_INIT_CLASS(phalcon_102__closure);
-
-static PHP_METHOD(phalcon_102__closure, __invoke);
-
-ZEND_BEGIN_ARG_INFO_EX(arginfo_phalcon_102__closure___invoke, 0, 0, 4)
-	ZEND_ARG_INFO(0, number)
-	ZEND_ARG_INFO(0, message)
-	ZEND_ARG_INFO(0, file)
-	ZEND_ARG_INFO(0, line)
-ZEND_END_ARG_INFO()
-
-ZEPHIR_INIT_FUNCS(phalcon_102__closure_method_entry) {
-	PHP_ME(phalcon_102__closure, __invoke, arginfo_phalcon_102__closure___invoke, ZEND_ACC_PUBLIC|ZEND_ACC_FINAL)
 	PHP_FE_END
 };
 

@@ -52,14 +52,35 @@ typedef zend_function zephir_fcall_cache_entry;
  * is the request that filled it: a class declared by a request is freed when
  * that request ends, and another class can take its address in the next.
  *
+ * `name` and `lc_name` are the method name of the call site, as written and
+ * lower-cased, made the first time the site misses and kept for the life of
+ * the process, so that no call makes or folds the name again. They are
+ * shared, marked interned and never refcounted (see fcall.c).
+ *
  * @see https://github.com/zephir-lang/zephir/issues/2790
+ * @see https://github.com/zephir-lang/zephir/issues/2793
  */
 typedef struct _zephir_method_cache {
 	zend_class_entry *ce;
 	const zend_class_entry *scope;
 	zend_function *func;
 	uint64_t request;
+	zend_string *name;
+	zend_string *lc_name;
 } zephir_method_cache;
+
+/**
+ * The kernel's cache of a function PHP or an extension provides, such as
+ * str_replace(), kept for the life of the process. `generation` is the
+ * module start that filled it: a cache kept across a restart of the engine,
+ * whose functions were freed, is not used.
+ *
+ * @see https://github.com/zephir-lang/zephir/issues/2793
+ */
+typedef struct _zephir_builtin_function_cache {
+	zend_function *func;
+	uint32_t generation;
+} zephir_builtin_function_cache;
 
 /**
  * The cache record of one static property access: the zval the property of
@@ -148,10 +169,10 @@ typedef struct _zephir_static_property_cache {
 
 
 #define PHP_PHALCON_NAME        "phalcon"
-#define PHP_PHALCON_VERSION     "5.25.0"
+#define PHP_PHALCON_VERSION     "5.26.0"
 #define PHP_PHALCON_EXTNAME     "phalcon"
 #define PHP_PHALCON_AUTHOR      "Phalcon Team and contributors"
-#define PHP_PHALCON_ZEPVERSION  "1.11.0-$Id$"
+#define PHP_PHALCON_ZEPVERSION  "1.12.0-$Id$"
 #define PHP_PHALCON_DESCRIPTION "Phalcon is a full stack PHP framework, delivered as a PHP extension, offering lower resource consumption and high performance."
 
 
@@ -160,42 +181,69 @@ typedef struct _zephir_static_property_cache {
 
 typedef struct _zephir_struct_db { 
 	zend_bool escape_identifiers;
+	zend_ini_entry * zephir_ini_escape_identifiers;
 	zend_bool force_casting;
+	zend_ini_entry * zephir_ini_force_casting;
 } zephir_struct_db;
 
 typedef struct _zephir_struct_form { 
+	zend_bool bind_only_elements;
+	zend_ini_entry * zephir_ini_bind_only_elements;
 	zend_bool strict_entity_property_check;
+	zend_ini_entry * zephir_ini_strict_entity_property_check;
 } zephir_struct_form;
 
 typedef struct _zephir_struct_orm { 
 	HashTable * ast_cache;
 	zend_long cache_level;
+	zend_ini_entry * zephir_ini_cache_level;
 	zend_bool call_setters_on_hydration;
+	zend_ini_entry * zephir_ini_call_setters_on_hydration;
 	zend_bool case_insensitive_column_map;
+	zend_ini_entry * zephir_ini_case_insensitive_column_map;
 	zend_bool cast_last_insert_id_to_int;
+	zend_ini_entry * zephir_ini_cast_last_insert_id_to_int;
 	zend_bool cast_on_hydrate;
+	zend_ini_entry * zephir_ini_cast_on_hydrate;
 	zend_bool column_renaming;
+	zend_ini_entry * zephir_ini_column_renaming;
 	zend_bool disable_assign_setters;
+	zend_ini_entry * zephir_ini_disable_assign_setters;
 	zend_bool enable_implicit_joins;
+	zend_ini_entry * zephir_ini_enable_implicit_joins;
 	zend_bool enable_literals;
+	zend_ini_entry * zephir_ini_enable_literals;
 	zend_bool events;
+	zend_ini_entry * zephir_ini_events;
 	zend_bool exception_on_failed_save;
+	zend_ini_entry * zephir_ini_exception_on_failed_save;
 	zend_bool exception_on_failed_metadata_save;
+	zend_ini_entry * zephir_ini_exception_on_failed_metadata_save;
 	zend_bool ignore_unknown_columns;
+	zend_ini_entry * zephir_ini_ignore_unknown_columns;
 	zend_bool late_state_binding;
+	zend_ini_entry * zephir_ini_late_state_binding;
 	zend_bool not_null_validations;
+	zend_ini_entry * zephir_ini_not_null_validations;
 	HashTable * parser_cache;
 	zend_bool resultset_empty_left_join_model;
+	zend_ini_entry * zephir_ini_resultset_empty_left_join_model;
 	char * resultset_prefetch_records;
 	char * zephir_owned_resultset_prefetch_records;
+	zend_ini_entry * zephir_ini_resultset_prefetch_records;
 	zend_long unique_cache_id;
+	zend_ini_entry * zephir_ini_unique_cache_id;
 	zend_bool update_snapshot_on_save;
+	zend_ini_entry * zephir_ini_update_snapshot_on_save;
 	zend_bool virtual_foreign_keys;
+	zend_ini_entry * zephir_ini_virtual_foreign_keys;
 	zend_bool dynamic_update;
+	zend_ini_entry * zephir_ini_dynamic_update;
 } zephir_struct_orm;
 
 typedef struct _zephir_struct_warning { 
 	zend_bool enable;
+	zend_ini_entry * zephir_ini_enable;
 } zephir_struct_warning;
 
 
@@ -220,6 +268,9 @@ ZEND_BEGIN_MODULE_GLOBALS(phalcon)
 
 	/* Max recursion control */
 	unsigned int recursive_lock;
+
+	/* Static variables of methods and functions, made by the first one a request runs (#941) */
+	HashTable *static_variables;
 
 	
 	zephir_struct_db db;
