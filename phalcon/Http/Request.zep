@@ -254,13 +254,15 @@ class Request extends AbstractInjectionAware implements RequestInterface, Reques
                 return address;
             }
             // If trustedProxyHeader is not empty, it takes priority before we check for X-Forwarded-For.
-            // A value that is not an address is ignored
+            // The client can write X-Forwarded-For, so it does not replace a value that is not an address
             if this->trustedProxyHeader !== "" {
                 if fetch trustedProxyHeaderIp, server[this->trustedProxyHeader] {
                     let trustedProxyHeaderIp = filter_var(trustedProxyHeaderIp, FILTER_VALIDATE_IP);
-                    if trustedProxyHeaderIp !== false {
-                        return trustedProxyHeaderIp;
+                    if trustedProxyHeaderIp === false {
+                        return address;
                     }
+
+                    return trustedProxyHeaderIp;
                 }
             }
             // if either trustedProxies are empty or we trust the proxy, parse the header HTTP_X_FORWARDED_FOR
