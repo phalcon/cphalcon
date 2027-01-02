@@ -40,6 +40,7 @@ use Phalcon\Contracts\Container\Resolver\Resolvable;
 use Phalcon\Contracts\Container\Service\Collection;
 use ReflectionClass;
 use ReflectionException;
+use Throwable;
 
 /**
  * @phpstan-import-type container_arguments from ContainerTypes
@@ -151,7 +152,7 @@ class ServiceDefinition
      */
     public function buildService(object container) -> object
     {
-        var args, className, extender, factory, instance, reflection;
+        var args, className, exception, extender, factory, instance, reflection;
 
         if (this->hasFactory()) {
             /** @var callable $factory */
@@ -168,12 +169,19 @@ class ServiceDefinition
              * earlier build can have the data of a different request.
              */
             if (this->constructorParams !== null) {
-                /** @var Collection $container */
-                let args = container->getResolver()->resolveParameters(
-                    container,
-                    this->constructorParams,
-                    args
-                );
+                try {
+                    /** @var Collection $container */
+                    let args = container->getResolver()->resolveParameters(
+                        container,
+                        this->constructorParams,
+                        args
+                    );
+                } catch Throwable, exception {
+                    // The application can correct the definition
+                    let this->frozen = false;
+
+                    throw exception;
+                }
             }
 
             let args       = this->resolveArgs(container, args);

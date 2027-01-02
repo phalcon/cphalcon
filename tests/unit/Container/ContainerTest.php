@@ -354,6 +354,29 @@ final class ContainerTest extends AbstractUnitTestCase
 
     /**
      * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testContainerDefinitionChangeAfterError(): void
+    {
+        $container = new Container();
+        $container->set('service', FakeServiceWithTimezone::class);
+
+        try {
+            $container->get('service');
+            $this->fail('The parameter has no value');
+        } catch (CannotResolveParameter) {
+            $this->assertFalse($container->getDefinition('service')->isFrozen());
+        }
+
+        $timezone = new DateTimeZone('UTC');
+        $container->getDefinition('service')->setArgument('timezone', $timezone);
+
+        $this->assertInstanceOf(FakeServiceWithTimezone::class, $container->get('service'));
+        $this->assertTrue($container->getDefinition('service')->isFrozen());
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
      * @since  2026-04-18
      */
     public function testContainerDetectCircularAliasSeenBreak(): void
