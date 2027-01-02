@@ -209,6 +209,20 @@ final class RefusedActionTest extends AbstractUnitTestCase
      * @author Phalcon Team <team@phalcon.io>
      * @since  2027-01-01
      */
+    public function testMvcApplicationRefusedBeforeCallAction(): void
+    {
+        $this->manager->attach('dispatch:beforeCallAction', fn () => throw new Exception('no access'));
+        $this->manager->attach('dispatch:beforeException', fn () => false);
+
+        $this->assertSame('', $this->handle('/one/index'));
+        $this->assertTrue($this->dispatcher->wasCanceled());
+        $this->assertSame(['one:initialize'], $this->takeSteps());
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
     public function testMvcApplicationRefusedBeforeLoop(): void
     {
         $this->manager->attach('dispatch:beforeDispatchLoop', fn () => false);

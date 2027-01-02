@@ -23,6 +23,7 @@ use Phalcon\Filter\FilterInterface;
 use Phalcon\Mvc\Model\Binder;
 use Phalcon\Mvc\Model\BinderInterface;
 use Phalcon\Support\Collection;
+use Throwable;
 use WeakMap;
 
 /**
@@ -126,6 +127,12 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
      */
     private bool canceled = false;
     /**
+     * The handlers whose `initialize()` threw in the last dispatch
+     *
+     * @phpstan-var list<object>
+     */
+    private array failedHandlers = [];
+    /**
      * The handlers whose `initialize()` was called
      *
      * @phpstan-var WeakMap<object, bool>|null
@@ -157,11 +164,16 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
                 "params": params
             ]);
 
+            // An exception of a listener cancels the action
+            let this->canceled = true;
+
             this->eventsManager->fire(
                 "dispatch:beforeCallAction",
                 this,
                 observer
             );
+
+            let this->canceled = false;
 
             let altHandler = observer->get("handler");
             let altAction = observer->get("action");
@@ -827,6 +839,8 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
      */
     private function clearLastDispatch() -> void
     {
+        var handler;
+
         let this->activeHandler          = null,
             this->activeMethodMap        = [],
             this->camelCaseMap           = [],
@@ -834,6 +848,15 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
             this->isControllerInitialize = false,
             this->lastHandler            = null,
             this->returnedValue          = null;
+
+        /**
+         * `initialize()` must run before the next action of these handlers
+         */
+        for handler in this->failedHandlers {
+            this->initializedHandlers->offsetUnset(handler);
+        }
+
+        let this->failedHandlers = [];
 
         /**
          * A forward() after the last dispatch is for this dispatch
@@ -1146,8 +1169,13 @@ abstract class AbstractDispatcher extends AbstractInjectionAware implements Disp
                         let this->isControllerInitialize = true;
 
                         handler->initialize();
-                    } catch Exception, e {
-                        let this->isControllerInitialize = false;
+                    } catch Throwable, e {
+                        let this->failedHandlers[]       = handler,
+                            this->isControllerInitialize = false;
+
+                        if !(e instanceof Exception) {
+                            throw e;
+                        }
 
                         /**
                          * If this is a dispatch exception (e.g. From

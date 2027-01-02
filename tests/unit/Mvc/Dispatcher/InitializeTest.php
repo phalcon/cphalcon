@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Mvc\Dispatcher;
 
+use Error;
 use Exception;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Unit\Mvc\Dispatcher\Helper\StepsTrait;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * `initialize()` runs one time for each handler object
@@ -23,6 +25,18 @@ use Phalcon\Tests\Unit\Mvc\Dispatcher\Helper\StepsTrait;
 final class InitializeTest extends AbstractUnitTestCase
 {
     use StepsTrait;
+
+    /**
+     * @return array<string, array{array<string, string>|null, array<int, string>}>
+     */
+    public static function providerExceptionListeners(): array
+    {
+        return [
+            'forward'     => [['controller' => 'two'], ['one:initialize', 'two:initialize', 'two:index']],
+            'handled'     => [[], ['one:initialize']],
+            'not handled' => [null, ['one:initialize']],
+        ];
+    }
 
     /**
      * @author Phalcon Team <team@phalcon.io>
@@ -101,6 +115,83 @@ final class InitializeTest extends AbstractUnitTestCase
         $this->dispatch('one');
 
         $this->assertSame(['one:initialize', 'one:other'], $this->takeSteps());
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testMvcDispatcherInitializeErrorNextDispatch(): void
+    {
+        $fail = true;
+        $this->addHandler(
+            'one',
+            null,
+            function () use (&$fail) {
+                if ($fail) {
+                    throw new Error('not today');
+                }
+            }
+        );
+
+        try {
+            $this->dispatch('one');
+            $this->fail('The error must reach the caller');
+        } catch (Error $error) {
+            $this->assertSame('not today', $error->getMessage());
+        }
+
+        $fail = false;
+        $this->dispatch('one');
+        $this->assertSame(['one:initialize', 'one:initialize', 'one:index'], $this->takeSteps());
+    }
+
+    /**
+     * The action of the next request does not run without `initialize()`
+     *
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    #[DataProvider('providerExceptionListeners')]
+    public function testMvcDispatcherInitializeExceptionNextDispatch(?array $forward, array $expected): void
+    {
+        $fail = true;
+        $this->addHandler(
+            'one',
+            null,
+            function () use (&$fail) {
+                if ($fail) {
+                    throw new Exception('not today');
+                }
+            }
+        );
+        $this->manager->attach(
+            'dispatch:beforeException',
+            function () use ($forward) {
+                if ([] !== $forward && null !== $forward) {
+                    $this->dispatcher->forward($forward);
+                }
+
+                return null === $forward;
+            }
+        );
+
+        try {
+            $this->dispatch('one');
+            $this->assertNotNull($forward);
+        } catch (Exception $exception) {
+            $this->assertNull($forward);
+            $this->assertSame('not today', $exception->getMessage());
+        }
+
+        $this->assertSame($expected, $this->takeSteps());
+
+        $fail = false;
+        $this->dispatch('one');
+        $this->assertSame(['one:initialize', 'one:index'], $this->takeSteps());
+
+        $this->dispatch('one');
+        $this->assertSame(['one:index'], $this->takeSteps());
     }
 
     /**
