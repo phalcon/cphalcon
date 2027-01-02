@@ -604,7 +604,7 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
      */
     public function getValue(string name) -> var | null
     {
-        var entity, value, data, internalEntity, element, key, keys;
+        var entity, value, data, internalEntity, element, key, keys, properties;
         array forbidden;
         string method;
 
@@ -620,18 +620,32 @@ class Form extends Injectable implements Countable, Iterator, AttributesInterfac
 
         if typeof entity == "object" {
             /**
-             * Check if the entity has a getter
+             * The getter of the entity itself is not for the data. `isset()`
+             * of a model also calls this getter.
              */
-            let method = "get" . camelize(name);
-            if method_exists(entity, method) && !this->isInternalField(entity, name) {
-                return entity->{method}();
-            }
+            if this->isInternalField(entity, name) {
+                let properties = get_object_vars(entity);
 
-            /**
-             * Check if the entity has a public property
-             */
-            if fetch value, entity->{name}  {
-                return value;
+                if fetch value, properties[name] {
+                    if value !== null {
+                        return value;
+                    }
+                }
+            } else {
+                /**
+                 * Check if the entity has a getter
+                 */
+                let method = "get" . camelize(name);
+                if method_exists(entity, method) {
+                    return entity->{method}();
+                }
+
+                /**
+                 * Check if the entity has a public property
+                 */
+                if fetch value, entity->{name}  {
+                    return value;
+                }
             }
         }
 
