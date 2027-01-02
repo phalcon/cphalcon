@@ -20,6 +20,8 @@ use Phalcon\Tests\Support\Traits\DiTrait;
 use PHPUnit\Framework\Attributes\BackupGlobals;
 use RuntimeException;
 
+use function ini_get;
+use function ini_set;
 use function session_write_close;
 
 #[BackupGlobals(true)]
@@ -28,17 +30,27 @@ final class ResetTest extends AbstractUnitTestCase
     use DiTrait;
 
     private Manager $manager;
+    private string $strictMode = '';
 
     public function setUp(): void
     {
         $this->manager = $this->newManager();
         $this->manager->destroy();
+
+        /**
+         * The tests use ids that are not in the storage. PHP 8.6 refuses
+         * them by default
+         */
+        $this->strictMode = (string) ini_get('session.use_strict_mode');
+        ini_set('session.use_strict_mode', '0');
     }
 
     public function tearDown(): void
     {
         $this->manager->start();
         $this->manager->destroy();
+
+        ini_set('session.use_strict_mode', $this->strictMode);
     }
 
     /**
@@ -207,6 +219,33 @@ final class ResetTest extends AbstractUnitTestCase
 
         $this->manager->start();
         $this->assertSame('from-the-application', $this->manager->getId());
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testSessionManagerResetStrictMode(): void
+    {
+        ini_set('session.use_strict_mode', '1');
+        $name = $this->manager->getName();
+
+        $this->manager->start();
+        $this->manager->set('user', 'one');
+        $first = $this->manager->getId();
+        $this->manager->reset();
+
+        $_COOKIE[$name] = 'not-in-the-storage';
+        $this->manager->start();
+        $this->assertNotSame('not-in-the-storage', $this->manager->getId());
+        $this->assertNotSame($first, $this->manager->getId());
+        $this->assertFalse($this->manager->has('user'));
+        $this->manager->reset();
+
+        $_COOKIE[$name] = $first;
+        $this->manager->start();
+        $this->assertSame($first, $this->manager->getId());
+        $this->assertSame('one', $this->manager->get('user'));
     }
 
     private function newManager(): Manager
