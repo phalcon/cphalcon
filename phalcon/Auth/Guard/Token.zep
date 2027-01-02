@@ -145,7 +145,8 @@ class Token extends AbstractGuard
 
         let token = credentials[inputKey];
 
-        if token === "" {
+        // The adapters compare text, and `false` is empty text
+        if token === "" || token === false {
             return false;
         }
 

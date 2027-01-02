@@ -198,6 +198,21 @@ final class TokenTest extends AbstractUnitTestCase
         $this->assertNull($guard->user());
     }
 
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testValidateAcceptsIntegerToken(): void
+    {
+        $adapter = new Memory(
+            new Security(),
+            new MemoryAdapterConfig([['id' => 1, 'email' => 'a@b', 'password' => 'unused', 'api_token' => '12345']])
+        );
+        $guard   = new Token($adapter, $this->request, new TokenGuardConfig('api_token', 'api_token'));
+
+        $this->assertTrue($guard->validate(['api_token' => 12345]));
+    }
+
     public function testValidateAcceptsKnownToken(): void
     {
         $guard = new Token(
@@ -251,5 +266,6 @@ final class TokenTest extends AbstractUnitTestCase
         );
 
         $this->assertFalse($guard->validate(['api_token' => '']));
+        $this->assertFalse($guard->validate(['api_token' => false]));
     }
 }
