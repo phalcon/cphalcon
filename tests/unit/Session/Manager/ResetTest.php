@@ -13,10 +13,12 @@ declare(strict_types=1);
 
 namespace Phalcon\Tests\Unit\Session\Manager;
 
+use Phalcon\Session\Adapter\Noop;
 use Phalcon\Session\Manager;
 use Phalcon\Talon\PHPUnit\AbstractUnitTestCase;
 use Phalcon\Tests\Support\Traits\DiTrait;
 use PHPUnit\Framework\Attributes\BackupGlobals;
+use RuntimeException;
 
 use function session_write_close;
 
@@ -108,6 +110,44 @@ final class ResetTest extends AbstractUnitTestCase
         $this->assertNotSame('', $this->manager->getId());
         $this->assertNotSame('invalid<value>', $this->manager->getId());
         $this->assertNotSame($first, $this->manager->getId());
+    }
+
+    /**
+     * @author Phalcon Team <team@phalcon.io>
+     * @since  2027-01-01
+     */
+    public function testSessionManagerResetErrorOfAdapter(): void
+    {
+        $manager = new Manager();
+        $manager->setAdapter(
+            new class () extends Noop {
+                public function write(mixed $id, mixed $data): bool
+                {
+                    throw new RuntimeException('no connection');
+                }
+            }
+        );
+
+        $manager->start();
+        $manager->set('user', 'one');
+        $first = $manager->getId();
+
+        try {
+            $manager->reset();
+            $this->fail('The error must reach the caller');
+        } catch (RuntimeException $exception) {
+            $this->assertSame('no connection', $exception->getMessage());
+        }
+
+        $this->assertSame([], $_SESSION);
+
+        $_COOKIE[$this->manager->getName()] = 'second-visitor';
+        $this->manager = $this->newManager();
+        $this->manager->start();
+
+        $this->assertNotSame($first, $this->manager->getId());
+        $this->assertSame('second-visitor', $this->manager->getId());
+        $this->assertFalse($this->manager->has('user'));
     }
 
     /**

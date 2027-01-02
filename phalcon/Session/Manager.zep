@@ -22,6 +22,7 @@ use Phalcon\Session\Exceptions\SessionModificationDenied;
 use Phalcon\Traits\Php\HeaderTrait;
 use Phalcon\Traits\Support\Helper\Arr\GetTrait;
 use SessionHandlerInterface;
+use Throwable;
 
 /**
  * Session manager class
@@ -252,9 +253,16 @@ class Manager extends AbstractInjectionAware implements ManagerInterface
      */
     public function reset() -> void
     {
-        var key;
+        var error, exception, key;
 
-        session_write_close();
+        let error = null;
+
+        try {
+            session_write_close();
+        } catch Throwable, exception {
+            // The data is not for the next request, also after an error
+            let error = exception;
+        }
 
         if typeof _SESSION == "array" {
             for key in array_keys(_SESSION) {
@@ -263,6 +271,10 @@ class Manager extends AbstractInjectionAware implements ManagerInterface
         }
 
         let self::isReset = true;
+
+        if error !== null {
+            throw error;
+        }
     }
 
     /**
